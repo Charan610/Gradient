@@ -9,7 +9,12 @@ export function validAccountOrigin(request:Request){const origin=request.headers
 export async function currentAccount():Promise<StudyAccount|null>{
  if(!accountsConfigured())return null;
  const client=await createServerSideClient();if(!client)return null;
- const {data:{user},error}=await client.auth.getUser();if(error||!user)return null;
+ const {data:{user},error}=await client.auth.getUser();
+ if(error){
+  if(error.name==='AuthRetryableFetchError'||error.status===undefined||error.status>=500||error.status===429)throw new Error('Could not verify your account. Please try again.');
+  return null;
+ }
+ if(!user)return null;
  const {data:row,error:accountError}=await client.from('gradient_accounts').select('user_id,username,has_password,semester,daily_minutes').eq('user_id',user.id).single();
  if(accountError)throw new Error('Could not load your account. Please try again.');
  return {id:row.user_id,username:row.username,hasPassword:row.has_password,semester:row.semester,minutes:row.daily_minutes};

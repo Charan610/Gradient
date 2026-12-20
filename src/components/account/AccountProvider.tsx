@@ -13,8 +13,17 @@ type AccountState={loading:boolean;configured:boolean;account:StudyAccount|null;
 const Context=createContext<AccountState>({loading:true,configured:false,account:null,localReady:false,error:''});
 export const useAccount=()=>useContext(Context);
 export async function accountRequest(action:string,body:Record<string,unknown>={}){
- const response=await fetch(`/api/account/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const result=await response.json();if(!response.ok)throw new Error(result.error||'Please try again.');return result;
+ const controller=new AbortController();
+ const timeout=window.setTimeout(()=>controller.abort(),30000);
+ try{
+  const response=await fetch(`/api/account/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result)throw new Error(result?.error||'Could not reach the account service. Please try again.');
+  return result;
+ }catch(error){
+  if(controller.signal.aborted)throw new Error('The account service took too long to respond. Please try again.');
+  throw error;
+ }finally{window.clearTimeout(timeout);}
 }
 export function AccountProvider({children}:{children:React.ReactNode}){
  const pathname=usePathname();
@@ -67,13 +76,13 @@ export function AccountProvider({children}:{children:React.ReactNode}){
  const needsSetup=!state.account&&(!state.localReady||state.configured);
 
  return <Context.Provider value={state}>
-  {workspace&&(state.error||needsSetup)&&!loaderVisible?(
+  {workspace&&!state.loading&&(state.error||needsSetup)?(
    <main className="workspaceEntry">
     {state.error?<section className="workspaceEntryCard"><h1>Let’s reconnect.</h1><p role="alert">{state.error}</p><button className="buttonPrimary" onClick={()=>window.location.reload()}>Try again</button>{recovery&&<RecoveryExport identity={recovery}/>}</section>:<AccountForm/>}
    </main>
   ):(
    <>
-    {(!workspace||!state.loading||isExiting)&&children}
+    {(!workspace||(!state.loading&&!state.error&&!needsSetup))&&children}
     {workspace&&loaderVisible&&(
      <BrandLoader
       message="Opening your workspace…"
