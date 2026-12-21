@@ -1,6 +1,7 @@
 // ==============================================================================
 // FOUNDATION SCSS DESIGN SYSTEM: Globals & CSS Custom Properties
 // ==============================================================================
+@use 'sass:list';
 @use 'tokens' as *;
 @use 'mixins' as *;
 
@@ -292,3 +293,23 @@ button,a,input,summary { -webkit-tap-highlight-color:transparent; }
 .buttonPrimary:active,.buttonSecondary:active { transform:scale(.98); }
 pre { max-width:100%; overflow-x:auto; }
 @media(max-width:600px) { .heading-1 { font-size:36px; line-height:40px; } .heading-2 { font-size:30px; line-height:36px; } }
+
+// Use the same subject colors in the syllabus, progress and career views.
+$subjects: (
+  programming: (#2457bc, #94baff),
+  dsa: (#7441bb, #c7a4ff),
+  sql-dbms: (#067568, #6cddc5),
+  cs-systems: (#a14b0d, #ffb67c),
+  backend: (#11678a, #83d6f5),
+  career: (#b13262, #ff9bc0)
+);
+@each $subject, $colors in $subjects {
+  [data-course='#{$subject}'] {
+    --course: #{list.nth($colors, 1)};
+    --wash: color-mix(in srgb, var(--course) 9%, var(--surface));
+    --edge: color-mix(in srgb, var(--course) 28%, var(--surface));
+  }
+  [data-theme='dark'] [data-course='#{$subject}'] {
+    --course: #{list.nth($colors, 2)};
+  }
+}

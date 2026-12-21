@@ -202,9 +202,9 @@ export default function CareerPage() {
             </section>
 
             <section className={styles.statGrid} aria-label="Honest readiness summary">
-              <article className={styles.statCard}>
+              <article className={styles.statCard} data-course="backend">
                 <div className={styles.statTop}>
-                  <span className={styles.statLabel}>Flagship projects</span>
+                  <span className={styles.statLabel}>Project milestones</span>
                   <FolderGit2 size={18} aria-hidden="true" />
                 </div>
                 <strong className={styles.statValue}>
@@ -217,7 +217,7 @@ export default function CareerPage() {
                 </p>
               </article>
 
-              <article className={styles.statCard}>
+              <article className={styles.statCard} data-course="dsa">
                 <div className={styles.statTop}>
                   <span className={styles.statLabel}>Independent solves</span>
                   <Code2 size={18} aria-hidden="true" />
@@ -230,9 +230,9 @@ export default function CareerPage() {
                 </p>
               </article>
 
-              <article className={styles.statCard}>
+              <article className={styles.statCard} data-course="cs-systems">
                 <div className={styles.statTop}>
-                  <span className={styles.statLabel}>CS core evidence</span>
+                  <span className={styles.statLabel}>CS modules completed</span>
                   <Cpu size={18} aria-hidden="true" />
                 </div>
                 <strong className={styles.statValue}>
@@ -243,16 +243,16 @@ export default function CareerPage() {
                 </p>
               </article>
 
-              <article className={styles.statCard}>
+              <article className={styles.statCard} data-course="career">
                 <div className={styles.statTop}>
-                  <span className={styles.statLabel}>Mocks &amp; STAR bank</span>
+                  <span className={styles.statLabel}>Mock interviews</span>
                   <MessageSquare size={18} aria-hidden="true" />
                 </div>
                 <strong className={styles.statValue}>
-                  {snapshot.mockInterviewsCount} / {snapshot.starStoriesCount}
+                  {snapshot.mockInterviewsCount}
                 </strong>
                 <p className={styles.statSub}>
-                  {snapshot.mockInterviewsCount} mock interview(s) logged · {snapshot.starStoriesCount} STAR stories · {snapshot.activeApplicationsCount} active app(s).
+                  {snapshot.starStoriesCount} STAR stories · {snapshot.activeApplicationsCount} active applications
                 </p>
               </article>
             </section>

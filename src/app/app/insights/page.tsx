@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { CourseIcon } from '@/components/courses/CourseIcon';
 import {
   AlertCircle,
   ArrowRight,
@@ -45,14 +46,14 @@ interface DomainGroupDef {
 }
 
 const DOMAIN_GROUPS: readonly DomainGroupDef[] = [
-  { id: 'languages', label: 'Languages', tracks: ['programming', 'developer-tools'], href: '/app/subjects' },
-  { id: 'dsa', label: 'DSA', tracks: ['dsa'], href: '/app/subjects/dsa' },
-  { id: 'sql-dbms', label: 'SQL & DBMS', tracks: ['sql-dbms'], href: '/app/subjects/sql' },
-  { id: 'cs-core', label: 'CS Core', tracks: ['os', 'networks'], href: '/app/subjects' },
+  { id: 'programming', label: 'Programming', tracks: ['programming', 'developer-tools'], href: '/app/subjects' },
+  { id: 'dsa', label: 'DSA patterns', tracks: ['dsa'], href: '/app/subjects/dsa' },
+  { id: 'sql-dbms', label: 'SQL & Databases', tracks: ['sql-dbms'], href: '/app/subjects/sql' },
+  { id: 'cs-systems', label: 'CS fundamentals', tracks: ['os', 'networks', 'design'], href: '/app/subjects' },
   {
     id: 'backend',
-    label: 'Backend & Engineering',
-    tracks: ['backend', 'frontend', 'testing', 'deployment', 'design', 'advanced-ai'],
+    label: 'Backend',
+    tracks: ['backend', 'frontend', 'testing', 'deployment', 'advanced-ai'],
     href: '/app/subjects',
   },
   { id: 'career', label: 'Interview & Career', tracks: ['career'], href: '/app/career' },
@@ -263,6 +264,120 @@ export default function InsightsPage() {
           <WorkspaceSkeleton />
         ) : (
           <>
+            {/* 2. Modules & Tracks grouped by Domain */}
+            {(() => {
+              const totalModules = data.pathModules.length;
+              const masteredCount = data.pathModules.filter(
+                m => data.modulesProgress[m.id]?.status === 'mastered'
+              ).length;
+              const evidenceCount = data.pathModules.filter(
+                m => data.modulesProgress[m.id]?.status === 'evidence_logged'
+              ).length;
+              const inProgressCount = data.pathModules.filter(
+                m => data.modulesProgress[m.id]?.status === 'in_progress'
+              ).length;
+
+              return (
+                <section className={styles.results} aria-labelledby="modules-domain-heading">
+                  <h2 id="modules-domain-heading">{PATH_DISPLAY_NAMES[data.prefs.activePath]}</h2>
+                  <div className={styles.totals}>
+                    <div><strong>{masteredCount + evidenceCount}</strong>Completed</div>
+                    <div><strong>{inProgressCount}</strong>In progress</div>
+                    <div><strong>{totalModules - masteredCount - evidenceCount - inProgressCount}</strong>Not started</div>
+                  </div>
+                  <h2>Course progress</h2>
+                  <div className={styles.domainGrid}>
+                    {DOMAIN_GROUPS.map(group => {
+                      const mods = data.pathModules.filter(m => group.tracks.includes(m.track));
+                      if (mods.length === 0) return null;
+                      const mastered = mods.filter(
+                        m => data.modulesProgress[m.id]?.status === 'mastered'
+                      ).length;
+                      const evidence = mods.filter(
+                        m => data.modulesProgress[m.id]?.status === 'evidence_logged'
+                      ).length;
+                      const inProgress = mods.filter(
+                        m => data.modulesProgress[m.id]?.status === 'in_progress'
+                      ).length;
+                      const completed = mastered + evidence;
+
+                      return (
+                        <Link key={group.id} href={group.href} className={styles.domainCard} data-course={group.id}>
+                          <div className={styles.domainTop}>
+                            <CourseIcon subject={group.id} />
+                            <h3>{group.label}</h3>
+                            <ArrowRight size={16} aria-hidden="true" />
+                          </div>
+                          <div className={styles.score}>
+                            <strong>{completed}</strong> / {mods.length} complete
+                            <b>{Math.round(completed * 100 / mods.length)}%</b>
+                          </div>
+                          <div className={styles.progressTrack} aria-hidden="true">
+                            <span style={{ width: (completed * 100 / mods.length) + '%' }} />
+                          </div>
+                          <small>{mastered} mastered · {inProgress} in progress</small>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })()}
+
+            {/* 3. DSA & SQL Practice (300 DSA + 50 SQL) */}
+            {(() => {
+              const dsaStats = summarizeProblems(dsaProblems, data.problemStates);
+              const sqlStats = summarizeProblems(sqlProblems, data.problemStates);
+              return (
+                <section className={styles.results} aria-labelledby="practice-heading">
+                  <h2 id="practice-heading">Practice results</h2>
+                  <div className={styles.practiceGrid}>
+                    {[
+                      { subject:'dsa', label: 'DSA', stats: dsaStats, href: '/app/subjects/dsa' },
+                      { subject:'sql-dbms', label: 'SQL', stats: sqlStats, href: '/app/subjects/sql' },
+                    ].map(({ subject, label, stats, href }) => (
+                      <article key={label} className={styles.practiceCard} data-course={subject}>
+                        <div className={styles.domainTop}>
+                          <CourseIcon subject={subject} />
+                          <h3>{label}</h3>
+                          <Link href={href}>Practice <ArrowRight size={14} aria-hidden="true" /></Link>
+                        </div>
+                        <div className={styles.score}>
+                          <strong>{stats.mastered + stats.independent}</strong> / {stats.total} solved without help
+                        </div>
+                        <details>
+                          <summary>View breakdown</summary>
+                        <div className={styles.metricPillGrid}>
+                          <div className={styles.metricPill}>
+                            <span>Mastered</span>
+                            <strong>{stats.mastered}</strong>
+                          </div>
+                          <div className={styles.metricPill}>
+                            <span>Independent</span>
+                            <strong>{stats.independent}</strong>
+                          </div>
+                          <div className={styles.metricPill}>
+                            <span>With help</span>
+                            <strong>{stats.withHelp}</strong>
+                          </div>
+                          <div className={styles.metricPill}>
+                            <span>Attempted</span>
+                            <strong>{stats.attempted}</strong>
+                          </div>
+                          <div className={styles.metricPill}>
+                            <span>Due revision</span>
+                            <strong>{stats.dueRevision}</strong>
+                          </div>
+                        </div>
+
+                        </details>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
+
             {/* 1. Honest Forecast Card */}
             {(() => {
               const badge = forecastBadge(data.forecast.status);
@@ -314,162 +429,6 @@ export default function InsightsPage() {
               );
             })()}
 
-            {/* 2. Modules & Tracks grouped by Domain */}
-            {(() => {
-              const totalModules = data.pathModules.length;
-              const masteredCount = data.pathModules.filter(
-                m => data.modulesProgress[m.id]?.status === 'mastered'
-              ).length;
-              const evidenceCount = data.pathModules.filter(
-                m => data.modulesProgress[m.id]?.status === 'evidence_logged'
-              ).length;
-              const inProgressCount = data.pathModules.filter(
-                m => data.modulesProgress[m.id]?.status === 'in_progress'
-              ).length;
-
-              return (
-                <section className={styles.section} aria-labelledby="modules-domain-heading">
-                  <div className={styles.sectionHeader}>
-                    <h2 id="modules-domain-heading" className={styles.sectionTitle}>
-                      <BookOpen size={18} aria-hidden="true" />
-                      <span>Modules &amp; Tracks ({PATH_DISPLAY_NAMES[data.prefs.activePath]})</span>
-                    </h2>
-                    <span className={styles.sectionMeta}>
-                      {masteredCount} mastered · {evidenceCount} evidence logged · {inProgressCount} in progress / {totalModules} total
-                    </span>
-                  </div>
-
-                  <div className={styles.breakdownRow}>
-                    <span className={`${styles.legendDot} ${styles.dotMastered}`}>Mastered</span>
-                    <span className={`${styles.legendDot} ${styles.dotEvidence}`}>Evidence logged</span>
-                    <span className={`${styles.legendDot} ${styles.dotInProgress}`}>In progress (not complete)</span>
-                  </div>
-
-                  <div className={styles.domainGrid}>
-                    {DOMAIN_GROUPS.map(group => {
-                      const mods = data.pathModules.filter(m => group.tracks.includes(m.track));
-                      if (mods.length === 0) return null;
-                      const mastered = mods.filter(
-                        m => data.modulesProgress[m.id]?.status === 'mastered'
-                      ).length;
-                      const evidence = mods.filter(
-                        m => data.modulesProgress[m.id]?.status === 'evidence_logged'
-                      ).length;
-                      const inProgress = mods.filter(
-                        m => data.modulesProgress[m.id]?.status === 'in_progress'
-                      ).length;
-                      const completed = mastered + evidence;
-
-                      return (
-                        <article key={group.id} className={styles.domainCard}>
-                          <div className={styles.domainTop}>
-                            <h3>{group.label}</h3>
-                            <span className={styles.domainCount}>
-                              {completed} / {mods.length}
-                            </span>
-                          </div>
-                          <div
-                            className={styles.progressTrack}
-                            role="img"
-                            aria-label={`${group.label}: ${mastered} mastered, ${evidence} evidence logged, ${inProgress} in progress out of ${mods.length}`}
-                          >
-                            {mastered > 0 && (
-                              <span
-                                className={styles.segMastered}
-                                style={{ width: `${(mastered / mods.length) * 100}%` }}
-                              />
-                            )}
-                            {evidence > 0 && (
-                              <span
-                                className={styles.segEvidence}
-                                style={{ width: `${(evidence / mods.length) * 100}%` }}
-                              />
-                            )}
-                            {inProgress > 0 && (
-                              <span
-                                className={styles.segInProgress}
-                                style={{ width: `${(inProgress / mods.length) * 100}%` }}
-                              />
-                            )}
-                          </div>
-                          <div className={styles.breakdownRow}>
-                            <span>{mastered} mastered</span>
-                            <span>· {evidence} evidence</span>
-                            <span>· {inProgress} started</span>
-                          </div>
-                          <Link href={group.href} className={styles.linkAction}>
-                            Open {group.label} <ArrowRight size={14} aria-hidden="true" />
-                          </Link>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })()}
-
-            {/* 3. DSA & SQL Practice (300 DSA + 50 SQL) */}
-            {(() => {
-              const dsaStats = summarizeProblems(dsaProblems, data.problemStates);
-              const sqlStats = summarizeProblems(sqlProblems, data.problemStates);
-              return (
-                <section className={styles.section} aria-labelledby="practice-heading">
-                  <div className={styles.sectionHeader}>
-                    <h2 id="practice-heading" className={styles.sectionTitle}>
-                      <Code2 size={18} aria-hidden="true" />
-                      <span>DSA &amp; SQL Practice ({dsaStats.total} DSA + {sqlStats.total} SQL)</span>
-                    </h2>
-                    <span className={styles.sectionMeta}>
-                      Attempted ≠ Mastered
-                    </span>
-                  </div>
-
-                  <div className={styles.practiceGrid}>
-                    {[
-                      { label: 'DSA Problems', stats: dsaStats, href: '/app/subjects/dsa' },
-                      { label: 'SQL Problems', stats: sqlStats, href: '/app/subjects/sql' },
-                    ].map(({ label, stats, href }) => (
-                      <article key={label} className={styles.practiceCard}>
-                        <div className={styles.domainTop}>
-                          <h3>{label}</h3>
-                          <span className={styles.domainCount}>
-                            {stats.mastered + stats.independent} independent / {stats.total}
-                          </span>
-                        </div>
-
-                        <div className={styles.metricPillGrid}>
-                          <div className={styles.metricPill}>
-                            <span>Mastered</span>
-                            <strong>{stats.mastered}</strong>
-                          </div>
-                          <div className={styles.metricPill}>
-                            <span>Independent</span>
-                            <strong>{stats.independent}</strong>
-                          </div>
-                          <div className={styles.metricPill}>
-                            <span>With help</span>
-                            <strong>{stats.withHelp}</strong>
-                          </div>
-                          <div className={styles.metricPill}>
-                            <span>Attempted</span>
-                            <strong>{stats.attempted}</strong>
-                          </div>
-                          <div className={styles.metricPill}>
-                            <span>Due revision</span>
-                            <strong>{stats.dueRevision}</strong>
-                          </div>
-                        </div>
-
-                        <Link href={href} className={styles.linkAction}>
-                          Browse {label} <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              );
-            })()}
-
             {/* 4. Weak Topics & Revision Health */}
             {(() => {
               const weakPatterns = allPatterns
@@ -499,7 +458,7 @@ export default function InsightsPage() {
                     <div className={styles.sectionHeader}>
                       <h2 id="revision-health-heading" className={styles.sectionTitle}>
                         <RotateCcw size={18} aria-hidden="true" />
-                        <span>Revision Queue Health</span>
+                        <span>Ready for review</span>
                       </h2>
                       <span className={styles.sectionMeta}>
                         {data.revisionQueue.length} due now
@@ -508,7 +467,7 @@ export default function InsightsPage() {
 
                     {dueItems.length === 0 ? (
                       <p className={styles.emptyNote}>
-                        No problems, modules, or concept cards are currently overdue for spaced recall. Keep logging complexity notes and edge cases as you solve.
+                        You’re caught up.
                       </p>
                     ) : (
                       <ul className={styles.weakList}>

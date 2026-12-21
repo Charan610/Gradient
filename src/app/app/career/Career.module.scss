@@ -911,3 +911,16 @@
     padding: 18px;
   }
 }
+
+.statCard[data-course] {
+  border-top:4px solid var(--course);
+  .statTop,.statValue,.statLabel {color:var(--course)}
+  .statValue {font-size:30px; font-variant-numeric:tabular-nums}
+}
+.rubricGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.rubricPill {flex-direction:column;align-items:flex-start;padding:14px;font-size:14px}
+.rubricPill .badge,.select[data-rating] {font-size:13px; font-weight:650}
+.rubricPill[data-rating='0'] .badge,.select[data-rating='0'] {background:#ffe3e4;color:#982b36}
+.rubricPill[data-rating='1'] .badge,.select[data-rating='1'] {background:#ffebc2;color:#814306}
+.rubricPill[data-rating='2'] .badge,.select[data-rating='2'] {background:#d8f6e8;color:#086344}
+.assessment {font-size:18px; background:#e7eeff; color:#264ea2; padding:5px 10px; border-radius:8px; overflow-wrap:anywhere}

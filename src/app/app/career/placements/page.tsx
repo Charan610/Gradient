@@ -483,7 +483,7 @@ export default function PlacementsPage() {
 
                           <div className={styles.rubricGrid}>
                             {Object.entries(mock.rubricScores).map(([criterion, score]) => (
-                              <div key={criterion} className={styles.rubricPill}>
+                              <div key={criterion} data-rating={score} className={styles.rubricPill}>
                                 <span>{criterion}</span>
                                 <span
                                   className={`${styles.badge} ${
@@ -494,7 +494,7 @@ export default function PlacementsPage() {
                                         : styles.badgeDanger
                                   }`}
                                 >
-                                  {score}/2
+                                  {score}/2 · {score === 2 ? "Ready" : score === 1 ? "With hints" : "Review"}
                                 </span>
                               </div>
                             ))}
@@ -805,7 +805,7 @@ export default function PlacementsPage() {
               <div key={crit.key} className={styles.proofRow}>
                 <span style={{ fontSize: '13px', fontWeight: 500 }}>{crit.label}</span>
                 <select
-                  aria-label={crit.label}
+                  data-rating={mockRubric[crit.key] ?? 1} aria-label={crit.label}
                   className={styles.select}
                   style={{ width: 'auto' }}
                   value={mockRubric[crit.key] ?? 1}

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {ArrowRight, ArrowUpRight, CheckCircle2, BookOpen, Search} from 'lucide-react';
+import { CourseIcon } from '@/components/courses/CourseIcon';
+import {ArrowRight, ArrowUpRight, CheckCircle2, BookOpen, ChevronDown, Search} from 'lucide-react';
 import { CourseInterest } from '@/components/courses/CourseInterest';
 import { AppShell } from '@/components/layout/AppShell';
 import { useStudyLibrary, useV2Workspace } from '@/components/courses/useStudyLibrary';
@@ -30,13 +31,13 @@ interface DomainGroup {
 const DOMAIN_GROUPS: readonly DomainGroup[] = [
   {
     id: 'programming',
-    title: 'Programming & Language',
+    title: 'Programming',
     subtitle: 'Language mechanics, Git/GitHub, OOP, memory, and debugging foundations',
     matches: mod => mod.track === 'programming' || mod.track === 'developer-tools',
   },
   {
     id: 'dsa',
-    title: 'DSA Patterns (37)',
+    title: 'DSA patterns',
     subtitle: '37 pattern-driven modules covering 300 deduplicated AlgoMaster problems',
     matches: mod => mod.track === 'dsa' || mod.id.startsWith('pattern-'),
   },
@@ -48,13 +49,13 @@ const DOMAIN_GROUPS: readonly DomainGroup[] = [
   },
   {
     id: 'cs-systems',
-    title: 'CS Fundamentals & Systems',
+    title: 'CS fundamentals',
     subtitle: 'Operating systems, computer networks, low-level design, and system design',
     matches: mod => mod.track === 'os' || mod.track === 'networks' || mod.track === 'design',
   },
   {
     id: 'backend',
-    title: 'Backend & Deployment',
+    title: 'Backend',
     subtitle: 'FastAPI or Spring Boot APIs, auth, automated testing, Docker, CI, and electives',
     matches: mod =>
       mod.track === 'backend' ||
@@ -197,17 +198,22 @@ export default function SubjectsPage() {
               </label>
             </div>
             {DOMAIN_GROUPS.map(group => {
-              const items=filteredModules.filter(group.matches);
+              const chapterModules=trackModules.filter(group.matches); const items=filteredModules.filter(group.matches);
               if(!items.length)return null;
               const done=items.filter(item=>['mastered','evidence_logged'].includes(modulesProgress[item.id]?.status)).length;
-              return <details className={styles.chapter} key={group.id}
+              return <details className={styles.chapter} data-course={group.id} key={group.id}
                 open={!!query.trim() || group.matches(filteredModules.find(item=>!['mastered','evidence_logged'].includes(modulesProgress[item.id]?.status)) ?? filteredModules[0])}>
-                <summary>{group.title.replace(' (37)','')} <span>{done} / {items.length}</span></summary>
+                <summary>
+                  <CourseIcon subject={group.id} />
+                  <strong>{group.title}</strong>
+                  <span>{done} / {items.length}</span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
                 {items.map(item=>{
                   const record=modulesProgress[item.id];
                   const finished=['mastered','evidence_logged'].includes(record?.status);
-                  return <Link key={item.id} href={`/app/learn/module/${item.id}`}>
-                    {finished ? <CheckCircle2 size={18} aria-label="Complete"/> : <BookOpen size={17} aria-hidden="true"/>}
+                  return <Link data-state={finished?'done':record?.status} key={item.id} href={`/app/learn/module/${item.id}`}>
+                    {finished ? <CheckCircle2 size={18} aria-label="Complete"/> : <b>{String(chapterModules.indexOf(item)+1).padStart(2,"0")}</b>}
                     <span>{item.title}</span>
                     <small>{finished?'Done':record?.status==='in_progress'?'Resume':item.estimatedMinutes+' min'}</small>
                     <ArrowRight size={15} aria-hidden="true"/>
@@ -220,16 +226,18 @@ export default function SubjectsPage() {
         )}
 
         {activeTab === 'practice' && (
-          <section className={styles.chapter} aria-label="Practice by subject">
+          <section className={styles.practiceList} aria-label="Practice by subject">
             {[
-              ['dsa','Data structures and algorithms',dsaSolvedCount+' / 300'],
+              ['dsa','Algorithms (DSA)',dsaSolvedCount+' / 300'],
               ['sql','SQL practice',sqlSolvedCount+' / 50'],
               ['cpp','C++ programming',''],['java','Java fundamentals',''],
               ['fastapi','Python and FastAPI',''],['spring','Java and Spring Boot',''],
               ['cs-core','Computer science',''],['career','Interview preparation',''],
-            ].map(([slug,title,count])=><Link key={slug} href={`/app/subjects/${slug}`}>
-              <span>{title}</span><small>{count}</small><ArrowRight size={16}/>
-            </Link>)}
+            ].map(([slug,title,count])=>{
+              const subject = ({sql:'sql-dbms',cpp:'programming',java:'programming',fastapi:'backend',spring:'backend','cs-core':'cs-systems'} as Record<string,string>)[slug] ?? slug;
+              return <Link key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
+              <CourseIcon subject={subject}/><span>{title}</span>{count && <small>{count}</small>}<ArrowRight size={16}/>
+            </Link>})}
           </section>
         )}
 

@@ -612,18 +612,45 @@
   input {min-width:0}
 }
 .chapter {
-  background:var(--surface);border:1px solid var(--hairline);border-radius:14px;margin:12px 0;overflow:hidden;
-  summary {font-size:17px;font-weight:650;padding:20px;cursor:pointer}
-  summary span {float:right;font-size:13px;font-weight:500;color:var(--muted)}
-  > a {display:flex;gap:14px;align-items:center;padding:17px 20px;border-top:1px solid var(--hairline);font-size:15px;line-height:1.5;
-    &:hover, &:focus-visible {background:var(--accent-soft)}
-    svg {flex-shrink:0;color:var(--accent)}
-    small {margin-left:auto;white-space:nowrap;color:var(--ink-secondary)}
+  background:var(--surface); border:1px solid var(--edge); border-radius:16px;
+  margin:20px 0; overflow:hidden;
+  summary {
+    display:flex; align-items:center; gap:12px; padding:20px;
+    font-size:17px; cursor:pointer; color:var(--course); background:var(--wash);
+    &::-webkit-details-marker {display:none}
+    svg {flex-shrink:0}
+    span {margin-left:auto; background:var(--surface); padding:5px 10px;
+      border-radius:18px; font-size:14px; font-weight:700; white-space:nowrap}
+  }
+  &[open] summary svg:last-child {transform:rotate(180deg)}
+  > a {
+    display:flex; gap:14px; align-items:center; padding:19px 20px;
+    border-top:1px solid var(--hairline); font-size:15px; line-height:1.5;
+    &:hover, &:focus-visible {background:var(--wash)}
+    svg {flex-shrink:0;color:var(--course)}
+    b {color:var(--course); font-size:13px; font-variant-numeric:tabular-nums}
+    small {margin-left:auto; white-space:nowrap; color:var(--ink-secondary)}
+    &[data-state='done'] {
+      svg:first-child,small {color:#087247; background:#dcf8eb; border-radius:20px}
+      small {padding:4px 10px; font-weight:700}
+    }
+    &[data-state='in_progress'] small {background:#ffefcd; color:#874500; padding:4px 9px; border-radius:20px}
+  }
+}
+.practiceList {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px;
+  a {display:flex; align-items:center; gap:12px; background:var(--wash);
+    color:var(--course); padding:20px 16px; border:1px solid var(--edge); border-radius:14px;
+    font-weight:650; font-size:15px;
+    &:hover {border-color:var(--course)}
+    svg {flex-shrink:0}
+    span {margin-right:auto}
+    small {white-space:nowrap}
   }
 }
 @media(max-width:580px){
  .syllabus .tabButton {font-size:13px;padding:8px}
- .chapter summary {font-size:15px;padding:16px 12px}
- .chapter > a {padding:14px 12px;gap:9px;font-size:14px}
+ .chapter summary {font-size:15px;padding:17px 12px;gap:8px}
+ .chapter > a {padding:16px 12px;gap:10px;font-size:14px}
  .chapter > a svg:last-child {display:none}
 }

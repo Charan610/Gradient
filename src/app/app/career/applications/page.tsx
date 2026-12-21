@@ -446,8 +446,8 @@ export default function ApplicationsPage() {
                     <div className={styles.appExtendedGrid}>
                       {parsedStage.oaScore && (
                         <div className={styles.appExtendedItem}>
-                          <span>OA Score</span>
-                          {parsedStage.oaScore}
+                          <span>Assessment score</span>
+                          <strong className={styles.assessment}>{parsedStage.oaScore}</strong>
                         </div>
                       )}
                       {parsedStage.interviewStage && (
