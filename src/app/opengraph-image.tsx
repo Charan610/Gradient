@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Gradient — 50 guided C++ and DSA lessons';
+export const alt = 'Gradient — Coding, internships and placement preparation';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -12,8 +12,8 @@ export default function SocialImage() {
         <span style={{ fontSize: 36, fontWeight: 600 }}>Gradient</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <div style={{ fontSize: 60, fontWeight: 600, maxWidth: 960 }}>Your next small step in C++ and DSA.</div>
-        <div style={{ fontSize: 30, color: '#514D45' }}>50 guided lessons. Small practice tasks. Spaced recall.</div>
+        <div style={{ fontSize: 60, fontWeight: 600, maxWidth: 960 }}>From first program to internship prep.</div>
+        <div style={{ fontSize: 30, color: '#514D45' }}>C++ or Java, 300 DSA problems and guided projects.</div>
       </div>
       <div style={{ display: 'flex', fontSize: 24, color: '#A54C35' }}>At your pace, with room to return.</div>
     </div>,

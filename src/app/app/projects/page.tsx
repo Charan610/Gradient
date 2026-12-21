@@ -172,7 +172,7 @@ export default function ProjectsPage() {
                   </div>
 
                   <Link href={`/app/projects/${proj.id}`} className="buttonSecondary">
-                    <span>Open Project Workspace & Acceptance Checklist</span>
+                    <span>Open project</span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>

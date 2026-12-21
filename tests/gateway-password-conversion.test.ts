@@ -461,6 +461,27 @@ describe('Gateway password-free conversion (D08)', () => {
 });
 
 describe('POST /api/account/password token handoff and recovery (D08)', () => {
+  it.each([true,false])('renews a legacy password conversion using the verified email (success %s)', async success => {
+    configureRouteEnv();
+    const user = {id:baseRow.user_id,email:'guest@accounts.gradient.invalid'};
+    const signInWithPassword = vi.fn(async () => success
+      ? {data:{user,session:{access_token:'private-token'}},error:null}
+      : {data:{session:null},error:new Error('offline')});
+    mockCreateServerSideClient.mockResolvedValue({auth:{
+      getUser:async () => ({data:{user},error:null}),
+      getSession:async () => ({data:{session:{access_token:'old-token'}},error:null}),
+      signInWithPassword,
+    }});
+    vi.stubGlobal('fetch',async () => Response.json({success:true}));
+    const response = await postAccountAction(makeRouteRequest({password:TEST_PASSWORD}), {
+      params:Promise.resolve({action:'password'}),
+    });
+    expect(signInWithPassword).toHaveBeenCalledWith({email:user.email,password:TEST_PASSWORD});
+    const body = await response.json();
+    expect(body).toMatchObject(success ? {success:true} : {passwordSaved:true,reauthRequired:true});
+    expect(JSON.stringify(body)).not.toContain('private-token');
+  });
+
   it('wires through real gateway handler, calls setSession, and strips tokens from browser JSON', async () => {
     configureRouteEnv();
     const handleGatewayRequest = await loadGatewayHandler();
@@ -662,6 +683,15 @@ describe('POST /api/account/password token handoff and recovery (D08)', () => {
     expect(await pwRes.json()).toMatchObject({
       passwordSaved: true,
       reauthRequired: true,
+    });
+
+    const stillPending = await handleGatewayRequest(
+      makeGatewayRequest({action:'signin',username:baseRow.username,password:TEST_PASSWORD}),
+      {gatewayKeyHash:TEST_GATEWAY_HASH,env:testEnv,
+        createAdminClient:()=>failMocks.admin,createAnonClient:()=>failMocks.anon},
+    );
+    expect(await stillPending.json()).toMatchObject({
+      account:{hasPassword:false},profileRepairPending:true,
     });
 
     // 2. User recovers by signing in with the newly saved password -> gateway reconciles has_password

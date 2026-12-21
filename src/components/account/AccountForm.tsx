@@ -21,7 +21,15 @@ export function AccountForm({signin=false,compact=false}:{signin?:boolean;compac
    if(!result.success){setError(result.error.issues[0].message);return;}
    setBusy(true);
    try{
-    if(configured)await accountRequest(signin?'signin':'signup',result.data);
+    if(configured){
+     const response=await accountRequest(signin?'signin':'signup',result.data);
+     try{
+      if(response.profileRepairPending)sessionStorage.setItem('gradient_pending_profile',response.account.id);
+      else sessionStorage.removeItem('gradient_pending_profile');
+     }catch{
+      // The session cookie still works when browser storage is restricted.
+     }
+    }
     else if(!signin){await ProgressRepository.updateProfile('local_user',{alias:result.data.username,preferred_daily_minutes:minutes,academic_semester:semester});localStorage.setItem('gradient_onboarding_complete','yes');}
     else throw new Error('Account sign-in is temporarily unavailable. Please try again later.');
     window.location.assign('/app/today');

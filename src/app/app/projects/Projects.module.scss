@@ -3,6 +3,7 @@
 
 .page {
   max-width: 1120px;
+  overflow-wrap: anywhere;
   margin: auto;
 }
 
@@ -49,7 +50,7 @@
 
 .projectList {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -175,7 +176,7 @@
 
 .detailGrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 
@@ -313,6 +314,7 @@
 
   input {
     flex: 1;
+    min-width: 0;
     min-height: 44px;
     padding: 8px 12px;
     border-radius: 8px;

@@ -68,12 +68,13 @@ export async function handleGatewayRequest(req:Request,deps:GatewayDeps={}){
    if(ownerError||!owner.user.email)return json({error:'Username or password is incorrect.'},401);
    const {data:signed,error:signError}=await client.auth.signInWithPassword({email:owner.user.email,password});
    if(signError||!signed.session)return json({error:'Username or password is incorrect.'},401);
+   if(signed.user?.id!==row.user_id)return json({error:'Could not verify your account.'},503);
    let accountRow=row;
    if(!accountRow.has_password){
     const {data:reconciled,error:reconcileError}=await admin.from('gradient_accounts').update({has_password:true}).eq('user_id',accountRow.user_id).select().single();
-    accountRow=!reconcileError&&reconciled?reconciled:{...accountRow,has_password:true};
+    if(!reconcileError && reconciled)accountRow=reconciled;
    }
-   return json({account:accountView(accountRow),session:{access_token:signed.session.access_token,refresh_token:signed.session.refresh_token}});
+   return json({account:accountView(accountRow),...(!accountRow.has_password?{profileRepairPending:true}:{}),session:{access_token:signed.session.access_token,refresh_token:signed.session.refresh_token}});
   }
   if(action==='password'){
    const password=passwordSchema.safeParse(body.password);if(!password.success)return json({error:password.error.issues[0].message},400);

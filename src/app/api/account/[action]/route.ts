@@ -19,6 +19,7 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
   }catch{return accountJson({error:'Invalid request payload.'},400);}
   const parsed=action==='signup'?signupSchema.safeParse(body):action==='signin'?signinSchema.safeParse(body):passwordSchema.safeParse(body.password);
   if(!parsed.success)return accountJson({error:parsed.error.issues[0].message},400);
+  let verifiedOwner: {id:string; email?:string} | undefined;
   let payload:Record<string,unknown>;
   if(action==='password'){
    const {data:{user},error}=await client.auth.getUser();
@@ -33,6 +34,7 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
     return accountJson({error:'Please sign in again.'},401);
    }
    if(!session?.access_token)return accountJson({error:'Please sign in again.'},401);
+   verifiedOwner=user;
    payload={action,password:parsed.data,accessToken:session.access_token};
   }else payload={action,...parsed.data as Record<string,unknown>};
   const response=await callAccountGateway(request,payload);
@@ -52,6 +54,27 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
     message:result.message||'Your password was saved, but your session could not be refreshed automatically. Please sign in with your username and new password.',
    });
   }
+  // Older gateways confirm the password change without replacing the revoked session.
+  if(verifiedOwner && result.success === true && !result.session){
+   const recovery = () => accountJson({
+    passwordSaved:true,
+    reauthRequired:true,
+    message:'Your password was saved. Sign in with your username and new password to continue.',
+   });
+   if(!verifiedOwner.email || typeof parsed.data !== 'string')return recovery();
+   try{
+    const {data,error}=await client.auth.signInWithPassword({
+     email:verifiedOwner.email,
+     password:parsed.data,
+    });
+    if(error || !data.session)return recovery();
+    if(data.user?.id !== verifiedOwner.id){
+     await client.auth.signOut({scope:'local'});
+     return recovery();
+    }
+    return accountJson({success:true});
+   }catch{return recovery();}
+  }
   if(result.session){
    const {error}=await client.auth.setSession(result.session);
    if(error){
@@ -66,6 +89,9 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
    }
   }
   // Provider tokens remain in HttpOnly cookies and are never returned to browser JS.
+  if(action==='signin' && result.account && (result.profileRepairPending || result.account.hasPassword===false)){
+   return accountJson({account:result.account,profileRepairPending:true});
+  }
   return accountJson(result.account?{account:result.account}:{success:true});
  }catch{return accountJson({error:'Could not reach the account service. Please try again.'},503);}
 }
