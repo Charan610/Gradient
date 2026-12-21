@@ -3354,7 +3354,7 @@ const DEBUGGING_GIT_SEEDS: DraftLessonSeed[] = [
     ],
     originalExercise: {
       prompt:
-        'Package your CLI task tracker (or Foundations CLI stats utility) in a clean Git repository. Add a .gitignore excluding compiled outputs (*.class, out/, *.o, a.out, build/, .DS_Store) and IDE metadata, plus a concise README.md containing: purpose, prerequisites (exact compiler/JDK version), exact build command, exact test/sample-input command, and expected output. Clone the repo into a brand-new sibling folder and follow README.md verbatim.',
+        'Package your CLI task tracker (or Foundations CLI stats utility) in a clean Git repository. Add a .gitignore excluding compiled outputs and local build folders and IDE metadata, plus a concise README.md containing: purpose, prerequisites (exact toolchain version), exact build command, exact test/sample-input command, and expected output. Clone the repo into a brand-new sibling folder and follow README.md verbatim.',
       checks:
         'git ls-files lists zero compiled binaries or secrets; git status is clean right after rebuilding inside the fresh clone; every command pasted verbatim from README.md succeeds with matching sample output.',
       hint: 'If a binary was already committed before adding .gitignore, ignore rules will not untrack it until you run git rm --cached <file>.',

@@ -2,6 +2,7 @@
 
 import React, { use, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { moduleForLanguage, partitionResourcesByLanguage } from '@/lib/curriculum/module-language';
 import {
   ArrowLeft,
   ArrowRight,
@@ -57,51 +58,6 @@ const STATUS_LABELS: Record<ModuleProgressV2['status'], string> = {
   mastered: 'Mastered',
 };
 
-function isJavaResource(res: EnrichedResource): boolean {
-  const hay = `${res.id} ${res.title} ${res.url}`.toLowerCase();
-  return (
-    res.id.startsWith('java-') ||
-    res.id.startsWith('res-devjava') ||
-    res.id.startsWith('res-oracle-java') ||
-    res.id.startsWith('res-oracle-jdk') ||
-    hay.includes('dev.java') ||
-    hay.includes('am-java')
-  );
-}
-
-function isCppResource(res: EnrichedResource): boolean {
-  const hay = `${res.id} ${res.title} ${res.url}`.toLowerCase();
-  return (
-    res.id.startsWith('cpp-') ||
-    res.id.includes('learncpp') ||
-    res.id === 'am-cpp' ||
-    hay.includes('learncpp.com')
-  );
-}
-
-function partitionResourcesByLanguage(
-  resources: readonly EnrichedResource[],
-  language: SchedulePreferencesV2['language']
-): {
-  recommended: EnrichedResource[];
-  otherTrack: EnrichedResource[];
-} {
-  const recommended: EnrichedResource[] = [];
-  const otherTrack: EnrichedResource[] = [];
-
-  for (const res of resources) {
-    if (language === 'cpp' && isJavaResource(res)) {
-      otherTrack.push(res);
-    } else if (language === 'java' && isCppResource(res)) {
-      otherTrack.push(res);
-    } else {
-      recommended.push(res);
-    }
-  }
-
-  return { recommended, otherTrack };
-}
-
 function formatAccessLabel(res: EnrichedResource): string {
   if (res.isFreeFallback) return 'Free';
   return ACCESS_LABELS[res.access] ?? 'Verified resource';
@@ -110,8 +66,6 @@ function formatAccessLabel(res: EnrichedResource): string {
 export default function ModuleLearnPage({ params }: PageProps) {
   const { moduleId } = use(params);
   const decodedId = decodeURIComponent(moduleId);
-  const mod = useMemo(() => getEnrichedModuleById(decodedId), [decodedId]);
-  const resourceBundle = useMemo(() => getResourcesForModule(decodedId), [decodedId]);
   const moduleProblems = useMemo(() => getProblemsForModule(decodedId), [decodedId]);
 
   const [prefs, setPrefs] = useState<SchedulePreferencesV2 | null>(null);
@@ -186,13 +140,11 @@ export default function ModuleLearnPage({ params }: PageProps) {
   const currentStatus: ModuleProgressV2['status'] = moduleProgress?.status ?? 'not_started';
 
   const language = prefs?.language ?? 'cpp';
+  const mod = useMemo(() => moduleForLanguage(getEnrichedModuleById(decodedId), language), [decodedId, language]);
   const backend = prefs?.backend ?? 'fastapi';
 
   const trackMismatchNote = useMemo(() => {
     if (!mod) return null;
-    if (mod.path === 'java_only' && language === 'cpp') {
-      return 'Note: This module is part of the Java track while your active language is C++. You can still read it without changing your active track.';
-    }
     if (mod.path === 'python_fastapi' && backend === 'spring') {
       return 'Note: This module covers Python / FastAPI while your active backend track is Java Spring Boot.';
     }
@@ -202,18 +154,9 @@ export default function ModuleLearnPage({ params }: PageProps) {
     return null;
   }, [mod, language, backend]);
 
-  const partitionedPrimaryAndAlt = useMemo(() => {
-    if (!resourceBundle) return { recommended: [], otherTrack: [] };
-    return partitionResourcesByLanguage(
-      [...resourceBundle.primary, ...resourceBundle.alternative],
-      language
-    );
-  }, [resourceBundle, language]);
-
-  const partitionedFallbacks = useMemo(() => {
-    if (!resourceBundle) return { recommended: [], otherTrack: [] };
-    return partitionResourcesByLanguage(resourceBundle.freeFallbacks, language);
-  }, [resourceBundle, language]);
+  const resources = useMemo(() => partitionResourcesByLanguage(
+    getResourcesForModule(decodedId)?.all ?? [], language, decodedId
+  ).recommended, [decodedId, language]);
 
   if (loading) {
     return (
@@ -244,9 +187,9 @@ export default function ModuleLearnPage({ params }: PageProps) {
       <AppShell>
         <div className={styles.page}>
           <section className={styles.emptyCard}>
-            <h1>Module not found</h1>
+            <h1>Module unavailable</h1>
             <p>
-              We couldn’t find a curriculum module matching <code>{decodedId}</code>.
+              Choose a module for your selected language, or change your language in Settings.
             </p>
             <div className={styles.navGroup}>
               <Link href="/app/subjects" className="buttonPrimary">
@@ -265,7 +208,6 @@ export default function ModuleLearnPage({ params }: PageProps) {
   const flowSteps = mod.flowSteps;
   const activeStep = selection?.id === decodedId ? selection.step :
     flowSteps.find(step=>!completedSteps.has(step.step))?.step ?? 'revise';
-  const resources = [...partitionedPrimaryAndAlt.recommended, ...partitionedFallbacks.recommended];
   const primaryResource = resources.find(resource=>!resource.isMixedOrUnconfirmed) ?? resources[0];
   const alternatives = resources.filter(resource=>resource.id!==primaryResource?.id);
   const activeFlowIndex = Math.max(
@@ -466,25 +408,6 @@ export default function ModuleLearnPage({ params }: PageProps) {
                 {alternatives.map(resource=><ResourceCard key={resource.id} resource={resource}/>)}
               </details>}
 
-              {(partitionedPrimaryAndAlt.otherTrack.length > 0 ||
-                partitionedFallbacks.otherTrack.length > 0) && (
-                <details className={styles.disclosure}>
-                  <summary>
-                    Other languages (
-                    {language === 'cpp' ? 'Java' : 'C++'}) —{' '}
-                    {partitionedPrimaryAndAlt.otherTrack.length +
-                      partitionedFallbacks.otherTrack.length}
-                  </summary>
-                  <div className={styles.resourceGrid} style={{ marginTop: '12px' }}>
-                    {[
-                      ...partitionedPrimaryAndAlt.otherTrack,
-                      ...partitionedFallbacks.otherTrack,
-                    ].map((res) => (
-                      <ResourceCard key={res.id} resource={res} />
-                    ))}
-                  </div>
-                </details>
-              )}
             </>
           )}
 

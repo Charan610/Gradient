@@ -1,3 +1,4 @@
+import { lessonTopics, topics } from '@/lib/curriculum/cpp-topics';
 import { RESOURCES } from '@/lib/db/curriculum-data';
 import { LearningDay } from '@/lib/db/types';
 import { STUDY_GUIDANCE } from '@/lib/db/study-guidance';
@@ -28,6 +29,14 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
         <p>Use the sections below for this lesson. You do not need to finish the whole resource.</p>
         {guide.reference && <div className={styles.source}><a href={guide.reference.url} target="_blank" rel="noopener noreferrer">{guide.reference.title} ↗<span className="sr-only"> (opens in a new tab)</span></a><p><strong>Focus:</strong> {guide.reference.focus}</p></div>}
         {day.tasks.flatMap(task => (task.assigned_resources || []).map((assignment, index) => {
+          if (assignment.resource_id === 'R03' && lessonTopics[day.sequence_index]) {
+            return <div className={styles.source} key={task.id + index}>
+              {lessonTopics[day.sequence_index].map(key => <p key={key}>
+                <a href={topics[key].url} target="_blank" rel="noopener noreferrer">{topics[key].title} ↗</a>
+              </p>)}
+              <p>{assignment.purpose}</p>
+            </div>;
+          }
           const resource = RESOURCES.find(item => item.id === assignment.resource_id);
           return resource ? <div className={styles.source} key={`${task.id}-${index}`}><a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title} ↗<span className="sr-only"> (opens in a new tab)</span></a><p><strong>Read:</strong> {assignment.exact_assigned_sections}</p><p><strong>Use it to:</strong> {assignment.purpose}</p>{assignment.note_what_to_skip && <p><strong>Save for later:</strong> {assignment.note_what_to_skip}</p>}</div> : null;
         }))}

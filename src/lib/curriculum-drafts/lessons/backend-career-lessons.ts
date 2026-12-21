@@ -2427,7 +2427,7 @@ const DRAFT_SPECS: readonly LessonDraftSpec[] = [
     ],
     originalExercise: {
       prompt:
-        'Design and implement a small, testable `NotificationDispatcher` (in your primary track language: C++, Java, or Python) that sends task reminders across Email, Webhook, and Console channels with swappable retry/rate policies. Use interfaces (DIP/ISP), a `Strategy` for channel formatting/retry policy, and a `Factory Method` to construct channels from config strings. Draw a concise class diagram and write 1 short note explaining one pattern you deliberately chose *NOT* to use (e.g., Singleton).',
+        'Design and implement a small, testable `NotificationDispatcher` (in your primary track language) that sends task reminders across Email, Webhook, and Console channels with swappable retry/rate policies. Use interfaces (DIP/ISP), a `Strategy` for channel formatting/retry policy, and a `Factory Method` to construct channels from config strings. Draw a concise class diagram and write 1 short note explaining one pattern you deliberately chose *NOT* to use (e.g., Singleton).',
       checks:
         'Adding a new `SlackChannel` requires creating one new class and registering it — zero edits to core dispatcher loop (OCP). Unit tests substitute a fake channel verifying failure isolation without network calls (DIP).',
       hint: 'Reach for Strategy/Factory only when at least 2 real variants exist; premature interfaces around single trivial helpers hurt readability.',
@@ -2791,7 +2791,7 @@ const DRAFT_SPECS: readonly LessonDraftSpec[] = [
     ],
     originalExercise: {
       prompt:
-        'Using either Java or Python (zero backend lock-in; curriculum-only lab with no live AI mentor UI/runtime), build an offline retrieval script over a small 10-document Markdown/code fixture: (1) chunk by heading/line spans attaching `{chunk_id, doc_path, revision, start_line, end_line, allowed_owner}`, (2) implement exact/lexical BM25 scoring alongside dense cosine vector scoring (mocked or local embeddings) and fuse ranks with Reciprocal Rank Fusion (RRF), (3) filter `allowed_owner` BEFORE ranking so unauthorized chunks never enter context, and (4) emit verifiable `[chunk_id]` citations or return `status: "abstained"` when no chunk passes threshold.',
+        'Using your chosen backend language (zero backend lock-in; curriculum-only lab with no live AI mentor UI/runtime), build an offline retrieval script over a small 10-document Markdown/code fixture: (1) chunk by heading/line spans attaching `{chunk_id, doc_path, revision, start_line, end_line, allowed_owner}`, (2) implement exact/lexical BM25 scoring alongside dense cosine vector scoring (mocked or local embeddings) and fuse ranks with Reciprocal Rank Fusion (RRF), (3) filter `allowed_owner` BEFORE ranking so unauthorized chunks never enter context, and (4) emit verifiable `[chunk_id]` citations or return `status: "abstained"` when no chunk passes threshold.',
       checks:
         'Re-ingesting the same revision creates zero duplicate chunk IDs. An exact symbol query finds the symbol chunk via BM25; a paraphrase query finds the right doc via dense/fused ranking. Querying another owner’s private doc or an unanswerable topic returns `abstained` with zero leaked citations.',
       hint: 'Keep lexical and dense retrievers behind one identical `(query, caller_id, k) -> list[ScoredChunk]` contract so evaluation can compare BM25, dense, and fused modes fairly.',

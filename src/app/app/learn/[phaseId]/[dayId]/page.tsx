@@ -38,11 +38,13 @@ export default function LearnDayPage({ params }: PageProps) {
     try {
       const foundDay = LEARNING_DAYS.find(d => d.id === dayId && d.phase_id === phaseId);
       if (!foundDay) { setDay(null); setLoading(false); return; }
-      const [profile, tasks, dayProg] = await Promise.all([
+      const [profile, tasks, dayProg, prefs] = await Promise.all([
         ProgressRepository.getProfile(),
         ProgressRepository.getDayTaskProgresses('local_user', foundDay.id),
         ProgressRepository.getDayProgress('local_user', foundDay.id),
+        ProgressRepository.getV2Preferences('local_user'),
       ]);
+      if (prefs.language !== 'cpp') { setDay(null); return; }
       setMinutes(profile.preferred_daily_minutes);
       setActiveSequence(profile.active_day_index);
       setNotes(dayProg?.notes||'');

@@ -96,7 +96,9 @@ export default function SubjectsPage() {
 
   const allModules = useMemo(() => getAllModulesEnriched(), []);
   const trackModules = useMemo(() => {
-    if (!preferences || showAllTracks) return allModules;
+    if (!preferences) return [];
+    if (showAllTracks) return allModules.filter(mod => preferences.language !== 'cpp' ||
+      (mod.path !== 'java_only' && mod.path !== 'java_spring'));
     return getModulesForPath(preferences.activePath, preferences.language, preferences.backend);
   }, [allModules, preferences, showAllTracks]);
 
@@ -174,7 +176,7 @@ export default function SubjectsPage() {
           >
             Practice
           </button>
-          <button
+           {preferences?.language === 'cpp' && <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'legacy'}
@@ -182,7 +184,7 @@ export default function SubjectsPage() {
             onClick={() => setActiveTab('legacy')}
           >
             Guided lessons
-          </button>
+          </button>}
         </div>
 
         {activeTab === 'modules' && (
@@ -233,7 +235,8 @@ export default function SubjectsPage() {
               ['cpp','C++ programming',''],['java','Java fundamentals',''],
               ['fastapi','Python and FastAPI',''],['spring','Java and Spring Boot',''],
               ['cs-core','Computer science',''],['career','Interview preparation',''],
-            ].map(([slug,title,count])=>{
+            ].filter(([slug]) => preferences?.language === 'java' ? slug !== 'cpp' : !['java', 'spring'].includes(slug))
+            .map(([slug,title,count])=>{
               const subject = ({sql:'sql-dbms',cpp:'programming',java:'programming',fastapi:'backend',spring:'backend','cs-core':'cs-systems'} as Record<string,string>)[slug] ?? slug;
               return <Link key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
               <CourseIcon subject={subject}/><span>{title}</span>{count && <small>{count}</small>}<ArrowRight size={16}/>
@@ -241,7 +244,7 @@ export default function SubjectsPage() {
           </section>
         )}
 
-        {activeTab === 'legacy' && (
+        {preferences?.language === 'cpp' && activeTab === 'legacy' && (
           <section aria-label="Guided lessons and study guides">
             {activeLegacy && <Link className="buttonPrimary" href={`/app/learn/${activeLegacy.phase_id}/${activeLegacy.id}`}>{completedIds.length ? 'Resume' : 'Start'} · {activeLegacy.title}</Link>}
             <div className={styles.grid}>

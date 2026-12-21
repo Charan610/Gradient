@@ -12,6 +12,8 @@ import {
   type EnrichedModule,
   type EnrichedResource,
 } from '@/lib/curriculum/catalog-enriched';
+import { courseIndexes, topicResource } from '@/lib/curriculum/module-language';
+import { moduleTopics, topics, type Topic } from '@/lib/curriculum/cpp-topics';
 import styles from './Resources.module.scss';
 
 type TrackFilterId =
@@ -96,7 +98,10 @@ export default function ResourcesPage() {
   const [showFallbacks, setShowFallbacks] = useState(false);
   const [reportedIds, setReportedIds] = useState<Record<string, boolean>>({});
 
-  const allEnrichedResources = useMemo(() => getAllResourcesEnriched(), []);
+  const allEnrichedResources = useMemo(() => [
+    ...getAllResourcesEnriched().filter(resource => !courseIndexes.has(resource.id)),
+    ...(Object.keys(topics) as Topic[]).map(key => ({ ...topicResource(key), isFreeFallback: false })),
+  ], []);
   const catalogResources = useMemo(
     () =>
       showFallbacks
@@ -109,6 +114,7 @@ export default function ResourcesPage() {
     const map = new Map<string, EnrichedModule[]>();
     for (const mod of getAllModulesEnriched()) {
       const ids = new Set([
+        ...(moduleTopics[mod.id] ?? []).map(key => topicResource(key).id),
         ...mod.primaryResourceIds,
         ...mod.alternativeResourceIds,
         ...mod.fallbackResourceIds,
@@ -232,7 +238,7 @@ export default function ResourcesPage() {
           const connectedModules = resourceToModules.get(r.id) ?? [];
           const fallbacks = r.fallbackResourceIds
             .map(id => getEnrichedResourceById(id))
-            .filter((item): item is EnrichedResource => Boolean(item));
+            .filter((item): item is EnrichedResource => !!item && !courseIndexes.has(item.id));
 
           return (
             <article key={r.id} className={styles.card} aria-labelledby={`res-title-${r.id}`}>

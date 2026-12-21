@@ -2,6 +2,7 @@
 
 import { use, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { partitionResourcesByLanguage } from '@/lib/curriculum/module-language';
 import {
   ArrowLeft,
   ArrowRight,
@@ -339,6 +340,7 @@ function ProblemAttemptRow({
 }
 
 function ModuleCollectionSection({
+  language,
   title,
   subtitle,
   modules,
@@ -346,6 +348,7 @@ function ModuleCollectionSection({
 }: {
   title: string;
   subtitle: string;
+  language: 'cpp' | 'java';
   modules: readonly EnrichedModule[];
   modulesProgress: ModuleProgressMapV2;
 }) {
@@ -368,7 +371,9 @@ function ModuleCollectionSection({
             prog?.status === 'mastered'
               ? 100
               : Math.round((stepsDone / Math.max(1, totalSteps)) * 100);
-          const resources = getResourcesForModule(mod.id);
+          const resources = partitionResourcesByLanguage(
+            getResourcesForModule(mod.id)?.freeFallbacks ?? [], language, mod.id
+          ).recommended;
           return (
             <article key={mod.id} className={styles.moduleCard}>
               <div className={styles.moduleTop}>
@@ -383,9 +388,9 @@ function ModuleCollectionSection({
               </div>
               <h3 className={styles.moduleTitle}>{mod.title}</h3>
               <p className={styles.moduleMeta}>{mod.learningGoals[0]}</p>
-              {resources && resources.freeFallbacks.length > 0 && (
+              {resources.length > 0 && (
                 <p className={styles.moduleMeta}>
-                  Free resources: {resources.freeFallbacks.slice(0, 2).map(r => r.title).join(' · ')}
+                  Free resources: {resources.slice(0, 2).map(r => r.title).join(' · ')}
                 </p>
               )}
               <div className={styles.progressRow}>
@@ -451,13 +456,20 @@ export default function SubjectDetailPage({
   const {
     modulesProgress,
     problemStates,
+    preferences,
     loading: v2Loading,
     refresh,
   } = useV2Workspace();
 
-  const allModules = useMemo(() => getAllModulesEnriched(), []);
+  const language = preferences?.language ?? 'cpp';
+  const allModules = useMemo(() => getAllModulesEnriched().filter(mod =>
+    language !== 'cpp' || (mod.path !== 'java_only' && mod.path !== 'java_spring')
+  ), [language]);
   const allPatterns = useMemo(() => getAllPatternsEnriched(), []);
   const sqlProblems = useMemo(() => getSqlProblemsEnriched(), []);
+
+  if (v2Loading) return <AppShell><p role="status">Loading courses…</p></AppShell>;
+  if (!preferences) return <AppShell><p role="alert">Could not load your language preference. Please reload.</p></AppShell>;
 
   const subject = SUBJECTS.find(
     item => item.id.toLowerCase() === slug || item.slug === slug
@@ -523,7 +535,7 @@ export default function SubjectDetailPage({
             </Link>
           </header>
 
-          <div className={styles.tabsBar} role="tablist" aria-label="DSA views">
+          {language === 'cpp' && <div className={styles.tabsBar} role="tablist" aria-label="DSA views">
             <button
               type="button"
               role="tab"
@@ -542,9 +554,9 @@ export default function SubjectDetailPage({
             >
               Guided lessons ({courseCompletedIds.length}/{courseDays.length})
             </button>
-          </div>
+          </div>}
 
-          {dsaTab === 'patterns' ? (
+          {language === 'java' || dsaTab === 'patterns' ? (
             <>
               <div className={styles.toolbar}>
                 <div className={styles.filters} aria-label="Filter DSA problems">
@@ -873,6 +885,7 @@ export default function SubjectDetailPage({
           </div>
 
           <ModuleCollectionSection
+            language={language}
             title="SQL & DBMS Modules"
             subtitle="Build schema design, raw SQL, indexing, and ACID transaction fluency"
             modules={sqlModules}
@@ -1009,6 +1022,14 @@ export default function SubjectDetailPage({
     },
   };
 
+  if ((language === 'cpp' && ['java', 'spring'].includes(slug)) || (language === 'java' && slug === 'cpp')) {
+    return <AppShell><div className={styles.page}>
+      <h1>This course uses a different language</h1>
+      <Link href="/app/subjects">Back to your courses</Link>
+      <Link href="/app/settings">Change language</Link>
+    </div></AppShell>;
+  }
+
   if (v2TrackConfigs[slug]) {
     const cfg = v2TrackConfigs[slug];
     const mods = allModules.filter(cfg.filter);
@@ -1031,6 +1052,7 @@ export default function SubjectDetailPage({
             </Link>
           </header>
           <ModuleCollectionSection
+            language={language}
             title="Track Modules"
             subtitle="Each module opens its 6-step guided workspace (Learn -> Understand -> Implement -> Practise -> Recall -> Revise)"
             modules={mods}
@@ -1121,6 +1143,7 @@ export default function SubjectDetailPage({
 
         {relatedEnrichedModules.length > 0 && (
           <ModuleCollectionSection
+            language={language}
             title="Enriched Track Modules"
             subtitle="Structured 6-step modules connected to this subject"
             modules={relatedEnrichedModules}

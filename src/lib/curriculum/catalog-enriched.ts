@@ -890,9 +890,9 @@ const PATTERN_GUIDED_SEEDS: Readonly<Record<string, PatternGuidedSeed>> = {
     },
     recallPrompts: [
       {
-        prompt: 'Why is repeated string concatenation inside a loop O(n^2) in Java (or naive C++ copy)?',
+        prompt: 'Why can repeated string copying in a loop cost quadratic time?',
         answer:
-          'Immutable String objects copy all prior characters on each concatenation, yielding 1 + 2 + ... + n copies; use StringBuilder or reserve/append in place.',
+          'Copying the full prefix each time costs 1 + 2 + ... + n character copies. Append to a reusable buffer instead.',
       },
       {
         prompt: 'How do two index cursors (read/write) keep in-place array compaction O(1) auxiliary space?',
@@ -912,7 +912,7 @@ const PATTERN_GUIDED_SEEDS: Readonly<Record<string, PatternGuidedSeed>> = {
         'Implement a case-sensitive anagram grouper and first-non-repeating-token finder using a hash map with explicit missing-key handling.',
       checks:
         'Test empty list, single word, collisions/anagram groups, and all-duplicate characters returning -1.',
-      hint: 'In C++, prefer .find(k) or .count(k) over operator[] on read paths to prevent unintended zero-insertion.',
+      hint: 'Use a lookup that does not insert a missing key.',
     },
     recallPrompts: [
       {
@@ -1005,7 +1005,7 @@ const PATTERN_GUIDED_SEEDS: Readonly<Record<string, PatternGuidedSeed>> = {
       },
     ],
     understandingChecks: [
-      'Distinguishes when variable sliding window applies vs prefix-sum + hashmap for negative numbers.',
+      'Distinguishes when variable sliding window applies vs prefix-sum + hash map for negative numbers.',
       'Maintains window validity invariant before recording answers.',
     ],
   },
@@ -1136,7 +1136,7 @@ const PATTERN_GUIDED_SEEDS: Readonly<Record<string, PatternGuidedSeed>> = {
       },
     ],
     understandingChecks: [
-      'Avoids signed left-shift UB in C++ by using unsigned types for bitmasks.',
+      'Uses a 64-bit mask and checks that each shift distance is between 0 and 63.',
       'Derives XOR properties (commutativity, associativity, self-inverse) accurately.',
     ],
   },
@@ -1242,7 +1242,7 @@ const PATTERN_GUIDED_SEEDS: Readonly<Record<string, PatternGuidedSeed>> = {
     ],
     understandingChecks: [
       'Maintains both window expiry invariant and monotonic value invariant.',
-      'Uses O(1) amortized deque operations (`ArrayDeque` / `std::deque`).',
+      'Uses amortized constant-time deque operations at both ends.',
     ],
   },
   'pattern-backtracking': {
@@ -2234,7 +2234,7 @@ function moduleMatchesTrackSelection(
   if (mod.path === 'post_internship' && canonicalPath !== 'placement') {
     return false;
   }
-  if (mod.path === 'java_only' && language === 'cpp') {
+  if ((mod.path === 'java_only' || mod.path === 'java_spring') && language === 'cpp') {
     return false;
   }
   if (mod.path === 'python_fastapi' && backend === 'spring') {

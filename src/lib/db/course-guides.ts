@@ -1,3 +1,4 @@
+import { topics } from '../curriculum/cpp-topics';
 export interface CourseTopic {
   title: string;
   learn: string;
@@ -27,7 +28,7 @@ export const COURSE_GUIDES: CourseGuide[] = [
     prerequisite: 'No programming experience required. Have access to a C++ compiler and a place to save your code.',
     outcome: 'Build an array statistics tool from a blank editor and explain its input validation, loops, and tests.',
     defer: 'Templates, custom allocators, advanced inheritance, and competitive programming tricks.', phase: 'P0 → P1', symbol: '</>',
-    resources: [{ title: 'LearnCpp', url: 'https://www.learncpp.com/', focus: 'Use as your main reference. Read the topic assigned to the lesson, then write your own code.' }],
+    resources: [{ ...topics.first, focus: 'Build and run your first program.' }],
     topics: [
       { title: 'Start, compile, and reason', learn: 'Program execution, variables, input, arithmetic, and branching.', practice: 'Complete Days 01–05; predict the output before running each example.', proof: 'A working build command, tested inputs, and an explanation of the first error you fixed.' },
       { title: 'Loops and problem decomposition', learn: 'Loop invariants, accumulators, digit operations, and bounded search.', practice: 'Complete Days 06–12, including primality and iterative Fibonacci.', proof: 'Passing boundary cases and a short explanation of why each loop terminates.' },

@@ -236,7 +236,7 @@ function isModuleIncludedForTrack(
   language: NormalizedLanguage,
   backend: NormalizedBackend
 ): boolean {
-  if (language === 'cpp' && mod.path === 'java_only') return false;
+  if (language === 'cpp' && (mod.path === 'java_only' || mod.path === 'java_spring')) return false;
   if (backend === 'python_fastapi' && mod.path === 'java_spring') return false;
   if (backend === 'java_spring' && mod.path === 'python_fastapi') return false;
 

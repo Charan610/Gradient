@@ -585,7 +585,7 @@ const DSA_BUNDLES: BuiltLessonBundle[] = [
         'Write a strict BST validator using optional/nullable ancestor bounds (so `INT_MIN`/`INT_MAX` values work without sentinel overflow!) and a two-child BST delete function that replaces the target with its inorder successor and removes that successor from the right subtree.',
       checks:
         'Test a deceptive tree where root 10 has left 5 with right child 12 (invalid!). Test a single node holding `INT_MIN` and another holding `INT_MAX` (both valid!). Test deleting a root that has two children and verify inorder remains strictly increasing.',
-      hint: 'Use nullable `Integer`/`Long` bounds in Java or `const int*`/`std::optional<int>` in C++ rather than sentinel magic numbers.',
+      hint: 'Represent an absent bound explicitly so the smallest and largest integers remain valid keys.',
     },
     recallPrompts: [
       {
@@ -711,7 +711,7 @@ const DSA_BUNDLES: BuiltLessonBundle[] = [
       },
     ],
     evidenceCriteria: [
-      'States exact comparator direction in C++ (`priority_queue` is max-heap by default) and Java (`PriorityQueue` is min-heap by default).',
+      'Explain whether the comparator puts the smallest or largest item first. Verify with priorities 1, 3 and 2.',
       'Maintains two-heap size and ordering invariants cleanly with overflow-safe median averaging.',
     ],
     tasks: [
@@ -1737,10 +1737,10 @@ const DSA_BUNDLES: BuiltLessonBundle[] = [
     ],
     originalExercise: {
       prompt:
-        'In C++ (`uint64_t`) or Java (`long` with unsigned shift `>>>`), implement (1) `twoUnique` recovering two singleton values when every other value appears twice using O(1) extra space, and (2) `enumerateSubsets(n)` for `n <= 16` using unsigned bitmasks.',
+        'Using a 64-bit bitmask, implement (1) `twoUnique` recovering two singleton values when every other value appears twice using O(1) extra space, and (2) `enumerateSubsets(n)` for `n <= 16` using unsigned bitmasks.',
       checks:
         'Test `twoUnique` on `[10, 5, 10, 12, 5, 9]` -> `{9, 12}` (order-independent) and `[0, 9223372036854775808]` (bit 63 set!) -> both returned accurately. Test `enumerateSubsets(0)` -> 1 empty subset and `enumerateSubsets(3)` -> 8 subsets.',
-      hint: 'Isolate the lowest set bit of unsigned `xorAll` with `xorAll & (0u - xorAll)` (C++ `uint64_t`) or `xorAll & -xorAll` (Java `long`), never signed `int` negation of `INT_MIN`!',
+      hint: 'Find the lowest set bit by taking the bitwise AND of the mask and its 64-bit two’s complement. Avoid signed overflow.',
     },
     recallPrompts: [
       {
@@ -1748,8 +1748,8 @@ const DSA_BUNDLES: BuiltLessonBundle[] = [
         answer: '`x & (x - 1)` clears the lowest set 1-bit (useful for popcount and power-of-2 checks on `x > 0`), while `x & (0 - x)` isolates only the lowest set 1-bit.',
       },
       {
-        prompt: 'Why should you use unsigned wide literals (`1ULL << i` in C++ or `1L << i` with `>>>` in Java) instead of `1 << i`?',
-        answer: 'Shifting a 32-bit `1` by `>= 32` is undefined behavior in C++ and wraps modulo 32 in Java; using a 64-bit unsigned mask prevents silent truncation and signed-overflow traps.',
+        prompt: 'Why should you start with a 64-bit mask before shifting by 40?',
+        answer: 'A 32-bit value cannot represent bit 40. Widening the value after the shift is too late.',
       },
     ],
     evidenceCriteria: [
@@ -3307,9 +3307,9 @@ const OS_NETWORKS_BUNDLES: BuiltLessonBundle[] = [
     ],
     originalExercise: {
       prompt:
-        'Write a tiny C++ or Java program that prints its OS PID, an argument string, and waits for Enter (`std::cin.get()` / `System.in.read()`). Launch two instances simultaneously in separate terminals with distinct arguments. Optionally on Unix/C (or trace on paper), trace `fork()` -> redirect fd 1 to `log.txt` (fd 3) -> `exec("/bin/echo", ...)` -> `waitpid()` and predict stdout for parent vs child.',
+        'Write a tiny C++ or Java program that prints its OS PID, an argument string, and waits for Enter. Launch two instances simultaneously in separate terminals with distinct arguments. Optionally on Unix/C (or trace on paper), trace `fork()` -> redirect fd 1 to `log.txt` (fd 3) -> `exec("/bin/echo", ...)` -> `waitpid()` and predict stdout for parent vs child.',
       checks:
-        'Both live instances display distinct PIDs and isolated values even if a C++ local variable prints the same *virtual* address! In the `fork`+`exec` trace, only the child writes to `log.txt`, the parent keeps its original stdout, and successful `exec` never returns to the old child code.',
+        'Both live instances display distinct PIDs and isolated values even when virtual addresses coincide. In the `fork`+`exec` trace, only the child writes to `log.txt`, the parent keeps its original stdout, and successful `exec` never returns to the old child code.',
       hint: 'Separate the per-process file descriptor slot number (fd 1) from the kernel open file description it points to; `fork` copies slot entries pointing to the same open file description.',
     },
     recallPrompts: [
@@ -3897,10 +3897,10 @@ const OS_NETWORKS_BUNDLES: BuiltLessonBundle[] = [
     ],
     originalExercise: {
       prompt:
-        'Write a two-thread counter in C++ (`std::atomic<int>` + `std::thread`) or Java (`AtomicInteger` + `Thread`/`CyclicBarrier`). First force BOTH threads to `.load()`/`get()` `10` via a barrier *before* either calls `.store()`/`set(val + 1)` — observing a deterministic lost update (`11`, NOT `12`!). Then replace with atomic `fetch_add(1)` / `incrementAndGet()` across 1,000,000 increments per thread and verify exact `2,000,000`.',
+        'Use an atomic counter starting at 10. Make both threads read 10 before either stores its result, then have each store 11. Reset to zero and use an atomic increment one million times per thread.',
       checks:
-        'Forced load-then-store round ends at `11` (atomic individual loads/stores still allow non-atomic read-modify-write!). Atomic `fetch_add` / `incrementAndGet` finishes strictly at `2,000,000`. Explain why plain unsynchronized `count++` is a data race (UB in C++, visibility/lost-update bug in Java).',
-      hint: 'In both C++ and Java, joining threads only orders the final read *after* both workers finish — it does NOT synchronize concurrent writes while they run.',
+        'The split read and write loses one update. The atomic increments finish at 2,000,000. Explain the difference.',
+      hint: 'Joining threads only orders the final read *after* both workers finish — it does NOT synchronize concurrent writes while they run.',
     },
     recallPrompts: [
       {
@@ -3989,10 +3989,10 @@ const OS_NETWORKS_BUNDLES: BuiltLessonBundle[] = [
     ],
     originalExercise: {
       prompt:
-        'Implement a thread-safe `BankAccount` (`deposit`, `withdraw`, `balance`) in C++ (`std::mutex` + `std::lock_guard`) or Java (`ReentrantLock` with `try { ... } finally { lock.unlock(); }` or `synchronized`). Make sure `withdraw` checks `balance >= amount` *inside* the same lock acquisition, and test with 8 threads running random deposits/withdrawals preserving non-negative balance and exact total sum.',
+        'Implement a thread-safe `BankAccount` (`deposit`, `withdraw`, `balance`) using a lock. Make sure `withdraw` checks `balance >= amount` *inside* the same lock acquisition, and test with 8 threads running random deposits/withdrawals preserving non-negative balance and exact total sum.',
       checks:
         'Zero negative balances ever observed; final balance matches `initial + sum(deposits) - sum(acceptedWithdrawals)`. Early returns or thrown exceptions still release the lock (no permanently locked mutex!).',
-      hint: 'Wrap locks inside scoped guards (`std::lock_guard` / `try-finally`) so exceptions never strand a locked mutex; hold the lock strictly around reading/mutating the shared invariant — never while doing logging or network I/O.',
+      hint: 'Release the lock on every exit path so exceptions never strand a locked mutex; hold the lock strictly around reading/mutating the shared invariant — never while doing logging or network I/O.',
     },
     recallPrompts: [
       {
@@ -4177,10 +4177,10 @@ const OS_NETWORKS_BUNDLES: BuiltLessonBundle[] = [
     ],
     originalExercise: {
       prompt:
-        'Write a `transfer(from, to, amount)` function between two `Account` objects in C++ or Java. (1) Guard self-transfer (`from.id == to.id`) so a non-recursive mutex cannot self-deadlock! (2) Prevent AB/BA deadlock by always locking the smaller `account.id` first (or `std::scoped_lock(from.mtx, to.mtx)` in C++). (3) Stress-test with two threads calling `transfer(A, B, 1)` and `transfer(B, A, 1)` 100,000 times concurrently.',
+        'Write a `transfer(from, to, amount)` function between two `Account` objects in C++ or Java. (1) Guard self-transfer (`from.id == to.id`) so a non-recursive mutex cannot self-deadlock! (2) Prevent AB/BA deadlock by always locking the smaller `account.id` first. (3) Stress-test with two threads calling `transfer(A, B, 1)` and `transfer(B, A, 1)` 100,000 times concurrently.',
       checks:
         'Total balance `A.balance + B.balance` remains conserved exactly after 200,000 transfers; zero hangs occur; self-transfer `transfer(A, A, 5)` succeeds safely without hanging or doubling money.',
-      hint: 'In Java or C++ without `std::scoped_lock`, locking by unique stable `id` ascending creates a strict DAG over lock acquisitions, making circular wait mathematically impossible.',
+      hint: 'Locking by unique stable `id` ascending creates a strict DAG over lock acquisitions, making circular wait mathematically impossible.',
     },
     recallPrompts: [
       {

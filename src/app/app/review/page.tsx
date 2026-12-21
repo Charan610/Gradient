@@ -17,6 +17,7 @@ import {
   saveV2ModuleProgress,
   V2_REVISION_INTERVAL_DAYS,
 } from '@/lib/db/progress-repository';
+import { moduleForLanguage } from '@/lib/curriculum/module-language';
 import { recallStep } from '@/lib/db/review-schedule';
 import type {
   ConceptReview,
@@ -42,6 +43,7 @@ interface UpcomingDisplayItem {
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export default function ReviewPage() {
+  const [language, setLanguage] = useState<'cpp' | 'java'>('cpp');
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [dueQueue, setDueQueue] = useState<UnifiedRevisionItem[]>([]);
   const [allLegacyReviews, setAllLegacyReviews] = useState<ConceptReview[]>([]);
@@ -61,16 +63,21 @@ export default function ReviewPage() {
   const loadQueue = useCallback(async () => {
     setError('');
     try {
-      const [prof, unified, legacyAll, attempts, modMap] = await Promise.all([
+      const [prof, unified, legacyAll, attempts, modMap, prefs] = await Promise.all([
         ProgressRepository.getProfile(),
         getUnifiedRevisionQueue(undefined, 'local_user'),
         ProgressRepository.getDueReviews('local_user', 9999),
         ProgressRepository.getV2ProblemAttempts('local_user'),
         ProgressRepository.getV2ModulesProgress('local_user'),
+        ProgressRepository.getV2Preferences('local_user'),
       ]);
+      setLanguage(prefs.language);
       setProfile(prof);
-      setDueQueue(unified);
-      setAllLegacyReviews(legacyAll);
+      setDueQueue(unified.filter(item => {
+        if (item.source === 'legacy_concept') return prefs.language === 'cpp';
+        return item.source !== 'v2_module' || !!moduleForLanguage(getEnrichedModuleById(item.targetId), prefs.language);
+      }));
+      setAllLegacyReviews(prefs.language === 'cpp' ? legacyAll : []);
       setProblemStates(deriveProblemStates(attempts));
       setModulesProgress(modMap);
     } catch {
@@ -146,7 +153,8 @@ export default function ReviewPage() {
               : V2_REVISION_INTERVAL_DAYS[0];
       const dueMs = Date.parse(anchorIso) + intervalDays * MS_PER_DAY;
       if (dueMs <= nowMs) continue;
-      const mod = getEnrichedModuleById(modProg.moduleId);
+      const mod = moduleForLanguage(getEnrichedModuleById(modProg.moduleId), language);
+      if (!mod) continue;
       items.push({
         id: `upcoming-mod:${modProg.moduleId}`,
         kindLabel: 'Module Recall',
@@ -168,7 +176,7 @@ export default function ReviewPage() {
     }
 
     return items;
-  }, [problemStates, modulesProgress, laterLegacyReviews]);
+  }, [problemStates, modulesProgress, laterLegacyReviews, language]);
 
   const displayedDueList =
     activeTab === 'due'
@@ -478,7 +486,7 @@ export default function ReviewPage() {
             const prob =
               item.source === 'v2_problem' ? getProblemByProviderKey(item.targetId) : undefined;
             const mod =
-              item.source === 'v2_module' ? getEnrichedModuleById(item.targetId) : undefined;
+              item.source === 'v2_module' ? moduleForLanguage(getEnrichedModuleById(item.targetId), language) : undefined;
 
             const badgeLabel =
               item.source === 'v2_problem'
