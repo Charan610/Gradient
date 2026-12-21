@@ -7,7 +7,7 @@ import styles from './WorkspaceLinks.module.scss';
 export function WorkspaceLinks() {
   const pathname = usePathname();
   const group = workspaceGroup(pathname);
-  if (group === 'home' || group === 'profile') return null;
+  if (pathname.startsWith('/app/learn/') || group === 'home' || group === 'profile') return null;
 
   return (
     <nav className={styles.links} aria-label={`${group} navigation`}>

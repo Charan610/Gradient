@@ -407,11 +407,7 @@ export default function SettingsPage() {
     <AppShell>
       <div className={styles.page}>
         <header className={styles.header}>
-          <h1>Settings, study path &amp; backups</h1>
-          <p>
-            Choose your track, tune weekly capacity and exam windows without losing completed work,
-            and keep a portable JSON backup of your workspace.
-          </p>
+          <h1>Settings</h1>
         </header>
 
         {loadError && (
@@ -427,24 +423,24 @@ export default function SettingsPage() {
             <div className={styles.column}>
               {/* 1. Study Path & Tracks */}
               <form className={styles.card} onSubmit={handleConfirmTrackSwitch}>
-                <h2>Study Path &amp; Tracks</h2>
+                <h2>Study plan</h2>
                 <p>
                   Switch paths or language/backend tracks anytime. Completed modules and problem
                   attempts stay saved in your history.
                 </p>
 
                 <div className={styles.field}>
-                  <label htmlFor="settings-path">Active Study Path</label>
+                  <label htmlFor="settings-path">Goal</label>
                   <select
                     id="settings-path"
                     value={activePath}
                     onChange={(e) => setActivePath(e.target.value as PathId)}
                   >
-                    <option value="foundations">Foundations (Core Language + Early DSA)</option>
+                    <option value="foundations">Programming foundations</option>
                     <option value="internship-30w">
-                      7-Month Internship (30 Weeks Core + Projects)
+                      Internship preparation (30 weeks)
                     </option>
-                    <option value="placement">Placements (Full DSA + LLD/HLD + Stretch)</option>
+                    <option value="placement">Placement preparation</option>
                   </select>
                 </div>
 
@@ -500,20 +496,21 @@ export default function SettingsPage() {
                 )}
 
                 <button type="submit" className="buttonPrimary" disabled={busy}>
-                  {pathPreview ? 'Confirm & apply switch' : 'Save track selection'}
+                  {pathPreview ? 'Confirm changes' : 'Save plan'}
                 </button>
               </form>
 
               {/* 2. Weekly Capacity & Exam Windows */}
+              <details className={styles.preference}><summary>Schedule and profile</summary>
               <form className={styles.card} onSubmit={handleSaveCapacityAndProfile}>
-                <h2>Weekly Capacity &amp; Learner Profile</h2>
+
                 <p>
                   Pick a weekly preset or customize daily minutes and study days. Your completion
                   forecast adjusts immediately.
                 </p>
 
                 <div className={styles.field}>
-                  <label>Weekly Capacity Presets</label>
+                  <label>Weekly study time</label>
                   <div className={styles.presetGroup}>
                     {(
                       [
@@ -694,13 +691,14 @@ export default function SettingsPage() {
                 )}
 
                 <button disabled={busy} type="submit" className="buttonPrimary">
-                  Save Capacity &amp; Profile
+                  Save schedule and profile
                 </button>
               </form>
 
-              {/* Exam Windows Card */}
-              <section className={styles.card} aria-labelledby="exam-windows-title">
-                <h2 id="exam-windows-title">Exam Windows</h2>
+              </details>
+              <details className={styles.preference}>
+                <summary>Exam breaks</summary>
+                <section className={styles.card}>
                 <p>
                   Schedule college exam weeks ahead of time. Set weekly capacity to <code>0</code>{' '}
                   for a full pause, or a light cap (e.g. 120 min/wk) for recall-only maintenance.
@@ -794,7 +792,7 @@ export default function SettingsPage() {
                     <span>Add Exam Window</span>
                   </button>
                 </form>
-              </section>
+              </section></details>
             </div>
 
             {/* 3. Account & Sync Info + 4. Backup & Recovery */}
@@ -802,11 +800,8 @@ export default function SettingsPage() {
               <AccountSettings />
               <BackupPanel />
 
-              <section className={styles.card} aria-labelledby="danger-zone-title">
-                <div className={styles.dangerHeader}>
-                  <AlertTriangle size={16} aria-hidden="true" />
-                  <h2 id="danger-zone-title">Danger Zone</h2>
-                </div>
+              <details className={styles.preference}>
+                <summary>Reset study data</summary>
                 <p>
                   Reset all local study progress, module completions, problem attempts, and job
                   applications in this browser.
@@ -819,7 +814,7 @@ export default function SettingsPage() {
                   <Trash2 size={14} aria-hidden="true" />
                   <span>Reset All Local Study Data</span>
                 </button>
-              </section>
+              </details>
             </div>
           </div>
         )}

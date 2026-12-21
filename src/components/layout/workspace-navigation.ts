@@ -1,5 +1,5 @@
 export const WORKSPACE_NAV = [
-  { label: 'Home', href: '/app/today', group: 'home' },
+  { label: 'Today', href: '/app/today', group: 'home' },
   { label: 'Learn', href: '/app/subjects', group: 'learn' },
   { label: 'Progress', href: '/app/insights', group: 'progress' },
   { label: 'Career', href: '/app/career', group: 'career' },
@@ -21,13 +21,13 @@ export function workspaceGroup(path: string) {
 export const WORKSPACE_LINKS = {
   learn: [
     { label: 'Courses', href: '/app/subjects' },
-    { label: 'Full roadmap', href: '/app/roadmap' },
+    { label: 'Roadmap', href: '/app/roadmap' },
     { label: 'Resources', href: '/app/resources' },
     { label: 'Projects', href: '/app/projects' },
   ],
   progress: [
     { label: 'Overview', href: '/app/insights' },
-    { label: 'Practice recall', href: '/app/review' },
+    { label: 'Review', href: '/app/review' },
   ],
   career: [
     { label: 'Career guide', href: '/app/career' },

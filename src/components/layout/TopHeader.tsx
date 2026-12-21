@@ -1,10 +1,5 @@
 'use client';
 
-import { guidedCourseFor, lessonPosition } from '@/lib/db/guided-courses';
-import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
-import { getEnrichedModuleById, getModulesForPath } from '@/lib/curriculum/catalog-enriched';
-import { ProgressRepository } from '@/lib/db/progress-repository';
-import type { ModuleProgressMapV2, SchedulePreferencesV2 } from '@/lib/db/types';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -30,65 +25,27 @@ import { workspaceGroup } from './workspace-navigation';
 import styles from './TopHeader.module.scss';
 
 interface TopHeaderProps {
-  currentPhaseCode?: string;
-  currentDaySeq?: number;
   userAlias?: string;
   semester?: string;
 }
 
 const PRIMARY_TABS = [
-  { label: 'Home', href: '/app/today', group: 'home', icon: Compass },
+  { label: 'Today', href: '/app/today', group: 'home', icon: Compass },
   { label: 'Learn', href: '/app/subjects', group: 'learn', icon: BookOpen },
   { label: 'Progress', href: '/app/insights', group: 'progress', icon: BarChart2 },
   { label: 'Career', href: '/app/career', group: 'career', icon: Briefcase },
 ] as const;
 
-const PATH_LABELS: Record<SchedulePreferencesV2['activePath'], string> = {
-  foundations: 'Foundations',
-  'internship-30w': '30-Week Path',
-  placement: 'Placement Path',
-};
-
 export function TopHeader({
-  currentPhaseCode = 'P0',
-  currentDaySeq = 1,
   userAlias = 'Student Engineer',
   semester = '2-2'
 }: TopHeaderProps) {
   const pathname = usePathname();
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const [v2Prefs, setV2Prefs] = useState<SchedulePreferencesV2 | null>(null);
-  const [v2Modules, setV2Modules] = useState<ModuleProgressMapV2>({});
   const { theme, toggleTheme } = useTheme();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    let active = true;
-    const loadV2Context = async () => {
-      try {
-        const [prefs, mods] = await Promise.all([
-          ProgressRepository.getV2Preferences(),
-          ProgressRepository.getV2ModulesProgress(),
-        ]);
-        if (!active) return;
-        setV2Prefs(prefs);
-        setV2Modules(mods);
-      } catch {
-        // Keep graceful fallback when local storage is unavailable
-      }
-    };
-    void loadV2Context();
-    const onProgress = () => { void loadV2Context(); };
-    window.addEventListener('foundation-progress', onProgress);
-    window.addEventListener('storage', onProgress);
-    return () => {
-      active = false;
-      window.removeEventListener('foundation-progress', onProgress);
-      window.removeEventListener('storage', onProgress);
-    };
-  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -121,57 +78,12 @@ export function TopHeader({
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, [isMenuOpen]);
 
-  const routeModuleMatch = pathname.match(/^\/app\/learn\/module\/([^/?#]+)/);
-  const routeModule = routeModuleMatch ? getEnrichedModuleById(decodeURIComponent(routeModuleMatch[1])) : undefined;
-
-  const activeDay = LEARNING_DAYS.find(day => day.sequence_index === currentDaySeq);
-  const fallbackLessonLabel = currentDaySeq > LEARNING_DAYS.length
-    ? 'Lessons complete'
-    : activeDay
-      ? `${guidedCourseFor(activeDay).id} · Lesson ${String(lessonPosition(activeDay)).padStart(2, '0')}`
-      : 'Find your lesson';
-
-  let badgePrefix = `Phase ${currentPhaseCode.replace('P', '')}`;
-  let lessonLabel = fallbackLessonLabel;
-
-  if (routeModule) {
-    badgePrefix = v2Prefs ? PATH_LABELS[v2Prefs.activePath] : 'Module';
-    lessonLabel = routeModule.title;
-  } else if (v2Prefs) {
-    const pathModules = getModulesForPath(v2Prefs.activePath, v2Prefs.language, v2Prefs.backend);
-    const hasV2Progress = Object.keys(v2Modules).length > 0;
-    const activeV2Module =
-      pathModules.find(mod => v2Modules[mod.id]?.status === 'in_progress') ??
-      pathModules.find(mod => {
-        const st = v2Modules[mod.id]?.status;
-        return st !== 'evidence_logged' && st !== 'mastered';
-      });
-    if (hasV2Progress || v2Prefs.activePath !== 'foundations') {
-      badgePrefix = PATH_LABELS[v2Prefs.activePath];
-      lessonLabel = activeV2Module
-        ? activeV2Module.title
-        : pathModules.length > 0
-          ? 'Path modules complete'
-          : fallbackLessonLabel;
-    }
-  }
-
   const currentGroup = workspaceGroup(pathname);
 
   return (
     <>
       <header className={styles.header}>
-        <div className={styles.leftArea}>
-          <Link href="/app/today" className={styles.mobileBrand}>
-            GRADIENT
-          </Link>
-          <div className={styles.phaseBadge} title="Active learning path and current step">
-            <span>{badgePrefix}</span>
-            <span className={styles.phaseDot}>·</span>
-            <span className={styles.phaseLesson}>{lessonLabel}</span>
-          </div>
-        </div>
-
+        <Link href="/app/today" className={styles.wordmark}><BrandMark/>Gradient</Link>
         <div className={styles.rightArea}>
           <button
             type="button"
@@ -182,22 +94,12 @@ export function TopHeader({
             aria-keyshortcuts="Control+K Meta+K"
           >
             <Search size={15} aria-hidden="true" />
-            <span>Search your library</span>
-            <kbd aria-hidden="true" className={styles.kbdShortcut}>Ctrl / ⌘ K</kbd>
+            <span>Search</span>
+            <kbd aria-hidden="true" className={styles.kbdShortcut}>⌘ K</kbd>
           </button>
 
           {/* Top-Right Unified Capsule with Brand, Tabs (Home, Learn, Progress, Career) and 3-Line Menu */}
           <div className={styles.brandCapsule}>
-            <Link href="/app/today" className={styles.capsuleBrand} title="Gradient Home">
-              <span className={styles.capsuleLogo} aria-hidden="true">
-                <BrandMark />
-              </span>
-              <span className={styles.capsuleName}>Gradient</span>
-            </Link>
-
-            <span className={clsx(styles.capsuleDivider, styles.tabsDivider)} aria-hidden="true" />
-
-            {/* Desktop Tabs inside Capsule: Home, Learn, Progress, Career */}
             <nav className={styles.capsuleTabs} aria-label="Main navigation">
               {PRIMARY_TABS.map(tab => {
                 const Icon = tab.icon;
@@ -239,7 +141,7 @@ export function TopHeader({
               {/* User Identity Header */}
               <div className={styles.dropdownUserCard}>
                 <div className={styles.dropdownUserAlias}>{userAlias}</div>
-                <div className={styles.dropdownUserSemester}>Semester {semester}</div>
+                <div className={styles.dropdownUserSemester}>Semester {semester} · Saved on this device</div>
               </div>
 
               <div className={styles.menuDivider} aria-hidden="true" />

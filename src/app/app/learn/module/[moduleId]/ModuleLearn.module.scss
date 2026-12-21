@@ -180,74 +180,23 @@
   color: var(--ink-secondary);
 }
 
-.stepper {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+ .lessonSteps {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  button {
+    min-height:44px;
+    font-size:14px;
+    font-weight:600;
+    border-bottom:2px solid var(--hairline);
+    color:var(--ink-secondary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    &:hover {background:var(--surface)}
+    &[aria-current] {color:var(--accent);border-color:var(--accent)}
   }
-
-  @media (max-width: 520px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.stepTab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 3px;
-  min-height: 58px;
-  padding: 10px 12px;
-  border-radius: $radius-md;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  text-align: left;
-  transition: border-color $transition-fast, background-color $transition-fast;
-
-  &:hover {
-    background: var(--surface-hover);
-  }
-
-  &[aria-selected='true'] {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-
-    .stepTitle {
-      color: var(--accent);
-    }
-  }
-
-  &[data-completed='true'] {
-    border-color: var(--sage);
-  }
-
-  @include focus-ring;
-}
-
-.stepTabTop {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 11px;
-  font-family: $font-mono;
-  color: var(--muted);
-}
-
-.stepDoneIcon {
-  color: var(--sage);
-  flex-shrink: 0;
-}
-
-.stepTitle {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
+  @media(max-width:700px){grid-template-columns:repeat(3,minmax(0,1fr));button {font-size:13px}}
 }
 
 .stepPanel {
@@ -564,3 +513,11 @@
     color: var(--ink-secondary);
   }
 }
+
+.page {max-width:850px;gap:18px}
+.page .headerCard {padding:0;background:none;box-shadow:none;border:none}
+.page .headerMeta {font-size:14px;color:var(--ink-secondary)}
+.page .stepPanel {overflow-wrap:anywhere}
+.stepHeader h2 {scroll-margin-top:90px}
+.page .title {font-size:clamp(26px,4vw,36px)}
+.page .stepFooter {flex-wrap:wrap;gap:12px}

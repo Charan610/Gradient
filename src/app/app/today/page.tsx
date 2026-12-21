@@ -4,13 +4,10 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  BookOpen,
-  Calendar,
   Check,
   ChevronRight,
   Coffee,
   SlidersHorizontal,
-  Sprout,
 } from 'lucide-react';
 import { BackupReminder } from '@/components/backup/BackupReminder';
 import { AppShell } from '@/components/layout/AppShell';
@@ -80,13 +77,13 @@ const PATH_LABELS: Record<PathId, string> = {
 
 function formatCapacity(prefs: SchedulePreferencesV2): string {
   if (typeof prefs.dailyMinutes === 'number') {
-    return `${prefs.dailyMinutes}m/day · ${prefs.daysPerWeek}d/wk`;
+    return `${prefs.dailyMinutes} min · ${prefs.daysPerWeek} days a week`;
   }
   const weeklyTotal = Object.values(prefs.dailyMinutes).reduce<number>(
     (sum, v) => sum + (typeof v === 'number' && v > 0 ? v : 0),
     0
   );
-  return `${weeklyTotal}m/wk · ${prefs.daysPerWeek}d/wk`;
+  return `${weeklyTotal} min a week · ${prefs.daysPerWeek} days`;
 }
 
 function mapUnifiedStateToScheduleStatus(
@@ -304,7 +301,7 @@ export default function TodayPage() {
         preferred_daily_minutes: draftDaily,
       });
       await load();
-      setTuneNotice('Path & capacity updated. Existing completed work is preserved.');
+      setTuneNotice('Plan saved.');
       setTuneOpen(false);
     } catch {
       setError(true);
@@ -351,10 +348,6 @@ export default function TodayPage() {
     }
   };
 
-  const name =
-    data?.profile.alias && data.profile.alias !== 'Student Engineer'
-      ? `, ${data.profile.alias}`
-      : '';
   const legacyDay = journey?.day;
   const legacyHref = legacyDay ? `/app/learn/${legacyDay.phase_id}/${legacyDay.id}` : '/app/subjects';
 
@@ -370,16 +363,6 @@ export default function TodayPage() {
       ? `/app/learn/module/${encodeURIComponent(plan.primaryAction.moduleId)}`
       : plan?.primaryAction.routeHref ?? '/app/review';
 
-  const forecastLabel = forecast
-    ? forecast.status === 'paused_exam'
-      ? `Exam Pause · ~${forecast.projectedWeeks}w left`
-      : forecast.status === 'behind'
-        ? `Behind · est. ${forecast.estimatedCompletionDate}`
-        : forecast.status === 'tight'
-          ? `Tight pace · est. ${forecast.estimatedCompletionDate}`
-          : `On track for ${forecast.estimatedCompletionDate}`
-    : 'Calculating forecast';
-
   const completedSessionKeys = useMemo(
     () => data?.v2Schedule.completedSessionKeys ?? [],
     [data]
@@ -391,15 +374,12 @@ export default function TodayPage() {
     <AppShell>
       <div className={styles.home}>
         <header className={styles.heading}>
-          <span className={styles.eyebrow}>TODAY’S FOCUS</span>
-          <h1>
-            {completedCountTotal === 0
-              ? `A calm place to begin${name}.`
-              : `Welcome back${name}.`}
-          </h1>
-          <p>
-            One clear next step sized to your real weekly capacity—with spaced recall built in.
-          </p>
+          <h1>Today</h1>
+          {data && <button type="button" className={styles.textLink} aria-expanded={tuneOpen}
+            onClick={() => setTuneOpen(open => !open)}>
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            {tuneOpen ? 'Close' : 'Edit plan'}
+          </button>}
         </header>
 
         {error ? (
@@ -417,41 +397,6 @@ export default function TodayPage() {
           <WorkspaceSkeleton />
         ) : (
           <>
-            <div className={styles.statusBar}>
-              <div className={styles.statusPills}>
-                <span className={`${styles.pill} ${styles.pathPill}`}>
-                  {PATH_LABELS[data.v2Prefs.activePath]}
-                </span>
-                <span className={styles.pill}>
-                  {data.v2Prefs.language === 'cpp' ? 'C++' : 'Java'} /{' '}
-                  {data.v2Prefs.backend === 'fastapi' ? 'FastAPI' : 'Spring Boot'}
-                </span>
-                <span className={styles.pill}>{formatCapacity(data.v2Prefs)}</span>
-                <span
-                  className={`${styles.pill} ${styles.forecastPill}`}
-                  data-status={forecast.status}
-                  title={forecast.summary}
-                >
-                  <Calendar size={12} aria-hidden="true" />
-                  {forecastLabel}
-                </span>
-              </div>
-              <div className={styles.statusActions}>
-                <button
-                  type="button"
-                  className="buttonSecondary"
-                  aria-expanded={tuneOpen}
-                  onClick={() => setTuneOpen((v) => !v)}
-                >
-                  <SlidersHorizontal size={14} aria-hidden="true" />
-                  <span>Tune path &amp; capacity</span>
-                </button>
-                <Link href="/app/settings" className={styles.textLink}>
-                  All settings
-                </Link>
-              </div>
-            </div>
-
             {tuneNotice && (
               <p className={styles.backlogNote} role="status">
                 {tuneNotice}
@@ -459,7 +404,7 @@ export default function TodayPage() {
             )}
 
             {tuneOpen && (
-              <section className={styles.tunePanel} aria-label="Tune path and capacity">
+              <section className={styles.tunePanel} aria-label="Edit your plan">
                 <div className={styles.tuneGrid}>
                   <div className={styles.tuneField}>
                     <label htmlFor="today-tune-path">Study Path</label>
@@ -474,7 +419,7 @@ export default function TodayPage() {
                     </select>
                   </div>
                   <div className={styles.tuneField}>
-                    <label htmlFor="today-tune-lang">Language Track</label>
+                    <label htmlFor="today-tune-lang">Language</label>
                     <select
                       id="today-tune-lang"
                       value={draftLang}
@@ -485,7 +430,7 @@ export default function TodayPage() {
                     </select>
                   </div>
                   <div className={styles.tuneField}>
-                    <label htmlFor="today-tune-backend">Backend Track</label>
+                    <label htmlFor="today-tune-backend">Backend</label>
                     <select
                       id="today-tune-backend"
                       value={draftBackend}
@@ -515,11 +460,8 @@ export default function TodayPage() {
 
                 {switchPreview && (
                   <div className={styles.previewBox} role="status">
-                    <strong>Switch preview:</strong> {switchPreview.retainedCompletedModules}{' '}
-                    completed module(s) stay in active scope (all history preserved),{' '}
-                    {switchPreview.newlyAddedModules} module(s) added,{' '}
-                    {switchPreview.hiddenOrDeferredModules} out-of-track module(s) tucked away.{' '}
-                    {switchPreview.forecast.summary}
+                    Your progress stays saved. This plan adds {switchPreview.newlyAddedModules} modules
+                    and sets aside {switchPreview.hiddenOrDeferredModules}.
                   </div>
                 )}
 
@@ -591,53 +533,28 @@ export default function TodayPage() {
               </section>
             ) : (
               <section className={styles.focusCard} aria-labelledby="current-focus-title">
-                <div className={styles.cardTop}>
-                  <span className={styles.tag}>
-                    <Sprout size={15} aria-hidden="true" /> WEEK {plan.weekNumber} · MONTH{' '}
-                    {plan.monthNumber}
-                  </span>
-                  <span className={styles.lessonNumber}>
-                    {plan.plannedMinutes} / {plan.capacityMinutes} MIN BUDGET
-                  </span>
-                </div>
-
-                <div className={styles.focusLayout}>
+                <div className={styles.lessonHero}>
                   <div>
+                    <span className={styles.kicker}>{PATH_LABELS[data.v2Prefs.activePath]} · {data.v2Prefs.language === 'cpp' ? 'C++' : 'Java'} · Week {plan.weekNumber}</span>
                     <h2 id="current-focus-title">{plan.primaryAction.title}</h2>
-                    <p>
-                      {plan.primaryAction.reason} · <span>{plan.weekFocus}</span>
-                    </p>
+                    <p>{plan.primaryAction.reason}</p>
                     <div className={styles.focusCtas}>
-                      <Link
-                        href={focusHref}
-                        className="buttonPrimary"
-                        id="continue-learning-action"
-                      >
-                        <span>
-                          {plan.primaryAction.moduleId ? 'Open module session' : 'Open recall'}
-                        </span>
-                        <span className="iconCapsule">
-                          <ArrowRight size={16} aria-hidden="true" />
-                        </span>
+                      <Link href={focusHref} className="buttonPrimary" id="continue-learning-action">
+                        {plan.primaryAction.moduleId ? data.v2Modules[plan.primaryAction.moduleId] ? 'Continue lesson' : 'Start lesson' : 'Start review'}
+                        <ArrowRight size={17} aria-hidden="true" />
                       </Link>
-                      {legacyDay && journey?.state !== 'finished' && (
-                        <Link href={legacyHref} className={styles.textLink}>
-                          Or continue guided Day {String(legacyDay.sequence_index).padStart(2, '0')}
-                        </Link>
-                      )}
+                      <span>{plan.plannedMinutes} min today</span>
                     </div>
-                    <span className={styles.pacing} style={{ marginTop: '12px' }}>
-                      {forecast.summary}
-                    </span>
                   </div>
+                  <aside className={styles.planSummary}>
+                    <strong>Your study plan</strong>
+                    <span>{formatCapacity(data.v2Prefs)}</span>
+                    <span>{forecast.status === 'paused_exam' ? 'Paused for exams' : 'Estimated finish · ' + forecast.estimatedCompletionDate}</span>
+                    <Link href="/app/roadmap">View roadmap <ChevronRight size={15}/></Link>
+                  </aside>
                 </div>
-
-                <div className={styles.cadenceSection}>
-                  <div className={styles.cadenceHeader}>
-                    <h3>Today’s 5-step session cadence</h3>
-                    <span>Recall → Learn → Implement → Practise → Revise</span>
-                  </div>
-
+                <details className={styles.planDetails}>
+                  <summary>Today’s checklist <span>{plan.steps.filter(step => isDailyStepCompleted(plan.date,step,completedSessionKeys)).length} of {plan.steps.length} done</span></summary>
                   {plan.backlogSummary.message && (
                     <p className={styles.backlogNote}>{plan.backlogSummary.message}</p>
                   )}
@@ -709,7 +626,7 @@ export default function TodayPage() {
                                 disabled={busy}
                                 onClick={() => void handleDeferItem(firstModuleItem.moduleId!)}
                               >
-                                Defer today
+                                Move to tomorrow
                               </button>
                             )}
                           </div>
@@ -717,23 +634,13 @@ export default function TodayPage() {
                       );
                     })}
                   </ul>
-                </div>
+                </details>
               </section>
             )}
 
-            <section className={styles.recallPreview} aria-labelledby="revisit-title">
+            {duePreview.length > 0 && <section className={styles.recallPreview} aria-labelledby="revisit-title">
               <div>
-                <span className={styles.eyebrow}>DUE RETRIEVAL</span>
-                <h2 id="revisit-title">
-                  {duePreview.length > 0
-                    ? `${data.revisionQueue.length} item(s) ready for recall`
-                    : 'Your recall queue is clear'}
-                </h2>
-                <p>
-                  {duePreview.length > 0
-                    ? 'Try recalling the idea or re-solving independently before peeking at notes.'
-                    : 'Solved problems and completed modules return on the [1, 3, 7, 14, 30] day cadence.'}
-                </p>
+                <h2 id="revisit-title">Ready for review ({data.revisionQueue.length})</h2>
               </div>
               {duePreview.length > 0 && (
                 <ul>
@@ -746,16 +653,16 @@ export default function TodayPage() {
                 </ul>
               )}
               <Link href="/app/review">
-                <span>{duePreview.length > 0 ? 'Open Recall queue' : 'Explore Recall'}</span>
+                <span>Review now</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
-            </section>
+            </section>}
 
             <div className={styles.below}>
               <section className={styles.upNext}>
                 <div className={styles.sectionTitle}>
-                  <h2>Coming up next</h2>
-                  <span>NEXT IN {PATH_LABELS[data.v2Prefs.activePath].toUpperCase()}</span>
+                  <h2>Up next</h2>
+                  <Link href="/app/subjects" className={styles.textLink}>All courses</Link>
                 </div>
                 {upcomingModules.length > 0 ? (
                   <ol className={styles.rhythm}>
@@ -781,24 +688,10 @@ export default function TodayPage() {
                 )}
               </section>
 
-              <aside className={styles.sideNote}>
-                <BookOpen size={21} aria-hidden="true" />
-                <h2>Your path, your pace.</h2>
-                <p>
-                  Explore the 30-week roadmap, switch tracks without losing history, or browse any
-                  course outline.
-                </p>
-                <Link href="/app/subjects">
-                  Explore learning paths <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </aside>
             </div>
-
+            {legacyDay && (data.legacyCompleted.length > 0 || Object.keys(data.legacyTasks).length > 0) &&
+              <Link className={styles.textLink} href={legacyHref}>Resume guided C++ lesson · {legacyDay.title}</Link>}
             <BackupReminder completed={completedCountTotal} />
-            <footer className={styles.footnote}>
-              Your work is saved in this browser.{' '}
-              <Link href="/app/settings">Keep a backup</Link> to carry it to another device.
-            </footer>
           </>
         )}
       </div>

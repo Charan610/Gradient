@@ -33,6 +33,7 @@ import type {
   ModuleProgressV2,
   SchedulePreferencesV2,
 } from '@/lib/db/types';
+import {addCalendarDays, resolveTodayDate} from '@/lib/schedule/engine';
 import styles from './ModuleLearn.module.scss';
 
 interface PageProps {
@@ -102,7 +103,7 @@ function partitionResourcesByLanguage(
 }
 
 function formatAccessLabel(res: EnrichedResource): string {
-  if (res.isFreeFallback) return 'Free official docs / verified fallback';
+  if (res.isFreeFallback) return 'Free';
   return ACCESS_LABELS[res.access] ?? 'Verified resource';
 }
 
@@ -118,7 +119,13 @@ export default function ModuleLearnPage({ params }: PageProps) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [activeStep, setActiveStep] = useState<LearningFlowStepId>('learn');
+  const [selection, setSelection] = useState<{id:string;step:LearningFlowStepId} | null>(null);
+  const setActiveStep = (step:LearningFlowStepId) => {
+    setSelection({id:decodedId,step});
+    setFeedback(null);
+    setActionError(null);
+    requestAnimationFrame(()=>document.getElementById('lesson-step')?.focus());
+  };
   const [checkedUnderstanding, setCheckedUnderstanding] = useState<Record<number, boolean>>({});
   const [revealedAnswers, setRevealedAnswers] = useState<Record<number, boolean>>({});
   const [recallDrafts, setRecallDrafts] = useState<Record<number, string>>({});
@@ -256,6 +263,11 @@ export default function ModuleLearnPage({ params }: PageProps) {
   }
 
   const flowSteps = mod.flowSteps;
+  const activeStep = selection?.id === decodedId ? selection.step :
+    flowSteps.find(step=>!completedSteps.has(step.step))?.step ?? 'revise';
+  const resources = [...partitionedPrimaryAndAlt.recommended, ...partitionedFallbacks.recommended];
+  const primaryResource = resources.find(resource=>!resource.isMixedOrUnconfirmed) ?? resources[0];
+  const alternatives = resources.filter(resource=>resource.id!==primaryResource?.id);
   const activeFlowIndex = Math.max(
     0,
     flowSteps.findIndex((s) => s.step === activeStep)
@@ -276,11 +288,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
         timeSpentMinutes: parsedMinutes,
       });
       await loadData();
-      setFeedback(
-        nextCompleted
-          ? `Step "${stepId}" marked complete.`
-          : `Step "${stepId}" reopened.`
-      );
+      const next = flowSteps[activeFlowIndex + 1];
+      if(nextCompleted && next) setActiveStep(next.step);
+      else {
+        setSelection({id:decodedId,step:stepId});
+        setFeedback(nextCompleted ? 'Step completed.' : 'Step reopened.');
+      }
     } catch {
       setActionError('Could not update step progress. Check browser storage and try again.');
     } finally {
@@ -309,7 +322,8 @@ export default function ModuleLearnPage({ params }: PageProps) {
       await saveV2ModuleProgress({
         moduleId: mod.id,
         status: nextStatus,
-        completedSteps: moduleProgress?.completedSteps ?? [],
+        completedSteps: activeStep==='revise' && (nextStatus==='evidence_logged'||nextStatus==='mastered')
+          ? Array.from(new Set([...completedSteps, 'revise'])) : [...completedSteps],
         evidenceNote: evidenceNote.trim(),
         notes: notes.trim(),
         timeSpentMinutes: parsedMinutes,
@@ -337,11 +351,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
     setFeedback(null);
     setActionError(null);
     try {
-      const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+      const today = resolveTodayDate(undefined, prefs?.timezone ?? 'UTC');
+      const tomorrow = addCalendarDays(today, 1);
       await deferOrSkipScheduleItem({
         itemId: mod.id,
         action: 'defer',
-        originalDate: new Date().toISOString().slice(0, 10),
+        originalDate: today,
         deferredToDate: tomorrow,
         reason: 'Deferred from module workspace',
       });
@@ -368,7 +383,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
               <span>Back to Today</span>
             </Link>
             <Link href="/app/subjects" className={styles.backLink}>
-              <span>All courses &amp; modules</span>
+              <span>Courses</span>
             </Link>
           </div>
           <button
@@ -377,33 +392,17 @@ export default function ModuleLearnPage({ params }: PageProps) {
             disabled={busy}
             onClick={() => void handleDeferToday()}
           >
-            Defer to tomorrow
+            Move to tomorrow
           </button>
         </nav>
 
         <header className={styles.headerCard}>
           <div className={styles.headerMeta}>
-            <div className={styles.metaPills}>
-              <span className={styles.pill}>{mod.track}</span>
-              <span className={styles.pill}>{weekLabel}</span>
-              <span className={styles.pill}>
-                <Clock size={12} aria-hidden="true" /> ~{mod.estimatedMinutes} min
-              </span>
-              <span className={styles.pill}>{mod.priority}</span>
-            </div>
-            <span className={styles.statusPill} data-status={currentStatus}>
-              {STATUS_LABELS[currentStatus]}
-            </span>
+            <span>{weekLabel} · {mod.estimatedMinutes} min</span>
+            <span>{completedSteps.size} of {flowSteps.length} steps done</span>
           </div>
-
           <h1 className={styles.title}>{mod.title}</h1>
-
-          <ul className={styles.goalsList}>
-            {mod.learningGoals.map((goal) => (
-              <li key={goal}>{goal}</li>
-            ))}
-          </ul>
-
+          <p>{mod.learningGoals.join(' · ')}</p>
           {mod.prerequisiteModuleIds.length > 0 && (
             <div className={styles.prereqBar}>
               <span>Prerequisites:</span>
@@ -434,93 +433,44 @@ export default function ModuleLearnPage({ params }: PageProps) {
           </div>
         )}
 
-        <div className={styles.stepper} role="tablist" aria-label="Module learning flow">
-          {flowSteps.map((step) => {
-            const isSelected = step.step === activeStep;
-            const isDone = completedSteps.has(step.step);
-            return (
-              <button
-                key={step.step}
-                type="button"
-                role="tab"
-                id={`tab-${step.step}`}
-                aria-selected={isSelected}
-                aria-controls={`panel-${step.step}`}
-                data-completed={isDone ? 'true' : 'false'}
-                className={styles.stepTab}
-                onClick={() => setActiveStep(step.step)}
-              >
-                <span className={styles.stepTabTop}>
-                  <span>
-                    0{step.order} · ~{step.suggestedMinutes}m
-                  </span>
-                  {isDone && (
-                    <CheckCircle2
-                      size={14}
-                      className={styles.stepDoneIcon}
-                      aria-label="Completed"
-                    />
-                  )}
-                </span>
-                <span className={styles.stepTitle}>{step.title}</span>
-              </button>
-            );
-          })}
-        </div>
-
+        <nav className={styles.lessonSteps} aria-label="Lesson steps">
+          {flowSteps.map(step=>
+            <button key={step.step} type="button" aria-current={step.step===activeStep?'step':undefined}
+              onClick={()=>setActiveStep(step.step)}>
+              {completedSteps.has(step.step) && <Check size={14} aria-label="Done"/>}
+              {step.title}
+            </button>
+          )}
+        </nav>
         <section
           className={styles.stepPanel}
-          role="tabpanel"
-          id={`panel-${currentFlow.step}`}
-          aria-labelledby={`tab-${currentFlow.step}`}
-        >
+          aria-labelledby="lesson-step">
           <div className={styles.stepHeader}>
             <div>
-              <h2>
-                Step {currentFlow.order}: {currentFlow.title}
+              <h2 id="lesson-step" tabIndex={-1}>
+                {currentFlow.order}. {currentFlow.title}
               </h2>
-              <p>{currentFlow.guidance}</p>
+              {activeStep !== 'learn' && <p>{currentFlow.guidance}</p>}
             </div>
-            <span className={styles.pill}>
-              <Clock size={12} aria-hidden="true" /> ~{currentFlow.suggestedMinutes} min suggested
-            </span>
+            <span className={styles.pill}>{currentFlow.suggestedMinutes} min</span>
           </div>
 
           {activeStep === 'learn' && (
             <>
-              <p className={styles.resourceNote}>
-                Active track: <strong>{language === 'cpp' ? 'C++' : 'Java'}</strong> ·{' '}
-                <strong>{backend === 'fastapi' ? 'Python FastAPI' : 'Java Spring Boot'}</strong>.
-                Opening an external resource never auto-completes this step.
-              </p>
-
-              {partitionedPrimaryAndAlt.recommended.length > 0 && (
-                <div className={styles.sectionBlock}>
-                  <h3>Primary &amp; alternative resources</h3>
-                  <div className={styles.resourceGrid}>
-                    {partitionedPrimaryAndAlt.recommended.map((res) => (
-                      <ResourceCard key={res.id} resource={res} />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {partitionedFallbacks.recommended.length > 0 && (
-                <div className={styles.sectionBlock}>
-                  <h3>Verified free official docs &amp; fallbacks</h3>
-                  <div className={styles.resourceGrid}>
-                    {partitionedFallbacks.recommended.map((res) => (
-                      <ResourceCard key={res.id} resource={res} />
-                    ))}
-                  </div>
-                </div>
-              )}
+              {primaryResource ? <>
+                <p>Start with this resource. Come back when you’re ready to check your understanding.</p>
+                <ResourceCard resource={primaryResource}/>
+              </> : <p>{currentFlow.guidance}</p>}
+              {alternatives.length>0 && <details className={styles.disclosure}>
+                <summary>More explanations</summary>
+                {alternatives.map(resource=><ResourceCard key={resource.id} resource={resource}/>)}
+              </details>}
 
               {(partitionedPrimaryAndAlt.otherTrack.length > 0 ||
                 partitionedFallbacks.otherTrack.length > 0) && (
                 <details className={styles.disclosure}>
                   <summary>
-                    Other language track resources (
+                    Other languages (
                     {language === 'cpp' ? 'Java' : 'C++'}) —{' '}
                     {partitionedPrimaryAndAlt.otherTrack.length +
                       partitionedFallbacks.otherTrack.length}
@@ -567,7 +517,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
           {activeStep === 'implement' && (
             <>
               <div className={styles.sectionBlock}>
-                <h3>Original hands-on exercise</h3>
+                <h3>Try it yourself</h3>
                 {mod.exercises.length > 0 ? (
                   mod.exercises.map((ex, idx) => (
                     <article key={idx} className={styles.exerciseCard}>
@@ -732,7 +682,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
           {activeStep === 'revise' && (
             <>
               <div className={styles.sectionBlock}>
-                <h3>Spaced repetition &amp; review cadence</h3>
+                <h3>When to review</h3>
                 <p className={styles.resourceNote}>
                   Modules and problems follow Gradient’s <strong>[1, 3, 7, 14, 30]</strong> day
                   revisit schedule. When a concept or problem comes due, it appears in your Recall
@@ -747,12 +697,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
               </div>
 
               <div className={styles.completionBar}>
-                <h3>Module completion &amp; mastery sign-off</h3>
+                <h3>Finish this lesson</h3>
                 <p>
                   Evidence required: <em>{mod.completionEvidence}</em>
                 </p>
                 <div className={styles.field}>
-                  <label htmlFor="revise-evidence-note">Evidence note</label>
+                  <label htmlFor="revise-evidence-note">What did you build or solve?</label>
                   <textarea
                     id="revise-evidence-note"
                     placeholder="Summarize what you built/solved or paste your repo/solution note..."
@@ -767,7 +717,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
                     disabled={busy}
                     onClick={() => void handleSaveNotesAndEvidence('in_progress')}
                   >
-                    Mark in progress
+                    Save for later
                   </button>
                   <button
                     type="button"
@@ -775,7 +725,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
                     disabled={busy}
                     onClick={() => void handleSaveNotesAndEvidence('evidence_logged')}
                   >
-                    Log evidence &amp; complete
+                    Finish lesson
                   </button>
                   <button
                     type="button"
@@ -803,7 +753,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
           )}
 
           <div className={styles.stepFooter}>
-            <button
+            {activeStep==='revise' ? <Link className="buttonSecondary" href="/app/today">Back to Today</Link> : <button
               type="button"
               className={completedSteps.has(currentFlow.step) ? 'buttonSecondary' : 'buttonPrimary'}
               disabled={busy}
@@ -812,12 +762,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
               {completedSteps.has(currentFlow.step) ? (
                 <>
                   <Check size={15} aria-hidden="true" />
-                  <span>{currentFlow.title} completed (click to undo)</span>
+                  <span>Undo completion</span>
                 </>
               ) : (
-                <span>Mark {currentFlow.title} step done</span>
+                <span>Complete &amp; continue</span>
               )}
-            </button>
+            </button>}
 
             <div className={styles.navGroup}>
               {activeFlowIndex > 0 && (
@@ -830,7 +780,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
                   <span>{flowSteps[activeFlowIndex - 1].title}</span>
                 </button>
               )}
-              {activeFlowIndex < flowSteps.length - 1 && (
+              {completedSteps.has(currentFlow.step) && activeFlowIndex < flowSteps.length - 1 && (
                 <button
                   type="button"
                   className="buttonSecondary"
@@ -870,7 +820,7 @@ function ResourceCard({ resource }: { resource: EnrichedResource }) {
         <ArrowUpRight size={15} aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <p className={styles.resourceNote}>{resource.accessNote}</p>
+      {resource.isMixedOrUnconfirmed && <p className={styles.resourceNote}>{resource.accessNote}</p>}
     </article>
   );
 }

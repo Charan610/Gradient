@@ -163,11 +163,7 @@ export default function CareerPage() {
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
-            <span className={styles.eyebrow}>FROM PRACTICE TO OPPORTUNITY</span>
-            <h1 className={styles.title}>Build skills you can show.</h1>
-            <p className={styles.subtitle}>
-              Your career readiness draws directly from saved projects, independent DSA &amp; SQL solves, core CS modules, mock interviews, and real applications.
-            </p>
+            <h1 className={styles.title}>Career preparation</h1>
           </div>
           <div className={styles.headerActions}>
             <Link className="buttonSecondary" href="/app/learn/module/m-career">

@@ -596,3 +596,34 @@
     padding: 14px 16px;
   }
 }
+
+.syllabus {
+  max-width:900px;
+  margin:0 auto;
+  header {margin-bottom:20px}
+  h1 {font-size:clamp(28px,4vw,38px);letter-spacing:-.04em;margin-bottom:6px}
+  header p {color:var(--ink-secondary);font-size:15px}
+  .tabsBar {display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+  .tabButton {font-size:14px;padding:10px 12px;min-height:44px}
+}
+.searchRow {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0;
+  .search {width:min(100%,350px);min-width:0}
+  input {min-width:0}
+}
+.chapter {
+  background:var(--surface);border:1px solid var(--hairline);border-radius:14px;margin:12px 0;overflow:hidden;
+  summary {font-size:17px;font-weight:650;padding:20px;cursor:pointer}
+  summary span {float:right;font-size:13px;font-weight:500;color:var(--muted)}
+  > a {display:flex;gap:14px;align-items:center;padding:17px 20px;border-top:1px solid var(--hairline);font-size:15px;line-height:1.5;
+    &:hover, &:focus-visible {background:var(--accent-soft)}
+    svg {flex-shrink:0;color:var(--accent)}
+    small {margin-left:auto;white-space:nowrap;color:var(--ink-secondary)}
+  }
+}
+@media(max-width:580px){
+ .syllabus .tabButton {font-size:13px;padding:8px}
+ .chapter summary {font-size:15px;padding:16px 12px}
+ .chapter > a {padding:14px 12px;gap:9px;font-size:14px}
+ .chapter > a svg:last-child {display:none}
+}

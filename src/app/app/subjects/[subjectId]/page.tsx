@@ -142,7 +142,7 @@ function ProblemAttemptRow({
         durationMinutes: safeDuration,
       });
       await onLogged();
-      setFeedback('Attempt saved to canonical problem history.');
+      setFeedback('Attempt saved.');
       setOpen(false);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : 'Could not save attempt.');
@@ -385,7 +385,7 @@ function ModuleCollectionSection({
               <p className={styles.moduleMeta}>{mod.learningGoals[0]}</p>
               {resources && resources.freeFallbacks.length > 0 && (
                 <p className={styles.moduleMeta}>
-                  Verified free refs: {resources.freeFallbacks.slice(0, 2).map(r => r.title).join(' · ')}
+                  Free resources: {resources.freeFallbacks.slice(0, 2).map(r => r.title).join(' · ')}
                 </p>
               )}
               <div className={styles.progressRow}>
@@ -509,55 +509,19 @@ export default function SubjectDetailPage({
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
-            All subjects & tracks
+            Courses
           </Link>
 
           <header className={styles.heading}>
             <div>
-              <span className={styles.eyebrow}>DSA PATTERN EXPLORER · 37 PATTERNS · 300 PROBLEMS</span>
-              <h1>Data Structures & Algorithms</h1>
-              <p>
-                Organized into 37 sequential AlgoMaster patterns with canonical{' '}
-                <code>provider_key</code> tracking. Progress syncs across patterns, weekly plans,
-                search, and the active-recall queue.
-              </p>
+              <h1>Data structures and algorithms</h1>
+              <p>{solvedDsa} of {totalDsa} problems solved. Pick a pattern, try a problem and save your attempt.</p>
             </div>
             <Link href="/app/review" className="buttonSecondary">
               Review due items ({dueDsa})
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </header>
-
-          <div className={styles.noticeBanner}>
-            <strong>Explicit progress only:</strong> Opening LeetCode, AlgoMaster, or Striver links
-            in a new tab never marks a problem solved. Log an attempt explicitly after coding and
-            testing edge cases.
-          </div>
-
-          <div className={styles.summaryBanner}>
-            <div className={styles.summaryStats}>
-              <div>
-                <span>Patterns</span>
-                <strong>{allPatterns.length}</strong>
-              </div>
-              <div>
-                <span>Solved</span>
-                <strong>
-                  {v2Loading ? '—' : solvedDsa} / {totalDsa}
-                </strong>
-              </div>
-              <div>
-                <span>Due Revision</span>
-                <strong>{v2Loading ? '—' : dueDsa}</strong>
-              </div>
-              <div>
-                <span>Legacy P2 Guided</span>
-                <strong>
-                  {courseCompletedIds.length} / {courseDays.length}
-                </strong>
-              </div>
-            </div>
-          </div>
 
           <div className={styles.tabsBar} role="tablist" aria-label="DSA views">
             <button
@@ -567,7 +531,7 @@ export default function SubjectDetailPage({
               className={styles.tabButton}
               onClick={() => setDsaTab('patterns')}
             >
-              37 Patterns & 300 Problems
+              Practice by pattern
             </button>
             <button
               type="button"
@@ -576,7 +540,7 @@ export default function SubjectDetailPage({
               className={styles.tabButton}
               onClick={() => setDsaTab('legacy')}
             >
-              20 Guided DSA Intro Lessons (P2)
+              Guided lessons ({courseCompletedIds.length}/{courseDays.length})
             </button>
           </div>
 
@@ -843,17 +807,13 @@ export default function SubjectDetailPage({
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
-            All subjects & tracks
+            Courses
           </Link>
 
           <header className={styles.heading}>
             <div>
-              <span className={styles.eyebrow}>SQL 50 PRACTICE & DBMS ENGINEERING</span>
-              <h1>SQL & Relational Databases</h1>
-              <p>
-                All 50 LeetCode Top SQL 50 problems organized into 7 progressive sections, paired
-                with zero-login SQLBolt, PGExercises, and PostgreSQL official fallbacks.
-              </p>
+              <h1>SQL practice</h1>
+              <p>Start with simple queries and work your way up to joins and subqueries.</p>
             </div>
             <Link href="/app/learn/module/m-sql-basic" className="buttonPrimary">
               Open SQL Basics module
@@ -862,7 +822,7 @@ export default function SubjectDetailPage({
           </header>
 
           <div className={styles.noticeBanner}>
-            <strong>Free interactive fallbacks:</strong> If LeetCode asks for login or premium on
+            If LeetCode asks for login or premium on
             any SQL prompt, use{' '}
             <a
               href="https://sqlbolt.com/"
@@ -1057,7 +1017,7 @@ export default function SubjectDetailPage({
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
-            All subjects & tracks
+            Courses
           </Link>
           <header className={styles.heading}>
             <div>

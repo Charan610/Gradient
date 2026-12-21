@@ -234,3 +234,9 @@
   border-color: var(--danger) !important;
   color: var(--danger) !important;
 }
+
+.preference {
+  border-block-start:1px solid var(--hairline);
+  summary {cursor:pointer;padding:16px 0;font-weight:650}
+  > p {font-size:14px;line-height:1.6;margin-bottom:16px}
+}

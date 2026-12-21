@@ -55,7 +55,7 @@ function formatWeekStatus(status: string): string {
 
 export default function RoadmapPage() {
   const [view, setView] = useState<RoadmapView>('timeline');
-  const [selectedMonth, setSelectedMonth] = useState<number | 'all'>('all');
+  const [monthChoice, setSelectedMonth] = useState<number | 'all' | null>(null);
   const [expandedWeeks, setExpandedWeeks] = useState<Record<number, boolean>>({});
   const [passed, setPassed] = useState<string[]>([]);
   const [legacyError, setLegacyError] = useState(false);
@@ -139,6 +139,7 @@ export default function RoadmapPage() {
     return diffDays < 0 ? 1 : Math.min(30, Math.floor(diffDays / 7) + 1);
   }, [preferences]);
 
+  const selectedMonth = monthChoice ?? weeklyTimeline.find(week=>week.weekNumber===currentWeekNumber)?.monthNumber ?? 1;
   const visibleWeeks = useMemo(
     () =>
       selectedMonth === 'all'
@@ -149,25 +150,16 @@ export default function RoadmapPage() {
 
   const activeDay = LEARNING_DAYS.find(day => day.sequence_index === profile?.active_day_index);
 
-  const trackSummary = preferences
-    ? `${preferences.activePath} · ${preferences.language.toUpperCase()} · ${preferences.backend === 'fastapi' ? 'FastAPI' : 'Spring Boot'}`
-    : 'Default track';
-
   return (
     <AppShell>
       <div className={styles.headerArea}>
         <div className={styles.headerTop}>
           <div>
-            <span className={styles.eyebrow}>7-MONTH · 30-WEEK ENGINEERING ROADMAP</span>
-            <h1 className={styles.title}>A path with room to grow.</h1>
-            <p className={styles.subtitle}>
-              Showing your active track ({trackSummary}). Each week pairs core modules, DSA
-              patterns, flexible buffer days, and exam-window adjustments without creating overdue
-              debt.
-            </p>
+            <h1 className={styles.title}>Roadmap</h1>
+            <p className={styles.subtitle}>Week {currentWeekNumber} of 30 · {weeklyTimeline[currentWeekNumber-1]?.focus}</p>
           </div>
           <Link href="/app/settings" className="buttonSecondary">
-            Adjust pace & exam windows
+            Edit schedule
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
@@ -187,7 +179,7 @@ export default function RoadmapPage() {
           className={styles.tabBtn}
           onClick={() => setView('timeline')}
         >
-          7-Month / 30-Week Timeline
+          Weekly plan
         </button>
         <button
           type="button"
@@ -196,7 +188,7 @@ export default function RoadmapPage() {
           className={styles.tabBtn}
           onClick={() => setView('phases')}
         >
-          Legacy Phases & Readiness Gates (P0–P8)
+          Skills checklist
         </button>
       </div>
 
@@ -209,7 +201,7 @@ export default function RoadmapPage() {
               aria-pressed={selectedMonth === 'all'}
               onClick={() => setSelectedMonth('all')}
             >
-              All 7 Months (30 Weeks)
+              All months
             </button>
             {monthlyPlan.map(m => (
               <button
@@ -219,11 +211,12 @@ export default function RoadmapPage() {
                 aria-pressed={selectedMonth === m.month}
                 onClick={() => setSelectedMonth(m.month)}
               >
-                Month {m.month} (W{m.weekRange[0]}–W{m.weekRange[1]})
+                Month {m.month}
               </button>
             ))}
           </div>
 
+          <details><summary style={{cursor:'pointer',paddingBlock:14}}>Monthly milestones</summary>
           <section aria-label="Monthly milestones overview" className={styles.monthGrid}>
             {monthlyPlan
               .filter(m => selectedMonth === 'all' || m.month === selectedMonth)
@@ -284,7 +277,7 @@ export default function RoadmapPage() {
                   </article>
                 );
               })}
-          </section>
+          </section></details>
 
           <div className={styles.layoutGrid}>
             <section aria-label="Weekly 30-week sequence">
@@ -485,7 +478,7 @@ export default function RoadmapPage() {
           </section>
 
           <aside className={styles.sidePanel}>
-            <h2 className={styles.panelTitle}>Legacy Readiness Gates (P0–P8)</h2>
+            <h2 className={styles.panelTitle}>Readiness checks</h2>
             <p className={styles.panelText}>
               <strong>Check your understanding:</strong> Each phase concludes with an objective,
               user-executed readiness gate. A phase cannot be marked complete simply because time

@@ -1,5 +1,5 @@
 'use client';
-import {createContext,useContext,useEffect,useRef,useState} from 'react';
+import {createContext,useContext,useEffect,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import type {StudyAccount} from '@/lib/account/validation';
 import {initializeWorkspace,workspaceStorageKey} from '@/lib/account/workspace';
@@ -7,7 +7,7 @@ import {ProgressRepository} from '@/lib/db/progress-repository';
 import {AccountForm} from './AccountForm';
 import {RecoveryExport} from './RecoveryExport';
 import {readRecoveryIdentity,RECOVERY_SESSION_KEY,RecoveryIdentity} from '@/lib/db/backup-tools';
-import {BrandLoader} from '@/components/ui/BrandLoader';
+
 
 type AccountState={loading:boolean;configured:boolean;account:StudyAccount|null;localReady:boolean;error:string};
 const Context=createContext<AccountState>({loading:true,configured:false,account:null,localReady:false,error:''});
@@ -50,10 +50,6 @@ export function AccountProvider({children}:{children:React.ReactNode}){
  const pathname=usePathname();
  const [recovery,setRecovery]=useState<RecoveryIdentity|null>(null);
  const [state,setState]=useState<AccountState>({loading:true,configured:false,account:null,localReady:false,error:''});
- const [isExiting,setIsExiting]=useState(false);
- const [loaderVisible,setLoaderVisible]=useState(true);
- const mountTimeRef=useRef<number>(Date.now());
-
  useEffect(()=>{
   let cancelled=false;
   let accountChecked=false;
@@ -79,20 +75,6 @@ export function AccountProvider({children}:{children:React.ReactNode}){
   })();return()=>{cancelled=true;window.clearTimeout(timeout);controller.abort()};
  },[]);
 
- useEffect(()=>{
-  if(!state.loading){
-   const needsSetup=!state.account&&(!state.localReady||state.configured);
-   if(state.error||needsSetup){
-    setLoaderVisible(false);
-   }else{
-    const elapsed=Date.now()-mountTimeRef.current;
-    const remainingWait=Math.max(0,550-elapsed);
-    const timer=window.setTimeout(()=>setIsExiting(true),remainingWait);
-    return ()=>window.clearTimeout(timer);
-   }
-  }
- },[state.loading,state.error,state.account,state.localReady,state.configured]);
-
  const workspace=pathname.startsWith('/app/');
  const needsSetup=!state.account&&(!state.localReady||state.configured);
 
@@ -104,14 +86,7 @@ export function AccountProvider({children}:{children:React.ReactNode}){
   ):(
    <>
     {(!workspace||(!state.loading&&!state.error&&!needsSetup))&&children}
-    {workspace&&loaderVisible&&(
-     <BrandLoader
-      message="Opening your workspace…"
-      fullscreen
-      exiting={isExiting}
-      onExited={()=>setLoaderVisible(false)}
-     />
-    )}
+    {workspace&&state.loading&&<main className="workspaceEntry" role="status">Opening your workspace…</main>}
    </>
   )}
  </Context.Provider>;

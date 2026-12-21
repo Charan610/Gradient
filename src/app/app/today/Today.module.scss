@@ -606,3 +606,38 @@
     padding: 12px;
   }
 }
+
+.home {max-width:940px;gap:24px}
+.heading {display:flex;align-items:center;justify-content:space-between;margin:8px 0 0}
+.home .focusCard {padding:0;overflow:hidden;border:1px solid var(--hairline);background:var(--surface);box-shadow:0 6px 24px #39231006}
+.home .cardTop,.home .focusLayout {margin:24px}
+.lessonHero {
+  padding:clamp(22px,4vw,42px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 225px;
+  align-items:center;
+  gap:32px;
+  h2 {font-size:clamp(26px,3.2vw,36px);line-height:1.18;letter-spacing:-.04em;margin:12px 0}
+  p {color:var(--ink-secondary);line-height:1.6;font-size:16px}
+  .focusCtas {margin-top:26px;gap:18px;color:var(--muted);font-size:14px}
+}
+.kicker {font-size:14px;font-weight:650;color:var(--accent)}
+.planSummary {padding-left:26px;border-left:1px solid var(--hairline);display:grid;gap:10px;color:var(--muted);font-size:13px;
+ strong {font-size:16px;color:var(--ink)}
+ a {display:flex;align-items:center;color:var(--accent);font-weight:650;min-height:36px}}
+.planDetails {border-top:1px solid var(--hairline);padding-inline:clamp(20px,4vw,42px);
+ summary {cursor:pointer;padding-block:20px;font-weight:650;font-size:15px}
+ summary span {float:right;font-weight:450;font-size:13px;color:var(--muted)}
+ ul {padding-bottom:12px}
+}
+.home .below {display:block}
+.home .upNext {padding:12px 0;border:none;background:none;box-shadow:none}
+.home .rhythm li {padding-block:18px}
+.home .sectionTitle h2 {font-size:22px;letter-spacing:-.03em}
+@media(max-width:720px){
+ .lessonHero {grid-template-columns:1fr;gap:22px}
+ .planSummary {padding:0;border:none;display:block}
+ .planSummary strong,.planSummary span {display:none}
+ .planSummary a {min-height:24px}
+ .home {gap:16px}
+}

@@ -23,7 +23,7 @@
 
 .contentContainer {
   width: 100%;
-  max-width: 1480px;
+  max-width: 1184px;
   margin: 0 auto;
   padding: 20px 16px;
 
@@ -37,17 +37,6 @@
 }
 
 .contentContainer { animation: workspace-enter 240ms var(--ease-out) both; }
-.workspaceStatus {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  font-size: 11px; color: var(--muted); margin-bottom: 28px;
-  > span, a { display: inline-flex; align-items: center; gap: 7px; }
-  a { min-height: 32px; &:hover { color: var(--accent); } }
-}
-.statusDot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
-@media(max-width:600px) { .workspaceStatus { margin-bottom: 20px; > span { font-size: 10px; } } }
-.workspaceStatus { font-family:monospace; font-size:10px; letter-spacing:.02em; }
-
 .skipLink { position:fixed; left:16px; top:8px; z-index:100; padding:12px 18px; background:var(--surface); border:2px solid var(--accent); border-radius:8px; transform:translateY(-160%); &:focus { transform:translateY(0); } }
 .contentContainer { animation:none; padding-top:32px; }
-.workspaceStatus { font-family:inherit; font-size:12px; line-height:16px; letter-spacing:0; >span,a { min-height:44px; } }
-@media(max-width:600px) { .workspaceStatus >span { font-size:12px; } .contentContainer { padding-top:16px; } }
+@media(max-width:600px) { .contentContainer { padding-top:16px; } }

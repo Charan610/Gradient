@@ -240,11 +240,7 @@ export default function InsightsPage() {
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
-            <span className={styles.eyebrow}>HONEST PROGRESS &amp; RETENTION</span>
-            <h1 className={styles.title}>See what you can solve independently.</h1>
-            <p className={styles.subtitle}>
-              Attempted work, hint-assisted solves, independent solves, and spaced-revision health are tracked separately so your readiness picture stays truthful.
-            </p>
+            <h1 className={styles.title}>Your progress</h1>
           </div>
           <div className={styles.headerActions}>
             <Link href="/app/review" className="buttonSecondary">
@@ -286,16 +282,16 @@ export default function InsightsPage() {
                         ? 'Active path modules & problems complete.'
                         : `Estimated ~${data.forecast.projectedWeeks} weeks to complete (${data.forecast.estimatedCompletionDate}).`}
                     </h2>
-                    <p>{data.forecast.summary}</p>
+
                     <div className={styles.forecastMeta}>
                       <span>
                         Remaining effort: <strong className={styles.mono}>{hoursLeft}h</strong>
                       </span>
                       <span>
-                        Weekly effective capacity: <strong className={styles.mono}>{weeklyHours}h/wk</strong>
+                        Weekly study time: <strong className={styles.mono}>{weeklyHours}h/wk</strong>
                       </span>
                       <span>
-                        Active track: <strong className={styles.mono}>{data.prefs.language.toUpperCase()} / {data.prefs.backend}</strong>
+                        Path: <strong className={styles.mono}>{data.prefs.language==='cpp'?'C++':'Java'} / {data.prefs.backend==='fastapi'?'FastAPI':'Spring Boot'}</strong>
                       </span>
                       {data.forecast.weeksDeltaVsTarget !== null && (
                         <span>

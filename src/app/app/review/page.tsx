@@ -273,12 +273,8 @@ export default function ReviewPage() {
   return (
     <AppShell>
       <div className={styles.headerArea}>
-        <h1 className={styles.title}>A little recall goes a long way.</h1>
-        <p className={styles.subtitle}>
-          Retrieve from memory before revealing your notes or explanation. Problem and module
-          intervals follow [1, 3, 7, 14, 30] days; legacy P0/P2 guided concepts follow [1, 3, 7,
-          21, 45] learning steps.
-        </p>
+        <h1 className={styles.title}>Review</h1>
+        <p className={styles.subtitle}>Try answering from memory before you check your notes.</p>
       </div>
 
       <div className={styles.summaryBar}>
@@ -301,7 +297,7 @@ export default function ReviewPage() {
           </div>
         </div>
         <Link href="/app/subjects/dsa" className="buttonSecondary">
-          Browse DSA & SQL practice
+          Practise algorithms
         </Link>
       </div>
 

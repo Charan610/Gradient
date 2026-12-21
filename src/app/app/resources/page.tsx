@@ -4,9 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Flag, Search } from 'lucide-react';
 import libraryStyles from '@/components/courses/Courses.module.scss';
-import { useStudyLibrary } from '@/components/courses/useStudyLibrary';
 import { AppShell } from '@/components/layout/AppShell';
-import { ReactiveSurface } from '@/components/ui/ReactiveSurface';
 import {
   getAllModulesEnriched,
   getAllResourcesEnriched,
@@ -14,7 +12,6 @@ import {
   type EnrichedModule,
   type EnrichedResource,
 } from '@/lib/curriculum/catalog-enriched';
-import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import styles from './Resources.module.scss';
 
 type TrackFilterId =
@@ -99,12 +96,6 @@ export default function ResourcesPage() {
   const [showFallbacks, setShowFallbacks] = useState(false);
   const [reportedIds, setReportedIds] = useState<Record<string, boolean>>({});
 
-  const { activeSequence, loading, error } = useStudyLibrary();
-  const active =
-    !loading && !error
-      ? LEARNING_DAYS.find(day => day.sequence_index === activeSequence)
-      : undefined;
-
   const allEnrichedResources = useMemo(() => getAllResourcesEnriched(), []);
   const catalogResources = useMemo(
     () =>
@@ -158,70 +149,14 @@ export default function ResourcesPage() {
     <AppShell>
       <header className={libraryStyles.heading}>
         <div>
-          <span className={libraryStyles.eyebrow}>VERIFIED REFERENCE SHELF · 238 RESOURCES</span>
-          <h1>Good sources. Less searching.</h1>
-          <p className={styles.subtitle}>
-            Every link is audited for free access or paired with verified zero-login official
-            fallbacks (Dev.java, LearnCpp, PostgreSQL, OSTEP, MIT CAPD, SQLBolt, PGExercises).
-          </p>
+          <h1>Resources</h1>
+          <p className={styles.subtitle}>Find a lesson, reference or exercise by topic.</p>
         </div>
         <Link href="/app/subjects" className="buttonSecondary">
-          Browse modules & tracks
+          Courses
           <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </header>
-
-      <ReactiveSurface className={styles.orientation} label="How to use your resources">
-        <div>
-          <span className={libraryStyles.eyebrow}>A REFERENCE, NOT ANOTHER TO-DO LIST</span>
-          <h2>
-            Read with a question.
-            <br />
-            Leave with something you can build.
-          </h2>
-          <p>
-            Start from your active module’s primary resource. Read the assigned section, close the
-            tab, and implement or recall independently.
-          </p>
-          {active && (
-            <Link
-              className="buttonSecondary"
-              href={`/app/learn/${active.phase_id}/${active.id}`}
-            >
-              Return to Day {String(active.sequence_index).padStart(2, '0')} ↗
-            </Link>
-          )}
-        </div>
-        <ol>
-          <li>
-            <span>01</span>
-            <div>
-              <strong>Use verified free sources</strong>
-              <p>Every mixed or login-gated link has a free official fallback attached.</p>
-            </div>
-          </li>
-          <li>
-            <span>02</span>
-            <div>
-              <strong>Turn reading into practice</strong>
-              <p>Write a minimal implementation from memory before checking hints.</p>
-            </div>
-          </li>
-          <li>
-            <span>03</span>
-            <div>
-              <strong>Log progress explicitly</strong>
-              <p>Opening an external link never marks a module or problem complete.</p>
-            </div>
-          </li>
-        </ol>
-      </ReactiveSurface>
-
-      <div className={styles.honestNotice}>
-        <strong>Honest progress tracking:</strong> Opening external resources opens a reference tab
-        only — it never marks modules, lessons, or problems completed. Log completion explicitly
-        inside the module or practice view.
-      </div>
 
       <div className={styles.filterBar} role="group" aria-label="Filter resources by track">
         {TRACK_FILTERS.map(tf => (
@@ -266,18 +201,12 @@ export default function ResourcesPage() {
         </label>
       </div>
 
-      {error && (
-        <p role="status">
-          Your saved lesson could not be loaded. You can still browse every resource.
-        </p>
-      )}
-
       <div className={styles.searchBar}>
         <Search size={16} color="var(--muted)" aria-hidden="true" />
         <input
           type="text"
           aria-label="Search learning resources"
-          placeholder="Search 238 resources by title, provider, track, or topic…"
+          placeholder="Search by title, provider or topic…"
           value={query}
           onChange={e => setQuery(e.target.value)}
           className={styles.input}

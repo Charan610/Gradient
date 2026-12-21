@@ -3849,7 +3849,7 @@
   "curriculum_modules": [
     {
       "id": "m-setup",
-      "title": "Choose language and set up environment",
+      "title": "Set up your first program",
       "track": "programming",
       "week_range": [
         1,
