@@ -1,0 +1,236 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+    margin-top: 8px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  @include surface-card;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  > p {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-secondary);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: $radius-md;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+  }
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+}
+
+.presetGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presetButton {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 650;
+  }
+
+  @include focus-ring;
+}
+
+.previewBox {
+  padding: 14px 16px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--sage-soft);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forecastNote {
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+}
+
+.examList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.examItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+
+  strong {
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+}
+
+.subForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline-subtle);
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+.themeRow {
+  display: flex;
+  gap: 10px;
+}
+
+.feedback {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--sage);
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--danger);
+}
+
+.warningText {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--warning);
+}
+
+.dangerHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--danger);
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--danger);
+  }
+}
+
+.dangerButton {
+  width: 100%;
+  justify-content: center;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}

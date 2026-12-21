@@ -1,11 +1,21 @@
 'use client';
 
-import {readProjectProgress,saveProjectProgress} from '@/lib/db/project-progress';
-import React, { use, useState, useEffect } from 'react';
+import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, Terminal, ExternalLink, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Check, ExternalLink, HelpCircle, Plus, Trash2 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { useV2Workspace } from '@/components/courses/useStudyLibrary';
+import {
+  getEnrichedModuleById,
+  getEnrichedProjectById,
+} from '@/lib/curriculum/catalog-enriched';
 import { PROJECT_TEMPLATES } from '@/lib/db/curriculum-data';
+import {
+  getBridgedProjectState,
+  saveProjectProgress,
+  saveV2ProjectExtension,
+} from '@/lib/db/progress-repository';
+import styles from '../Projects.module.scss';
 
 interface PageProps {
   params: Promise<{
@@ -13,230 +23,420 @@ interface PageProps {
   }>;
 }
 
+function isValidHttpsOrEmpty(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export default function ProjectDetailPage({ params }: PageProps) {
   const resolvedParams = use(params);
-  const projectId = resolvedParams.projectId.toUpperCase();
-  const project =
-    PROJECT_TEMPLATES.find(p => p.id === projectId) || PROJECT_TEMPLATES[0];
+  const proj = getEnrichedProjectById(resolvedParams.projectId);
+  const { preferences } = useV2Workspace();
 
-  const [completedMilestones, setCompletedMilestones] = useState<Record<string, boolean>>({});
+  const template = useMemo(
+    () => (proj ? PROJECT_TEMPLATES.find(t => t.id === proj.legacyProjectId) : undefined),
+    [proj]
+  );
+
+  const [milestonesMap, setMilestonesMap] = useState<Record<string, boolean>>({});
   const [repoUrl, setRepoUrl] = useState('');
   const [notes, setNotes] = useState('');
+  const [deployedDemoUrl, setDeployedDemoUrl] = useState('');
+  const [diagramSummary, setDiagramSummary] = useState('');
+  const [testSuiteSummary, setTestSuiteSummary] = useState('');
+  const [resumeBullets, setResumeBullets] = useState<string[]>(['']);
+  const [saving, setSaving] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
-    let active=true;
-    void readProjectProgress(project.id).then(parsed=>{
-      if(!active)return;
-      setCompletedMilestones(parsed.milestones);setRepoUrl(parsed.repoUrl);setNotes(parsed.notes);
-    }).catch(()=>{/* Preserve unreadable records; do not overwrite them with defaults. */});
-    return()=>{active=false};
-  },[project.id]);
+    if (!proj) return;
+    let active = true;
+    void getBridgedProjectState('local_user', proj.id)
+      .then(bridged => {
+        if (!active) return;
+        setMilestonesMap(bridged.legacy.milestones);
+        setRepoUrl(bridged.legacy.repoUrl);
+        setNotes(bridged.legacy.notes);
+        setDeployedDemoUrl(bridged.extension.deployedDemoUrl ?? '');
+        setDiagramSummary(bridged.extension.diagramSummary);
+        setTestSuiteSummary(bridged.extension.testSuiteSummary);
+        setResumeBullets(
+          bridged.extension.resumeBullets.length > 0
+            ? bridged.extension.resumeBullets
+            : ['']
+        );
+      })
+      .catch(() => {
+        if (active) {
+          setSaveError('Saved project records could not be parsed cleanly.');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [proj]);
 
-  const toggleMilestone = async (code:string) => {
+  if (!proj) {
+    return (
+      <AppShell>
+        <div className={styles.page}>
+          <Link href="/app/projects" className={styles.backLink}>
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to Projects</span>
+          </Link>
+          <div className={styles.panel}>
+            <h1 className={styles.title}>Project not found</h1>
+            <p className={styles.description}>
+              Try Project A (`project-a` / `PROJ-A`), Project B (`project-b` / `PROJ-B`), or Project
+              C (`project-c` / `PROJ-C`).
+            </p>
+            <Link href="/app/projects" className="buttonSecondary">
+              View all projects
+            </Link>
+          </div>
+        </div>
+      </AppShell>
+    );
+  }
+
+  const activeBackend = preferences?.backend ?? 'fastapi';
+  const trackModuleIds =
+    activeBackend === 'spring' ? proj.modulesSpring : proj.modulesFastapi;
+  const linkedModuleIds = Array.from(
+    new Set([...trackModuleIds, ...proj.sharedModules])
+  );
+
+  const toggleKey = async (key: string) => {
+    setSaveError(null);
+    const nextVal = !milestonesMap[key];
     try {
-      const saved=await saveProjectProgress(project.id,{milestones:{[code]:!completedMilestones[code]}});
-      setCompletedMilestones(saved.milestones);
-    } catch { console.error('Project progress could not be saved.'); }
+      const saved = await saveProjectProgress(proj.legacyProjectId, {
+        milestones: { [key]: nextVal },
+      });
+      setMilestonesMap(saved.milestones);
+    } catch {
+      setSaveError('Project progress could not be saved.');
+    }
   };
 
-  const handleSaveRepo = async () => {
-    try { await saveProjectProgress(project.id,{repoUrl,notes}); }
-    catch { console.error('Project evidence could not be saved.'); }
+  const handleSaveAll = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaveFeedback(null);
+    setSaveError(null);
+
+    const trimmedDemo = deployedDemoUrl.trim();
+    const trimmedRepo = repoUrl.trim();
+
+    if (!isValidHttpsOrEmpty(trimmedDemo)) {
+      setSaveError('Deployed demo URL must be empty or use a valid https:// URL.');
+      return;
+    }
+    if (!isValidHttpsOrEmpty(trimmedRepo)) {
+      setSaveError('Repository URL must be empty or use a valid https:// URL.');
+      return;
+    }
+
+    const cleanedBullets = resumeBullets.map(b => b.trim()).filter(Boolean);
+
+    setSaving(true);
+    try {
+      await saveProjectProgress(proj.legacyProjectId, {
+        repoUrl: trimmedRepo,
+        notes,
+      });
+      await saveV2ProjectExtension(proj.id, {
+        deployedDemoUrl: trimmedDemo || null,
+        diagramSummary: diagramSummary.trim(),
+        testSuiteSummary: testSuiteSummary.trim(),
+        resumeBullets: cleanedBullets,
+      });
+      setSaveFeedback(
+        'Saved atomically to both legacy project progress and V2 project extension storage.'
+      );
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Project details could not be saved.');
+    } finally {
+      setSaving(false);
+    }
   };
+
+  const isOptionalPostInternship = proj.id === 'project-c';
 
   return (
     <AppShell>
-      <div style={{ marginBottom: '28px' }}>
-        <Link
-          href="/app/projects"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            fontSize: '13px',
-            color: 'var(--muted)',
-            marginBottom: '12px'
-          }}
-        >
-          <ArrowLeft size={14} />
-          <span>Back to Projects</span>
-        </Link>
+      <div className={styles.page}>
+        <header className={styles.headerArea}>
+          <Link href="/app/projects" className={styles.backLink}>
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to Projects</span>
+          </Link>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-          <span className="phaseBadge">Phase {project.phase_id.replace('P', '')} Target</span>
-          <span style={{ fontSize: '13px', color: 'var(--muted)', fontFamily: 'monospace' }}>
-            {project.id}
-          </span>
-        </div>
+          <div className={styles.badgeRow} style={{ marginBottom: '10px' }}>
+            <span
+              className={`${styles.badge} ${
+                isOptionalPostInternship ? styles.badgeOptional : styles.badgeAccent
+              }`}
+            >
+              {isOptionalPostInternship
+                ? 'Optional · Post-internship AI exercise'
+                : `Weeks ${proj.weekRange[0]}–${proj.weekRange[1]}`}
+            </span>
+            <span className={styles.badge}>
+              {proj.id} · {proj.legacyProjectId}
+            </span>
+          </div>
 
-        <h1 style={{ fontSize: '26px', fontWeight: 600, color: 'var(--ink)', marginBottom: '6px' }}>
-          {project.name}
-        </h1>
-        <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.55, maxWidth: '72ch' }}>
-          {project.description}
-        </p>
-      </div>
+          <h1 className={styles.title}>{proj.title}</h1>
+          <p className={styles.subtitle}>{proj.description}</p>
+        </header>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: '24px',
-          alignItems: 'start'
-        }}
-      >
-        <section aria-labelledby="milestones-heading">
-          <h2 id="milestones-heading" style={{ fontSize: '18px', fontWeight: 600, marginBottom: '16px' }}>
-            Sequential Milestones ({project.milestones.length})
-          </h2>
+        <div className={styles.detailGrid}>
+          <div className={styles.sectionColumn}>
+            <section className={styles.panel} aria-labelledby="milestones-heading">
+              <h2 id="milestones-heading" className={styles.sectionHeading}>
+                Week-by-Week Milestones ({proj.milestones.length})
+              </h2>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            {project.milestones.map(m => {
-              const isDone = !!completedMilestones[m.code];
-              return (
-                <div
-                  key={m.code}
-                  style={{
-                    backgroundColor: isDone ? 'var(--surface-soft)' : 'var(--surface)',
-                    border: '1px solid var(--hairline)',
-                    borderRadius: '12px',
-                    padding: '20px'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                    <button
-                      type="button"
-                      role="checkbox"
-                      aria-checked={isDone}
-                      onClick={() => toggleMilestone(m.code)}
-                      style={{
-                        width: '20px',
-                        height: '20px',
-                        borderRadius: '5px',
-                        border: '1.5px solid var(--hairline)',
-                        backgroundColor: isDone ? 'var(--accent)' : 'var(--surface)',
-                        color: 'var(--canvas)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        marginTop: '2px'
-                      }}
-                    >
-                      {isDone && <Check size={13} strokeWidth={2.5} />}
-                    </button>
-
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                        <span style={{ fontFamily: 'monospace', fontSize: '11px', color: 'var(--accent)' }}>
-                          {m.code} · {m.estimated_hours}
-                        </span>
-                      </div>
-                      <h3
-                        style={{
-                          fontSize: '15px',
-                          fontWeight: 600,
-                          color: isDone ? 'var(--muted)' : 'var(--ink)',
-                          textDecoration: isDone ? 'line-through' : 'none',
-                          marginBottom: '6px'
-                        }}
+              <div className={styles.checklist}>
+                {proj.milestones.map((m, idx) => {
+                  const key = `ms-w${m.week}-${idx}`;
+                  const legacyCode = template?.milestones[idx]?.code;
+                  const isDone =
+                    Boolean(milestonesMap[key]) ||
+                    Boolean(legacyCode && milestonesMap[legacyCode]);
+                  return (
+                    <div key={key} className={styles.checkCard} data-done={isDone}>
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isDone}
+                        aria-label={`Milestone Week ${m.week}: ${m.task}`}
+                        className={styles.checkBtn}
+                        onClick={() => void toggleKey(key)}
                       >
-                        {m.title}
-                      </h3>
-                      <p style={{ fontSize: '13px', color: 'var(--ink-secondary)', lineHeight: 1.5, marginBottom: '10px' }}>
-                        {m.description}
-                      </p>
-
-                      <div style={{ fontSize: '12px', color: 'var(--muted)' }}>
-                        <strong>Required Deliverables:</strong> {m.deliverables.join(' · ')}
+                        {isDone && <Check size={14} strokeWidth={2.5} aria-hidden="true" />}
+                      </button>
+                      <div className={styles.checkContent} data-done={isDone}>
+                        <span className={styles.monoMeta}>Week {m.week}</span>
+                        <h3>{m.task}</h3>
+                        {template?.milestones[idx] && (
+                          <p>
+                            Deliverables: {template.milestones[idx].deliverables.join(' · ')}
+                          </p>
+                        )}
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className={styles.panel} aria-labelledby="acceptance-heading">
+              <h2 id="acceptance-heading" className={styles.sectionHeading}>
+                Acceptance Criteria ({proj.acceptance.length})
+              </h2>
+              <div className={styles.checklist}>
+                {proj.acceptance.map((criterion, idx) => {
+                  const key = `acc-${idx}`;
+                  const isDone = Boolean(milestonesMap[key]);
+                  return (
+                    <div key={key} className={styles.checkCard} data-done={isDone}>
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isDone}
+                        aria-label={`Acceptance criterion ${idx + 1}: ${criterion}`}
+                        className={styles.checkBtn}
+                        onClick={() => void toggleKey(key)}
+                      >
+                        {isDone && <Check size={14} strokeWidth={2.5} aria-hidden="true" />}
+                      </button>
+                      <div className={styles.checkContent} data-done={isDone}>
+                        <h3>{criterion}</h3>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className={styles.panel} aria-labelledby="linked-modules-heading">
+              <h2 id="linked-modules-heading" className={styles.sectionHeading}>
+                Linked Modules ({activeBackend === 'spring' ? 'Spring Boot' : 'FastAPI'} & Shared)
+              </h2>
+              <div className={styles.pillWrap}>
+                {linkedModuleIds.map(mid => {
+                  const mod = getEnrichedModuleById(mid);
+                  return (
+                    <Link
+                      key={mid}
+                      href={`/app/learn/module/${mid}`}
+                      className={styles.moduleLink}
+                    >
+                      {mod?.title ?? mid}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
+
+          <aside className={styles.sectionColumn}>
+            <form className={styles.panel} onSubmit={handleSaveAll}>
+              <span className={styles.panelLabel}>PROJECT PROOF, ARCHITECTURE & RESUME EVIDENCE</span>
+
+              <label className={styles.fieldLabel}>
+                GitHub Repository URL (HTTPS)
+                <input
+                  type="url"
+                  placeholder="https://github.com/username/repo"
+                  value={repoUrl}
+                  onChange={e => setRepoUrl(e.target.value)}
+                />
+              </label>
+
+              <label className={styles.fieldLabel}>
+                Deployed Demo URL (HTTPS)
+                <input
+                  type="url"
+                  placeholder="https://taskflow-demo.example.com"
+                  value={deployedDemoUrl}
+                  onChange={e => setDeployedDemoUrl(e.target.value)}
+                />
+              </label>
+
+              <label className={styles.fieldLabel}>
+                Architecture & Diagram Summary
+                <textarea
+                  placeholder="Describe service boundaries, schema relations, auth flow, and request lifecycle..."
+                  value={diagramSummary}
+                  onChange={e => setDiagramSummary(e.target.value)}
+                />
+              </label>
+
+              <label className={styles.fieldLabel}>
+                Test Suite Summary
+                <textarea
+                  placeholder="e.g., 24 pytest integration tests covering auth, IDOR 403s, pagination, and rollback behavior"
+                  value={testSuiteSummary}
+                  onChange={e => setTestSuiteSummary(e.target.value)}
+                />
+              </label>
+
+              <label className={styles.fieldLabel}>
+                Diagnosis & Trade-off Notes
+                <textarea
+                  placeholder="Record one real bug diagnosed, EXPLAIN ANALYZE finding, or index decision..."
+                  value={notes}
+                  onChange={e => setNotes(e.target.value)}
+                />
+              </label>
+
+              <div className={styles.checklist}>
+                <span className={styles.panelLabel}>RESUME IMPACT BULLETS</span>
+                {resumeBullets.map((bullet, idx) => (
+                  <div key={idx} className={styles.bulletRow}>
+                    <input
+                      type="text"
+                      aria-label={`Resume bullet ${idx + 1}`}
+                      placeholder="Built X using Y, achieving Z measurable result..."
+                      value={bullet}
+                      onChange={e =>
+                        setResumeBullets(prev =>
+                          prev.map((item, i) => (i === idx ? e.target.value : item))
+                        )
+                      }
+                    />
+                    {resumeBullets.length > 1 && (
+                      <button
+                        type="button"
+                        className="buttonTertiary"
+                        aria-label={`Remove resume bullet ${idx + 1}`}
+                        onClick={() =>
+                          setResumeBullets(prev => prev.filter((_, i) => i !== idx))
+                        }
+                      >
+                        <Trash2 size={15} aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
+                ))}
+                <button
+                  type="button"
+                  className="buttonSecondary"
+                  onClick={() => setResumeBullets(prev => [...prev, ''])}
+                >
+                  <Plus size={14} aria-hidden="true" />
+                  Add resume bullet
+                </button>
+              </div>
+
+              {saveError && (
+                <p className={styles.statusError} role="alert">
+                  {saveError}
+                </p>
+              )}
+              {saveFeedback && (
+                <p className={styles.statusSuccess} role="status">
+                  {saveFeedback}
+                </p>
+              )}
+
+              <div className={styles.cardFooter}>
+                <div className={styles.badgeRow}>
+                  {repoUrl.trim().startsWith('https://') && (
+                    <a
+                      href={repoUrl.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.extLink}
+                    >
+                      <span>Open Repo</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
+                  {deployedDemoUrl.trim().startsWith('https://') && (
+                    <a
+                      href={deployedDemoUrl.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.extLink}
+                    >
+                      <span>Open Demo</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
-              );
-            })}
-          </div>
-        </section>
+                <button type="submit" className="buttonPrimary" disabled={saving}>
+                  {saving ? 'Saving…' : 'Save Project Proof'}
+                </button>
+              </div>
+            </form>
 
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div
-            style={{
-              backgroundColor: 'var(--surface)',
-              border: '1px solid var(--hairline)',
-              borderRadius: '14px',
-              padding: '20px'
-            }}
-          >
-            <h3 style={{ fontSize: '14px', fontWeight: 600, fontFamily: 'monospace', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '12px' }}>
-              Project Proof & Artifact Link
-            </h3>
-            <label style={{ fontSize: '12.5px', color: 'var(--ink)', display: 'block', marginBottom: '6px' }}>
-              GitHub Repository URL:
-            </label>
-            <input
-              type="url"
-              placeholder="https://github.com/your-username/project-repo"
-              value={repoUrl}
-              onChange={e => setRepoUrl(e.target.value)}
-              onBlur={handleSaveRepo}
-              style={{
-                width: '100%',
-                padding: '8px 12px',
-                borderRadius: '6px',
-                border: '1px solid var(--hairline)',
-                backgroundColor: 'var(--canvas)',
-                fontSize: '13px',
-                marginBottom: '12px',
-                color: 'var(--ink)'
-              }}
-            />
-
-            <label style={{ fontSize: '12.5px', color: 'var(--ink)', display: 'block', marginBottom: '6px' }}>
-              Architecture & Diagnosis Log:
-            </label>
-            <textarea
-              placeholder="Record one real bug diagnosed, performance index choice, or security decision..."
-              value={notes}
-              onChange={e => setNotes(e.target.value)}
-              onBlur={handleSaveRepo}
-              style={{
-                width: '100%',
-                padding: '8px 12px',
-                borderRadius: '6px',
-                border: '1px solid var(--hairline)',
-                backgroundColor: 'var(--canvas)',
-                fontSize: '13px',
-                minHeight: '80px',
-                resize: 'vertical',
-                color: 'var(--ink)'
-              }}
-            />
-          </div>
-
-          <div
-            style={{
-              backgroundColor: 'var(--surface)',
-              border: '1px solid var(--hairline)',
-              borderRadius: '14px',
-              padding: '20px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <HelpCircle size={16} color="var(--accent)" />
-              <h3 style={{ fontSize: '14px', fontWeight: 600, fontFamily: 'monospace', textTransform: 'uppercase', color: 'var(--ink)' }}>
-                Interview Defense Questions
-              </h3>
-            </div>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--ink-secondary)' }}>
-              {project.interview_questions.map((q, idx) => (
-                <li key={idx} style={{ paddingLeft: '14px', position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: 0, color: 'var(--accent)' }}>•</span>
-                  <span>{q}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
+            {template && (
+              <section className={styles.panel} aria-label="Interview defense questions">
+                <div className={styles.badgeRow}>
+                  <HelpCircle size={16} color="var(--accent)" aria-hidden="true" />
+                  <h3 className={styles.panelLabel} style={{ color: 'var(--ink)' }}>
+                    Interview Defense Questions
+                  </h3>
+                </div>
+                <ul className={styles.questionList}>
+                  {template.interview_questions.map((q, idx) => (
+                    <li key={idx}>{q}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
+        </div>
       </div>
     </AppShell>
   );

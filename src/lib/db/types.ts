@@ -198,3 +198,163 @@ export interface GateAttempt {
   evidence: string;
   created_at: string;
 }
+
+// ==============================================================================
+// V2 UNIFIED CURRICULUM, PROGRESS, REVISION & CAREER TYPES
+// ==============================================================================
+
+import type { BackendTrack, LanguageTrack, PathId } from '@/lib/curriculum/schema';
+import type {
+  CareerPrepV2,
+  DailyMinutesPreset,
+  ExamWindowV2,
+  LessonProgressMapV2,
+  LessonProgressV2,
+  ManualSkipV2,
+  ModuleProgressMapV2,
+  ModuleProgressV2,
+  ObjectiveMasteryMapV2,
+  ObjectiveMasteryStatusV2,
+  ObjectiveMasteryV2,
+  PinnedSessionV2,
+  ProblemAttemptConfidenceV2,
+  ProblemAttemptRecordV2,
+  ProblemAttemptStatusV2,
+  ProblemAttemptsListV2,
+  ProjectExtensionV2,
+  ScheduleIntensity,
+  SchedulePreferencesV2,
+  ScheduleStateV2,
+  TaskProgressMapV2,
+  TaskProgressV2,
+  WeekdayMinutesMap,
+} from '@/lib/curriculum/storage-contract';
+
+export type {
+  BackendTrack,
+  CareerPrepV2,
+  DailyMinutesPreset,
+  ExamWindowV2,
+  LanguageTrack,
+  LessonProgressMapV2,
+  LessonProgressV2,
+  ManualSkipV2,
+  ModuleProgressMapV2,
+  ModuleProgressV2,
+  ObjectiveMasteryMapV2,
+  ObjectiveMasteryStatusV2,
+  ObjectiveMasteryV2,
+  PathId,
+  PinnedSessionV2,
+  ProblemAttemptConfidenceV2,
+  ProblemAttemptRecordV2,
+  ProblemAttemptStatusV2,
+  ProblemAttemptsListV2,
+  ProjectExtensionV2,
+  ScheduleIntensity,
+  SchedulePreferencesV2,
+  ScheduleStateV2,
+  TaskProgressMapV2,
+  TaskProgressV2,
+  WeekdayMinutesMap,
+};
+
+export interface V2PreferencesInput {
+  activePath?: PathId | 'internship-7m' | 'placements';
+  language?: LanguageTrack;
+  backend?: BackendTrack | 'python_fastapi' | 'java_spring';
+  startDate?: string;
+  timezone?: string;
+  targetDate?: string | null;
+  daysPerWeek?: number;
+  dailyMinutes?: DailyMinutesPreset | WeekdayMinutesMap;
+  intensity?: ScheduleIntensity;
+  examWindows?: ExamWindowV2[];
+  updatedAt?: string;
+}
+
+export type ModuleProgressStatusV2 = ModuleProgressV2['status'];
+
+export type UnifiedProblemState =
+  | 'not_started'
+  | 'attempted'
+  | 'solved_with_help'
+  | 'solved_independent'
+  | 'reattempted_independent'
+  | 'needs_revision'
+  | 'mastered';
+
+export interface UnifiedProblemStatus {
+  providerKey: string;
+  state: UnifiedProblemState;
+  attemptCount: number;
+  independentSolveCount: number;
+  latestAttempt: ProblemAttemptRecordV2 | null;
+  lastAttemptedAt: string | null;
+  nextRevisitAt: string | null;
+  isRevisionDue: boolean;
+  intervalDays: number | null;
+  latestConfidence: ProblemAttemptConfidenceV2 | null;
+  explanationLogged: boolean;
+  complexityLogged: boolean;
+  edgeCasesTested: boolean;
+}
+
+export type CanonicalProjectId = 'project-a' | 'project-b' | 'project-c';
+export type LegacyProjectId = 'PROJ-A' | 'PROJ-B' | 'PROJ-C';
+
+export interface LegacyProjectRecord {
+  milestones: Record<string, boolean>;
+  repoUrl: string;
+  notes: string;
+}
+
+export interface BridgedProjectState {
+  requestedId: string;
+  canonicalProjectId: CanonicalProjectId | null;
+  legacyProjectId: string;
+  legacy: LegacyProjectRecord;
+  extension: ProjectExtensionV2;
+  completedMilestoneCount: number;
+  totalMilestoneCount: number;
+}
+
+export type StarStoryV2 = CareerPrepV2['starStories'][number];
+export type MockInterviewV2 = CareerPrepV2['mockInterviews'][number];
+export type ResumeChecklistItemV2 = CareerPrepV2['resumeChecklist'][number];
+export type ExtendedApplicationFieldV2 = CareerPrepV2['extendedApplicationFields'][string];
+
+export interface CareerPrepWithEligibilityV2 extends CareerPrepV2 {
+  eligibilityChecklist: ResumeChecklistItemV2[];
+}
+
+export type UnifiedRevisionSource = 'v2_problem' | 'v2_module' | 'legacy_concept';
+
+export interface UnifiedRevisionItem {
+  id: string;
+  source: UnifiedRevisionSource;
+  title: string;
+  targetId: string;
+  dueAt: string | null;
+  dueDayIndex?: number;
+  overdueScore: number;
+  priority: 'high' | 'medium' | 'normal';
+  intervalSchedule: readonly number[];
+  statusLabel: string;
+  legacyReview?: ConceptReview;
+  problemStatus?: UnifiedProblemStatus;
+  moduleProgress?: ModuleProgressV2;
+}
+
+export interface BackupSummaryCounts {
+  formatVersion: 1 | 2;
+  totalRecords: number;
+  legacyCompletedDays: number;
+  v2CompletedLessons: number;
+  v2Modules: number;
+  v2ProblemAttempts: number;
+  projects: number;
+  legacyProjects: number;
+  v2ProjectExtensions: number;
+  applications: number;
+}

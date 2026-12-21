@@ -1,4 +1,50 @@
-.links { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:28px; border-bottom:1px solid var(--hairline); padding-bottom:12px;
-  a { padding:10px 14px; min-height:44px; display:inline-flex; align-items:center; border-radius:8px; color:var(--ink-secondary); font-size:13px; }
-  a:hover, a[aria-current] { background:var(--accent-soft); color:var(--accent); }
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.links {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hairline);
+  padding: 2px 2px 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include tablet {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  a {
+    padding: 10px 14px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover,
+    &[aria-current] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    &[aria-current] {
+      font-weight: 600;
+    }
+
+    @include focus-ring;
+  }
 }

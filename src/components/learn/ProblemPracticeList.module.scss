@@ -1,0 +1,379 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.titleGroup {
+  h3 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+}
+
+.summaryStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.summaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: $radius-full;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  font-variant-numeric: tabular-nums;
+}
+
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filterButton {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @include focus-ring;
+}
+
+.notice {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: border-color $transition-fast;
+
+  &[data-expanded='true'] {
+    border-color: var(--accent);
+  }
+}
+
+.rowHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.rowMain {
+  min-width: 0;
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowTitleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+
+  &[data-difficulty='easy'] {
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-color: transparent;
+  }
+
+  &[data-difficulty='medium'] {
+    color: var(--warning);
+    background: var(--warning-soft);
+    border-color: transparent;
+  }
+
+  &[data-difficulty='hard'] {
+    color: var(--danger);
+    background: var(--danger-soft);
+    border-color: transparent;
+  }
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--muted);
+
+  &[data-state='attempted'],
+  &[data-state='solved_with_help'] {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: transparent;
+  }
+
+  &[data-state='needs_revision'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+
+  &[data-state='solved_independent'],
+  &[data-state='reattempted_independent'],
+  &[data-state='mastered'] {
+    background: var(--sage-soft);
+    color: var(--sage);
+    border-color: transparent;
+  }
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.externalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  @include focus-ring;
+}
+
+.drawer {
+  border-top: 1px solid var(--hairline);
+  background: var(--canvas);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.accessNote {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-secondary);
+}
+
+.fallbacks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  select,
+  input,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: $radius-md;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+}
+
+.drawerFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback {
+  font-size: 13px;
+  color: var(--sage);
+  font-weight: 500;
+}
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.empty {
+  padding: 20px;
+  border-radius: $radius-lg;
+  border: 1px dashed var(--hairline);
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .rowHeader {
+    padding: 12px;
+  }
+
+  .rowActions {
+    width: 100%;
+
+    > a,
+    > button {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
+}

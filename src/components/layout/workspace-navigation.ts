@@ -8,7 +8,13 @@ export const WORKSPACE_NAV = [
 export function workspaceGroup(path: string) {
   if (path.startsWith('/app/career')) return 'career';
   if (path.startsWith('/app/insights') || path.startsWith('/app/review')) return 'progress';
-  if (['/app/subjects', '/app/learn', '/app/roadmap', '/app/resources', '/app/projects'].some(route => path.startsWith(route))) return 'learn';
+  if (
+    ['/app/subjects', '/app/learn', '/app/learn/module', '/app/roadmap', '/app/resources', '/app/projects'].some(
+      route => path.startsWith(route)
+    )
+  ) {
+    return 'learn';
+  }
   return path.startsWith('/app/settings') ? 'profile' : 'home';
 }
 

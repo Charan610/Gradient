@@ -1,17 +1,101 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, ExternalLink, Briefcase, Filter } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Briefcase, ExternalLink, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { ProgressRepository } from '@/lib/db/progress-repository';
-import { JobApplication, ApplicationStatus, ApplicationKind } from '@/lib/db/types';
+import type {
+  ApplicationKind,
+  ApplicationStatus,
+  CareerPrepWithEligibilityV2,
+  ExtendedApplicationFieldV2,
+  JobApplication,
+} from '@/lib/db/types';
+import styles from '../Career.module.scss';
+
+interface ParsedStageReflection {
+  oaScore: string;
+  interviewStage: string;
+  postMortemNotes: string;
+}
+
+const STATUS_OPTIONS: { value: ApplicationStatus; label: string }[] = [
+  { value: 'saved', label: 'Wishlist' },
+  { value: 'applied', label: 'Applied' },
+  { value: 'oa', label: 'OA' },
+  { value: 'interview', label: 'Interview' },
+  { value: 'offer', label: 'Offer' },
+  { value: 'rejected', label: 'Rejected' },
+  { value: 'withdrawn', label: 'Withdrawn' },
+];
+
+const FILTER_OPTIONS: { value: 'all' | ApplicationStatus; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'saved', label: 'Wishlist' },
+  { value: 'applied', label: 'Applied' },
+  { value: 'oa', label: 'OA' },
+  { value: 'interview', label: 'Interview' },
+  { value: 'offer', label: 'Offer' },
+  { value: 'rejected', label: 'Rejected' },
+];
+
+function parseStageNotes(raw?: string): ParsedStageReflection {
+  if (!raw) return { oaScore: '', interviewStage: '', postMortemNotes: '' };
+  if (raw.trim().startsWith('{')) {
+    try {
+      const parsed = JSON.parse(raw) as Partial<ParsedStageReflection>;
+      return {
+        oaScore: typeof parsed.oaScore === 'string' ? parsed.oaScore : '',
+        interviewStage: typeof parsed.interviewStage === 'string' ? parsed.interviewStage : '',
+        postMortemNotes: typeof parsed.postMortemNotes === 'string' ? parsed.postMortemNotes : '',
+      };
+    } catch {
+      return { oaScore: '', interviewStage: '', postMortemNotes: raw };
+    }
+  }
+  return { oaScore: '', interviewStage: '', postMortemNotes: raw };
+}
+
+function serializeStageNotes(data: ParsedStageReflection): string {
+  if (!data.oaScore.trim() && !data.interviewStage.trim() && !data.postMortemNotes.trim()) {
+    return '';
+  }
+  return JSON.stringify({
+    oaScore: data.oaScore.trim(),
+    interviewStage: data.interviewStage.trim(),
+    postMortemNotes: data.postMortemNotes.trim(),
+  });
+}
+
+function statusBadgeClass(status: ApplicationStatus): string {
+  switch (status) {
+    case 'offer':
+      return styles.badgeSuccess;
+    case 'interview':
+    case 'oa':
+      return styles.badgeAccent;
+    case 'applied':
+      return styles.badgeWarning;
+    case 'rejected':
+      return styles.badgeDanger;
+    default:
+      return styles.badgeNeutral;
+  }
+}
 
 export default function ApplicationsPage() {
   const [apps, setApps] = useState<JobApplication[]>([]);
-  const [filterStatus, setFilterStatus] = useState<string>('all');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [careerPrep, setCareerPrep] = useState<CareerPrepWithEligibilityV2 | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [filterStatus, setFilterStatus] = useState<'all' | ApplicationStatus>('all');
 
-  // New application form state
+  // Add/Edit Dialog state
+  const formDialogRef = useRef<HTMLDialogElement>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
   const [location, setLocation] = useState('Bengaluru / Remote');
@@ -21,390 +105,680 @@ export default function ApplicationsPage() {
   const [eligibilityNote, setEligibilityNote] = useState('');
   const [notes, setNotes] = useState('');
 
-  const loadApps = async () => {
-    const data = await ProgressRepository.getApplications();
-    setApps(data);
-  };
+  // Extended application fields
+  const [oaScore, setOaScore] = useState('');
+  const [interviewStage, setInterviewStage] = useState('');
+  const [followUpDate, setFollowUpDate] = useState('');
+  const [postMortemNotes, setPostMortemNotes] = useState('');
+  const [referralContact, setReferralContact] = useState('');
+  const [resumeVersionLabel, setResumeVersionLabel] = useState('');
 
-  useEffect(() => {
-    loadApps();
+  // Delete Confirmation Dialog state
+  const confirmDialogRef = useRef<HTMLDialogElement>(null);
+  const [pendingDelete, setPendingDelete] = useState<JobApplication | null>(null);
+
+  const loadData = useCallback(async () => {
+    try {
+      const [appList, prep] = await Promise.all([
+        ProgressRepository.getApplications(),
+        ProgressRepository.getV2CareerPrep(),
+      ]);
+      setApps(appList);
+      setCareerPrep(prep);
+      setError('');
+    } catch {
+      setError('Applications could not be loaded from browser storage.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!company.trim() || !role.trim()) return;
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
 
-    await ProgressRepository.saveApplication('local_user', {
-      company,
-      role,
-      location,
-      url,
-      kind,
-      status,
-      eligibility_note: eligibilityNote,
-      notes
-    });
+  useEffect(() => {
+    const dialog = formDialogRef.current;
+    if (!dialog) return;
+    if (isFormOpen && !dialog.open) dialog.showModal();
+    if (!isFormOpen && dialog.open) dialog.close();
+  }, [isFormOpen]);
 
-    setIsModalOpen(false);
+  useEffect(() => {
+    const dialog = confirmDialogRef.current;
+    if (!dialog) return;
+    if (pendingDelete && !dialog.open) dialog.showModal();
+    if (!pendingDelete && dialog.open) dialog.close();
+  }, [pendingDelete]);
+
+  const openCreateModal = () => {
+    setEditingId(null);
     setCompany('');
     setRole('');
+    setLocation('Bengaluru / Remote');
     setUrl('');
+    setKind('internship');
+    setStatus('saved');
     setEligibilityNote('');
     setNotes('');
-    await loadApps();
+    setOaScore('');
+    setInterviewStage('');
+    setFollowUpDate('');
+    setPostMortemNotes('');
+    setReferralContact('');
+    setResumeVersionLabel('');
+    setIsFormOpen(true);
+  };
+
+  const openEditModal = (app: JobApplication) => {
+    const ext = careerPrep?.extendedApplicationFields[app.id];
+    const parsedStage = parseStageNotes(ext?.interviewStageNotes);
+    setEditingId(app.id);
+    setCompany(app.company);
+    setRole(app.role);
+    setLocation(app.location);
+    setUrl(app.url ?? '');
+    setKind(app.kind);
+    setStatus(app.status);
+    setEligibilityNote(app.eligibility_note ?? '');
+    setNotes(app.notes ?? '');
+    setOaScore(parsedStage.oaScore);
+    setInterviewStage(parsedStage.interviewStage);
+    setFollowUpDate(ext?.followUpDate ?? '');
+    setPostMortemNotes(parsedStage.postMortemNotes);
+    setReferralContact(ext?.referralContact ?? '');
+    setResumeVersionLabel(ext?.resumeVersionLabel ?? '');
+    setIsFormOpen(true);
+  };
+
+  const handleSaveApplication = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!company.trim() || !role.trim() || saving) return;
+    setSaving(true);
+    try {
+      const savedApp = await ProgressRepository.saveApplication('local_user', {
+        ...(editingId ? { id: editingId } : {}),
+        company: company.trim(),
+        role: role.trim(),
+        location: location.trim() || 'Remote',
+        url: url.trim(),
+        kind,
+        status,
+        eligibility_note: eligibilityNote.trim(),
+        notes: notes.trim(),
+      });
+
+      const currentPrep = careerPrep ?? (await ProgressRepository.getV2CareerPrep());
+      const serializedNotes = serializeStageNotes({
+        oaScore,
+        interviewStage,
+        postMortemNotes,
+      });
+
+      const hasExtended =
+        Boolean(serializedNotes) ||
+        Boolean(followUpDate.trim()) ||
+        Boolean(referralContact.trim()) ||
+        Boolean(resumeVersionLabel.trim());
+
+      const nextExtended = { ...currentPrep.extendedApplicationFields };
+      if (hasExtended) {
+        const extRecord: ExtendedApplicationFieldV2 = {
+          applicationId: savedApp.id,
+          followUpDate: followUpDate.trim() ? followUpDate.trim() : null,
+          referralContact: referralContact.trim(),
+          interviewStageNotes: serializedNotes,
+          resumeVersionLabel: resumeVersionLabel.trim(),
+          updatedAt: new Date().toISOString(),
+        };
+        nextExtended[savedApp.id] = extRecord;
+      } else {
+        delete nextExtended[savedApp.id];
+      }
+
+      const updatedPrep = await ProgressRepository.saveV2CareerPrep({
+        extendedApplicationFields: nextExtended,
+      });
+
+      setCareerPrep(updatedPrep);
+      setIsFormOpen(false);
+      await loadData();
+    } catch {
+      setError('Could not save application details.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleStatusChange = async (app: JobApplication, newStatus: ApplicationStatus) => {
-    await ProgressRepository.saveApplication('local_user', {
-      ...app,
-      status: newStatus
-    });
-    await loadApps();
+    if (saving) return;
+    setSaving(true);
+    try {
+      await ProgressRepository.saveApplication('local_user', {
+        ...app,
+        status: newStatus,
+      });
+      await loadData();
+    } catch {
+      setError('Could not update application status.');
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Delete this application entry from your tracker?')) {
-      await ProgressRepository.deleteApplication('local_user', id);
-      await loadApps();
+  const confirmDelete = async () => {
+    if (!pendingDelete || saving) return;
+    setSaving(true);
+    try {
+      await ProgressRepository.deleteApplication('local_user', pendingDelete.id);
+      if (careerPrep && careerPrep.extendedApplicationFields[pendingDelete.id]) {
+        const nextExtended = { ...careerPrep.extendedApplicationFields };
+        delete nextExtended[pendingDelete.id];
+        const updatedPrep = await ProgressRepository.saveV2CareerPrep({
+          extendedApplicationFields: nextExtended,
+        });
+        setCareerPrep(updatedPrep);
+      }
+      setPendingDelete(null);
+      await loadData();
+    } catch {
+      setError('Could not delete application.');
+    } finally {
+      setSaving(false);
     }
   };
 
   const filteredApps =
-    filterStatus === 'all'
-      ? apps
-      : apps.filter(a => a.status === filterStatus);
-
-  const statusOptions: ApplicationStatus[] = [
-    'saved',
-    'applied',
-    'oa',
-    'interview',
-    'offer',
-    'rejected',
-    'withdrawn'
-  ];
+    filterStatus === 'all' ? apps : apps.filter(a => a.status === filterStatus);
 
   return (
     <AppShell>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '28px' }}>
-        <div>
-          <h1 style={{ fontSize: 'clamp(30px, 4vw, 42px)', fontWeight: 400, fontFamily: 'var(--font-display)', color: 'var(--ink)', marginBottom: '6px' }}>
-            Keep your next opportunity in sight.
-          </h1>
-          <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', maxWidth: '64ch', lineHeight: 1.5 }}>
-            Private CRM for tracking your real internship and placement applications. Displayed in recency order with zero fabricated listings.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="buttonPrimary"
-          onClick={() => setIsModalOpen(true)}
-          id="add-application-button"
-        >
-          <span>Add Application</span>
-          <span className="iconCapsule">
-            <Plus size={15} />
-          </span>
-        </button>
-      </div>
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
-        <button
-          type="button"
-          onClick={() => setFilterStatus('all')}
-          style={{
-            fontFamily: 'monospace',
-            fontSize: '12px',
-            padding: '6px 12px',
-            borderRadius: '6px',
-            backgroundColor: filterStatus === 'all' ? 'var(--ink)' : 'var(--surface)',
-            color: filterStatus === 'all' ? 'var(--canvas)' : 'var(--muted)',
-            border: '1px solid var(--hairline)',
-            cursor: 'pointer'
-          }}
-        >
-          All ({apps.length})
-        </button>
-        {statusOptions.map(st => {
-          const count = apps.filter(a => a.status === st).length;
-          return (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setFilterStatus(st)}
-              style={{
-                fontFamily: 'monospace',
-                fontSize: '12px',
-                padding: '6px 12px',
-                borderRadius: '6px',
-                backgroundColor: filterStatus === st ? 'var(--ink)' : 'var(--surface)',
-                color: filterStatus === st ? 'var(--canvas)' : 'var(--muted)',
-                border: '1px solid var(--hairline)',
-                cursor: 'pointer',
-                textTransform: 'uppercase'
-              }}
-            >
-              {st} ({count})
-            </button>
-          );
-        })}
-      </div>
-
-      {filteredApps.length === 0 ? (
-        <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--muted)', backgroundColor: 'var(--surface)', borderRadius: '14px', border: '1px solid var(--hairline)' }}>
-          <Briefcase size={32} style={{ margin: '0 auto 12px', opacity: 0.4 }} />
-          <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
-            No applications in this category
-          </h3>
-          <p style={{ fontSize: '13.5px' }}>
-            Click &quot;Add Application&quot; to log an internship or placement role you are tracking.
-          </p>
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {filteredApps.map(app => (
-            <div
-              key={app.id}
-              style={{
-                backgroundColor: 'var(--surface)',
-                border: '1px solid var(--hairline)',
-                borderRadius: '12px',
-                padding: '18px 20px',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '16px'
-              }}
-            >
-              <div style={{ flex: 1, minWidth: '240px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--ink)' }}>{app.company}</h3>
-                  <span style={{ fontSize: '11px', fontFamily: 'monospace', color: 'var(--muted)' }}>
-                    · {app.kind}
-                  </span>
-                  {app.url && (
-                    <a
-                      href={app.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Open job posting"
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      <ExternalLink size={13} />
-                    </a>
-                  )}
-                </div>
-
-                <div style={{ fontSize: '14px', color: 'var(--ink-secondary)', marginBottom: '6px' }}>
-                  {app.role} · <span style={{ color: 'var(--muted)' }}>{app.location}</span>
-                </div>
-
-                {app.eligibility_note && (
-                  <div style={{ fontSize: '12px', color: 'var(--warning)', marginBottom: '4px' }}>
-                    <strong>Eligibility:</strong> {app.eligibility_note}
-                  </div>
-                )}
-
-                {app.notes && (
-                  <div style={{ fontSize: '12.5px', color: 'var(--muted)', fontStyle: 'italic' }}>
-                    {app.notes}
-                  </div>
-                )}
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <select
-                  value={app.status}
-                  onChange={e => handleStatusChange(app, e.target.value as ApplicationStatus)}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--hairline)',
-                    backgroundColor: 'var(--surface-soft)',
-                    fontSize: '13px',
-                    fontWeight: 550,
-                    color: 'var(--ink)',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {statusOptions.map(st => (
-                    <option key={st} value={st}>
-                      {st.toUpperCase()}
-                    </option>
-                  ))}
-                </select>
-
-                <button
-                  type="button"
-                  onClick={() => handleDelete(app.id)}
-                  style={{
-                    padding: '6px',
-                    color: 'var(--muted)',
-                    borderRadius: '6px',
-                    cursor: 'pointer'
-                  }}
-                  title="Delete application"
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Modal Dialog for Adding Application */}
-      {isModalOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(18, 20, 18, 0.55)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-            zIndex: 100
-          }}
-          onClick={() => setIsModalOpen(false)}
-        >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '520px',
-              backgroundColor: 'var(--surface)',
-              borderRadius: '16px',
-              border: '1px solid var(--hairline)',
-              padding: '24px',
-              boxShadow: 'var(--shadow-float)'
-            }}
-            onClick={e => e.stopPropagation()}
-          >
-            <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--ink)', marginBottom: '16px' }}>
-              Add New Application
-            </h2>
-
-            <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div>
-                <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                  Company Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Google, Atlassian, Microsoft..."
-                  value={company}
-                  onChange={e => setCompany(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13.5px' }}
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                  Role Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Software Engineer Intern (Summer 2028)"
-                  value={role}
-                  onChange={e => setRole(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13.5px' }}
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div>
-                  <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                    Type
-                  </label>
-                  <select
-                    value={kind}
-                    onChange={e => setKind(e.target.value as ApplicationKind)}
-                    style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13px' }}
-                  >
-                    <option value="internship">Internship</option>
-                    <option value="full_time">Full-Time (New Grad)</option>
-                    <option value="research">Research Assistantship</option>
-                    <option value="open_source">Open Source Fellowship</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                    Status
-                  </label>
-                  <select
-                    value={status}
-                    onChange={e => setStatus(e.target.value as ApplicationStatus)}
-                    style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13px' }}
-                  >
-                    {statusOptions.map(st => (
-                      <option key={st} value={st}>
-                        {st.toUpperCase()}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                  Official Job Posting URL
-                </label>
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={url}
-                  onChange={e => setUrl(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13.5px' }}
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                  Eligibility Verification Note
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Verified 2028 batch eligible, no backlog constraints"
-                  value={eligibilityNote}
-                  onChange={e => setEligibilityNote(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13.5px' }}
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '12.5px', fontWeight: 550, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
-                  Notes & Interview Reflections
-                </label>
-                <textarea
-                  placeholder="Notes on OA instructions, referral status, or questions asked..."
-                  value={notes}
-                  onChange={e => setNotes(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--hairline)', backgroundColor: 'var(--canvas)', color: 'var(--ink)', fontSize: '13.5px', minHeight: '60px' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
-                <button
-                  type="button"
-                  className="buttonSecondary"
-                  onClick={() => setIsModalOpen(false)}
-                >
-                  Cancel
-                </button>
-                <button type="submit" className="buttonPrimary">
-                  Save Application
-                </button>
-              </div>
-            </form>
+      <div className={styles.page}>
+        <header className={styles.header}>
+          <div className={styles.headerCopy}>
+            <span className={styles.eyebrow}>PRIVATE APPLICATION TRACKER</span>
+            <h1 className={styles.title}>Keep your next opportunity in sight.</h1>
+            <p className={styles.subtitle}>
+              Track wishlist roles, applications, OA scores, interview stages, follow-up dates, and honest post-mortem reflections locally in your workspace.
+            </p>
           </div>
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              className="buttonPrimary"
+              onClick={openCreateModal}
+              id="add-application-button"
+            >
+              <span>Add Application</span>
+              <span className="iconCapsule">
+                <Plus size={15} aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+        </header>
+
+        {error && (
+          <div className={styles.errorBanner} role="alert">
+            <span>{error}</span>
+            <button type="button" className="buttonSecondary" onClick={loadData}>
+              Retry
+            </button>
+          </div>
+        )}
+
+        <div className={styles.filterRow} role="group" aria-label="Filter applications by status">
+          {FILTER_OPTIONS.map(opt => {
+            const count =
+              opt.value === 'all' ? apps.length : apps.filter(a => a.status === opt.value).length;
+            const active = filterStatus === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilterStatus(opt.value)}
+                className={`${styles.filterChip} ${active ? styles.filterActive : ''}`}
+              >
+                {opt.label} ({count})
+              </button>
+            );
+          })}
         </div>
-      )}
+
+        {loading ? (
+          <WorkspaceSkeleton />
+        ) : filteredApps.length === 0 ? (
+          <div className={styles.emptyState}>
+            <Briefcase size={32} aria-hidden="true" />
+            <h3>No applications in this view</h3>
+            <p>
+              Click &quot;Add Application&quot; to log an internship or placement role, verify its eligibility, and track OA or interview feedback.
+            </p>
+            <button type="button" className="buttonPrimary" onClick={openCreateModal}>
+              <Plus size={15} aria-hidden="true" /> Add Application
+            </button>
+          </div>
+        ) : (
+          <div className={styles.appList}>
+            {filteredApps.map(app => {
+              const ext = careerPrep?.extendedApplicationFields[app.id];
+              const parsedStage = parseStageNotes(ext?.interviewStageNotes);
+              const statusLabel =
+                STATUS_OPTIONS.find(s => s.value === app.status)?.label ?? app.status;
+
+              return (
+                <article key={app.id} className={styles.appCard}>
+                  <div className={styles.appHeader}>
+                    <div className={styles.appMain}>
+                      <div className={styles.appTitleRow}>
+                        <h3>{app.company}</h3>
+                        <span className={`${styles.badge} ${statusBadgeClass(app.status)}`}>
+                          {statusLabel}
+                        </span>
+                        <span className={`${styles.badge} ${styles.badgeNeutral}`}>
+                          {app.kind.replace('_', ' ')}
+                        </span>
+                        {app.url && (
+                          <a
+                            href={app.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.cardLink}
+                            aria-label={`Open job posting for ${app.company} ${app.role}`}
+                          >
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                      <div className={styles.appRole}>
+                        {app.role} · <span className={styles.mono}>{app.location}</span>
+                      </div>
+                      {app.eligibility_note && (
+                        <p className={styles.proofMeta}>
+                          <strong>Eligibility:</strong> {app.eligibility_note}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className={styles.appControls}>
+                      <select
+                        aria-label={`Status for ${app.company} ${app.role}`}
+                        className={styles.select}
+                        style={{ width: 'auto' }}
+                        value={app.status}
+                        disabled={saving}
+                        onChange={e =>
+                          handleStatusChange(app, e.target.value as ApplicationStatus)
+                        }
+                      >
+                        {STATUS_OPTIONS.map(st => (
+                          <option key={st.value} value={st.value}>
+                            {st.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      <button
+                        type="button"
+                        className={styles.iconBtn}
+                        onClick={() => openEditModal(app)}
+                        aria-label={`Edit ${app.company} ${app.role}`}
+                      >
+                        <Pencil size={15} aria-hidden="true" />
+                      </button>
+
+                      <button
+                        type="button"
+                        className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
+                        onClick={() => setPendingDelete(app)}
+                        aria-label={`Delete ${app.company} ${app.role}`}
+                      >
+                        <Trash2 size={15} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {(parsedStage.oaScore ||
+                    parsedStage.interviewStage ||
+                    ext?.followUpDate ||
+                    ext?.referralContact ||
+                    ext?.resumeVersionLabel) && (
+                    <div className={styles.appExtendedGrid}>
+                      {parsedStage.oaScore && (
+                        <div className={styles.appExtendedItem}>
+                          <span>OA Score</span>
+                          {parsedStage.oaScore}
+                        </div>
+                      )}
+                      {parsedStage.interviewStage && (
+                        <div className={styles.appExtendedItem}>
+                          <span>Interview Stage</span>
+                          {parsedStage.interviewStage}
+                        </div>
+                      )}
+                      {ext?.followUpDate && (
+                        <div className={styles.appExtendedItem}>
+                          <span>Follow-Up Date</span>
+                          <span className={styles.mono}>{ext.followUpDate}</span>
+                        </div>
+                      )}
+                      {ext?.referralContact && (
+                        <div className={styles.appExtendedItem}>
+                          <span>Referral / Contact</span>
+                          {ext.referralContact}
+                        </div>
+                      )}
+                      {ext?.resumeVersionLabel && (
+                        <div className={styles.appExtendedItem}>
+                          <span>Resume Version</span>
+                          {ext.resumeVersionLabel}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {(app.notes || parsedStage.postMortemNotes) && (
+                    <div className={styles.appNotes}>
+                      {app.notes && <div>{app.notes}</div>}
+                      {parsedStage.postMortemNotes && (
+                        <div style={app.notes ? { marginTop: '6px' } : undefined}>
+                          <strong>Post-mortem / Stage Notes:</strong> {parsedStage.postMortemNotes}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Add / Edit Application Native Dialog */}
+      <dialog
+        ref={formDialogRef}
+        className={styles.dialog}
+        aria-labelledby="app-dialog-title"
+        onCancel={e => {
+          e.preventDefault();
+          setIsFormOpen(false);
+        }}
+        onClick={e => {
+          if (e.target === e.currentTarget) setIsFormOpen(false);
+        }}
+      >
+        <div className={styles.dialogHeader}>
+          <h2 id="app-dialog-title">{editingId ? 'Edit Application' : 'Add New Application'}</h2>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => setIsFormOpen(false)}
+            aria-label="Close application dialog"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <form className={styles.form} onSubmit={handleSaveApplication}>
+          <div className={styles.fieldRow}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-company">
+                Company Name *
+              </label>
+              <input
+                id="app-company"
+                type="text"
+                required
+                className={styles.input}
+                placeholder="e.g. Google, Atlassian, Microsoft"
+                value={company}
+                onChange={e => setCompany(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-location">
+                Location
+              </label>
+              <input
+                id="app-location"
+                type="text"
+                className={styles.input}
+                placeholder="Bengaluru / Remote"
+                value={location}
+                onChange={e => setLocation(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="app-role">
+              Role Title *
+            </label>
+            <input
+              id="app-role"
+              type="text"
+              required
+              className={styles.input}
+              placeholder="e.g. Software Engineer Intern (Summer 2028)"
+              value={role}
+              onChange={e => setRole(e.target.value)}
+            />
+          </div>
+
+          <div className={styles.fieldRow}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-kind">
+                Type
+              </label>
+              <select
+                id="app-kind"
+                className={styles.select}
+                value={kind}
+                onChange={e => setKind(e.target.value as ApplicationKind)}
+              >
+                <option value="internship">Internship</option>
+                <option value="full_time">Full-Time (New Grad)</option>
+                <option value="research">Research Assistantship</option>
+                <option value="open_source">Open Source Fellowship</option>
+              </select>
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-status">
+                Status
+              </label>
+              <select
+                id="app-status"
+                className={styles.select}
+                value={status}
+                onChange={e => setStatus(e.target.value as ApplicationStatus)}
+              >
+                {STATUS_OPTIONS.map(st => (
+                  <option key={st.value} value={st.value}>
+                    {st.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.fieldRow}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-url">
+                Official Job Posting URL
+              </label>
+              <input
+                id="app-url"
+                type="url"
+                className={styles.input}
+                placeholder="https://..."
+                value={url}
+                onChange={e => setUrl(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-followup">
+                Follow-Up Date
+              </label>
+              <input
+                id="app-followup"
+                type="date"
+                className={styles.input}
+                value={followUpDate}
+                onChange={e => setFollowUpDate(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className={styles.fieldRow}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-oa">
+                OA Score / Outcome
+              </label>
+              <input
+                id="app-oa"
+                type="text"
+                className={styles.input}
+                placeholder="e.g. 2/2 passed (48 min)"
+                value={oaScore}
+                onChange={e => setOaScore(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-stage">
+                Interview Stage
+              </label>
+              <input
+                id="app-stage"
+                type="text"
+                className={styles.input}
+                placeholder="e.g. Round 2 Technical (LLD)"
+                value={interviewStage}
+                onChange={e => setInterviewStage(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className={styles.fieldRow}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-referral">
+                Referral / Contact
+              </label>
+              <input
+                id="app-referral"
+                type="text"
+                className={styles.input}
+                placeholder="Optional referral note"
+                value={referralContact}
+                onChange={e => setReferralContact(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="app-resume-ver">
+                Resume Version
+              </label>
+              <input
+                id="app-resume-ver"
+                type="text"
+                className={styles.input}
+                placeholder="e.g. v3-backend-fastapi"
+                value={resumeVersionLabel}
+                onChange={e => setResumeVersionLabel(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="app-eligibility">
+              Eligibility Verification Note
+            </label>
+            <input
+              id="app-eligibility"
+              type="text"
+              className={styles.input}
+              placeholder="e.g. Verified 2028 batch eligible"
+              value={eligibilityNote}
+              onChange={e => setEligibilityNote(e.target.value)}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="app-notes">
+              General Notes
+            </label>
+            <textarea
+              id="app-notes"
+              className={styles.textarea}
+              placeholder="Application link notes, deadlines, or recruiter info…"
+              value={notes}
+              onChange={e => setNotes(e.target.value)}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="app-postmortem">
+              Post-Mortem &amp; Interview Reflections
+            </label>
+            <textarea
+              id="app-postmortem"
+              className={styles.textarea}
+              placeholder="What questions came up? Which weak topics need spaced revision?"
+              value={postMortemNotes}
+              onChange={e => setPostMortemNotes(e.target.value)}
+            />
+          </div>
+
+          <div className={styles.formActions}>
+            <button type="button" className="buttonSecondary" onClick={() => setIsFormOpen(false)}>
+              Cancel
+            </button>
+            <button type="submit" className="buttonPrimary" disabled={saving}>
+              {editingId ? 'Save Changes' : 'Save Application'}
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      {/* Accessible Native Delete Confirmation Dialog */}
+      <dialog
+        ref={confirmDialogRef}
+        className={`${styles.dialog} ${styles.confirmDialog}`}
+        aria-labelledby="app-delete-title"
+        onCancel={e => {
+          e.preventDefault();
+          setPendingDelete(null);
+        }}
+        onClick={e => {
+          if (e.target === e.currentTarget) setPendingDelete(null);
+        }}
+      >
+        <div className={styles.dialogHeader}>
+          <h2 id="app-delete-title">Delete application?</h2>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => setPendingDelete(null)}
+            aria-label="Cancel deletion"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <p className={styles.dialogBody}>
+          Remove <strong>{pendingDelete?.company}</strong> ({pendingDelete?.role}) from your application tracker?
+        </p>
+        <div className={styles.formActions}>
+          <button type="button" className="buttonSecondary" onClick={() => setPendingDelete(null)}>
+            Keep
+          </button>
+          <button type="button" className={styles.buttonDanger} onClick={confirmDelete} disabled={saving}>
+            Delete
+          </button>
+        </div>
+      </dialog>
     </AppShell>
   );
 }

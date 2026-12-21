@@ -2,6 +2,9 @@
 
 import { guidedCourseFor, lessonPosition } from '@/lib/db/guided-courses';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
+import { getEnrichedModuleById, getModulesForPath } from '@/lib/curriculum/catalog-enriched';
+import { ProgressRepository } from '@/lib/db/progress-repository';
+import type { ModuleProgressMapV2, SchedulePreferencesV2 } from '@/lib/db/types';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -40,6 +43,12 @@ const PRIMARY_TABS = [
   { label: 'Career', href: '/app/career', group: 'career', icon: Briefcase },
 ] as const;
 
+const PATH_LABELS: Record<SchedulePreferencesV2['activePath'], string> = {
+  foundations: 'Foundations',
+  'internship-30w': '30-Week Path',
+  placement: 'Placement Path',
+};
+
 export function TopHeader({
   currentPhaseCode = 'P0',
   currentDaySeq = 1,
@@ -49,9 +58,37 @@ export function TopHeader({
   const pathname = usePathname();
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [v2Prefs, setV2Prefs] = useState<SchedulePreferencesV2 | null>(null);
+  const [v2Modules, setV2Modules] = useState<ModuleProgressMapV2>({});
   const { theme, toggleTheme } = useTheme();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadV2Context = async () => {
+      try {
+        const [prefs, mods] = await Promise.all([
+          ProgressRepository.getV2Preferences(),
+          ProgressRepository.getV2ModulesProgress(),
+        ]);
+        if (!active) return;
+        setV2Prefs(prefs);
+        setV2Modules(mods);
+      } catch {
+        // Keep graceful fallback when local storage is unavailable
+      }
+    };
+    void loadV2Context();
+    const onProgress = () => { void loadV2Context(); };
+    window.addEventListener('foundation-progress', onProgress);
+    window.addEventListener('storage', onProgress);
+    return () => {
+      active = false;
+      window.removeEventListener('foundation-progress', onProgress);
+      window.removeEventListener('storage', onProgress);
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -84,10 +121,40 @@ export function TopHeader({
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, [isMenuOpen]);
 
+  const routeModuleMatch = pathname.match(/^\/app\/learn\/module\/([^/?#]+)/);
+  const routeModule = routeModuleMatch ? getEnrichedModuleById(decodeURIComponent(routeModuleMatch[1])) : undefined;
+
   const activeDay = LEARNING_DAYS.find(day => day.sequence_index === currentDaySeq);
-  const lessonLabel = activeDay
-    ? `${guidedCourseFor(activeDay).id} · Lesson ${String(lessonPosition(activeDay)).padStart(2, '0')}`
-    : 'Find your lesson';
+  const fallbackLessonLabel = currentDaySeq > LEARNING_DAYS.length
+    ? 'Lessons complete'
+    : activeDay
+      ? `${guidedCourseFor(activeDay).id} · Lesson ${String(lessonPosition(activeDay)).padStart(2, '0')}`
+      : 'Find your lesson';
+
+  let badgePrefix = `Phase ${currentPhaseCode.replace('P', '')}`;
+  let lessonLabel = fallbackLessonLabel;
+
+  if (routeModule) {
+    badgePrefix = v2Prefs ? PATH_LABELS[v2Prefs.activePath] : 'Module';
+    lessonLabel = routeModule.title;
+  } else if (v2Prefs) {
+    const pathModules = getModulesForPath(v2Prefs.activePath, v2Prefs.language, v2Prefs.backend);
+    const hasV2Progress = Object.keys(v2Modules).length > 0;
+    const activeV2Module =
+      pathModules.find(mod => v2Modules[mod.id]?.status === 'in_progress') ??
+      pathModules.find(mod => {
+        const st = v2Modules[mod.id]?.status;
+        return st !== 'evidence_logged' && st !== 'mastered';
+      });
+    if (hasV2Progress || v2Prefs.activePath !== 'foundations') {
+      badgePrefix = PATH_LABELS[v2Prefs.activePath];
+      lessonLabel = activeV2Module
+        ? activeV2Module.title
+        : pathModules.length > 0
+          ? 'Path modules complete'
+          : fallbackLessonLabel;
+    }
+  }
 
   const currentGroup = workspaceGroup(pathname);
 
@@ -98,21 +165,23 @@ export function TopHeader({
           <Link href="/app/today" className={styles.mobileBrand}>
             GRADIENT
           </Link>
-          <div className={styles.phaseBadge} title="Active Learning Progression Sequence">
-            <span>Phase {currentPhaseCode.replace('P', '')}</span>
+          <div className={styles.phaseBadge} title="Active learning path and current step">
+            <span>{badgePrefix}</span>
             <span className={styles.phaseDot}>·</span>
-            <span className={styles.phaseLesson}>{currentDaySeq > LEARNING_DAYS.length ? 'Lessons complete' : lessonLabel}</span>
+            <span className={styles.phaseLesson}>{lessonLabel}</span>
           </div>
         </div>
 
         <div className={styles.rightArea}>
           <button
+            type="button"
             onClick={() => setPaletteOpen(true)}
             className={styles.searchButton}
             title="Search your library"
+            aria-label="Search your library"
             aria-keyshortcuts="Control+K Meta+K"
           >
-            <Search size={15} />
+            <Search size={15} aria-hidden="true" />
             <span>Search your library</span>
             <kbd aria-hidden="true" className={styles.kbdShortcut}>Ctrl / ⌘ K</kbd>
           </button>
@@ -150,6 +219,7 @@ export function TopHeader({
             <span className={styles.capsuleDivider} aria-hidden="true" />
 
             <button
+              type="button"
               ref={menuButtonRef}
               className={styles.capsuleMenuBtn}
               onClick={() => setMenuOpen(open => !open)}

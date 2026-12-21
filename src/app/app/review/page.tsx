@@ -1,167 +1,665 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
-import { AppShell } from '@/components/layout/AppShell';
-import { HelpCircle, Check, RotateCcw } from 'lucide-react';
-import { ProgressRepository } from '@/lib/db/progress-repository';
-import { ConceptReview, UserProfile } from '@/lib/db/types';
-import styles from './Review.module.scss';
-import clsx from 'clsx';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import {recallStep} from '@/lib/db/review-schedule';
+import clsx from 'clsx';
+import { Check, ExternalLink, HelpCircle, RotateCcw } from 'lucide-react';
+import { AppShell } from '@/components/layout/AppShell';
+import {
+  getEnrichedModuleById,
+  getProblemByProviderKey,
+} from '@/lib/curriculum/catalog-enriched';
+import {
+  deriveProblemStates,
+  getUnifiedRevisionQueue,
+  ProgressRepository,
+  recordProblemAttempt,
+  saveV2ModuleProgress,
+  V2_REVISION_INTERVAL_DAYS,
+} from '@/lib/db/progress-repository';
+import { recallStep } from '@/lib/db/review-schedule';
+import type {
+  ConceptReview,
+  ModuleProgressMapV2,
+  UnifiedProblemStatus,
+  UnifiedRevisionItem,
+  UserProfile,
+} from '@/lib/db/types';
+import styles from './Review.module.scss';
+
+type ReviewTab = 'due' | 'problems' | 'concepts' | 'upcoming';
+type RecallOutcome = 'independent' | 'with_help' | 'needs_revision';
+
+interface UpcomingDisplayItem {
+  id: string;
+  kindLabel: string;
+  title: string;
+  subtitle: string;
+  scheduleLabel: string;
+  href?: string;
+}
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export default function ReviewPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [reviews, setReviews] = useState<ConceptReview[]>([]);
-  const [activeTab, setActiveTab] = useState<'ready' | 'later' | 'stable'>('ready');
-  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
+  const [dueQueue, setDueQueue] = useState<UnifiedRevisionItem[]>([]);
+  const [allLegacyReviews, setAllLegacyReviews] = useState<ConceptReview[]>([]);
+  const [problemStates, setProblemStates] = useState<Record<string, UnifiedProblemStatus>>({});
+  const [modulesProgress, setModulesProgress] = useState<ModuleProgressMapV2>({});
 
-  const [loading,setLoading]=useState(true);
-  const [error,setError]=useState('');
-  const [saveError,setSaveError]=useState('');
-  const [saving,setSaving]=useState(false);
-  const savingRef=useRef(false);
-  const loadReviews = async () => {
+  const [activeTab, setActiveTab] = useState<ReviewTab>('due');
+  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
+  const [scratchNotes, setScratchNotes] = useState<Record<string, string>>({});
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+
+  const loadQueue = useCallback(async () => {
     setError('');
     try {
-    const prof = await ProgressRepository.getProfile();
-    setProfile(prof);
-
-    // Fetch all reviews
-    const all = await ProgressRepository.getDueReviews('local_user', 9999);
-    setReviews(all);
-    } catch { setError("Your recall queue could not be loaded. Please try again."); } finally { setLoading(false); }
-  };
-
-  useEffect(() => {
-    loadReviews();
+      const [prof, unified, legacyAll, attempts, modMap] = await Promise.all([
+        ProgressRepository.getProfile(),
+        getUnifiedRevisionQueue(undefined, 'local_user'),
+        ProgressRepository.getDueReviews('local_user', 9999),
+        ProgressRepository.getV2ProblemAttempts('local_user'),
+        ProgressRepository.getV2ModulesProgress('local_user'),
+      ]);
+      setProfile(prof);
+      setDueQueue(unified);
+      setAllLegacyReviews(legacyAll);
+      setProblemStates(deriveProblemStates(attempts));
+      setModulesProgress(modMap);
+    } catch {
+      setError('Your active-recall queue could not be loaded. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const currentSeq = profile?recallStep(profile):1;
+  useEffect(() => {
+    void loadQueue();
+    const onProgress = () => void loadQueue();
+    window.addEventListener('foundation-progress', onProgress);
+    window.addEventListener('focus', onProgress);
+    return () => {
+      window.removeEventListener('foundation-progress', onProgress);
+      window.removeEventListener('focus', onProgress);
+    };
+  }, [loadQueue]);
 
-  const readyReviews = reviews.filter(r => r.next_due_day_index <= currentSeq);
-  const laterReviews = reviews.filter(r => r.next_due_day_index > currentSeq);
-  const stableReviews = reviews.filter(r => r.latest_confidence === 'stable');
+  const currentSeq = profile ? recallStep(profile) : 1;
+
+  const dueProblems = useMemo(
+    () => dueQueue.filter(item => item.source === 'v2_problem'),
+    [dueQueue]
+  );
+
+  const dueConceptsAndModules = useMemo(
+    () =>
+      dueQueue.filter(
+        item => item.source === 'v2_module' || item.source === 'legacy_concept'
+      ),
+    [dueQueue]
+  );
+
+  const laterLegacyReviews = useMemo(
+    () => allLegacyReviews.filter(r => r.next_due_day_index > currentSeq),
+    [allLegacyReviews, currentSeq]
+  );
+
+  const upcomingItems = useMemo<UpcomingDisplayItem[]>(() => {
+    const items: UpcomingDisplayItem[] = [];
+    const nowMs = Date.now();
+
+    for (const status of Object.values(problemStates)) {
+      if (status.isRevisionDue || !status.nextRevisitAt) continue;
+      const prob = getProblemByProviderKey(status.providerKey);
+      items.push({
+        id: `upcoming-prob:${status.providerKey}`,
+        kindLabel: prob ? `${prob.domain.toUpperCase()} Problem` : 'Problem',
+        title: prob?.displayTitle ?? status.providerKey,
+        subtitle: `Status: ${status.state.replace(/_/g, ' ')} · ${status.attemptCount} attempt(s)`,
+        scheduleLabel: `Next revisit ${status.nextRevisitAt.slice(0, 10)}`,
+        href: prob?.patternId ? `/app/learn/module/${prob.patternId}` : '/app/subjects/dsa',
+      });
+    }
+
+    for (const modProg of Object.values(modulesProgress)) {
+      if (modProg.status === 'not_started') continue;
+      const anchorIso = modProg.lastStudiedAt ?? modProg.updatedAt;
+      const hasReviseStep = modProg.completedSteps.some(step => /revise|recall/i.test(step));
+      const intervalDays =
+        modProg.status === 'mastered'
+          ? modProg.completedSteps.length >= 3
+            ? V2_REVISION_INTERVAL_DAYS[4]
+            : V2_REVISION_INTERVAL_DAYS[3]
+          : modProg.status === 'evidence_logged'
+            ? hasReviseStep
+              ? V2_REVISION_INTERVAL_DAYS[2]
+              : V2_REVISION_INTERVAL_DAYS[1]
+            : modProg.completedSteps.length >= 2
+              ? V2_REVISION_INTERVAL_DAYS[1]
+              : V2_REVISION_INTERVAL_DAYS[0];
+      const dueMs = Date.parse(anchorIso) + intervalDays * MS_PER_DAY;
+      if (dueMs <= nowMs) continue;
+      const mod = getEnrichedModuleById(modProg.moduleId);
+      items.push({
+        id: `upcoming-mod:${modProg.moduleId}`,
+        kindLabel: 'Module Recall',
+        title: mod?.title ?? modProg.moduleId,
+        subtitle: `Module status: ${modProg.status.replace(/_/g, ' ')}`,
+        scheduleLabel: `Scheduled ${new Date(dueMs).toISOString().slice(0, 10)} (+${intervalDays}d)`,
+        href: `/app/learn/module/${modProg.moduleId}`,
+      });
+    }
+
+    for (const rev of laterLegacyReviews) {
+      items.push({
+        id: `upcoming-legacy:${rev.id}`,
+        kindLabel: 'Guided Concept',
+        title: rev.concept_prompt,
+        subtitle: `Interval step ${rev.interval_step} · ${rev.latest_confidence}`,
+        scheduleLabel: `Learning step ${rev.next_due_day_index}`,
+      });
+    }
+
+    return items;
+  }, [problemStates, modulesProgress, laterLegacyReviews]);
+
+  const displayedDueList =
+    activeTab === 'due'
+      ? dueQueue
+      : activeTab === 'problems'
+        ? dueProblems
+        : activeTab === 'concepts'
+          ? dueConceptsAndModules
+          : [];
 
   const toggleReveal = (id: string) => {
     setRevealedMap(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleRate = async (id: string, rating: 'needs_work' | 'stable') => {
-    if(savingRef.current)return;
-    savingRef.current=true;setSaving(true);setSaveError('');
-    try {
-      await ProgressRepository.recordReviewAttempt('local_user', id, rating);
-      setRevealedMap({});
-      await loadReviews();
-    } catch { setSaveError('Your review could not be saved. Select your rating again to retry.'); }
-    finally { savingRef.current=false;setSaving(false); }
-  };
+  const handleRecordOutcome = async (item: UnifiedRevisionItem, outcome: RecallOutcome) => {
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    setSaveError('');
 
-  const displayedList =
-    activeTab === 'ready'
-      ? readyReviews
-      : activeTab === 'later'
-      ? laterReviews
-      : stableReviews;
+    try {
+      const recallNote = (scratchNotes[item.id] ?? '').trim();
+
+      if (item.source === 'v2_problem') {
+        const prev = item.problemStatus;
+        const status =
+          outcome === 'independent'
+            ? 'reattempted_independent'
+            : outcome === 'with_help'
+              ? 'solved_with_help'
+              : 'attempted';
+        const confidence =
+          outcome === 'independent'
+            ? 'confident'
+            : outcome === 'with_help'
+              ? 'ok'
+              : 'needs_work';
+
+        await recordProblemAttempt('local_user', {
+          problemId: item.targetId,
+          status,
+          confidence,
+          explanationNote:
+            recallNote || prev?.latestAttempt?.explanationNote || 'Reviewed via active recall.',
+          complexityNote: prev?.latestAttempt?.complexityNote ?? '',
+          edgeCasesTested:
+            outcome === 'independent'
+              ? true
+              : (prev?.latestAttempt?.edgeCasesTested ?? false),
+          durationMinutes: 10,
+        });
+      } else if (item.source === 'v2_module') {
+        const existing = modulesProgress[item.targetId];
+        const nowIso = new Date().toISOString();
+        const existingSteps = existing?.completedSteps ?? [];
+        const nextSteps =
+          outcome === 'independent'
+            ? Array.from(new Set([...existingSteps, 'recall', 'revise']))
+            : outcome === 'with_help'
+              ? Array.from(new Set([...existingSteps, 'recall']))
+              : existingSteps;
+
+        const nextStatus =
+          outcome === 'independent'
+            ? existing?.status === 'mastered'
+              ? 'mastered'
+              : 'evidence_logged'
+            : outcome === 'needs_revision' && existing?.status === 'mastered'
+              ? 'evidence_logged'
+              : existing?.status ?? 'in_progress';
+
+        await saveV2ModuleProgress('local_user', {
+          moduleId: item.targetId,
+          status: nextStatus,
+          completedSteps: nextSteps,
+          notes: recallNote
+            ? [existing?.notes, `Recall (${nowIso.slice(0, 10)}): ${recallNote}`]
+                .filter(Boolean)
+                .join('\n')
+            : existing?.notes,
+          lastStudiedAt: nowIso,
+        });
+      } else if (item.source === 'legacy_concept' && item.legacyReview) {
+        const rating = outcome === 'independent' ? 'stable' : 'needs_work';
+        await ProgressRepository.recordReviewAttempt('local_user', item.legacyReview.id, rating);
+      }
+
+      setRevealedMap(prev => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+      await loadQueue();
+    } catch {
+      setSaveError('Your recall outcome could not be saved. Try again.');
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
+  };
 
   return (
     <AppShell>
       <div className={styles.headerArea}>
         <h1 className={styles.title}>A little recall goes a long way.</h1>
         <p className={styles.subtitle}>
-          Try answering from memory, then reveal the explanation. Spacing follows learning steps, never calendar deadlines. A lesson moves one step; you can bring the next set forward whenever you want.
+          Retrieve from memory before revealing your notes or explanation. Problem and module
+          intervals follow [1, 3, 7, 14, 30] days; legacy P0/P2 guided concepts follow [1, 3, 7,
+          21, 45] learning steps.
         </p>
       </div>
 
-      {saveError&&<p role="alert" className={styles.answerBlock}>{saveError}</p>}
-      {error&&<div role="alert" className={styles.answerBlock}>{error} <button className="buttonSecondary" onClick={loadReviews}>Try again</button></div>}
-      <div className={styles.tabsRow}>
+      <div className={styles.summaryBar}>
+        <div className={styles.summaryMetrics}>
+          <div>
+            <span>Due Now</span>
+            <strong>{loading ? '—' : dueQueue.length}</strong>
+          </div>
+          <div>
+            <span>Problems</span>
+            <strong>{loading ? '—' : dueProblems.length}</strong>
+          </div>
+          <div>
+            <span>Concepts & Modules</span>
+            <strong>{loading ? '—' : dueConceptsAndModules.length}</strong>
+          </div>
+          <div>
+            <span>Upcoming</span>
+            <strong>{loading ? '—' : upcomingItems.length}</strong>
+          </div>
+        </div>
+        <Link href="/app/subjects/dsa" className="buttonSecondary">
+          Browse DSA & SQL practice
+        </Link>
+      </div>
+
+      {saveError && (
+        <p role="alert" className={styles.errorBox}>
+          {saveError}
+        </p>
+      )}
+      {error && (
+        <div role="alert" className={styles.errorBox}>
+          <span>{error}</span>
+          <button type="button" className="buttonSecondary" onClick={() => void loadQueue()}>
+            Try again
+          </button>
+        </div>
+      )}
+
+      <div className={styles.tabsRow} role="tablist" aria-label="Revision queue filters">
         <button
           type="button"
-          className={clsx(styles.tabBtn, activeTab === 'ready' && styles.active)}
-          aria-pressed={activeTab==='ready'} onClick={() => setActiveTab('ready')}
+          role="tab"
+          aria-selected={activeTab === 'due'}
+          className={clsx(styles.tabBtn, activeTab === 'due' && styles.active)}
+          onClick={() => setActiveTab('due')}
         >
-          Ready now ({readyReviews.length})
+          Due Now ({dueQueue.length})
         </button>
         <button
           type="button"
-          className={clsx(styles.tabBtn, activeTab === 'later' && styles.active)}
-          aria-pressed={activeTab==='later'} onClick={() => setActiveTab('later')}
+          role="tab"
+          aria-selected={activeTab === 'problems'}
+          className={clsx(styles.tabBtn, activeTab === 'problems' && styles.active)}
+          onClick={() => setActiveTab('problems')}
         >
-          For later ({laterReviews.length})
+          Problems ({dueProblems.length})
         </button>
         <button
           type="button"
-          className={clsx(styles.tabBtn, activeTab === 'stable' && styles.active)}
-          aria-pressed={activeTab==='stable'} onClick={() => setActiveTab('stable')}
+          role="tab"
+          aria-selected={activeTab === 'concepts'}
+          className={clsx(styles.tabBtn, activeTab === 'concepts' && styles.active)}
+          onClick={() => setActiveTab('concepts')}
         >
-          Feeling confident ({stableReviews.length})
+          Concepts & Modules ({dueConceptsAndModules.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'upcoming'}
+          className={clsx(styles.tabBtn, activeTab === 'upcoming' && styles.active)}
+          onClick={() => setActiveTab('upcoming')}
+        >
+          Upcoming ({upcomingItems.length})
         </button>
       </div>
 
-      {loading ? <p role="status">Opening your recall queue…</p> : error ? null : displayedList.length === 0 ? (
-        <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--muted)' }}>
-          <h2>{reviews.length?'A good place to pause.':'Room for your next idea.'}</h2><p>{reviews.length?'No concepts are ready at this step. You can bring the next scheduled set forward without changing your current lesson.':'Finish a guided lesson to add its concepts here. Nothing is overdue.'}</p>{laterReviews.length>0?<button className="buttonPrimary" disabled={saving} onClick={async()=>{if(savingRef.current)return;savingRef.current=true;setSaving(true);setSaveError('');try{await ProgressRepository.startNextRecallSession();setActiveTab('ready');setRevealedMap({});await loadReviews();}catch{setSaveError('The next set could not be opened. Your ratings are saved; try again.')}finally{savingRef.current=false;setSaving(false)}}}>Practice next set</button>:null}<Link href="/app/today" className="buttonTertiary">Back to your next lesson</Link>
+      {loading ? (
+        <p role="status">Opening your unified recall queue…</p>
+      ) : error ? null : activeTab === 'upcoming' ? (
+        upcomingItems.length === 0 ? (
+          <div className={styles.emptyState}>
+            <h2>Nothing scheduled ahead yet</h2>
+            <p>
+              Log a problem attempt, study a module, or complete a guided lesson to schedule spaced
+              active recall.
+            </p>
+            <div className={styles.emptyActions}>
+              <Link href="/app/subjects" className="buttonPrimary">
+                Explore modules & problems
+              </Link>
+              <Link href="/app/today" className="buttonSecondary">
+                Back to Today
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
+            {laterLegacyReviews.length > 0 && (
+              <div className={styles.summaryBar}>
+                <span className={styles.promptDetail} style={{ marginBottom: 0 }}>
+                  {laterLegacyReviews.length} guided concept(s) queued for upcoming learning steps.
+                </span>
+                <button
+                  type="button"
+                  className="buttonSecondary"
+                  disabled={saving}
+                  onClick={async () => {
+                    if (savingRef.current) return;
+                    savingRef.current = true;
+                    setSaving(true);
+                    setSaveError('');
+                    try {
+                      await ProgressRepository.startNextRecallSession();
+                      setActiveTab('due');
+                      setRevealedMap({});
+                      await loadQueue();
+                    } catch {
+                      setSaveError(
+                        'The next set could not be opened. Your ratings are saved; try again.'
+                      );
+                    } finally {
+                      savingRef.current = false;
+                      setSaving(false);
+                    }
+                  }}
+                >
+                  Practice next guided set
+                </button>
+              </div>
+            )}
+            <div className={styles.flashcardGrid}>
+              {upcomingItems.map(item => (
+                <article key={item.id} className={styles.card}>
+                  <div className={styles.cardHeader}>
+                    <span className={styles.intervalBadge}>{item.kindLabel}</span>
+                    <span className={styles.monoMeta}>{item.scheduleLabel}</span>
+                  </div>
+                  <div className={styles.prompt}>{item.title}</div>
+                  <p className={styles.previewNote}>{item.subtitle}</p>
+                  {item.href && (
+                    <div className={styles.buttonRow}>
+                      <Link href={item.href} className="buttonSecondary">
+                        Open workspace
+                      </Link>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </>
+        )
+      ) : displayedDueList.length === 0 ? (
+        <div className={styles.emptyState}>
+          <h2>{upcomingItems.length > 0 ? 'All caught up for now.' : 'Room for your next idea.'}</h2>
+          <p>
+            {upcomingItems.length > 0
+              ? 'No items in this view are due right now. Check Upcoming to preview scheduled intervals.'
+              : 'Solve a DSA/SQL problem, log module steps, or finish a guided lesson to populate your spaced-recall queue.'}
+          </p>
+          <div className={styles.emptyActions}>
+            {laterLegacyReviews.length > 0 && (
+              <button
+                type="button"
+                className="buttonPrimary"
+                disabled={saving}
+                onClick={async () => {
+                  if (savingRef.current) return;
+                  savingRef.current = true;
+                  setSaving(true);
+                  setSaveError('');
+                  try {
+                    await ProgressRepository.startNextRecallSession();
+                    setActiveTab('due');
+                    setRevealedMap({});
+                    await loadQueue();
+                  } catch {
+                    setSaveError(
+                      'The next set could not be opened. Your ratings are saved; try again.'
+                    );
+                  } finally {
+                    savingRef.current = false;
+                    setSaving(false);
+                  }
+                }}
+              >
+                Practice next guided set
+              </button>
+            )}
+            <Link href="/app/today" className="buttonSecondary">
+              Back to Today
+            </Link>
+          </div>
         </div>
       ) : (
         <div className={styles.flashcardGrid}>
-          {displayedList.map(item => {
+          {displayedDueList.map(item => {
             const isRevealed = !!revealedMap[item.id];
+            const prob =
+              item.source === 'v2_problem' ? getProblemByProviderKey(item.targetId) : undefined;
+            const mod =
+              item.source === 'v2_module' ? getEnrichedModuleById(item.targetId) : undefined;
+
+            const badgeLabel =
+              item.source === 'v2_problem'
+                ? prob
+                  ? `${prob.domain.toUpperCase()} · ${prob.difficulty}`
+                  : 'Problem Revisit'
+                : item.source === 'v2_module'
+                  ? 'Module Active Recall'
+                  : `Guided Step ${item.legacyReview?.interval_step ?? 1}`;
+
+            const cardTitle =
+              item.source === 'v2_problem'
+                ? prob?.displayTitle ?? item.title
+                : item.source === 'v2_module'
+                  ? mod?.title ?? item.title
+                  : item.title;
+
             return (
-              <div key={item.id} className={styles.card}>
+              <article key={item.id} className={styles.card}>
                 <div className={styles.cardHeader}>
-                  <span className={styles.intervalBadge}>Step {item.interval_step}</span>
-                  <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'monospace' }}>
-                    {item.next_due_day_index<=currentSeq?'Ready in this set':`Learning step ${item.next_due_day_index}`}
+                  <div className={styles.badgeGroup}>
+                    <span className={styles.intervalBadge}>{badgeLabel}</span>
+                    <span
+                      className={clsx(
+                        styles.priorityBadge,
+                        item.priority === 'high' && styles.priorityHigh,
+                        item.priority === 'medium' && styles.priorityMedium
+                      )}
+                    >
+                      {item.priority} priority
+                    </span>
+                  </div>
+                  <span className={styles.monoMeta}>
+                    {item.dueAt ? `Due ${item.dueAt.slice(0, 10)}` : `Step ${item.dueDayIndex}`}
                   </span>
                 </div>
 
-                <div className={styles.prompt}>{item.concept_prompt}</div>
+                <h2 className={styles.prompt}>{cardTitle}</h2>
 
-                {item.next_due_day_index>currentSeq&&<p className={styles.previewNote}>A preview for another visit. Ratings open when this concept joins your current set.</p>}
+                {item.source === 'v2_problem' && (
+                  <p className={styles.promptDetail}>
+                    Try recalling the invariant, edge cases, and time/space complexity before
+                    revealing your prior notes or opening LeetCode.
+                  </p>
+                )}
+
+                {item.source === 'v2_module' && mod && (
+                  <p className={styles.promptDetail}>
+                    {mod.recallPrompts[0]?.prompt ??
+                      `Explain ${mod.title} from a blank page and verify: ${mod.completionEvidence}`}
+                  </p>
+                )}
+
+                <label className="sr-only" htmlFor={`recall-note-${item.id}`}>
+                  Your recall attempt notes
+                </label>
+                <textarea
+                  id={`recall-note-${item.id}`}
+                  className={styles.recallInput}
+                  placeholder="Try recalling before revealing: jot the key invariant, edge case, or concept from memory…"
+                  value={scratchNotes[item.id] ?? ''}
+                  onChange={e =>
+                    setScratchNotes(prev => ({ ...prev, [item.id]: e.target.value }))
+                  }
+                />
+
                 {isRevealed ? (
-                  <div className={styles.answerBlock}>{item.concept_answer}</div>
+                  <div className={styles.answerBlock}>
+                    {item.source === 'v2_problem' && (
+                      <div className={styles.answerList}>
+                        <p>
+                          <strong>Saved explanation:</strong>{' '}
+                          {item.problemStatus?.latestAttempt?.explanationNote ||
+                            'No explanation note logged on prior attempt.'}
+                        </p>
+                        <p>
+                          <strong>Saved complexity:</strong>{' '}
+                          {item.problemStatus?.latestAttempt?.complexityNote || 'Not logged yet.'}
+                        </p>
+                        {prob && (
+                          <div className={styles.linkRow}>
+                            <a
+                              href={prob.urls.leetcode}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.extLink}
+                            >
+                              <span>LeetCode</span>
+                              <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                            {prob.urls.algomasterExplanation && (
+                              <a
+                                href={prob.urls.algomasterExplanation}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.extLink}
+                              >
+                                <span>AlgoMaster Guide</span>
+                                <ExternalLink size={12} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {item.source === 'v2_module' && mod && (
+                      <div className={styles.answerList}>
+                        {mod.recallPrompts.length > 0 ? (
+                          mod.recallPrompts.map((rp, idx) => (
+                            <div key={idx}>
+                              <p>
+                                <strong>Q{idx + 1}:</strong> {rp.prompt}
+                              </p>
+                              <p>{rp.answer}</p>
+                            </div>
+                          ))
+                        ) : (
+                          <p>
+                            <strong>Completion evidence:</strong> {mod.completionEvidence}
+                          </p>
+                        )}
+                        <div className={styles.linkRow}>
+                          <Link href={`/app/learn/module/${mod.id}`} className={styles.extLink}>
+                            <span>Open module</span>
+                          </Link>
+                        </div>
+                      </div>
+                    )}
+
+                    {item.source === 'legacy_concept' && (
+                      <p>{item.legacyReview?.concept_answer}</p>
+                    )}
+                  </div>
                 ) : (
                   <button
                     type="button"
                     className="buttonTertiary"
                     onClick={() => toggleReveal(item.id)}
-                    style={{ alignSelf: 'flex-start', padding: '6px 0', marginBottom: '16px' }}
+                    style={{ alignSelf: 'flex-start', padding: '6px 0', marginBottom: '12px' }}
                   >
-                    <HelpCircle size={14} />
-                    <span>Reveal explanation</span>
+                    <HelpCircle size={14} aria-hidden="true" />
+                    <span>Reveal prompt notes / explanation</span>
                   </button>
                 )}
 
-                {isRevealed && item.next_due_day_index<=currentSeq && (
+                {isRevealed && (
                   <div className={styles.buttonRow}>
                     <button
                       type="button"
                       className="buttonSecondary"
-                      disabled={saving} onClick={() => handleRate(item.id, 'needs_work')}
-                      style={{ flex: 1, minHeight: '44px', fontSize: '12.5px' }}
+                      disabled={saving}
+                      onClick={() => void handleRecordOutcome(item, 'needs_revision')}
                     >
-                      <span>Practice again (+1 step)</span>
+                      <RotateCcw size={13} aria-hidden="true" />
+                      <span>Needs revision</span>
                     </button>
                     <button
                       type="button"
                       className="buttonSecondary"
-                      disabled={saving} onClick={() => handleRate(item.id, 'stable')}
-                      style={{
-                        flex: 1,
-                        minHeight: '44px',
-                        fontSize: '12.5px',
-                        borderColor: 'var(--accent)',
-                        color: 'var(--accent)'
-                      }}
+                      disabled={saving}
+                      onClick={() => void handleRecordOutcome(item, 'with_help')}
                     >
-                      <Check size={13} />
-                      <span>I remembered this</span>
+                      <span>Solved with help</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="buttonPrimary"
+                      disabled={saving}
+                      onClick={() => void handleRecordOutcome(item, 'independent')}
+                    >
+                      <Check size={14} aria-hidden="true" />
+                      <span>Solved independently</span>
                     </button>
                   </div>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>

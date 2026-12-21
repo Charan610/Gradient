@@ -44,7 +44,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
       onPointerCancel={() => { dragStart.current = null; setDrag(0); dialogRef.current?.style.setProperty('--sheet-drag', '0px'); }}><span /></div>
     <div className={styles.inputWrapper}>
       <Search size={18} aria-hidden="true" />
-      <input ref={inputRef} autoFocus type="search" aria-describedby={hintId} aria-controls={resultsId} className={styles.input} aria-label="Search lessons, courses, and resources" placeholder="Find a lesson, course, or resource…" value={query}
+      <input ref={inputRef} autoFocus type="search" aria-describedby={hintId} aria-controls={resultsId} className={styles.input} aria-label="Search lessons, modules, DSA/SQL problems, patterns, resources, and projects" placeholder="Search lessons, modules, DSA/SQL problems, patterns, or projects…" value={query}
         onChange={event=>{setQuery(event.target.value);setSelected(0);}}
         onKeyDown={event=>{
           if (event.nativeEvent.isComposing) return;
@@ -57,7 +57,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         }} />
       <button className={styles.close} onClick={onClose} aria-label="Close search"><X size={18} aria-hidden="true" /></button>
     </div>
-    <div id={hintId} className={styles.hint}>Search by topic or lesson code, such as P0-D06. Use the arrow keys to choose a result.</div>
+    <div id={hintId} className={styles.hint}>Search lessons, 66 modules, 37 DSA patterns, 350 DSA &amp; SQL problems, resources, or projects (⌘K).</div>
     <div className={styles.resultCount} role="status" aria-atomic="true">{results.length} {results.length === 1 ? 'result' : 'results'}</div>
     <ul id={resultsId} className={styles.resultsList} aria-label="Search results"
       onKeyDown={event => {

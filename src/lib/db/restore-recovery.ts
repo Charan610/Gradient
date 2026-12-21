@@ -1,4 +1,5 @@
 import { workspaceStorageKey } from '@/lib/account/workspace';
+import { allowedV2StorageKey } from '@/lib/curriculum/storage-contract';
 
 const prefix = 'foundation_career_os_local_user_';
 function restoreScope(scope?: string): string {
@@ -14,10 +15,24 @@ function allowedKey(key: string, scope: string): boolean {
   if (!portable || portable.startsWith('gradient_workspace_')) return false;
   if (['gradient_notes_revision', 'gradient_backup_checkpoint'].includes(portable)) return true;
   if (/^foundation_proj_.+$/.test(portable)) return true;
+  if (allowedV2StorageKey(portable)) return true;
   if (!portable.startsWith(prefix)) return false;
   const suffix = portable.slice(prefix.length);
   return ['profile', 'reviews', 'applications', 'completion_journal'].includes(suffix)
     || /^(tasks|day)_P\d+-D\d+$/.test(suffix) || /^gate_P\d+$/.test(suffix);
+}
+
+export function hasPendingStudyRestore(storage?: Storage, scope?: string): boolean {
+  const targetStorage = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  if (!targetStorage) return false;
+  const resolved = restoreScope(scope);
+  return targetStorage.getItem(studyRestoreJournalKey(resolved)) !== null;
+}
+
+export function assertNoPendingStudyRestore(storage?: Storage, scope?: string): void {
+  if (hasPendingStudyRestore(storage, scope)) {
+    throw new Error('A study restore is pending recovery. Recover or complete the restore before saving new progress.');
+  }
 }
 
 function validateJournal(value: unknown, scope: string): Record<string, string | null> {

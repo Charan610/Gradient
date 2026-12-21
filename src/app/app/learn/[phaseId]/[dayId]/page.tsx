@@ -83,6 +83,16 @@ export default function LearnDayPage({ params }: PageProps) {
   const currentIndex = LEARNING_DAYS.findIndex(d => d.id === day.id);
   const prevDay = currentIndex > 0 ? LEARNING_DAYS[currentIndex - 1] : null;
   const nextDay = currentIndex < LEARNING_DAYS.length - 1 ? LEARNING_DAYS[currentIndex + 1] : null;
+  const linkedV2ModuleId =
+    day.phase_id === 'P0'
+      ? day.sequence_index === 1
+        ? 'm-setup'
+        : day.sequence_index <= 15
+          ? 'm-basics'
+          : day.sequence_index <= 25
+            ? 'm-arrays'
+            : 'm-setup'
+      : 'pattern-arrays-and-strings-basics';
 
   return (
     <AppShell>
@@ -159,7 +169,8 @@ export default function LearnDayPage({ params }: PageProps) {
           </div>
           <div className={styles.sideCard}>
             <div className={styles.sideHeading}>Find your way</div>
-            <Link href={`/app/subjects/${course.id.toLowerCase()}`} className="buttonTertiary" style={{ marginBottom: 16 }}>Browse {courseDays.length} {course.title} lessons ↗</Link>
+            <Link href={`/app/subjects/${course.id.toLowerCase()}`} className="buttonTertiary" style={{ marginBottom: 8 }}>Browse {courseDays.length} {course.title} lessons ↗</Link>
+            <Link href={`/app/learn/module/${linkedV2ModuleId}`} className="buttonTertiary" style={{ marginBottom: 16 }}>Open V2 module workspace ↗</Link>
             <div className={styles.lessonNavigation}>
               {prevDay ? (
                 <Link

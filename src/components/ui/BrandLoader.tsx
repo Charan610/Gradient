@@ -52,6 +52,13 @@ function createPillGeometry(
   return geom;
 }
 
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function BrandLoader({
   message = 'Opening your workspace…',
   fullscreen = true,
@@ -62,8 +69,16 @@ export function BrandLoader({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [webglSupported, setWebglSupported] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const onExitedRef = useRef(onExited);
   const exitingRef = useRef(exiting);
+  const hasExitedRef = useRef(false);
+
+  const notifyExited = () => {
+    if (hasExitedRef.current) return;
+    hasExitedRef.current = true;
+    onExitedRef.current?.();
+  };
 
   useEffect(() => {
     onExitedRef.current = onExited;
@@ -71,18 +86,43 @@ export function BrandLoader({
 
   useEffect(() => {
     exitingRef.current = exiting;
-  }, [exiting]);
-
-  useEffect(() => {
-    if (exiting) {
-      const timer = window.setTimeout(() => {
-        onExitedRef.current?.();
-      }, 910);
-      return () => window.clearTimeout(timer);
+    if (!exiting) {
+      hasExitedRef.current = false;
     }
   }, [exiting]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setReducedMotion(event.matches);
+    };
+    mediaQuery.addEventListener?.('change', handleChange);
+    return () => {
+      mediaQuery.removeEventListener?.('change', handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!exiting) return;
+    if (reducedMotion || prefersReducedMotion()) {
+      notifyExited();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      notifyExited();
+    }, 910);
+    return () => window.clearTimeout(timer);
+  }, [exiting, reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion || prefersReducedMotion()) {
+      setReducedMotion(true);
+      return;
+    }
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -270,7 +310,7 @@ export function BrandLoader({
         }
 
         if (p >= 1) {
-          onExitedRef.current?.();
+          notifyExited();
           return;
         }
       }
@@ -290,7 +330,7 @@ export function BrandLoader({
       material.dispose();
       renderer?.dispose();
     };
-  }, []); // Mounts ONCE - no teardown during exit transition!
+  }, [reducedMotion]); // Mounts once unless reduced-motion preference changes
 
   return (
     <div
@@ -307,10 +347,12 @@ export function BrandLoader({
     >
       <div className={styles.backdrop} aria-hidden="true" />
 
-      <canvas ref={canvasRef} className={styles.webglCanvas} aria-hidden="true" />
+      {!reducedMotion && (
+        <canvas ref={canvasRef} className={styles.webglCanvas} aria-hidden="true" />
+      )}
 
-      {/* Fallback for non-WebGL environments */}
-      {!webglSupported && (
+      {/* Fallback for non-WebGL or reduced-motion environments */}
+      {(!webglSupported || reducedMotion) && (
         <div className={styles.svgFallback} aria-hidden="true">
           <svg width="48" height="48" viewBox="0 0 28 28" fill="none">
             <rect x="2" y="17" width="6" height="9" rx="2" fill="var(--accent)" opacity=".55" />

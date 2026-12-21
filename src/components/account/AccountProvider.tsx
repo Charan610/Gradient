@@ -12,13 +12,34 @@ import {BrandLoader} from '@/components/ui/BrandLoader';
 type AccountState={loading:boolean;configured:boolean;account:StudyAccount|null;localReady:boolean;error:string};
 const Context=createContext<AccountState>({loading:true,configured:false,account:null,localReady:false,error:''});
 export const useAccount=()=>useContext(Context);
+export class AccountRequestError extends Error{
+ status?:number;
+ passwordSaved?:boolean;
+ reauthRequired?:boolean;
+ account?:StudyAccount|null;
+ constructor(message:string,details?:{status?:number;passwordSaved?:boolean;reauthRequired?:boolean;account?:StudyAccount|null}){
+  super(message);
+  this.name='AccountRequestError';
+  this.status=details?.status;
+  this.passwordSaved=details?.passwordSaved;
+  this.reauthRequired=details?.reauthRequired;
+  this.account=details?.account??null;
+ }
+}
 export async function accountRequest(action:string,body:Record<string,unknown>={}){
  const controller=new AbortController();
  const timeout=window.setTimeout(()=>controller.abort(),30000);
  try{
   const response=await fetch(`/api/account/${action}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});
   const result=await response.json().catch(()=>null);
-  if(!response.ok||!result)throw new Error(result?.error||'Could not reach the account service. Please try again.');
+  if(!response.ok||!result){
+   throw new AccountRequestError(result?.error||'Could not reach the account service. Please try again.',{
+    status:response.status,
+    passwordSaved:Boolean(result?.passwordSaved),
+    reauthRequired:Boolean(result?.reauthRequired),
+    account:result?.account??null,
+   });
+  }
   return result;
  }catch(error){
   if(controller.signal.aborted)throw new Error('The account service took too long to respond. Please try again.');

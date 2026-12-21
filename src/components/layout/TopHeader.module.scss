@@ -92,8 +92,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
-  padding: 0 4px 0 12px;
+  height: 44px;
+  padding: 0 2px 0 12px;
   border-radius: 9999px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--hairline);
@@ -113,6 +113,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--ink);
   transition: opacity $transition-fast;
@@ -156,7 +157,7 @@
 .capsuleTabs {
   display: none;
 
-  @media (min-width: 900px) {
+  @include desktop {
     display: flex;
     align-items: center;
     gap: 3px;
@@ -167,7 +168,7 @@
 .tabsDivider {
   display: none;
 
-  @media (min-width: 900px) {
+  @include desktop {
     display: block;
   }
 }
@@ -206,8 +207,10 @@
 }
 
 .capsuleMenuBtn {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 9999px;
   background: transparent;
   border: none;
@@ -307,7 +310,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 12px;
+  padding: 8px 12px;
+  min-height: 44px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 500;
@@ -388,8 +392,9 @@
     display: none;
   }
   .searchButton {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
     padding: 8px;
     span, kbd {
       display: none;
@@ -418,7 +423,8 @@
 }
 
 .searchButton {
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   background: var(--canvas);
   border-radius: 10px;
 }
