@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { cppChapters } from '@/lib/curriculum/cpp-chapters';
+import { getEnrichedModuleById } from '@/lib/curriculum/catalog-enriched';
+import { formatModuleDuration } from '@/lib/curriculum/display';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import type { ModuleProgressMapV2 } from '@/lib/db/types';
 import styles from './Courses.module.scss';
 
-export function CppCourse({completedIds, activeSequence, saved}: {
-  completedIds: readonly string[]; activeSequence: number; saved: ModuleProgressMapV2;
+export function CppCourse({completedIds, activeSequence, saved, dailyMinutes = 90}: {
+  completedIds: readonly string[]; activeSequence: number; saved: ModuleProgressMapV2; dailyMinutes?: number;
 }) {
   const completed = new Set(completedIds);
   const active = LEARNING_DAYS.find(d => d.phase_id === 'P0' && d.sequence_index === activeSequence);
@@ -36,7 +38,17 @@ export function CppCourse({completedIds, activeSequence, saved}: {
             </Link>;
           })}
           {done && count < lessons.length && <p>Previous module complete · Lessons available for practice</p>}
-        </> : <Link href={'/app/learn/module/'+id}><strong>{title}</strong><small>{done?'Done':'Open module'}</small></Link>}
+        </> : (() => {
+          const enriched = getEnrichedModuleById(id);
+          const label = done
+            ? 'Done'
+            : saved[id]?.status === 'in_progress'
+              ? 'Resume'
+              : enriched
+                ? formatModuleDuration(enriched.estimatedMinutes, dailyMinutes)
+                : 'Open module';
+          return <Link href={'/app/learn/module/'+id}><strong>{title}</strong><small>{label}</small></Link>;
+        })()}
       </section>;
     })}
   </div>;

@@ -8,3 +8,4 @@ export * from './selectors';
 export * from './storage-contract';
 export * from './catalog-source';
 export * from './catalog-enriched';
+export * from './display';

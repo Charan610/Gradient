@@ -7,6 +7,7 @@ import {
   getAllResourcesEnriched,
   getEnrichedProjects,
 } from '@/lib/curriculum/catalog-enriched';
+import { formatDifficultyLabel, formatTrackLabel } from '@/lib/curriculum/display';
 
 export interface LibraryResult {
   id: string;
@@ -86,7 +87,7 @@ function buildSearchIndex(): SearchEntry[] {
   for (const mod of getAllModulesEnriched()) {
     entries.push({
       id: `module-${mod.id}`,
-      title: `${mod.title} · ${mod.track}`,
+      title: `${mod.title} · ${formatTrackLabel(mod.track)}`,
       href: `/app/learn/module/${encodeURIComponent(mod.id)}`,
       kind: 'Module',
       exactKeys: [mod.id.toLowerCase(), mod.title.toLowerCase()],
@@ -109,7 +110,7 @@ function buildSearchIndex(): SearchEntry[] {
     const baseHref = prob.domain === 'sql' ? '/app/subjects/sql' : '/app/subjects/dsa';
     entries.push({
       id: `problem-${prob.providerKey}`,
-      title: `${prob.displayTitle} (${prob.difficulty})`,
+      title: `${prob.displayTitle} (${formatDifficultyLabel(prob.difficulty)})`,
       href: `${baseHref}?q=${encodeURIComponent(prob.slug)}`,
       kind: prob.domain === 'sql' ? 'SQL Problem' : 'DSA Problem',
       exactKeys: [
@@ -125,7 +126,7 @@ function buildSearchIndex(): SearchEntry[] {
   for (const project of getEnrichedProjects()) {
     entries.push({
       id: `project-${project.id}`,
-      title: `${project.title} (${project.legacyProjectId})`,
+      title: `${project.title} · Project`,
       href: `/app/projects/${project.id}`,
       kind: 'Project',
       exactKeys: [project.id.toLowerCase(), project.legacyProjectId.toLowerCase()],

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import {BrandMark} from '@/components/ui/BrandMark';
 import {FirstProgramDemo} from '@/components/learn/FirstProgramDemo';
-import {HeroDepth} from '@/components/marketing/HeroDepth';
 import {MarketingNav} from '@/components/marketing/MarketingNav';
 import styles from './Home.module.scss';
 
@@ -20,7 +19,6 @@ export default function HomePage() {
     <MarketingNav/>
     <main id="main" tabIndex={-1}>
       <section className={styles.hero} aria-labelledby="hero-heading">
-        <HeroDepth/>
         <div className={styles.heroCopy}>
           <span className={styles.eyebrow}>Software engineering preparation</span>
           <h1 id="hero-heading" className={styles['heading-1']}>Learn to code.<br/>Prepare for<br/>internships.</h1>
@@ -30,7 +28,7 @@ export default function HomePage() {
           <div className={styles.proof} aria-label="Guided curriculum"><div><strong>30</strong><span>weeks of internship prep</span></div><div><strong>300</strong><span>DSA problems</span></div></div>
         </div>
         <div className={styles.heroPreview}>
-          <div className={styles.previewNote}><span className={styles.eyebrow}>A first idea, in practice</span><span>01 / 50</span></div>
+          <div className={styles.previewNote}><span className={styles.eyebrow}>A first idea, in practice</span></div>
           <FirstProgramDemo/>
           <p className={styles.demoCaption}><span aria-hidden="true">↳</span> Read the code. Predict the output. See why.</p>
         </div>

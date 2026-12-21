@@ -23,3 +23,15 @@ Students can predict results and try recall before revealing answers. These
 practice responses stay on the page. Existing notes and task evidence remain
 the places to save work. The worked programs include input and expected output
 so the same examples can be compiled and checked outside the browser.
+
+## Phase 3 — Student-facing clarity, two-row course navigation, and Home contrast
+
+I removed the floating `HeroDepth` overlay and the unexplained `01 / 50` counter from `/`
+so the preview heading and caption stay unobstructed and WCAG AA contrast passes with
+zero violations on both desktop and mobile. A pure `display.ts` formatter maps internal
+keys, module tracks, week bounds, and durations into plain labels while preserving every
+underlying catalog ID, storage key, and version 1 backup record. Long modules display hours
+and session estimates computed from the learner's own daily budget (`300 min` at
+`90 min/day` renders as `5 h, about 4 sessions`). On `/app/subjects`, merging My path
+with the grouped lessons under a single primary `Continue` CTA eliminates the extra
+navigation row while preserving access to C++ chapters, Java tracks, Practice, and outlines.

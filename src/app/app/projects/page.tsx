@@ -105,7 +105,11 @@ export default function ProjectsPage() {
                         : `Core Build · Weeks ${proj.weekRange[0]}–${proj.weekRange[1]}`}
                     </span>
                     <span className={styles.badge}>
-                      {proj.id} / {proj.legacyProjectId}
+                      {proj.id === 'project-a'
+                        ? 'Project A'
+                        : proj.id === 'project-b'
+                          ? 'Project B'
+                          : 'Project C'}
                     </span>
                   </div>
                   <span className={styles.monoMeta}>

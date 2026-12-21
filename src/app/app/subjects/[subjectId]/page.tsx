@@ -33,6 +33,16 @@ import {
   type EnrichedModule,
   type EnrichedProblem,
 } from '@/lib/curriculum/catalog-enriched';
+import {
+  formatDifficultyLabel,
+  formatMinutesLabel,
+  formatModuleDuration,
+  formatModulePath,
+  formatModulePriority,
+  formatModuleStatus,
+  formatWeekRange,
+  resolveDailyBudget,
+} from '@/lib/curriculum/display';
 import { COURSE_GUIDES } from '@/lib/db/course-guides';
 import { SUBJECTS } from '@/lib/db/curriculum-data';
 import { courseLessons, guidedCourseFor, GUIDED_COURSES, lessonPosition } from '@/lib/db/guided-courses';
@@ -168,14 +178,14 @@ function ProblemAttemptRow({
                     : ''
               }`}
             >
-              {problem.difficulty}
+              {formatDifficultyLabel(problem.difficulty)}
             </span>
             <span
               className={`${styles.pill} ${
                 problem.priority === 'recommended' ? styles.pillAccent : styles.pillWarning
               }`}
             >
-              {problem.priority}
+              {formatModulePriority(problem.priority)}
             </span>
             <span className={`${styles.pill} ${isSolved ? styles.pillSage : ''}`}>
               {formatProblemState(currentState)}
@@ -183,7 +193,7 @@ function ProblemAttemptRow({
           </div>
           <h4>{problem.displayTitle}</h4>
           <p className={styles.moduleMeta}>
-            Key: <code>{problem.providerKey}</code> · ~{problem.estimatedMinutes}m
+            {formatMinutesLabel(problem.estimatedMinutes)}
             {status?.attemptCount ? ` · ${status.attemptCount} attempt(s)` : ''}
             {status?.nextRevisitAt
               ? ` · Next revisit ${status.nextRevisitAt.slice(0, 10)}`
@@ -267,9 +277,9 @@ function ProblemAttemptRow({
                 value={confidence}
                 onChange={e => setConfidence(e.target.value as ProblemAttemptConfidenceV2)}
               >
-                <option value="needs_work">Needs work (1d revisit)</option>
-                <option value="ok">OK (3d+ revisit)</option>
-                <option value="confident">Confident (7d+ revisit)</option>
+                <option value="needs_work">Needs work (1 day revisit)</option>
+                <option value="ok">OK (3+ days revisit)</option>
+                <option value="confident">Confident (7+ days revisit)</option>
               </select>
             </label>
 
@@ -342,6 +352,7 @@ function ProblemAttemptRow({
 
 function ModuleCollectionSection({
   language,
+  dailyMinutes,
   title,
   subtitle,
   modules,
@@ -350,6 +361,7 @@ function ModuleCollectionSection({
   title: string;
   subtitle: string;
   language: 'cpp' | 'java';
+  dailyMinutes: number;
   modules: readonly EnrichedModule[];
   modulesProgress: ModuleProgressMapV2;
 }) {
@@ -379,13 +391,17 @@ function ModuleCollectionSection({
             <article key={mod.id} className={styles.moduleCard}>
               <div className={styles.moduleTop}>
                 <div className={styles.pillRow}>
-                  <span className={`${styles.pill} ${styles.pillAccent}`}>{mod.priority}</span>
-                  <span className={styles.pill}>
-                    W{mod.weekRange[0]}–W{mod.weekRange[1]}
+                  <span className={`${styles.pill} ${styles.pillAccent}`}>
+                    {formatModulePriority(mod.priority)}
                   </span>
-                  <span className={styles.pill}>~{mod.estimatedMinutes}m</span>
+                  <span className={styles.pill}>
+                    {formatWeekRange(mod.weekRange)}
+                  </span>
+                  <span className={styles.pill}>
+                    {formatModuleDuration(mod.estimatedMinutes, dailyMinutes)}
+                  </span>
                 </div>
-                <span className={styles.pill}>{prog?.status ?? 'not_started'}</span>
+                <span className={styles.pill}>{formatModuleStatus(prog?.status)}</span>
               </div>
               <h3 className={styles.moduleTitle}>{mod.title}</h3>
               <p className={styles.moduleMeta}>{mod.learningGoals[0]}</p>
@@ -404,7 +420,7 @@ function ModuleCollectionSection({
                 <progress max={100} value={pct} aria-label={`${mod.title} progress`} />
               </div>
               <div className={styles.moduleFooter}>
-                <span className={styles.moduleMeta}>{mod.path.replace('_', ' ')}</span>
+                <span className={styles.moduleMeta}>{formatModulePath(mod.path)}</span>
                 <Link href={`/app/learn/module/${mod.id}`} className="buttonSecondary">
                   Open module
                   <ArrowRight size={14} aria-hidden="true" />
@@ -463,6 +479,7 @@ export default function SubjectDetailPage({
   } = useV2Workspace();
 
   const language = preferences?.language ?? 'cpp';
+  const dailyBudget = resolveDailyBudget(preferences?.dailyMinutes);
   const allModules = useMemo(() => getAllModulesEnriched().filter(mod =>
     language !== 'cpp' || (mod.path !== 'java_only' && mod.path !== 'java_spring')
   ), [language]);
@@ -887,7 +904,8 @@ export default function SubjectDetailPage({
 
           <ModuleCollectionSection
             language={language}
-            title="SQL & DBMS Modules"
+            dailyMinutes={dailyBudget}
+            title="SQL & Databases modules"
             subtitle="Build schema design, raw SQL, indexing, and ACID transaction fluency"
             modules={sqlModules}
             modulesProgress={modulesProgress}
@@ -1054,8 +1072,9 @@ export default function SubjectDetailPage({
           </header>
           <ModuleCollectionSection
             language={language}
-            title="Track Modules"
-            subtitle="Each module opens its 6-step guided workspace (Learn -> Understand -> Implement -> Practise -> Recall -> Revise)"
+            dailyMinutes={dailyBudget}
+            title="Course modules"
+            subtitle="Six guided steps from resource reading to spaced recall"
             modules={mods}
             modulesProgress={modulesProgress}
           />
@@ -1083,7 +1102,7 @@ export default function SubjectDetailPage({
   if (resolvedCourse.id === 'CPP') return <AppShell>
     {legacyLoading ? <p role="status">Loading lessons…</p> : legacyError ?
       <p role="alert">Could not load your lessons. Reload to try again.</p> :
-      <CppCourse activeSequence={activeSequence} completedIds={completedIds} saved={modulesProgress} />}
+      <CppCourse activeSequence={activeSequence} completedIds={completedIds} saved={modulesProgress} dailyMinutes={dailyBudget} />}
   </AppShell>;
   const guided = GUIDED_COURSES.some(item => item.id === resolvedCourse.id);
   const courseDays = courseLessons(resolvedCourse.id);
@@ -1144,8 +1163,9 @@ export default function SubjectDetailPage({
         {relatedEnrichedModules.length > 0 && (
           <ModuleCollectionSection
             language={language}
-            title="Enriched Track Modules"
-            subtitle="Structured 6-step modules connected to this subject"
+            dailyMinutes={dailyBudget}
+            title="Course modules"
+            subtitle="Structured six-step modules connected to this subject"
             modules={relatedEnrichedModules}
             modulesProgress={modulesProgress}
           />

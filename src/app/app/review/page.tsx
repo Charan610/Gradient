@@ -10,6 +10,12 @@ import {
   getProblemByProviderKey,
 } from '@/lib/curriculum/catalog-enriched';
 import {
+  formatDifficultyLabel,
+  formatModuleStatus,
+  formatProblemStateLabel,
+  formatRevisionPriorityLabel,
+} from '@/lib/curriculum/display';
+import {
   deriveProblemStates,
   getUnifiedRevisionQueue,
   ProgressRepository,
@@ -129,7 +135,7 @@ export default function ReviewPage() {
         id: `upcoming-prob:${status.providerKey}`,
         kindLabel: prob ? `${prob.domain.toUpperCase()} Problem` : 'Problem',
         title: prob?.displayTitle ?? status.providerKey,
-        subtitle: `Status: ${status.state.replace(/_/g, ' ')} · ${status.attemptCount} attempt(s)`,
+        subtitle: `Status: ${formatProblemStateLabel(status.state)} · ${status.attemptCount} attempt(s)`,
         scheduleLabel: `Next revisit ${status.nextRevisitAt.slice(0, 10)}`,
         href: prob?.patternId ? `/app/learn/module/${prob.patternId}` : '/app/subjects/dsa',
       });
@@ -159,8 +165,8 @@ export default function ReviewPage() {
         id: `upcoming-mod:${modProg.moduleId}`,
         kindLabel: 'Module Recall',
         title: mod?.title ?? modProg.moduleId,
-        subtitle: `Module status: ${modProg.status.replace(/_/g, ' ')}`,
-        scheduleLabel: `Scheduled ${new Date(dueMs).toISOString().slice(0, 10)} (+${intervalDays}d)`,
+        subtitle: `Module status: ${formatModuleStatus(modProg.status)}`,
+        scheduleLabel: `Scheduled ${new Date(dueMs).toISOString().slice(0, 10)} (every ${intervalDays} days)`,
         href: `/app/learn/module/${modProg.moduleId}`,
       });
     }
@@ -491,7 +497,7 @@ export default function ReviewPage() {
             const badgeLabel =
               item.source === 'v2_problem'
                 ? prob
-                  ? `${prob.domain.toUpperCase()} · ${prob.difficulty}`
+                  ? `${prob.domain.toUpperCase()} · ${formatDifficultyLabel(prob.difficulty)}`
                   : 'Problem Revisit'
                 : item.source === 'v2_module'
                   ? 'Module Active Recall'
@@ -516,7 +522,7 @@ export default function ReviewPage() {
                         item.priority === 'medium' && styles.priorityMedium
                       )}
                     >
-                      {item.priority} priority
+                      {formatRevisionPriorityLabel(item.priority)}
                     </span>
                   </div>
                   <span className={styles.monoMeta}>

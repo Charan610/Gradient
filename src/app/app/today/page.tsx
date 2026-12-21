@@ -14,6 +14,11 @@ import { BackupReminder } from '@/components/backup/BackupReminder';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { getModulesForPath } from '@/lib/curriculum/catalog-enriched';
+import {
+  formatMinutesLabel,
+  formatRevisionPriorityLabel,
+  formatSessionPhaseLabel,
+} from '@/lib/curriculum/display';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import { resolveHomeJourney } from '@/lib/db/home-journey';
 import {
@@ -494,7 +499,7 @@ export default function TodayPage() {
                   <p>
                     {plan.capacityMinutes === 0
                       ? 'Today is paused for exams (0 min new load). Your progress stays untouched.'
-                      : `Study load is gently capped at ${plan.capacityMinutes}m today—focused on light recall only.`}
+                      : `Study load is gently capped at ${formatMinutesLabel(plan.capacityMinutes)} today—focused on light recall only.`}
                   </p>
                 </div>
                 <Link href="/app/settings" className="buttonSecondary">
@@ -569,10 +574,12 @@ export default function TodayPage() {
                         >
                           <div className={styles.cadenceMain}>
                             <div className={styles.cadenceStepTop}>
-                              <span className={styles.phaseTag}>{step.phase}</span>
+                              <span className={styles.phaseTag}>
+                                {formatSessionPhaseLabel(step.phase)}
+                              </span>
                               <strong>{step.title}</strong>
                               <span className={styles.lessonNumber}>
-                                ~{step.targetMinutes}m
+                                {formatMinutesLabel(step.targetMinutes)}
                               </span>
                             </div>
                             {step.items.length > 0 ? (
@@ -645,7 +652,9 @@ export default function TodayPage() {
                   {duePreview.map((item) => (
                     <li key={item.id}>
                       <span>{item.title}</span>
-                      <span className={styles.lessonNumber}>{item.priority}</span>
+                      <span className={styles.lessonNumber}>
+                        {formatRevisionPriorityLabel(item.priority)}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -666,7 +675,7 @@ export default function TodayPage() {
                   <ol className={styles.rhythm}>
                     {upcomingModules.map((mod) => (
                       <li key={mod.id}>
-                        <span>W{String(mod.weekRange[0]).padStart(2, '0')}</span>
+                        <span>Week {mod.weekRange[0]}</span>
                         <div>
                           <Link href={chapterHref(mod.id, data.v2Prefs.language)}>
                             <h3>

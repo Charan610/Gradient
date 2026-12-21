@@ -18,6 +18,7 @@ import {
   getEnrichedMonthlyPlan,
   type EnrichedModule,
 } from '@/lib/curriculum/catalog-enriched';
+import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
 import { LEGACY_PHASE_MAP } from '@/lib/curriculum/legacy-map';
 import { MODULES, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository } from '@/lib/db/progress-repository';
@@ -185,7 +186,12 @@ export default function PhaseDetailPage({ params }: PageProps) {
                 >
                   {isDone && <Check size={13} aria-hidden="true" />}
                   <span>{mod.title}</span>
-                  <span className={roadmapStyles.metaText}>~{mod.estimatedMinutes}m</span>
+                  <span className={roadmapStyles.metaText}>
+                    {formatModuleDuration(
+                      mod.estimatedMinutes,
+                      resolveDailyBudget(preferences?.dailyMinutes)
+                    )}
+                  </span>
                 </Link>
               );
             })}
@@ -205,7 +211,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
                       Week {week.weekNumber} · {week.startDate} – {week.endDate}
                     </span>
                     <span className={roadmapStyles.badge}>
-                      {week.effectiveCapacityMinutes}m cap · {week.flexibleBufferDays} buffer day
+                      {week.effectiveCapacityMinutes} min cap · {week.flexibleBufferDays} buffer day
                       {week.flexibleBufferDays === 1 ? '' : 's'}
                     </span>
                   </div>
@@ -224,7 +230,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
                         style={{ display: 'inline', marginRight: '6px' }}
                       />
                       <strong>{exam.label}</strong> ({exam.startDate} to {exam.endDate}) —{' '}
-                      {exam.weeklyMinutesCap}m/wk cap
+                      {exam.weeklyMinutesCap} min/week cap
                     </div>
                   ))}
                   <div className={roadmapStyles.modulePills}>
@@ -349,7 +355,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
             <h2 className={roadmapStyles.sectionTitle} style={{ marginBottom: 0 }}>
               Bridged Weekly Modules (Weeks {wStart}–{wEnd})
             </h2>
-            <span className={roadmapStyles.monoMeta}>{bridgedModules.length} V2 modules</span>
+            <span className={roadmapStyles.monoMeta}>{bridgedModules.length} modules</span>
           </div>
           {legacyPhaseBridge && <p className={roadmapStyles.metaText}>{legacyPhaseBridge.note}</p>}
           <div className={roadmapStyles.modulePills}>
@@ -364,7 +370,12 @@ export default function PhaseDetailPage({ params }: PageProps) {
                 >
                   {isDone && <Check size={13} aria-hidden="true" />}
                   <span>{mod.title}</span>
-                  <span className={roadmapStyles.metaText}>~{mod.estimatedMinutes}m</span>
+                  <span className={roadmapStyles.metaText}>
+                    {formatModuleDuration(
+                      mod.estimatedMinutes,
+                      resolveDailyBudget(preferences?.dailyMinutes)
+                    )}
+                  </span>
                 </Link>
               );
             })}

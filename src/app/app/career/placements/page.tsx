@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
+import { formatModuleStatus } from '@/lib/curriculum/display';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import type {
   CareerPrepWithEligibilityV2,
@@ -553,7 +554,7 @@ export default function PlacementsPage() {
                             <div className={styles.proofMeta}>
                               {mod.target} ·{' '}
                               <span className={styles.mono}>
-                                {done ? status.replace('_', ' ') : status.replace('_', ' ')}
+                                {formatModuleStatus(status)}
                               </span>
                             </div>
                           </div>

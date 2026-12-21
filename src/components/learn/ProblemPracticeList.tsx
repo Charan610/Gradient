@@ -14,6 +14,10 @@ import {
   type EnrichedProblem,
 } from '@/lib/curriculum/catalog-enriched';
 import {
+  formatDifficultyLabel,
+  formatMinutesLabel,
+} from '@/lib/curriculum/display';
+import {
   deriveProblemStates,
   getV2ProblemAttempts,
   recordProblemAttempt,
@@ -387,7 +391,7 @@ function ProblemRow({
           <div className={styles.rowTitleLine}>
             <strong>{problem.displayTitle}</strong>
             <span className={styles.badge} data-difficulty={problem.difficulty}>
-              {problem.difficulty}
+              {formatDifficultyLabel(problem.difficulty)}
             </span>
             <span className={styles.badge}>{problem.domain.toUpperCase()}</span>
             {problem.isStretch && <span className={styles.badge}>Stretch</span>}
@@ -397,9 +401,8 @@ function ProblemRow({
           </div>
           <div className={styles.metaRow}>
             <span>
-              <Clock size={12} aria-hidden="true" /> ~{problem.estimatedMinutes}m
+              <Clock size={12} aria-hidden="true" /> {formatMinutesLabel(problem.estimatedMinutes)}
             </span>
-            <span>Key: {problem.providerKey}</span>
             {status.attemptCount > 0 && (
               <span>
                 {status.attemptCount} {status.attemptCount === 1 ? 'attempt' : 'attempts'}

@@ -94,8 +94,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
           <div className={styles.panel}>
             <h1 className={styles.title}>Project not found</h1>
             <p className={styles.description}>
-              Try Project A (`project-a` / `PROJ-A`), Project B (`project-b` / `PROJ-B`), or Project
-              C (`project-c` / `PROJ-C`).
+              Try TaskFlow (Project A), CampusFlow (Project B), or AI Search (Project C).
             </p>
             <Link href="/app/projects" className="buttonSecondary">
               View all projects
@@ -189,7 +188,11 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 : `Weeks ${proj.weekRange[0]}–${proj.weekRange[1]}`}
             </span>
             <span className={styles.badge}>
-              {proj.id} · {proj.legacyProjectId}
+              {proj.id === 'project-a'
+                ? 'Project A'
+                : proj.id === 'project-b'
+                  ? 'Project B'
+                  : 'Project C'}
             </span>
           </div>
 

@@ -26,6 +26,13 @@ import {
   type LearningFlowStepId,
 } from '@/lib/curriculum/catalog-enriched';
 import {
+  formatMinutesLabel,
+  formatModuleDuration,
+  formatModuleStatus,
+  formatWeekRange,
+  resolveDailyBudget,
+} from '@/lib/curriculum/display';
+import {
   deferOrSkipScheduleItem,
   getV2ModulesProgress,
   getV2Preferences,
@@ -315,10 +322,9 @@ export default function ModuleLearnPage({ params }: PageProps) {
     }
   };
 
-  const weekLabel =
-    mod.weekRange[0] === mod.weekRange[1]
-      ? `Week ${mod.weekRange[0]}`
-      : `Weeks ${mod.weekRange[0]}–${mod.weekRange[1]}`;
+  const weekLabel = formatWeekRange(mod.weekRange);
+  const dailyBudget = resolveDailyBudget(prefs?.dailyMinutes);
+  const durationLabel = formatModuleDuration(mod.estimatedMinutes, dailyBudget);
 
   return (
     <AppShell>
@@ -345,8 +351,8 @@ export default function ModuleLearnPage({ params }: PageProps) {
 
         <header className={styles.headerCard}>
           <div className={styles.headerMeta}>
-            <span>{weekLabel} · {mod.estimatedMinutes} min</span>
-            <span>{completedSteps.size} of {flowSteps.length} steps done</span>
+            <span>{weekLabel} · {durationLabel}</span>
+            <span>{completedSteps.size} of {flowSteps.length} steps done · {formatModuleStatus(currentStatus)}</span>
           </div>
           <h1 className={styles.title}>{mod.title}</h1>
           <p>{mod.learningGoals.join(' · ')}</p>
@@ -399,7 +405,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
               </h2>
               {activeStep !== 'learn' && activeStep !== 'understand' && <p>{currentFlow.guidance}</p>}
             </div>
-            <span className={styles.pill}>{currentFlow.suggestedMinutes} min</span>
+            <span className={styles.pill}>{formatMinutesLabel(currentFlow.suggestedMinutes)}</span>
           </div>
 
           {activeStep === 'learn' && (

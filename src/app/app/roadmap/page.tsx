@@ -18,6 +18,11 @@ import {
   getEnrichedModuleById,
   getEnrichedMonthlyPlan,
 } from '@/lib/curriculum/catalog-enriched';
+import {
+  formatModuleDuration,
+  formatWeekRange,
+  resolveDailyBudget,
+} from '@/lib/curriculum/display';
 import { LEARNING_DAYS, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import type { UserProfile } from '@/lib/db/types';
@@ -242,7 +247,7 @@ export default function RoadmapPage() {
                           isCurrentMonth ? styles.badgeAccent : ''
                         }`}
                       >
-                        Month {m.month} · W{m.weekRange[0]}–W{m.weekRange[1]}
+                        Month {m.month} · {formatWeekRange(m.weekRange)}
                       </span>
                       <span className={styles.badge}>
                         {doneCount}/{m.scheduledModules.length} modules
@@ -342,7 +347,7 @@ export default function RoadmapPage() {
 
                         <div className={styles.weekHeaderMeta}>
                           <span className={styles.badge}>
-                            {week.effectiveCapacityMinutes}m cap
+                            {week.effectiveCapacityMinutes} min cap
                           </span>
                           <span className={styles.badge}>
                             {week.flexibleBufferDays} buffer day{week.flexibleBufferDays === 1 ? '' : 's'}
@@ -372,7 +377,7 @@ export default function RoadmapPage() {
                                 style={{ display: 'inline', marginRight: '6px' }}
                               />
                               <strong>Exam window:</strong> {exam.label} ({exam.startDate} to{' '}
-                              {exam.endDate}) — weekly cap {exam.weeklyMinutesCap}m
+                              {exam.endDate}) — weekly cap {exam.weeklyMinutesCap} min
                             </div>
                           ))}
 
@@ -392,7 +397,12 @@ export default function RoadmapPage() {
                                     <Check size={13} aria-hidden="true" />
                                   )}
                                   <span>{mod.title}</span>
-                                  <span className={styles.metaText}>~{mod.estimatedMinutes}m</span>
+                                  <span className={styles.metaText}>
+                                    {formatModuleDuration(
+                                      mod.estimatedMinutes,
+                                      resolveDailyBudget(preferences?.dailyMinutes)
+                                    )}
+                                  </span>
                                 </Link>
                               ))}
                             </div>

@@ -12,6 +12,11 @@ import {
   type EnrichedModule,
   type EnrichedResource,
 } from '@/lib/curriculum/catalog-enriched';
+import {
+  formatDifficultyLabel,
+  formatMinutesLabel,
+  formatTrackLabel,
+} from '@/lib/curriculum/display';
 import { courseIndexes, topicResource } from '@/lib/curriculum/module-language';
 import { moduleTopics, topics, type Topic } from '@/lib/curriculum/cpp-topics';
 import styles from './Resources.module.scss';
@@ -243,7 +248,7 @@ export default function ResourcesPage() {
           return (
             <article key={r.id} className={styles.card} aria-labelledby={`res-title-${r.id}`}>
               <div className={styles.cardHeader}>
-                <span className={styles.codeBadge}>{r.track}</span>
+                <span className={styles.codeBadge}>{formatTrackLabel(r.track)}</span>
                 <span className={styles.provider}>
                   {r.provider} · {r.kind.replace(/_/g, ' ')}
                 </span>
@@ -261,8 +266,8 @@ export default function ResourcesPage() {
                 >
                   {badge.label}
                 </span>
-                {r.estimatedMinutes && <span>~{r.estimatedMinutes}m</span>}
-                <span>{r.difficulty}</span>
+                {r.estimatedMinutes && <span>{formatMinutesLabel(r.estimatedMinutes)}</span>}
+                <span>{formatDifficultyLabel(r.difficulty)}</span>
               </div>
 
               <p className={styles.notes}>{r.accessNote}</p>
