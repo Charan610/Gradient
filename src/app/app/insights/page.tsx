@@ -1,4 +1,5 @@
 'use client';
+import { chapterProgress, type ProgressView } from '@/lib/curriculum/cpp-chapters';
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -24,7 +25,6 @@ import {
 import { LEARNING_DAYS, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository, deriveProblemStates } from '@/lib/db/progress-repository';
 import type {
-  ModuleProgressMapV2,
   SchedulePreferencesV2,
   UnifiedProblemStatus,
   UnifiedRevisionItem,
@@ -68,7 +68,7 @@ const PATH_DISPLAY_NAMES: Record<SchedulePreferencesV2['activePath'], string> = 
 interface InsightsData {
   prefs: SchedulePreferencesV2;
   pathModules: readonly EnrichedModule[];
-  modulesProgress: ModuleProgressMapV2;
+  modulesProgress: ProgressView;
   problemStates: Record<string, UnifiedProblemStatus>;
   revisionQueue: UnifiedRevisionItem[];
   forecast: ScheduleForecast;
@@ -132,7 +132,7 @@ export default function InsightsPage() {
 
   const load = useCallback(async () => {
     try {
-      const [prefs, modulesProgress, attempts, revisionQueue, scheduleState, legacyDayRecords, applications] =
+      const [prefs, saved, attempts, revisionQueue, scheduleState, legacyDayRecords, applications] =
         await Promise.all([
           ProgressRepository.getV2Preferences(),
           ProgressRepository.getV2ModulesProgress(),
@@ -143,6 +143,11 @@ export default function InsightsPage() {
           ProgressRepository.getApplications(),
         ]);
 
+      const legacyCompletedIds = legacyDayRecords
+        .filter(r => r?.state === 'completed')
+        .map(r => r!.learning_day_id);
+
+      const modulesProgress = chapterProgress(saved, legacyCompletedIds, prefs.language);
       const pathModules = getModulesForPath(prefs.activePath, prefs.language, prefs.backend);
       const problemStates = deriveProblemStates(attempts);
 
@@ -177,10 +182,6 @@ export default function InsightsPage() {
         dueRevisionItems: revisionQueue.map(toDueRevisionItem),
         manualSkips: scheduleState.manualSkips,
       });
-
-      const legacyCompletedIds = legacyDayRecords
-        .filter(r => r?.state === 'completed')
-        .map(r => r!.learning_day_id);
 
       setData({
         prefs,
@@ -302,7 +303,7 @@ export default function InsightsPage() {
                       const completed = mastered + evidence;
 
                       return (
-                        <Link key={group.id} href={group.href} className={styles.domainCard} data-course={group.id}>
+                        <Link key={group.id} href={group.id==='programming' && data.prefs.language==='cpp' ? '/app/subjects/cpp' : group.href} className={styles.domainCard} data-course={group.id}>
                           <div className={styles.domainTop}>
                             <CourseIcon subject={group.id} />
                             <h3>{group.label}</h3>

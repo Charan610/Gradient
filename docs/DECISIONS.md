@@ -10,3 +10,16 @@ filter. Shared algorithm exercises stay shared when they work in either language
 
 The original catalog and version 1 backups keep their identifiers. Topic links
 replace the general C++ indexes in the UI without changing stored assignments.
+
+## Phase 2 — One C++ course
+
+The course groups lessons by topic while Continue uses the existing sequence.
+Lesson 25 belongs under Basics and unlocks after 24. This keeps saved checkpoints
+valid and prevents skipping required lessons. Chapter counts come from the legacy
+lesson map and existing completions. The display can grant credit without writing
+a second progress record. Previously completed modules retain their credit.
+
+Students can predict results and try recall before revealing answers. These
+practice responses stay on the page. Existing notes and task evidence remain
+the places to save work. The worked programs include input and expected output
+so the same examples can be compiled and checked outside the browser.

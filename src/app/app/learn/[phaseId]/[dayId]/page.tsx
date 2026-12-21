@@ -7,7 +7,7 @@ import {LessonNotes} from '@/components/learn/LessonNotes';
 import { ArrowLeft, Clock, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { TaskChecklist } from '@/components/today/TaskChecklist';
-import { LEARNING_DAYS, MODULES } from '@/lib/db/curriculum-data';
+import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import { courseLessons, guidedCourseFor, lessonPosition } from '@/lib/db/guided-courses';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import { LearningDay, UserTaskProgress } from '@/lib/db/types';
@@ -76,7 +76,6 @@ export default function LearnDayPage({ params }: PageProps) {
 
   const course=guidedCourseFor(day);
   const courseDays=courseLessons(course.id);
-  const module = MODULES.find(item => day.tasks.some(task => task.module_id === item.id));
   const resumeTask=day.tasks.find(task=>task.required&&taskMap[task.id]?.status!=='completed');
   const hasWork=notes.length>0||Object.values(taskMap).some(task=>task.status==='completed'||task.evidence_text);
   const isPreview = day.sequence_index > activeSequence && !isDayCompleted;
@@ -84,18 +83,8 @@ export default function LearnDayPage({ params }: PageProps) {
   // Previous and next learning days
   const currentIndex = LEARNING_DAYS.findIndex(d => d.id === day.id);
   const prevDay = currentIndex > 0 ? LEARNING_DAYS[currentIndex - 1] : null;
-  const nextDay = currentIndex < LEARNING_DAYS.length - 1 ? LEARNING_DAYS[currentIndex + 1] : null;
-  const linkedV2ModuleId =
-    day.phase_id === 'P0'
-      ? day.sequence_index === 1
-        ? 'm-setup'
-        : day.sequence_index <= 15
-          ? 'm-basics'
-          : day.sequence_index <= 25
-            ? 'm-arrays'
-            : 'm-setup'
-      : 'pattern-arrays-and-strings-basics';
-
+  const checkpoint = day.phase_id === 'P0' && day.sequence_index === 30;
+  const nextDay = !checkpoint && currentIndex < LEARNING_DAYS.length - 1 ? LEARNING_DAYS[currentIndex + 1] : null;
   return (
     <AppShell>
       <div className={styles.learnLayout}>
@@ -116,19 +105,14 @@ export default function LearnDayPage({ params }: PageProps) {
             <h1 className={styles.dayTitle}>{day.title}</h1>
           </div>
 
-          <div className={styles.goalCard}>
-            <div style={{ fontSize: '11px', fontFamily: 'monospace', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '4px' }}>
-              What you’ll learn
-            </div>
-            <p className={styles.goalText}>{day.goal}</p>
-          </div>
+          {day.phase_id !== 'P0' && <p className={styles.goalText}>{day.goal}</p>}
 
           {hasWork&&!isDayCompleted&&<section className={styles.resume}><h2>Pick up where you left off</h2><p>Your saved notes and checked activities are here.</p><a href={resumeTask?`#task-row-${resumeTask.id}`:'#finish-day-button'}>{resumeTask?`Resume: ${resumeTask.title}`:'Finish this lesson'} →</a></section>}
-          <StudyGuide day={day} minutes={minutes} />
+          <StudyGuide key={day.id} day={day} minutes={minutes} />
 
           {isPreview && <div className={styles.previewNotice} role="note"><strong>You’re previewing a future lesson.</strong><p>You can read ahead. Finish your current lesson before completing this one.</p><Link href="/app/today">Return to your current lesson →</Link></div>}
 
-          {isDayCompleted && <section className={styles.completion} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p><Link className="buttonPrimary" href={nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link></div></section>}
+          {isDayCompleted && <section className={styles.completion} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {checkpoint ? 'Return to the course for the remaining modules.' : nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p><Link className="buttonPrimary" href={checkpoint ? '/app/subjects/cpp' : nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{checkpoint ? 'Continue C++ foundations' : nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link></div></section>}
 
           <div style={{ marginTop: '24px' }}>
             <TaskChecklist
@@ -155,24 +139,9 @@ export default function LearnDayPage({ params }: PageProps) {
             </p>
           </div>
 
-          <details className={styles.sideCard}>
-            <summary className={styles.sideHeading}>How to check your work</summary>
-            <ul className={styles.criteriaList}>
-              {day.tasks.filter(t => t.required).map(t => (
-                <li key={t.id}>{t.validation_criteria}</li>
-              ))}
-            </ul>
-          </details>
-
-          <div className={styles.sideCard}>
-            <div className={styles.sideHeading}>Why this lesson matters</div>
-            <p className={styles.context}>{module?.learning_outcomes[0] || day.goal}</p>
-            <p className={styles.context}>{prevDay ? `Builds on ${guidedCourseFor(prevDay).title}, lesson ${lessonPosition(prevDay)}: ${prevDay.title}. Revisit it if you need a refresher.` : 'No programming experience needed. Start with the reading, then try the exercise in your own editor.'}</p>
-          </div>
           <div className={styles.sideCard}>
             <div className={styles.sideHeading}>Find your way</div>
             <Link href={`/app/subjects/${course.id.toLowerCase()}`} className="buttonTertiary" style={{ marginBottom: 8 }}>Browse {courseDays.length} {course.title} lessons ↗</Link>
-            <Link href={`/app/learn/module/${linkedV2ModuleId}`} className="buttonTertiary" style={{ marginBottom: 16 }}>Open V2 module workspace ↗</Link>
             <div className={styles.lessonNavigation}>
               {prevDay ? (
                 <Link

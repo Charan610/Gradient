@@ -2,6 +2,9 @@
 
 import React, { use, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { walkthrough } from '@/lib/curriculum/module-examples';
+import { STUDY_GUIDANCE } from '@/lib/db/study-guidance';
+import { foundationDays } from '@/lib/curriculum/cpp-topics';
 import { moduleForLanguage, partitionResourcesByLanguage } from '@/lib/curriculum/module-language';
 import {
   ArrowLeft,
@@ -205,6 +208,8 @@ export default function ModuleLearnPage({ params }: PageProps) {
     );
   }
 
+  const exampleDay = language === 'cpp' ? foundationDays[mod.id]?.[0] : undefined;
+  const example = exampleDay ? STUDY_GUIDANCE[exampleDay].example : undefined;
   const flowSteps = mod.flowSteps;
   const activeStep = selection?.id === decodedId ? selection.step :
     flowSteps.find(step=>!completedSteps.has(step.step))?.step ?? 'revise';
@@ -392,7 +397,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
               <h2 id="lesson-step" tabIndex={-1}>
                 {currentFlow.order}. {currentFlow.title}
               </h2>
-              {activeStep !== 'learn' && <p>{currentFlow.guidance}</p>}
+              {activeStep !== 'learn' && activeStep !== 'understand' && <p>{currentFlow.guidance}</p>}
             </div>
             <span className={styles.pill}>{currentFlow.suggestedMinutes} min</span>
           </div>
@@ -413,27 +418,16 @@ export default function ModuleLearnPage({ params }: PageProps) {
 
           {activeStep === 'understand' && (
             <div className={styles.sectionBlock}>
-              <h3>Check your understanding before coding</h3>
-              <p className={styles.resourceNote}>
-                Trace a small example by hand and confirm each point below in your own words.
-              </p>
-              <div className={styles.checkList}>
-                {mod.understandingChecks.map((check, idx) => (
-                  <label key={check} className={styles.checkItem}>
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checkedUnderstanding[idx])}
-                      onChange={(e) =>
-                        setCheckedUnderstanding((prev) => ({
-                          ...prev,
-                          [idx]: e.target.checked,
-                        }))
-                      }
-                    />
-                    <span>{check}</span>
-                  </label>
-                ))}
-              </div>
+              <h3>Explain the worked example</h3>
+              {example?.code ? <article className={styles.exerciseCard}>
+                <pre style={{whiteSpace:'pre-wrap'}}>{example.code}</pre>
+                {example.input && <p>Input · {example.input}</p>}
+                <p>Output · {example.output}</p><p>{example.reasoning}</p>
+              </article> : <p>{walkthrough[mod.id]}</p>}
+              <label className={styles.field}>
+                Explain each step in your own words. What would change if you changed the input?
+                <textarea key={mod.id} rows={4} placeholder="Start with the first value or decision…" />
+              </label>
             </div>
           )}
 
@@ -465,6 +459,24 @@ export default function ModuleLearnPage({ params }: PageProps) {
                 )}
               </div>
 
+              <h3>Test your implementation</h3>
+              <div className={styles.checkList}>
+                {Array.from(new Set(mod.understandingChecks)).map((check, idx) => (
+                  <label key={check} className={styles.checkItem}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(checkedUnderstanding[idx])}
+                      onChange={(e) =>
+                        setCheckedUnderstanding((prev) => ({
+                          ...prev,
+                          [idx]: e.target.checked,
+                        }))
+                      }
+                    />
+                    <span>{check}</span>
+                  </label>
+                ))}
+              </div>
               <div className={styles.formGrid}>
                 <div className={styles.field}>
                   <label htmlFor="module-evidence-note">
@@ -531,20 +543,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
                 </>
               ) : (
                 <article className={styles.exerciseCard}>
-                  <h4>Session practice plan</h4>
-                  <ul className={styles.goalsList}>
-                    {mod.sessionSteps.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <strong>Evidence check:</strong> {mod.completionEvidence}
-                  </p>
-                  <div className={styles.navGroup}>
-                    <Link href="/app/projects" className="buttonSecondary">
-                      Open project milestones
-                    </Link>
-                  </div>
+                  <h4>Short drills</h4>
+                  <ol className={styles.goalsList}>
+                    <li>From memory, describe how you would {mod.learningGoals[0]?.replace(/\.$/, '').toLowerCase()}.</li>
+                    <li>Change one input in your example. Predict the result, then verify it.</li>
+                    <li>Find a case that breaks your first attempt. Explain the fix in one sentence.</li>
+                  </ol>
                 </article>
               )}
             </div>
@@ -577,7 +581,8 @@ export default function ModuleLearnPage({ params }: PageProps) {
                       <button
                         type="button"
                         className="buttonSecondary"
-                        aria-expanded={Boolean(revealedAnswers[idx])}
+                        disabled={!recallDrafts[idx]?.trim()}
+                        aria-expanded={Boolean(revealedAnswers[idx] && recallDrafts[idx]?.trim())}
                         onClick={() =>
                           setRevealedAnswers((prev) => ({
                             ...prev,
@@ -588,7 +593,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
                         {revealedAnswers[idx] ? 'Hide reference answer' : 'Show reference answer'}
                       </button>
                     </div>
-                    {revealedAnswers[idx] && (
+                    {revealedAnswers[idx] && recallDrafts[idx]?.trim() && (
                       <div className={styles.recallAnswer}>{item.answer}</div>
                     )}
                   </article>

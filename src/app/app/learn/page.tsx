@@ -98,7 +98,9 @@ export default function LearnIndexPage() {
         });
 
         if (cancelled) return;
-        if (plan.primaryAction.moduleId && getEnrichedModuleById(plan.primaryAction.moduleId)) {
+        if (prefs.language === 'cpp') {
+          router.replace('/app/today');
+        } else if (plan.primaryAction.moduleId && getEnrichedModuleById(plan.primaryAction.moduleId)) {
           router.replace(`/app/learn/module/${encodeURIComponent(plan.primaryAction.moduleId)}`);
         } else {
           router.replace('/app/today');

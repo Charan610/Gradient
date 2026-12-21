@@ -1,4 +1,5 @@
 'use client';
+import { chapterProgress, chapterHref } from '@/lib/curriculum/cpp-chapters';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -88,12 +89,14 @@ export default function SubjectsPage() {
   const { loading: legacyLoading, error: legacyError, completedIds, activeSequence } = useStudyLibrary();
   const {
     preferences,
-    modulesProgress,
+    modulesProgress: saved,
     problemStates,
     loading: v2Loading,
     error: v2Error,
   } = useV2Workspace();
 
+  const modulesProgress = useMemo(() => chapterProgress(saved,completedIds,preferences?.language),
+    [saved,completedIds,preferences?.language]);
   const allModules = useMemo(() => getAllModulesEnriched(), []);
   const trackModules = useMemo(() => {
     if (!preferences) return [];
@@ -214,7 +217,7 @@ export default function SubjectsPage() {
                 {items.map(item=>{
                   const record=modulesProgress[item.id];
                   const finished=['mastered','evidence_logged'].includes(record?.status);
-                  return <Link data-state={finished?'done':record?.status} key={item.id} href={`/app/learn/module/${item.id}`}>
+                  return <Link data-state={finished?'done':record?.status} key={item.id} href={chapterHref(item.id, preferences?.language)}>
                     {finished ? <CheckCircle2 size={18} aria-label="Complete"/> : <b>{String(chapterModules.indexOf(item)+1).padStart(2,"0")}</b>}
                     <span>{item.title}</span>
                     <small>{finished?'Done':record?.status==='in_progress'?'Resume':item.estimatedMinutes+' min'}</small>

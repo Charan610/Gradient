@@ -1,4 +1,5 @@
 'use client';
+import { chapterProgress, chapterHref } from '@/lib/curriculum/cpp-chapters';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -12,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { PhaseRail } from '@/components/roadmap/PhaseRail';
-import { useV2Workspace } from '@/components/courses/useStudyLibrary';
+import { useV2Workspace, useStudyLibrary } from '@/components/courses/useStudyLibrary';
 import {
   getEnrichedModuleById,
   getEnrichedMonthlyPlan,
@@ -61,7 +62,8 @@ export default function RoadmapPage() {
   const [legacyError, setLegacyError] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
-  const { preferences, modulesProgress, loading: v2Loading, error: v2Error } = useV2Workspace();
+  const { completedIds } = useStudyLibrary();
+  const { preferences, modulesProgress: saved, loading: v2Loading, error: v2Error } = useV2Workspace();
 
   useEffect(() => {
     Promise.all([
@@ -75,6 +77,8 @@ export default function RoadmapPage() {
       .catch(() => setLegacyError(true));
   }, []);
 
+  const modulesProgress = useMemo(() => chapterProgress(saved,completedIds,preferences?.language),
+    [saved,completedIds,preferences?.language]);
   const schedulePrefs = useMemo(
     () =>
       preferences
@@ -255,7 +259,7 @@ export default function RoadmapPage() {
                       {m.scheduledModules.slice(0, 4).map(mod => (
                         <Link
                           key={mod.id}
-                          href={`/app/learn/module/${mod.id}`}
+                          href={chapterHref(mod.id, preferences?.language)}
                           className={styles.modulePill}
                           data-status={
                             completedModuleIds.includes(mod.id) ? 'completed' : 'upcoming'
@@ -380,7 +384,7 @@ export default function RoadmapPage() {
                               {week.modules.map(mod => (
                                 <Link
                                   key={mod.id}
-                                  href={`/app/learn/module/${mod.id}`}
+                                  href={chapterHref(mod.id, preferences?.language)}
                                   className={styles.modulePill}
                                   data-status={mod.status}
                                 >
@@ -405,7 +409,7 @@ export default function RoadmapPage() {
                                   return (
                                     <Link
                                       key={pid}
-                                      href={`/app/learn/module/${pid}`}
+                                      href={chapterHref(pid, preferences?.language)}
                                       className={styles.modulePill}
                                     >
                                       <span>{mod?.title ?? pid}</span>
@@ -428,7 +432,7 @@ export default function RoadmapPage() {
                                   return (
                                     <Link
                                       key={sid}
-                                      href={`/app/learn/module/${sid}`}
+                                      href={chapterHref(sid, preferences?.language)}
                                       className={styles.modulePill}
                                     >
                                       <span>{mod?.title ?? sid}</span>

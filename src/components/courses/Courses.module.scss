@@ -654,3 +654,13 @@
  .chapter > a {padding:16px 12px;gap:10px;font-size:14px}
  .chapter > a svg:last-child {display:none}
 }
+.syllabus header p + a {margin-top:16px;white-space:normal}
+.chapter {
+  scroll-margin-top:90px;
+  > h2 {display:flex; align-items:center; gap:12px; justify-content:space-between;
+    background:var(--wash); color:var(--course); font-size:17px; padding:18px;
+    small {white-space:nowrap}
+  }
+  > p {font-size:14px;padding:14px}
+  > a[aria-current='step'] {box-shadow:inset 4px 0 var(--course);font-weight:650}
+}

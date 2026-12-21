@@ -1,3 +1,4 @@
+import examples from './cpp-examples.json';
 import { DSA_DAYS } from './dsa-curriculum';
 import { STUDY_GUIDANCE } from './study-guidance';
 // ==============================================================================
@@ -1523,13 +1524,19 @@ for (const t of TOPICS_D06_TO_D30) {
   });
 }
 
-// Keep the detailed early lesson checklists aligned with the daily guide.
-for (const day of LEARNING_DAYS.slice(0, 5)) {
-  const practice = day.tasks.find(task => task.kind === 'practice');
-  if (practice) {
-    practice.title = 'Build and test today’s exercise';
-    practice.instructions = STUDY_GUIDANCE[day.sequence_index].exercise;
-    practice.validation_criteria = STUDY_GUIDANCE[day.sequence_index].checks;
+// Retain all activity IDs and required flags, including those in older backups.
+for (const day of LEARNING_DAYS) {
+  const guide = STUDY_GUIDANCE[day.sequence_index];
+  day.title = examples[day.sequence_index - 1].title;
+  day.goal = guide.exercise;
+  for (const task of day.tasks) {
+    const [title, instructions, criteria] = {
+      learn: ['Trace the example', 'Predict the output and compare it with the worked result.', 'Explain one line that affects the output.'],
+      practice: ['Build from a blank editor', guide.exercise, guide.checks],
+      apply: ['Test your work', 'Record one test case or an error you fixed.', 'Compare the observed result with your prediction.'],
+      review: ['Recall from memory', guide.prompt, 'Compare your answer with the explanation in the lesson.'],
+    }[task.kind];
+    Object.assign(task, { title, instructions, validation_criteria: criteria });
   }
 }
 

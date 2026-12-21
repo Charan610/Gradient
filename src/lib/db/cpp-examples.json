@@ -1,0 +1,302 @@
+[
+  {
+    "title": "Your first program",
+    "explanation": "A source file is a text file of instructions. Save the example as hello.cpp. The include line makes standard input and output available. Execution starts inside main. The output statement ends with a semicolon. The compiler translates your source into an object file. The linker connects it to library code to make an executable. In a terminal with a compiler installed, run g++ -std=c++17 hello.cpp -o hello, then ./hello (on Windows, .\\hello.exe). A successful return from main signals success to the operating system.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  std::cout << \"Hello\";\n}",
+      "input": "",
+      "output": "Hello",
+      "reasoning": "The output stream prints the characters inside the quotes. The quotes themselves are not printed."
+    }
+  },
+  {
+    "title": "Variables and input",
+    "explanation": "A variable is a named place to store a value. int holds a whole number. Braces give the variable a starting value. Use std::cin >> to read values separated by spaces or newlines. An input operation can fail, so check it before calculating. The + operator adds numbers. The << operator sends a result to the output stream.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a{}, b{};\n  if (std::cin >> a >> b) {\n    std::cout << a + b;\n  }\n}",
+      "input": "4 5",
+      "output": "9",
+      "reasoning": "The first number goes into a and the second into b. Both reads succeed, so the sum is printed."
+    }
+  },
+  {
+    "title": "Numbers and division",
+    "explanation": "The types on either side of / determine how division works. Two integers give a whole number with the fraction discarded. To keep the fraction, convert one operand to double before dividing, or use a decimal such as 5.0. Converting after division cannot recover lost digits. Multiplication and division run before addition. Use parentheses to make the intended order clear. For temperature conversion, multiply Celsius by 9.0, divide by 5.0, then add 32.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int n{7};\n  std::cout << n / 2 << \" \";\n  std::cout << static_cast<double>(n) / 2;\n}",
+      "input": "",
+      "output": "3 3.5",
+      "reasoning": "The first division discards the half. The conversion makes the second division use floating-point arithmetic."
+    }
+  },
+  {
+    "title": "Decisions with if",
+    "explanation": "An if statement runs its block when a condition is true. Otherwise the next else if or else block gets a turn. Only the first matching branch runs. Use == to compare values and = to assign them. The remainder operator % helps check whether an integer is divisible by two.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int n{-4};\n  if (n < 0) std::cout << \"negative\";\n  else std::cout << \"nonnegative\";\n  if (n % 2 == 0) std::cout << \" even\";\n}",
+      "input": "",
+      "output": "negative even",
+      "reasoning": "The second if is independent, so both checks can print."
+    }
+  },
+  {
+    "title": "Menus with switch",
+    "explanation": "A switch compares one value with several constant case labels. Execution starts at the matching label and continues until a break or the end. The default case handles unexpected choices. Check that reading the menu choice succeeded before using it.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int choice{2};\n  switch (choice) {\n    case 1: std::cout << \"Start\"; break;\n    case 2: std::cout << \"Quit\"; break;\n    default: std::cout << \"Unknown\";\n  }\n}",
+      "input": "",
+      "output": "Quit",
+      "reasoning": "Choice 2 skips the first case. Its break prevents the default message."
+    }
+  },
+  {
+    "title": "While loops and stopping input",
+    "explanation": "Use while when the number of repetitions depends on input. The condition runs before each pass. With && the right side runs only if the left side succeeds. A sentinel is a special value that ends input. Check for it before updating the sum. Invalid input or the end of the stream also stops this loop.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int n{}, sum{};\n  while (std::cin >> n && n != -1) {\n    sum += n;\n  }\n  std::cout << sum;\n}",
+      "input": "2 5 -1 9",
+      "output": "7",
+      "reasoning": "The loop adds 2 and 5. It stops at the sentinel and never reads 9."
+    }
+  },
+  {
+    "title": "Counting with for",
+    "explanation": "A for loop has three parts. The initializer runs once. The condition decides whether another pass starts. The update runs after each pass. Start an accumulator at zero to build a sum. At the end of each iteration it should equal the sum of the numbers seen so far.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int total{};\n  for (int i{1}; i <= 4; ++i) {\n    total += i;\n  }\n  std::cout << total;\n}",
+      "input": "",
+      "output": "10",
+      "reasoning": "The running totals are 1, 3, 6 and 10."
+    }
+  },
+  {
+    "title": "Nested loops",
+    "explanation": "The outer loop chooses a row. An inner loop starts fresh for each row and controls how many symbols appear. Printing a newline after the inner loop keeps the rows separate. Count how often the inner statement runs to estimate the work.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  for (int row{1}; row <= 3; ++row) {\n    for (int col{}; col < row; ++col) {\n      std::cout << \"*\";\n    }\n    std::cout << std::endl;\n  }\n}",
+      "input": "",
+      "output": "*\n**\n***",
+      "reasoning": "The inner loop runs once, twice and three times for six stars in total."
+    }
+  },
+  {
+    "title": "Skipping and stopping",
+    "explanation": "continue skips the remaining statements in the current pass. In a for loop the update still runs. break ends the nearest loop entirely. Put stopping conditions before work that must never happen for the stopping value.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  for (int n{1}; n <= 6; ++n) {\n    if (n == 2) continue;\n    if (n == 5) break;\n    std::cout << n;\n  }\n}",
+      "input": "",
+      "output": "134",
+      "reasoning": "Two is skipped, and reaching five stops the loop before printing."
+    }
+  },
+  {
+    "title": "Checking for primes",
+    "explanation": "A prime is an integer greater than one with exactly two positive divisors. If a number has a factor pair, at least one factor is at most its square root. Try divisors starting at two. The condition d <= n / d avoids overflowing a product. Stop at the first exact divisor.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int n{25};\n  bool prime{n >= 2};\n  for (int d{2}; d <= n / d; ++d) {\n    if (n % d == 0) { prime = false; break; }\n  }\n  std::cout << (prime ? \"prime\" : \"composite\");\n}",
+      "input": "",
+      "output": "composite",
+      "reasoning": "The loop includes five, which divides 25 exactly. The conditional expression chooses the second message."
+    }
+  },
+  {
+    "title": "Reversing digits",
+    "explanation": "For nonnegative numbers, taking the remainder after division by ten gives the last digit. Integer division by ten removes it. Multiply the result built so far by ten before appending the new digit. Start at zero so input zero works without a special case. Use a wide enough type for the reversed number.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  long long n{120}, result{};\n  while (n > 0) {\n    result = result * 10 + n % 10;\n    n /= 10;\n  }\n  std::cout << result;\n}",
+      "input": "",
+      "output": "21",
+      "reasoning": "The extracted digits are 0, 2 and 1. A leading zero has no effect on a number."
+    }
+  },
+  {
+    "title": "Fibonacci with two variables",
+    "explanation": "Each Fibonacci number after the first two is the sum of the previous pair. Start with zero and one. Keep the current number and its successor. Calculate their sum before replacing either value. After n updates the first variable holds F(n).",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a{}, b{1};\n  for (int i{}; i < 6; ++i) {\n    int next{a + b};\n    a = b;\n    b = next;\n  }\n  std::cout << a;\n}",
+      "input": "",
+      "output": "8",
+      "reasoning": "The first variable moves through 1, 1, 2, 3, 5 and 8."
+    }
+  },
+  {
+    "title": "Declaring a function",
+    "explanation": "A declaration tells the compiler the function name, parameter types and return type before a call. The definition provides the body. A return statement sends a value back to the caller. The declaration and definition must agree.",
+    "example": {
+      "code": "#include <iostream>\n\nint larger(int a, int b);\nint main() {\n  std::cout << larger(3, 8);\n}\nint larger(int a, int b) {\n  return a > b ? a : b;\n}",
+      "input": "",
+      "output": "8",
+      "reasoning": "The declaration makes the call valid. The comparison is false, so the function returns b."
+    }
+  },
+  {
+    "title": "Parameters and return values",
+    "explanation": "A parameter passed by value is a local copy. Changing it leaves the caller’s variable alone. A pure function gets its result from its arguments and has no side effects. Keep printing in the caller so the calculation can be tested independently.",
+    "example": {
+      "code": "#include <iostream>\n\nint twice(int x) {\n  x *= 2;\n  return x;\n}\nint main() {\n  int n{4};\n  std::cout << twice(n) << \" \" << n;\n}",
+      "input": "",
+      "output": "8 4",
+      "reasoning": "The function doubles its own copy and returns eight. The original stays four."
+    }
+  },
+  {
+    "title": "Local scope and calls",
+    "explanation": "A name declared in a block is visible from its declaration to the end of that block. Each function call has its own parameters and local variables. When a call returns, its ordinary local variables stop existing. Trace calls from the outside in and results from the inside out.",
+    "example": {
+      "code": "#include <iostream>\n\nint add(int a, int b) { return a + b; }\nint twice(int x) { return add(x, x); }\nint main() {\n  int x{3};\n  std::cout << twice(x) + x;\n}",
+      "input": "",
+      "output": "9",
+      "reasoning": "add returns six to twice. The caller adds its own three."
+    }
+  },
+  {
+    "title": "Fixed arrays",
+    "explanation": "An array stores several elements of the same type. The first position is zero. For an array of length n, the last valid index is n minus one. std::array keeps its size fixed. A range-based for loop visits each element in order without requiring you to calculate an index.",
+    "example": {
+      "code": "#include <iostream>\n#include <array>\n\nint main() {\n  std::array<int, 3> a{4, 1, 7};\n  for (int value : a) std::cout << value;\n}",
+      "input": "",
+      "output": "417",
+      "reasoning": "The loop prints each element without separators."
+    }
+  },
+  {
+    "title": "Minimum, maximum and mean",
+    "explanation": "Start the minimum and maximum with the first real value. Zero would give a wrong maximum for an all-negative array. Check for an empty array before using the first element. Add every value once and use floating-point division for the mean.",
+    "example": {
+      "code": "#include <iostream>\n#include <array>\n\nint main() {\n  std::array<int, 2> a{-5, -2};\n  int high{a[0]}, sum{};\n  for (int n : a) {\n    if (n > high) high = n;\n    sum += n;\n  }\n  std::cout << high << \" \" << sum / 2.0;\n}",
+      "input": "",
+      "output": "-2 -3.5",
+      "reasoning": "The second value replaces the maximum. The sum is negative seven."
+    }
+  },
+  {
+    "title": "Linear search",
+    "explanation": "Scan positions from left to right. Stop at the first match so that duplicates cannot replace an earlier answer. Choose a value outside the valid index range, such as minus one, to signal that nothing matched.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a[]{6, 2, 2};\n  int found{-1};\n  for (int i{}; i < 3; ++i) {\n    if (a[i] == 2) { found = i; break; }\n  }\n  std::cout << found;\n}",
+      "input": "",
+      "output": "1",
+      "reasoning": "The first two is at index one. The loop stops before the second two."
+    }
+  },
+  {
+    "title": "Reversing an array",
+    "explanation": "Place one index at each end. Swap those elements and move both indices inward. Stop when they meet or cross. An odd-length array keeps its middle element. For an empty array avoid subtracting one from an unsigned size.",
+    "example": {
+      "code": "#include <iostream>\n#include <utility>\n\nint main() {\n  int a[]{1, 2, 3, 4};\n  for (int l{0}, r{3}; l < r; ++l, --r) {\n    std::swap(a[l], a[r]);\n  }\n  for (int n : a) std::cout << n;\n}",
+      "input": "",
+      "output": "4321",
+      "reasoning": "The outer pair swaps first and the inner pair follows."
+    }
+  },
+  {
+    "title": "Character frequencies",
+    "explanation": "Use a zero-initialized array of 26 counters for lowercase ASCII letters. Subtract the code for a to map each letter to an index. Check the range before indexing. Each counter then records how often its letter occurred.",
+    "example": {
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n  int counts[26]{};\n  for (char c : std::string{\"aba!\"}) {\n    if (c >= 'a' && c <= 'z') ++counts[c - 'a'];\n  }\n  std::cout << counts[0];\n}",
+      "input": "",
+      "output": "2",
+      "reasoning": "The two a characters increment counter zero. The punctuation is ignored."
+    }
+  },
+  {
+    "title": "Reading a line",
+    "explanation": "std::getline reads up to the newline and keeps spaces inside the line. After a formatted read, consume its leftover newline before requesting a fresh line. A string’s size counts bytes. For ASCII text each character uses one byte. substr takes a starting position and a maximum length.",
+    "example": {
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n  std::string line;\n  std::getline(std::cin, line);\n  std::cout << line.size() << \" \" << line.substr(0, 3);\n}",
+      "input": "red x",
+      "output": "5 red",
+      "reasoning": "The space counts toward length. The prefix contains three characters."
+    }
+  },
+  {
+    "title": "Palindrome checks",
+    "explanation": "First decide which characters matter. Build a normalized copy by removing spaces and converting uppercase ASCII letters to lowercase. Compare the result with its reverse. An empty string reads the same in both directions.",
+    "example": {
+      "code": "#include <iostream>\n#include <string>\n\nint main() {\n  std::string text{\"a ba\"};\n  std::string clean;\n  for (char c : text) if (c != ' ') clean += c;\n  std::string rev(clean.rbegin(), clean.rend());\n  std::cout << (clean == rev ? \"yes\" : \"no\");\n}",
+      "input": "",
+      "output": "yes",
+      "reasoning": "Removing the space leaves aba. Reversing it gives the same sequence."
+    }
+  },
+  {
+    "title": "Matrix row sums",
+    "explanation": "A matrix can be stored as an array of rows. The outer loop selects one row. A new accumulator inside that loop starts each row at zero. Use the width of the current row as the inner bound. A reference avoids copying the row.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int grid[2][3]{{1,2,3}, {4,5,6}};\n  for (const auto& row : grid) {\n    int sum{};\n    for (int value : row) sum += value;\n    std::cout << sum << std::endl;\n  }\n}",
+      "input": "",
+      "output": "6\n15",
+      "reasoning": "The first row sums to six. The second starts from zero and sums to fifteen."
+    }
+  },
+  {
+    "title": "Transposing a square matrix",
+    "explanation": "Transposing exchanges row and column positions. In a square matrix the diagonal stays where it is. Visit only positions above the diagonal. Swapping each pair twice would restore the original matrix.",
+    "example": {
+      "code": "#include <iostream>\n#include <utility>\n\nint main() {\n  int a[2][2]{{1,2},{3,4}};\n  std::swap(a[0][1], a[1][0]);\n  for (const auto& row : a) {\n    for (int n : row) std::cout << n;\n    std::cout << std::endl;\n  }\n}",
+      "input": "",
+      "output": "13\n24",
+      "reasoning": "The two and three change places. The diagonal values stay fixed."
+    }
+  },
+  {
+    "title": "Header files and guards",
+    "explanation": "Put declarations in a header and definitions in a source file. Include the header in each source file that needs the declarations. A guard defines a name on the first inclusion so later inclusions in the same translation unit skip the contents. Here the guarded section appears above main to show what the compiler sees after inclusion. For the exercise, compile both source files with g++ -std=c++17 main.cpp utils.cpp -o app.",
+    "example": {
+      "code": "#include <iostream>\n\n#ifndef UTILS_H\n#define UTILS_H\nint doubleIt(int);\n#endif\nint main() { std::cout << doubleIt(6); }\nint doubleIt(int n) { return n * 2; }",
+      "input": "",
+      "output": "12",
+      "reasoning": "The declaration is visible before main and the definition supplies the calculation."
+    }
+  },
+  {
+    "title": "Debugging an index",
+    "explanation": "A debugger lets you pause at a line and inspect local values. Build with -g and set a breakpoint inside the loop. Compare the index with the size before each read. An address sanitizer can report invalid accesses during a run. Keep faulty experiments in a disposable file. This safe trace stops before the first invalid index.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a[]{8, 5};\n  for (int i{}; i < 2; ++i) {\n    std::cout << i << \"=\" << a[i] << std::endl;\n  }\n}",
+      "input": "",
+      "output": "0=8\n1=5",
+      "reasoning": "The trace shows exactly two reads. Index two would be outside the array."
+    }
+  },
+  {
+    "title": "Timed practice",
+    "explanation": "Before starting the timer, write down the input limits and the expected output for one ordinary case and one boundary case. Work independently. Record help separately from correct answers. A short range-sum function is a useful warm-up because zero tests whether the accumulator starts correctly.",
+    "example": {
+      "code": "#include <iostream>\n\nint sumTo(int n) {\n  int sum{};\n  for (int i{1}; i <= n; ++i) sum += i;\n  return sum;\n}\nint main() { std::cout << sumTo(0) << \" \" << sumTo(3); }",
+      "input": "",
+      "output": "0 6",
+      "reasoning": "Zero skips the loop. Three adds one, two and three."
+    }
+  },
+  {
+    "title": "Tracing by hand",
+    "explanation": "Make a table with one row per loop iteration. Write the index and the variable you expect to change. Predict the next row before running the program. Compare your table with a printed trace and focus on the first difference.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a[]{3, 1, 4};\n  for (int i{}; i < 3; ++i) {\n    std::cout << i << \"=\" << a[i] << std::endl;\n    if (a[i] == 4) break;\n  }\n}",
+      "input": "",
+      "output": "0=3\n1=1\n2=4",
+      "reasoning": "Search tests positions zero and one before finding four at position two."
+    }
+  },
+  {
+    "title": "Array statistics rehearsal",
+    "explanation": "Separate validation, calculation and output. Reject a count outside the allowed range before allocating storage. Check every read. Compute the mean only after verifying the count is positive. The example handles the input and mean parts of the task.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int count{};\n  if (!(std::cin >> count)) return 1;\n  if (count < 1 || count > 100) return 1;\n  double sum{};\n  for (int i{}; i < count; ++i) {\n    int n{};\n    if (!(std::cin >> n)) return 1;\n    sum += n;\n  }\n  std::cout << sum / count;\n}",
+      "input": "2 4 5",
+      "output": "4.5",
+      "reasoning": "The count is two. The sum is nine, divided by two."
+    }
+  },
+  {
+    "title": "Checking a release",
+    "explanation": "A reproducible program works when someone follows the instructions from a clean folder. Document the build command, valid inputs and expected results. Turn one previously failing case into a repeatable test. This example checks that a negative-only array keeps a negative maximum.",
+    "example": {
+      "code": "#include <iostream>\n\nint main() {\n  int a[]{-9, -3, -6};\n  int high{a[0]};\n  for (int n : a) if (n > high) high = n;\n  std::cout << (high == -3 ? \"pass\" : \"fail\");\n}",
+      "input": "",
+      "output": "pass",
+      "reasoning": "The largest value is negative three, so the check succeeds."
+    }
+  }
+]

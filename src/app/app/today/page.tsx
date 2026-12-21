@@ -1,4 +1,5 @@
 'use client';
+import { chapterProgress, chapterHref, type ProgressView } from '@/lib/curriculum/cpp-chapters';
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -32,7 +33,6 @@ import type {
   ConceptReview,
   DailyMinutesPreset,
   LanguageTrack,
-  ModuleProgressMapV2,
   PathId,
   ProblemAttemptsListV2,
   SchedulePreferencesV2,
@@ -63,7 +63,7 @@ type TodayData = {
   legacyTasks: Record<string, UserTaskProgress>;
   legacyReviews: ConceptReview[];
   v2Prefs: SchedulePreferencesV2;
-  v2Modules: ModuleProgressMapV2;
+  v2Modules: ProgressView;
   v2Attempts: ProblemAttemptsListV2;
   v2Schedule: ScheduleStateV2;
   revisionQueue: UnifiedRevisionItem[];
@@ -134,15 +134,10 @@ export default function TodayPage() {
         ProgressRepository.getDueReviews('local_user', Number.MAX_SAFE_INTEGER),
       ]);
 
+      const legacyCompleted = records.filter(r=>r?.state==='completed').map(r=>r!.learning_day_id);
       setData({
-        profile,
-        legacyCompleted: records
-          .filter((record) => record?.state === 'completed')
-          .map((record) => record!.learning_day_id),
-        legacyTasks,
-        legacyReviews,
-        v2Prefs,
-        v2Modules,
+        profile, legacyCompleted, legacyTasks, legacyReviews, v2Prefs,
+        v2Modules: chapterProgress(v2Modules,legacyCompleted,v2Prefs.language),
         v2Attempts,
         v2Schedule,
         revisionQueue,
@@ -348,7 +343,10 @@ export default function TodayPage() {
     }
   };
 
-  const legacyDay = journey?.day;
+  const legacyDay = data?.v2Prefs.language === 'cpp' ? journey?.day : undefined;
+  const guidedDay = legacyDay?.phase_id === 'P0' && plan?.primaryAction.moduleId &&
+    (data?.v2Prefs.activePath === 'foundations' || chapterHref(plan.primaryAction.moduleId,'cpp').startsWith('/app/subjects/'))
+    ? legacyDay : undefined;
   const legacyHref = legacyDay ? `/app/learn/${legacyDay.phase_id}/${legacyDay.id}` : '/app/subjects';
 
   const completedCountTotal = data
@@ -358,7 +356,7 @@ export default function TodayPage() {
       ).length
     : 0;
 
-  const focusHref =
+  const focusHref = guidedDay ? legacyHref :
     plan?.primaryAction.moduleId
       ? `/app/learn/module/${encodeURIComponent(plan.primaryAction.moduleId)}`
       : plan?.primaryAction.routeHref ?? '/app/review';
@@ -536,11 +534,11 @@ export default function TodayPage() {
                 <div className={styles.lessonHero}>
                   <div>
                     <span className={styles.kicker}>{PATH_LABELS[data.v2Prefs.activePath]} · {data.v2Prefs.language === 'cpp' ? 'C++' : 'Java'} · Week {plan.weekNumber}</span>
-                    <h2 id="current-focus-title">{plan.primaryAction.title}</h2>
-                    <p>{plan.primaryAction.reason}</p>
+                    <h2 id="current-focus-title">{guidedDay?.title ?? plan.primaryAction.title}</h2>
+                    <p>{guidedDay?.goal ?? plan.primaryAction.reason}</p>
                     <div className={styles.focusCtas}>
                       <Link href={focusHref} className="buttonPrimary" id="continue-learning-action">
-                        {plan.primaryAction.moduleId ? data.v2Modules[plan.primaryAction.moduleId] ? 'Continue lesson' : 'Start lesson' : 'Start review'}
+                        {guidedDay ? (guidedDay.sequence_index > 1 || Object.keys(data.legacyTasks).length ? 'Continue lesson' : 'Start lesson') : plan.primaryAction.moduleId ? data.v2Modules[plan.primaryAction.moduleId] ? 'Continue lesson' : 'Start lesson' : 'Start review'}
                         <ArrowRight size={17} aria-hidden="true" />
                       </Link>
                       <span>{plan.plannedMinutes} min today</span>
@@ -553,7 +551,7 @@ export default function TodayPage() {
                     <Link href="/app/roadmap">View roadmap <ChevronRight size={15}/></Link>
                   </aside>
                 </div>
-                <details className={styles.planDetails}>
+                {guidedDay ? <Link className={styles.chapterLink} href="/app/subjects/cpp">C++ foundations · Lesson {guidedDay.sequence_index} of 30</Link> : <details className={styles.planDetails}>
                   <summary>Today’s checklist <span>{plan.steps.filter(step => isDailyStepCompleted(plan.date,step,completedSessionKeys)).length} of {plan.steps.length} done</span></summary>
                   {plan.backlogSummary.message && (
                     <p className={styles.backlogNote}>{plan.backlogSummary.message}</p>
@@ -581,7 +579,7 @@ export default function TodayPage() {
                               <ul className={styles.cadenceItems}>
                                 {step.items.map((item) => {
                                   const href = item.moduleId
-                                    ? `/app/learn/module/${encodeURIComponent(item.moduleId)}`
+                                    ? chapterHref(item.moduleId, data.v2Prefs.language)
                                     : item.routeHref ?? '/app/review';
                                   return (
                                     <li key={item.id}>
@@ -634,7 +632,7 @@ export default function TodayPage() {
                       );
                     })}
                   </ul>
-                </details>
+                </details>}
               </section>
             )}
 
@@ -658,7 +656,7 @@ export default function TodayPage() {
               </Link>
             </section>}
 
-            <div className={styles.below}>
+            {!guidedDay && <div className={styles.below}>
               <section className={styles.upNext}>
                 <div className={styles.sectionTitle}>
                   <h2>Up next</h2>
@@ -670,7 +668,7 @@ export default function TodayPage() {
                       <li key={mod.id}>
                         <span>W{String(mod.weekRange[0]).padStart(2, '0')}</span>
                         <div>
-                          <Link href={`/app/learn/module/${encodeURIComponent(mod.id)}`}>
+                          <Link href={chapterHref(mod.id, data.v2Prefs.language)}>
                             <h3>
                               {mod.title} <ChevronRight size={14} aria-hidden="true" />
                             </h3>
@@ -688,8 +686,8 @@ export default function TodayPage() {
                 )}
               </section>
 
-            </div>
-            {legacyDay && (data.legacyCompleted.length > 0 || Object.keys(data.legacyTasks).length > 0) &&
+            </div>}
+            {legacyDay && !guidedDay && (data.legacyCompleted.length > 0 || Object.keys(data.legacyTasks).length > 0) &&
               <Link className={styles.textLink} href={legacyHref}>Resume guided C++ lesson · {legacyDay.title}</Link>}
             <BackupReminder completed={completedCountTotal} />
           </>

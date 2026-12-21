@@ -1,22 +1,50 @@
+'use client';
+
+import { useState } from 'react';
 import { lessonTopics, topics } from '@/lib/curriculum/cpp-topics';
 import { RESOURCES } from '@/lib/db/curriculum-data';
 import { LearningDay } from '@/lib/db/types';
 import { STUDY_GUIDANCE } from '@/lib/db/study-guidance';
 import styles from './StudyGuide.module.scss';
 import Link from 'next/link';
-import {FirstProgramDemo} from './FirstProgramDemo';
+
 
 export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: number }) {
+  const [prediction, setPrediction] = useState('');
+  const [attempt, setAttempt] = useState('');
   const guide = STUDY_GUIDANCE[day.sequence_index];
   if (!guide) return null;
   const requiredMinutes = day.tasks.filter(t => t.required).reduce((sum, t) => sum + t.estimate_minutes, 0);
   return (
     <section className={styles.card} aria-labelledby={`guide-${day.id}`}>
-      <div className={styles.eyebrow}>LEARN → PRACTICE → RECALL</div>
-      <h2 id={`guide-${day.id}`}>One idea. Then make it yours.</h2>
-      <p className={styles.pacing}>Your budget: {minutes} min per session · About {requiredMinutes} min of required work.
-        {minutes < requiredMinutes ? ` Plan for ${Math.ceil(requiredMinutes / minutes)} sessions. Save your work and resume this same learning day.` : ' Stop when the checks pass; extra practice is optional.'}</p>
-      {day.sequence_index === 1 && <><div className={styles.setup}><strong>First time running C++?</strong><p>Install a compiler and build hello.cpp with a short guide for your operating system.</p><Link href="/setup/cpp">Set up C++ →</Link></div><FirstProgramDemo/></>}
+      {guide.example?.code ? <>
+        <h2>The idea</h2>
+        <p className={styles.explanation}>{guide.explanation}</p>
+        {day.sequence_index === 1 && <Link href="/setup/cpp">Need a compiler? Set up C++</Link>}
+        <h2>Worked example</h2>
+        <pre className={styles.program}><code>{guide.example.code}</code></pre>
+        {guide.example.input && <p>Input · <code>{guide.example.input}</code></p>}
+        <label className={styles.question}>Predict the output
+          <textarea rows={2} value={prediction} onChange={e=>setPrediction(e.target.value)} />
+        </label>
+        {prediction.trim() && <details className={styles.help}>
+          <summary>Check the output</summary>
+          <pre className={styles.program}>{guide.example.output}</pre><p>{guide.example.reasoning}</p>
+        </details>}
+        <h2>Start with a blank editor</h2>
+        <p className={styles.explanation}>{guide.exercise}</p>
+        <p className={styles.explanation}><strong>Test your work</strong> · {guide.checks}</p>
+        <h2>Recall from memory</h2>
+        <label className={styles.question}>{guide.prompt}
+          <textarea rows={3} value={attempt} onChange={e=>setAttempt(e.target.value)} />
+        </label>
+        {attempt.trim() && <details className={styles.help}>
+          <summary>Compare your answer</summary><p>{guide.answer}</p>
+        </details>}
+        <p className={styles.note}>These answers are for practice. Save anything you want to keep in lesson notes.</p>
+      </> : <>
+        <h2>Learn and practise</h2>
+        <p className={styles.pacing}>{requiredMinutes} min of required work · {minutes} min per session</p>
       {guide.explanation && <div className={styles.source}><h3>The idea</h3><p>{guide.explanation}</p></div>}
       {guide.example && <div className={styles.source}><h3>Trace a worked example</h3><p><strong>Input:</strong> {guide.example.input}</p><p><strong>Expected output:</strong> {guide.example.output}</p><p>{guide.example.reasoning}</p></div>}
       <ol className={styles.steps}>
@@ -24,9 +52,10 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
         <li><strong>Build independently</strong><p>{guide.exercise}</p></li>
         <li><strong>Check before marking complete</strong><p>{guide.checks}</p></li>
       </ol>
-      <details className={styles.help} open>
-        <summary>Start with these lesson resources</summary>
-        <p>Use the sections below for this lesson. You do not need to finish the whole resource.</p>
+      </>}
+      <details className={styles.help}>
+        <summary>Extra reading</summary>
+        <p>Explore these topics if you want another explanation.</p>
         {guide.reference && <div className={styles.source}><a href={guide.reference.url} target="_blank" rel="noopener noreferrer">{guide.reference.title} ↗<span className="sr-only"> (opens in a new tab)</span></a><p><strong>Focus:</strong> {guide.reference.focus}</p></div>}
         {day.tasks.flatMap(task => (task.assigned_resources || []).map((assignment, index) => {
           if (assignment.resource_id === 'R03' && lessonTopics[day.sequence_index]) {
@@ -41,10 +70,9 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
           return resource ? <div className={styles.source} key={`${task.id}-${index}`}><a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.title} ↗<span className="sr-only"> (opens in a new tab)</span></a><p><strong>Read:</strong> {assignment.exact_assigned_sections}</p><p><strong>Use it to:</strong> {assignment.purpose}</p>{assignment.note_what_to_skip && <p><strong>Save for later:</strong> {assignment.note_what_to_skip}</p>}</div> : null;
         }))}
       </details>
-      <details className={styles.help}>
-        <summary>Check your understanding: {guide.prompt}</summary>
-        <p>Try answering before opening this explanation.</p><p>{guide.answer}</p>
-      </details>
+      {!guide.example?.code && <details className={styles.help}>
+        <summary>Check your understanding · {guide.prompt}</summary><p>{guide.answer}</p>
+      </details>}
       <details className={styles.help}>
         <summary>Stuck? Follow this recovery plan</summary>
         {guide.hint && <p><strong>Lesson hint:</strong> {guide.hint}</p>}

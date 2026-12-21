@@ -1,4 +1,5 @@
 'use client';
+import { CppCourse } from '@/components/courses/CppCourse';
 
 import { use, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -1079,6 +1080,11 @@ export default function SubjectDetailPage({
   }
 
   const resolvedCourse = course ?? COURSE_GUIDES[0];
+  if (resolvedCourse.id === 'CPP') return <AppShell>
+    {legacyLoading ? <p role="status">Loading lessons…</p> : legacyError ?
+      <p role="alert">Could not load your lessons. Reload to try again.</p> :
+      <CppCourse activeSequence={activeSequence} completedIds={completedIds} saved={modulesProgress} />}
+  </AppShell>;
   const guided = GUIDED_COURSES.some(item => item.id === resolvedCourse.id);
   const courseDays = courseLessons(resolvedCourse.id);
   const courseCompletedIds = courseDays
@@ -1096,12 +1102,6 @@ export default function SubjectDetailPage({
   const firstLesson = courseDays[0];
 
   const relatedEnrichedModules = allModules.filter(m => {
-    if (resolvedCourse.id === 'CPP') {
-      return (
-        (m.track === 'programming' || m.track === 'developer-tools') &&
-        m.path !== 'java_only'
-      );
-    }
     if (resolvedCourse.id === 'CS') return m.track === 'os' || m.track === 'networks' || m.track === 'design';
     if (resolvedCourse.id === 'BE') return m.track === 'backend' || m.track === 'testing' || m.track === 'deployment';
     if (resolvedCourse.id === 'AI') return m.track === 'advanced-ai';
