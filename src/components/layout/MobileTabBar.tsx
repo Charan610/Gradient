@@ -23,7 +23,7 @@ export function MobileTabBar() {
         const isActive =
           workspaceGroup(pathname) === tab.group;
         return (
-          <Link
+          <Link prefetch={false}
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? 'page' : undefined}

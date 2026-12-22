@@ -8,13 +8,8 @@ import { CourseInterest } from '@/components/courses/CourseInterest';
 import { AppShell } from '@/components/layout/AppShell';
 import { useStudyLibrary, useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { chapterHref, chapterProgress } from '@/lib/curriculum/cpp-chapters';
-import {
-  getAllModulesEnriched,
-  getDsaProblemsEnriched,
-  getModulesForPath,
-  getSqlProblemsEnriched,
-  type EnrichedModule,
-} from '@/lib/curriculum/catalog-enriched';
+import { courseSummaries, getModulesForPath, type CourseSummary } from '@/lib/curriculum/course-index';
+import { dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
 import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
 import { COURSE_GUIDES } from '@/lib/db/course-guides';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
@@ -25,7 +20,7 @@ interface DomainGroup {
   id: string;
   title: string;
   subtitle: string;
-  matches: (mod: EnrichedModule) => boolean;
+  matches: (mod: CourseSummary) => boolean;
 }
 
 const DOMAIN_GROUPS: readonly DomainGroup[] = [
@@ -97,7 +92,7 @@ export default function SubjectsPage() {
     [saved, completedIds, preferences?.language]
   );
 
-  const allModules = useMemo(() => getAllModulesEnriched(), []);
+  const allModules = courseSummaries;
   const trackModules = useMemo(() => {
     if (!preferences) return [];
     if (showAllTracks) {
@@ -127,16 +122,13 @@ export default function SubjectsPage() {
     [trackModules, modulesProgress]
   );
 
-  const dsaProblems = useMemo(() => getDsaProblemsEnriched(), []);
-  const sqlProblems = useMemo(() => getSqlProblemsEnriched(), []);
-
   const dsaSolvedCount = useMemo(
     () =>
       dsaProblems.filter(p => {
         const st = problemStates[p.providerKey]?.state;
         return st && SOLVED_PROBLEM_STATES.has(st);
       }).length,
-    [dsaProblems, problemStates]
+    [problemStates]
   );
 
   const sqlSolvedCount = useMemo(
@@ -145,7 +137,7 @@ export default function SubjectsPage() {
         const st = problemStates[p.providerKey]?.state;
         return st && SOLVED_PROBLEM_STATES.has(st);
       }).length,
-    [sqlProblems, problemStates]
+    [problemStates]
   );
 
   const dailyBudget = resolveDailyBudget(preferences?.dailyMinutes);
@@ -252,7 +244,7 @@ export default function SubjectsPage() {
           {!v2Loading && !v2Error && trackModules.length > 0 &&
             <progress max={trackModules.length} value={completedModulesCount} aria-label="Modules completed" />}
           {!v2Loading && !v2Error && (
-            <Link href={continueAction.href} className="buttonPrimary">
+            <Link prefetch={false} href={continueAction.href} className="buttonPrimary">
               {continueAction.label}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -316,7 +308,7 @@ export default function SubjectsPage() {
                       ? 'Resume'
                       : formatModuleDuration(item.estimatedMinutes, dailyBudget);
                   return (
-                    <Link
+                    <Link prefetch={false}
                       data-state={finished ? 'done' : record?.status}
                       key={item.id}
                       href={chapterHref(item.id, preferences?.language)}
@@ -347,7 +339,7 @@ export default function SubjectsPage() {
           </div>
           <div className={styles.practiceList}>
             {practiceCards.map(({ slug, title, count, subject }) => (
-              <Link key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
+              <Link prefetch={false} key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
                 <CourseIcon subject={subject} />
                 <span>{title}</span>
                 {count && <small>{count}</small>}
@@ -367,7 +359,7 @@ export default function SubjectsPage() {
             {supplementaryOutlines.map(course => {
               const targetSlug = course.id.toLowerCase();
               return (
-                <Link key={course.id} href={`/app/subjects/${targetSlug}`}>
+                <Link prefetch={false} key={course.id} href={`/app/subjects/${targetSlug}`}>
                   <b>{course.symbol}</b>
                   <span>
                     {course.title} · {course.tagline}

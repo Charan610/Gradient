@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
+import { findCourseModule } from '@/lib/curriculum/course-index';
 import {
-  getEnrichedModuleById,
   getEnrichedProjects,
-} from '@/lib/curriculum/catalog-enriched';
+} from '@/lib/curriculum/project-reader';
 import { PROJECT_TEMPLATES } from '@/lib/db/curriculum-data';
 import { getBridgedProjectState } from '@/lib/db/progress-repository';
 import type { BridgedProjectState } from '@/lib/db/types';
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
                   <summary>Related lessons and tools</summary>
                 <div className={styles.pillWrap}>
                   {linkedModuleIds.map(mid => {
-                    const mod = getEnrichedModuleById(mid);
+                    const mod = findCourseModule(mid);
                     return (
                       <Link
                         key={mid}

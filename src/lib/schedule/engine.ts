@@ -1,11 +1,11 @@
-import rawCatalog from '../curriculum/data/gradient-resources.json';
+import rawCatalog from '../generated/schedule.json';
 import type {
   CurriculumModuleRecord,
   DailySessionActionItem,
   DailySessionPlan,
   DailySessionStep,
   DailySessionStepPhase,
-  DsaProblemRecord,
+  DsaProblemRecord as FullDsaProblem,
   DueRevisionItem,
   ExamWindow,
   ManualSkip,
@@ -16,11 +16,11 @@ import type {
   PathSwitchPreview,
   PinnedSession,
   ProblemStatusValue,
-  ResourceRecord,
+  ResourceRecord as FullResource,
   ScheduleForecast,
   ScheduleInput,
   SchedulePreferences,
-  SqlProblemRecord,
+  SqlProblemRecord as FullSqlProblem,
   WeekdayKey,
   WeekdayMinutesMap,
   WeeklyPlanRecord,
@@ -31,6 +31,10 @@ import type {
 // ==============================================================================
 // CATALOG INDEXING (READ-ONLY STATIC DATA)
 // ==============================================================================
+
+type DsaProblemRecord = Omit<FullDsaProblem, 'sheet' | 'learning_resource_id' | 'suggested_month'>;
+type SqlProblemRecord = Omit<FullSqlProblem, 'section' | 'studyplan'>;
+type ResourceRecord = Pick<FullResource, 'id' | 'title' | 'url' | 'estimated_minutes'>;
 
 const CATALOG = rawCatalog as unknown as {
   curriculum_modules: CurriculumModuleRecord[];

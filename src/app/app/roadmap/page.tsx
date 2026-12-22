@@ -14,10 +14,8 @@ import {
 import { AppShell } from '@/components/layout/AppShell';
 import { PhaseRail } from '@/components/roadmap/PhaseRail';
 import { useV2Workspace, useStudyLibrary } from '@/components/courses/useStudyLibrary';
-import {
-  getEnrichedModuleById,
-  getEnrichedMonthlyPlan,
-} from '@/lib/curriculum/catalog-enriched';
+import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
+import { getEnrichedMonthlyPlan } from '@/lib/curriculum/plan-reader';
 import {
   formatModuleDuration,
   formatWeekRange,

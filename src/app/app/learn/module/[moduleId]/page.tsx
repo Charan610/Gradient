@@ -24,7 +24,7 @@ import {
   getResourcesForModule,
   type EnrichedResource,
   type LearningFlowStepId,
-} from '@/lib/curriculum/catalog-enriched';
+} from '@/lib/curriculum/catalog-reader';
 import {
   formatMinutesLabel,
   formatModuleDuration,

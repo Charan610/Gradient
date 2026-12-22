@@ -16,7 +16,8 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
-import { getAllModulesEnriched, getAllProblemsEnriched } from '@/lib/curriculum/catalog-enriched';
+import { courseSummaries } from '@/lib/curriculum/course-index';
+import { dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
 import { ProgressRepository, deriveProblemStates } from '@/lib/db/progress-repository';
 import styles from './Career.module.scss';
 
@@ -57,16 +58,13 @@ export default function CareerPage() {
       ]);
 
       const problemStates = deriveProblemStates(attempts);
-      const allProblems = getAllProblemsEnriched();
-      const dsaProblems = allProblems.filter(p => p.domain === 'dsa');
-      const sqlProblems = allProblems.filter(p => p.domain === 'sql');
 
       const isIndependent = (providerKey: string) => {
         const st = problemStates[providerKey]?.state;
         return st === 'solved_independent' || st === 'reattempted_independent' || st === 'mastered';
       };
 
-      const csModules = getAllModulesEnriched().filter(m => CS_CORE_TRACKS.has(m.track));
+      const csModules = courseSummaries.filter(m => CS_CORE_TRACKS.has(m.track));
       const csCoreCompleted = csModules.filter(m => {
         const st = modulesProgress[m.id]?.status;
         return st === 'evidence_logged' || st === 'mastered';

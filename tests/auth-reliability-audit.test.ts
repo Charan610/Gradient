@@ -5,7 +5,6 @@ import { createHmac } from 'node:crypto';
 // and accountRequest can be exercised directly in Vitest's node environment.
 vi.mock('server-only', () => ({}));
 vi.mock('next/navigation', () => ({ usePathname: () => '/app/today' }));
-vi.mock('@/components/ui/BrandLoader', () => ({ BrandLoader: () => null }));
 vi.mock('@/components/account/AccountForm', () => ({ AccountForm: () => null }));
 vi.mock('@/components/account/RecoveryExport', () => ({ RecoveryExport: () => null }));
 

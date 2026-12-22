@@ -4,6 +4,7 @@ import {usePathname} from 'next/navigation';
 import type {StudyAccount} from '@/lib/account/validation';
 import {initializeWorkspace,workspaceStorageKey} from '@/lib/account/workspace';
 import {ProgressRepository} from '@/lib/db/progress-repository';
+import {WorkspaceSkeleton} from '@/components/ui/WorkspaceSkeleton';
 import {AccountForm} from './AccountForm';
 import {RecoveryExport} from './RecoveryExport';
 import {readRecoveryIdentity,RECOVERY_SESSION_KEY,RecoveryIdentity} from '@/lib/db/backup-tools';
@@ -86,7 +87,7 @@ export function AccountProvider({children}:{children:React.ReactNode}){
   ):(
    <>
     {(!workspace||(!state.loading&&!state.error&&!needsSetup))&&children}
-    {workspace&&state.loading&&<main className="workspaceEntry" role="status">Opening your workspace…</main>}
+    {workspace&&state.loading&&<main className="workspaceLoading"><WorkspaceSkeleton/></main>}
    </>
   )}
  </Context.Provider>;

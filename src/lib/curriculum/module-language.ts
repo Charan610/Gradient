@@ -1,4 +1,4 @@
-import type { EnrichedModule, EnrichedResource } from './catalog-enriched';
+import type { EnrichedModule, EnrichedResource } from './catalog-build';
 import type { LanguageTrack, OriginalExercise, RecallPrompt } from './schema';
 import { foundationDays, moduleTopics, topics, type Topic } from './cpp-topics';
 import { STUDY_GUIDANCE } from '../db/study-guidance';

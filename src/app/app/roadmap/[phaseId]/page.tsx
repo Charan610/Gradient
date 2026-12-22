@@ -13,11 +13,9 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
-import {
-  getEnrichedModuleById,
-  getEnrichedMonthlyPlan,
-  type EnrichedModule,
-} from '@/lib/curriculum/catalog-enriched';
+import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
+import { getEnrichedMonthlyPlan } from '@/lib/curriculum/plan-reader';
+import { type EnrichedModule } from '@/lib/curriculum/catalog-build';
 import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
 import { MODULES, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository } from '@/lib/db/progress-repository';

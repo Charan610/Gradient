@@ -15,7 +15,7 @@ import {
 import { BackupReminder } from '@/components/backup/BackupReminder';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
-import { getModulesForPath } from '@/lib/curriculum/catalog-enriched';
+import { getModulesForPath } from '@/lib/curriculum/course-index';
 import {
   formatMinutesLabel,
   formatRevisionPriorityLabel,
@@ -507,7 +507,7 @@ export default function TodayPage() {
                       : `Study load is gently capped at ${formatMinutesLabel(plan.capacityMinutes)} today—focused on light recall only.`}
                   </p>
                 </div>
-                <Link href="/app/settings" className="buttonSecondary">
+                <Link prefetch={false} href="/app/settings" className="buttonSecondary">
                   Manage exam windows
                 </Link>
               </div>
@@ -529,10 +529,10 @@ export default function TodayPage() {
                     <h2 id="rest-card-title">{plan.primaryAction.title}</h2>
                     <p>{plan.backlogSummary.message ?? plan.primaryAction.reason}</p>
                     <div className={styles.focusCtas}>
-                      <Link href="/app/review" className="buttonSecondary">
+                      <Link prefetch={false} href="/app/review" className="buttonSecondary">
                         Optional light recall <ArrowRight size={15} aria-hidden="true" />
                       </Link>
-                      <Link href="/app/settings" className={styles.textLink}>
+                      <Link prefetch={false} href="/app/settings" className={styles.textLink}>
                         Adjust weekly schedule
                       </Link>
                     </div>
@@ -547,7 +547,7 @@ export default function TodayPage() {
                     <h2 id="current-focus-title">{guidedDay?.title ?? plan.primaryAction.title}</h2>
                     <p>{guidedDay?.sequence_index === 1 ? 'Run a program that prints a greeting. Then fix a missing semicolon and see why it matters.' : guidedDay?.goal ?? plan.primaryAction.reason}</p>
                     <div className={styles.focusCtas}>
-                      <Link href={focusHref} className="buttonPrimary" id="continue-learning-action">
+                      <Link prefetch={false} href={focusHref} className="buttonPrimary" id="continue-learning-action">
                         {guidedDay ? (guidedDay.sequence_index > 1 || Object.keys(data.legacyTasks).length ? 'Continue lesson' : 'Start lesson') : plan.primaryAction.moduleId ? data.v2Modules[plan.primaryAction.moduleId] ? 'Continue lesson' : 'Start lesson' : 'Start review'}
                         <ArrowRight size={17} aria-hidden="true" />
                       </Link>
@@ -558,10 +558,10 @@ export default function TodayPage() {
                     <strong>Your study plan</strong>
                     <span>{formatCapacity(data.v2Prefs)}</span>
                     <span>{forecast.status === 'paused_exam' ? 'Paused for exams' : 'Estimated finish · ' + forecast.estimatedCompletionDate}</span>
-                    <Link href="/app/roadmap">View roadmap <ChevronRight size={15}/></Link>
+                    <Link prefetch={false} href="/app/roadmap">View roadmap <ChevronRight size={15}/></Link>
                   </aside>
                 </div>
-                {guidedDay ? <Link className={styles.chapterLink} href="/app/subjects/cpp">
+                {guidedDay ? <Link prefetch={false} className={styles.chapterLink} href="/app/subjects/cpp">
                   <span>C++ foundations <ChevronRight size={15} aria-hidden/></span>
                   <small>{courseDone} of 30 complete</small>
                   <progress max={30} value={courseDone} aria-label="Completed C++ lessons" />
@@ -599,7 +599,7 @@ export default function TodayPage() {
                                     : item.routeHref ?? '/app/review';
                                   return (
                                     <li key={item.id}>
-                                      <Link href={href}>
+                                      <Link prefetch={false} href={href}>
                                         <span>{item.title}</span>
                                         <ChevronRight size={13} aria-hidden="true" />
                                       </Link>
@@ -654,7 +654,7 @@ export default function TodayPage() {
 
             {nextLesson && <section className={styles.nextLesson} aria-label="Up next">
               <span>Up next · Lesson {nextLesson.sequence_index}</span>
-              <Link href={'/app/learn/P0/'+nextLesson.id}>
+              <Link prefetch={false} href={'/app/learn/P0/'+nextLesson.id}>
                 <strong>{nextLesson.title}</strong>
                 <span>Preview <ChevronRight size={16} aria-hidden/></span>
               </Link>
@@ -676,7 +676,7 @@ export default function TodayPage() {
                   ))}
                 </ul>
               )}
-              <Link href="/app/review">
+              <Link prefetch={false} href="/app/review">
                 <span>Review now</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -686,7 +686,7 @@ export default function TodayPage() {
               <section className={styles.upNext}>
                 <div className={styles.sectionTitle}>
                   <h2>Up next</h2>
-                  <Link href="/app/subjects" className={styles.textLink}>All courses</Link>
+                  <Link prefetch={false} href="/app/subjects" className={styles.textLink}>All courses</Link>
                 </div>
                 {upcomingModules.length > 0 ? (
                   <ol className={styles.rhythm}>
@@ -694,7 +694,7 @@ export default function TodayPage() {
                       <li key={mod.id}>
                         <span>Week {mod.weekRange[0]}</span>
                         <div>
-                          <Link href={chapterHref(mod.id, data.v2Prefs.language)}>
+                          <Link prefetch={false} href={chapterHref(mod.id, data.v2Prefs.language)}>
                             <h3>
                               {mod.title} <ChevronRight size={14} aria-hidden="true" />
                             </h3>
@@ -714,7 +714,7 @@ export default function TodayPage() {
 
             </div>}
             {legacyDay && !guidedDay && (data.legacyCompleted.length > 0 || Object.keys(data.legacyTasks).length > 0) &&
-              <Link className={styles.textLink} href={legacyHref}>Resume guided C++ lesson · {legacyDay.title}</Link>}
+              <Link prefetch={false} className={styles.textLink} href={legacyHref}>Resume guided C++ lesson · {legacyDay.title}</Link>}
             <BackupReminder completed={completedCountTotal} />
           </>
         )}

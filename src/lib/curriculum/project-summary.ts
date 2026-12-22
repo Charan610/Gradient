@@ -1,5 +1,5 @@
 import { PROJECT_TEMPLATES } from '../db/curriculum-data';
-import { getEnrichedProjects } from './catalog-enriched';
+import { getEnrichedProjects } from './project-reader';
 
 export function milestoneDone(flags: Record<string, boolean>, key: string, legacy?: string) {
   return flags[key] ?? (legacy ? flags[legacy] : false) ?? false;

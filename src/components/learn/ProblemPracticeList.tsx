@@ -9,10 +9,8 @@ import {
   Clock,
   RotateCcw,
 } from 'lucide-react';
-import {
-  getEnrichedResourceById,
-  type EnrichedProblem,
-} from '@/lib/curriculum/catalog-enriched';
+import { getEnrichedResourceById } from '@/lib/curriculum/resource-reader';
+import { type EnrichedProblem } from '@/lib/curriculum/catalog-build';
 import {
   formatDifficultyLabel,
   formatMinutesLabel,

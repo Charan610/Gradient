@@ -47,3 +47,17 @@ Projects, Career and Internships count the same ten core milestones. Acceptance
 checks have their own total. Reading the current milestone flag first and falling
 back to the older code preserves saved progress, including an explicit uncheck.
 No storage keys or backup formats changed.
+
+## Phase 4 — Smaller downloads and private loading
+
+The header used to pull every lesson and practice problem into every workspace.
+Search now loads when opened. Today, Courses and progress summaries use small
+indexes generated from the same validated source as the detailed readers.
+The scheduler keeps the fields needed to select tasks, reading times and links.
+Shared navigation no longer preloads every destination in the background.
+The browser database SDK loads only for remote progress operations.
+
+Account verification still runs before the workspace mounts. A neutral skeleton
+fills that wait without reading the previous student's progress. No storage
+keys, account boundary or backup format changed. The unused 3D components and
+their packages were removed after checking the separate video project.

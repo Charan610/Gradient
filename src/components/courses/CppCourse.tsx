@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { cppChapters } from '@/lib/curriculum/cpp-chapters';
-import { getEnrichedModuleById } from '@/lib/curriculum/catalog-enriched';
+import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
 import { formatModuleDuration } from '@/lib/curriculum/display';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import type { ModuleProgressMapV2 } from '@/lib/db/types';

@@ -20,9 +20,14 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { useTheme } from '@/components/context/ThemeContext';
-import { CommandPalette } from '@/components/ui/CommandPalette';
+
 import { workspaceGroup } from './workspace-navigation';
 import styles from './TopHeader.module.scss';
+
+const CommandPalette = React.lazy(async () => {
+  const { CommandPalette } = await import('@/components/ui/CommandPalette');
+  return { default: CommandPalette };
+});
 
 interface TopHeaderProps {
   userAlias?: string;
@@ -83,7 +88,7 @@ export function TopHeader({
   return (
     <>
       <header className={styles.header}>
-        <Link href="/app/today" className={styles.wordmark}><BrandMark/>Gradient</Link>
+        <Link prefetch={false} href="/app/today" className={styles.wordmark}><BrandMark/>Gradient</Link>
         <div className={styles.rightArea}>
           <button
             type="button"
@@ -105,7 +110,7 @@ export function TopHeader({
                 const Icon = tab.icon;
                 const isActive = currentGroup === tab.group;
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={tab.href}
                     href={tab.href}
                     aria-current={isActive ? 'page' : undefined}
@@ -152,7 +157,7 @@ export function TopHeader({
                 const Icon = tab.icon;
                 const isActive = currentGroup === tab.group;
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={tab.href}
                     href={tab.href}
                     onClick={() => setMenuOpen(false)}
@@ -168,26 +173,26 @@ export function TopHeader({
               <div className={styles.menuDivider} aria-hidden="true" />
 
               <div className={styles.dropdownSectionLabel}>Curriculum & Projects</div>
-              <Link href="/app/roadmap" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+              <Link prefetch={false} href="/app/roadmap" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
                 <Map size={15} />
                 <span>Roadmap</span>
               </Link>
-              <Link href="/app/review" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+              <Link prefetch={false} href="/app/review" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
                 <RotateCcw size={15} />
                 <span>Practice Recall</span>
               </Link>
-              <Link href="/app/projects" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+              <Link prefetch={false} href="/app/projects" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
                 <FolderGit2 size={15} />
                 <span>Projects</span>
               </Link>
-              <Link href="/app/resources" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+              <Link prefetch={false} href="/app/resources" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
                 <Library size={15} />
                 <span>Resources</span>
               </Link>
 
               <div className={styles.menuDivider} aria-hidden="true" />
 
-              <Link href="/app/settings" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+              <Link prefetch={false} href="/app/settings" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
                 <Settings size={15} />
                 <span>Profile & settings</span>
               </Link>
@@ -222,10 +227,11 @@ export function TopHeader({
         </div>
       </header>
 
-      <CommandPalette
-        isOpen={isPaletteOpen}
-        onClose={() => setPaletteOpen(false)}
-      />
+      {isPaletteOpen && (
+        <React.Suspense fallback={<span role="status">Loading search…</span>}>
+          <CommandPalette isOpen onClose={() => setPaletteOpen(false)} />
+        </React.Suspense>
+      )}
     </>
   );
 }

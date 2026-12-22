@@ -6,7 +6,7 @@ import {
   getAllProblemsEnriched,
   getAllResourcesEnriched,
   getEnrichedProjects,
-} from '@/lib/curriculum/catalog-enriched';
+} from '@/lib/curriculum/catalog-reader';
 import { formatDifficultyLabel, formatTrackLabel } from '@/lib/curriculum/display';
 
 export interface LibraryResult {

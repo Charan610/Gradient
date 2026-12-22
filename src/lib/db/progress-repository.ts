@@ -55,7 +55,7 @@ import { COURSE_GUIDES } from './course-guides';
 import { STUDY_GUIDANCE } from './study-guidance';
 import { LEARNING_DAYS, PROJECT_TEMPLATES } from './curriculum-data';
 import { workspaceStorageKey, portableStorageKey } from '@/lib/account/workspace';
-import { createClient } from '../supabase/client';
+
 import { REVIEW_OFFSETS, recallStep } from './review-schedule';
 import { ProblemIdSchema } from '@/lib/curriculum/schema';
 import {
@@ -81,6 +81,13 @@ import {
   containsForbiddenSecretKeyOrValue,
   v2ProjectExtensionKey,
 } from '@/lib/curriculum/storage-contract';
+
+// Local progress never requires the remote database SDK.
+async function remoteClient() {
+  const { createClient } = await import('../supabase/client');
+  return createClient();
+}
+
 
 const LOCAL_STORAGE_KEY_PREFIX = 'foundation_career_os_';
 const ELIGIBILITY_ITEM_PREFIX = 'elig:';
@@ -542,7 +549,7 @@ export class ProgressRepository {
   // ----------------------------------------------------------------------------
   private static async getProfileUnlocked(userId: string = 'local_user'): Promise<UserProfile> {
     this.recoverCompletion(userId);
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase
         .from('profiles')
@@ -597,7 +604,7 @@ export class ProgressRepository {
   ): Promise<UserProfile> {
     const workspace = this.getStorageKey(userId, 'profile');
     const revision = userId === 'local_user' ? lessonDraftRevision() : null;
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase
         .from('profiles')
@@ -670,7 +677,7 @@ export class ProgressRepository {
     dayId: string
   ): Promise<Record<string, UserTaskProgress>> {
     this.recoverCompletion(userId);
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const day = LEARNING_DAYS.find(d => d.id === dayId);
       if (day) {
@@ -729,7 +736,7 @@ export class ProgressRepository {
       completed_at: status === 'completed' ? new Date().toISOString() : undefined,
     };
 
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       await supabase.from('user_task_progress').upsert(progress);
     }
@@ -760,7 +767,7 @@ export class ProgressRepository {
     dayId: string
   ): Promise<UserDayProgress | null> {
     this.recoverCompletion(userId);
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase
         .from('user_day_progress')
@@ -870,7 +877,7 @@ export class ProgressRepository {
       };
     }
 
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase.rpc('finish_learning_day', { p_day_id: dayId });
       if (data && !error) {
@@ -1001,7 +1008,7 @@ export class ProgressRepository {
     this.recoverCompletion(userId);
     const review = this.initialReview(userId, moduleId, prompt, answer, currentSeq);
 
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       await supabase.from('concept_reviews').upsert(review);
     }
@@ -1022,7 +1029,7 @@ export class ProgressRepository {
     activeDayIndex: number
   ): Promise<ConceptReview[]> {
     this.recoverCompletion(userId);
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase
         .from('concept_reviews')
@@ -1101,7 +1108,7 @@ export class ProgressRepository {
     userId: string = 'local_user'
   ): Promise<JobApplication[]> {
     this.recoverCompletion(userId);
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       const { data, error } = await supabase
         .from('applications')
@@ -1141,7 +1148,7 @@ export class ProgressRepository {
       updated_at: now,
     };
 
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       await supabase.from('applications').upsert(fullApp);
     }
@@ -1159,7 +1166,7 @@ export class ProgressRepository {
     userId: string = 'local_user',
     appId: string
   ): Promise<void> {
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       await supabase.from('applications').delete().eq('id', appId).eq('user_id', userId);
     }
@@ -1210,7 +1217,7 @@ export class ProgressRepository {
       created_at: new Date().toISOString(),
     };
 
-    const supabase = userId === 'local_user' ? null : createClient();
+    const supabase = userId === 'local_user' ? null : await remoteClient();
     if (supabase) {
       await supabase.from('gate_attempts').insert(attempt);
     }

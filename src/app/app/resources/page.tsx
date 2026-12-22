@@ -5,13 +5,9 @@ import Link from 'next/link';
 import { ArrowRight, ExternalLink, Flag, Search } from 'lucide-react';
 import libraryStyles from '@/components/courses/Courses.module.scss';
 import { AppShell } from '@/components/layout/AppShell';
-import {
-  getAllModulesEnriched,
-  getAllResourcesEnriched,
-  getEnrichedResourceById,
-  type EnrichedModule,
-  type EnrichedResource,
-} from '@/lib/curriculum/catalog-enriched';
+import { getAllModulesEnriched } from '@/lib/curriculum/module-reader';
+import { getAllResourcesEnriched, getEnrichedResourceById } from '@/lib/curriculum/resource-reader';
+import { type EnrichedModule, type EnrichedResource } from '@/lib/curriculum/catalog-build';
 import {
   formatDifficultyLabel,
   formatMinutesLabel,

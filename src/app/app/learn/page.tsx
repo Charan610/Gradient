@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
-import { getEnrichedModuleById } from '@/lib/curriculum/catalog-enriched';
+import { findCourseModule } from '@/lib/curriculum/course-index';
 import {
   deriveProblemStates,
   getUnifiedRevisionQueue,
@@ -33,7 +33,7 @@ export default function LearnIndexPage() {
       try {
         const params = new URLSearchParams(window.location.search);
         const requestedModule = params.get('module');
-        if (requestedModule && getEnrichedModuleById(requestedModule)) {
+        if (requestedModule && findCourseModule(requestedModule)) {
           if (!cancelled) {
             router.replace(`/app/learn/module/${encodeURIComponent(requestedModule)}`);
           }
@@ -100,7 +100,7 @@ export default function LearnIndexPage() {
         if (cancelled) return;
         if (prefs.language === 'cpp') {
           router.replace('/app/today');
-        } else if (plan.primaryAction.moduleId && getEnrichedModuleById(plan.primaryAction.moduleId)) {
+        } else if (plan.primaryAction.moduleId && findCourseModule(plan.primaryAction.moduleId)) {
           router.replace(`/app/learn/module/${encodeURIComponent(plan.primaryAction.moduleId)}`);
         } else {
           router.replace('/app/today');

@@ -10,7 +10,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "study-index": "vite-node scripts/build-study-index.ts",
+    "prebuild": "npm run study-index",
+    "predev": "npm run study-index",
+    "pretest": "npm run study-index",
+    "prepare": "npm run study-index",
+    "pretest:watch": "npm run study-index"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
@@ -21,7 +27,6 @@
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "sass": "^1.85.1",
-    "three": "^0.187.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -30,10 +35,10 @@
     "@types/node": "^22.13.5",
     "@types/react": "19.0.10",
     "@types/react-dom": "19.0.4",
-    "@types/three": "^0.187.0",
     "eslint": "^9.21.0",
     "eslint-config-next": "15.1.7",
     "typescript": "^5.7.3",
+    "vite-node": "^3.2.4",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.0.7"
   }

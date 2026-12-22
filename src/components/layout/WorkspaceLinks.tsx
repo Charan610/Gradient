@@ -16,7 +16,7 @@ export function WorkspaceLinks() {
           pathname === link.href ||
           (link.href !== '/app/career' && pathname.startsWith(`${link.href}/`));
         return (
-          <Link
+          <Link prefetch={false}
             key={link.href}
             href={link.href}
             aria-current={isActive ? 'page' : undefined}

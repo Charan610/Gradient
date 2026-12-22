@@ -5,10 +5,8 @@ import Link from 'next/link';
 import clsx from 'clsx';
 import { Check, ExternalLink, HelpCircle, RotateCcw } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
-import {
-  getEnrichedModuleById,
-  getProblemByProviderKey,
-} from '@/lib/curriculum/catalog-enriched';
+import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
+import { getProblemByProviderKey } from '@/lib/curriculum/problem-reader';
 import {
   formatDifficultyLabel,
   formatModuleStatus,

@@ -32,7 +32,7 @@ import {
   getSqlProblemsEnriched,
   type EnrichedModule,
   type EnrichedProblem,
-} from '@/lib/curriculum/catalog-enriched';
+} from '@/lib/curriculum/catalog-reader';
 import {
   formatDifficultyLabel,
   formatMinutesLabel,

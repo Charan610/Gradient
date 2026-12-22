@@ -228,6 +228,7 @@ select {
   }
 }
 
+.workspaceLoading { max-width: 1140px; margin: auto; padding: 36px 20px; }
 .workspaceEntry { max-width: 600px; margin: auto; padding: 28px 20px 64px; }
 .workspaceEntryCard {
   margin-top: 28px; padding: clamp(24px, 5vw, 40px); border: 1px solid var(--hairline); border-radius: 20px; background: var(--surface);

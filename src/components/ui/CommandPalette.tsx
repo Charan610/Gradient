@@ -48,6 +48,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         onChange={event=>{setQuery(event.target.value);setSelected(0);}}
         onKeyDown={event=>{
           if (event.nativeEvent.isComposing) return;
+          if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
           const links = dialogRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-selected]');
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();

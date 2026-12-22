@@ -15,13 +15,8 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
-import {
-  getAllPatternsEnriched,
-  getAllProblemsEnriched,
-  getEnrichedModuleById,
-  getModulesForPath,
-  type EnrichedModule,
-} from '@/lib/curriculum/catalog-enriched';
+import { allPatterns, dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
+import { findCourseModule, getModulesForPath, type CourseSummary } from '@/lib/curriculum/course-index';
 import { LEARNING_DAYS, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository, deriveProblemStates } from '@/lib/db/progress-repository';
 import type {
@@ -41,7 +36,7 @@ import styles from './Insights.module.scss';
 interface DomainGroupDef {
   id: string;
   label: string;
-  tracks: readonly EnrichedModule['track'][];
+  tracks: readonly CourseSummary['track'][];
   href: string;
 }
 
@@ -67,7 +62,7 @@ const PATH_DISPLAY_NAMES: Record<SchedulePreferencesV2['activePath'], string> = 
 
 interface InsightsData {
   prefs: SchedulePreferencesV2;
-  pathModules: readonly EnrichedModule[];
+  pathModules: readonly CourseSummary[];
   modulesProgress: ProgressView;
   problemStates: Record<string, UnifiedProblemStatus>;
   revisionQueue: UnifiedRevisionItem[];
@@ -212,12 +207,7 @@ export default function InsightsPage() {
     };
   }, [load]);
 
-  const allProblems = getAllProblemsEnriched();
-  const dsaProblems = allProblems.filter(p => p.domain === 'dsa');
-  const sqlProblems = allProblems.filter(p => p.domain === 'sql');
-  const allPatterns = getAllPatternsEnriched();
-
-  const summarizeProblems = (problems: typeof allProblems, states: Record<string, UnifiedProblemStatus>) => {
+  const summarizeProblems = (problems: typeof dsaProblems, states: Record<string, UnifiedProblemStatus>) => {
     let mastered = 0;
     let independent = 0;
     let withHelp = 0;
@@ -475,7 +465,7 @@ export default function InsightsPage() {
                         {dueItems.map(item => {
                           const modTitle =
                             item.source === 'v2_module'
-                              ? getEnrichedModuleById(item.targetId)?.title ?? item.title
+                              ? findCourseModule(item.targetId)?.title ?? item.title
                               : item.title;
                           return (
                             <li key={item.id} className={styles.weakItem}>

@@ -36,6 +36,14 @@ npm run build
 
 The regression suite covers sequence validation, evidence preservation, concurrent task saves, repeat completion, review retention/rescheduling, local export/reset, and maintenance mode. Browser verification is documented in `docs/PRODUCT_REVIEW.md`.
 
+## Generated study indexes
+
+Installation, development startup, tests and production builds generate
+`src/lib/generated/` from the curriculum using `scripts/build-study-index.ts`.
+Run `npm run study-index` after changing curriculum data while the dev server
+is running. Edit the source catalog and lesson drafts directly. The generated
+files are ignored by Git. Browser pages should import only the readers they need.
+
 ## Content
 
 `src/lib/db/study-guidance.ts` and `src/lib/db/dsa-curriculum.ts` contain the original exercises and recall explanations. `src/lib/db/curriculum-data.ts` supplies the roadmap, modules, and resource catalog. Start with the assigned resource rather than accumulating courses.
