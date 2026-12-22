@@ -61,3 +61,7 @@ Account verification still runs before the workspace mounts. A neutral skeleton
 fills that wait without reading the previous student's progress. No storage
 keys, account boundary or backup format changed. The unused 3D components and
 their packages were removed after checking the separate video project.
+
+On a cold production visit the browser could check a radio button before React
+attached the prediction handler. The demo keeps its fieldset disabled through
+that brief interval so an accepted selection always enables the check button.
