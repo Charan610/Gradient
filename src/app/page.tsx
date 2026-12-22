@@ -6,11 +6,11 @@ import styles from './Home.module.scss';
 
 const questions = [
   ['Can I start without coding experience?', 'Yes. C++ Foundations begins with your first program. You’ll need a computer and a C++ compiler for the exercises. The first lesson helps you get set up.'],
-  ['What is included in the guided curriculum?', 'Choose foundations, a 30-week internship plan or longer-term placement preparation. The curriculum includes 66 modules, 300 DSA problems and 50 SQL exercises. Adjust your study time and exam breaks in Settings.'],
+  ['What is included in the guided curriculum?', 'Choose foundations, a 30-week internship plan or longer-term placement preparation. Practise with 300 data structures and algorithms problems and 50 SQL exercises. Adjust your study time and exam breaks in Settings.'],
   ['Does Gradient run or grade my code?', 'No. Compile and test your code in your own development environment, then compare your work with the lesson criteria. The example on this page is a prediction exercise.'],
-  ['How do recall prompts work?', 'Recall prompts return as you advance through learning steps. When you’re ready, choose the next recall set yourself. The aim is to revisit ideas, not race a calendar.'],
-  ['Where is my progress saved?', 'Your study progress and notes stay in this browser. Export a JSON backup in Settings to move or restore them. Automatic cloud sync is not available. A username identifies your workspace; optional password sign in depends on account services being available.'],
-  ['What if a lesson takes more than one session?', 'Keep going at your own pace. Learning days advance when you complete their required activities. Your session budget helps you plan; it is not a deadline.'],
+  ['How do I review a lesson?', 'Open Progress and choose Review. Try answering a question from memory before you look at your notes.'],
+  ['Where is my progress saved?', 'Your study progress and notes stay in this browser. Export a JSON backup in Settings to move or restore them. Automatic cloud sync is not available. Signing in on another device does not transfer your progress.'],
+  ['What if a lesson takes more than one session?', 'Keep going at your own pace. Your progress is saved as you finish activities. The time shown is an estimate.'],
 ];
 
 export default function HomePage() {
@@ -20,17 +20,17 @@ export default function HomePage() {
     <main id="main" tabIndex={-1}>
       <section className={styles.hero} aria-labelledby="hero-heading">
         <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>Software engineering preparation</span>
-          <h1 id="hero-heading" className={styles['heading-1']}>Learn to code.<br/>Prepare for<br/>internships.</h1>
-          <p className={styles['body-3']}>Choose C++ or Java. Follow a daily plan that combines coding practice, projects and interview preparation.</p>
+          <span className={styles.eyebrow}>C++ · Java · Interview practice</span>
+          <h1 id="hero-heading" className={styles['heading-1']}>Learn to code.<br/><span>Get ready for internships.</span></h1>
+          <p className={styles['body-3']}>Start with a small program. Practise one idea at a time, build a project and learn to explain your choices in an interview.</p>
           <Link href="/sign-up" className={styles.primary}>Start learning <span aria-hidden="true">↗</span></Link>
-          <p className={styles.heroNote}>Begin with the basics. Move at your pace.</p>
-          <div className={styles.proof} aria-label="Guided curriculum"><div><strong>30</strong><span>weeks of internship prep</span></div><div><strong>300</strong><span>DSA problems</span></div></div>
+          <p className={styles.heroNote}>New to coding? Start with lesson one.</p>
+          <div className={styles.proof} aria-label="Guided curriculum"><div><strong>30</strong><span>weeks of prep</span></div><div><strong>300</strong><span>coding problems</span></div></div>
         </div>
         <div className={styles.heroPreview}>
-          <div className={styles.previewNote}><span className={styles.eyebrow}>A first idea, in practice</span></div>
+          <div className={styles.previewNote}><span className={styles.eyebrow}>Try your first example</span></div>
           <FirstProgramDemo/>
-          <p className={styles.demoCaption}><span aria-hidden="true">↳</span> Read the code. Predict the output. See why.</p>
+          <p className={styles.demoCaption}><span aria-hidden="true">↳</span> Choose an answer to see how the program works.</p>
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export default function HomePage() {
         <div className={styles.steps}>{[
           ['01', 'Understand one idea', 'Read a focused lesson and work through the example. Start with a question you can answer.'],
           ['02', 'Put it into practice', 'Write and test code in your own environment. Keep your code links and notes beside the lesson.'],
-          ['03', 'Bring it back to mind', 'Return to recall prompts as you advance through learning steps. Choose the next recall set when you’re ready.'],
+          ['03', 'Bring it back to mind', 'Use Review to revisit earlier lessons. Try each question from memory, then check your answer.'],
         ].map(([number, title, text]) => <article key={number}><span className={styles.stepNumber}>{number}</span><h3 className={styles['heading-6']}>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 

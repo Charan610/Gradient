@@ -1,4 +1,5 @@
 'use client';
+import { projectSummary } from '@/lib/curriculum/project-summary';
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -73,12 +74,14 @@ export default function CareerPage() {
 
       const activeApps = apps.filter(a => a.status !== 'rejected' && a.status !== 'withdrawn').length;
 
+      const a = projectSummary('project-a',projA.legacy.milestones);
+      const b = projectSummary('project-b',projB.legacy.milestones);
       setSnapshot({
-        projADone: projA.completedMilestoneCount,
-        projATotal: projA.totalMilestoneCount,
+        projADone: a.done,
+        projATotal: a.total,
         projARepo: Boolean(projA.legacy.repoUrl.trim() || projA.extension.deployedDemoUrl),
-        projBDone: projB.completedMilestoneCount,
-        projBTotal: projB.totalMilestoneCount,
+        projBDone: b.done,
+        projBTotal: b.total,
         projBRepo: Boolean(projB.legacy.repoUrl.trim() || projB.extension.deployedDemoUrl),
         dsaIndependent: dsaProblems.filter(p => isIndependent(p.providerKey)).length,
         dsaTotal: dsaProblems.length,
@@ -114,8 +117,8 @@ export default function CareerPage() {
     if (data.projADone === 0) {
       return {
         badge: 'STEP 1 · BUILD PROOF',
-        title: 'Start Project A (TaskFlow API) with real tests.',
-        body: 'A working backend project with PostgreSQL, auth, and automated pytest/JUnit tests gives you concrete tradeoffs to defend in interviews.',
+        title: 'Build your first project with TaskFlow',
+        body: 'Start with an API that saves tasks. Add a test to show that each person can see only their own tasks.',
         href: '/app/projects/project-a',
         cta: 'Open Project A',
       };
@@ -123,8 +126,8 @@ export default function CareerPage() {
     if (data.dsaIndependent < 25) {
       return {
         badge: 'STEP 2 · PATTERN FLUENCY',
-        title: 'Strengthen independent DSA problem solving.',
-        body: `You have solved ${data.dsaIndependent} DSA problem(s) independently. Aim for steady pattern recognition across core arrays, hashing, trees, and graphs before OAs.`,
+        title: 'Solve 25 problems without hints',
+        body: `You’ve solved ${data.dsaIndependent} so far. Try a mix of arrays, hash tables, trees and graphs.`,
         href: '/app/subjects/dsa',
         cta: 'Practice DSA patterns',
       };
@@ -132,8 +135,8 @@ export default function CareerPage() {
     if (data.csCoreCompleted < 2) {
       return {
         badge: 'STEP 3 · CS CORE',
-        title: 'Log evidence on core SQL, OS, and Networks modules.',
-        body: 'Internship and placement screens routinely probe ACID transactions, indexing, processes vs threads, and HTTP semantics.',
+        title: 'Practise databases, operating systems and networking',
+        body: 'Start by explaining the difference between a process and a thread. Then try a database or networking question.',
         href: '/app/subjects',
         cta: 'Browse core modules',
       };
@@ -141,8 +144,8 @@ export default function CareerPage() {
     if (data.starStoriesCount < 3 || data.mockInterviewsCount === 0) {
       return {
         badge: 'STEP 4 · INTERVIEW EXECUTION',
-        title: 'Draft your STAR stories and log a timed mock.',
-        body: 'Turn your Project A/B debugging and tradeoff stories into crisp STAR narratives and score a 45-minute timed mock honestly.',
+        title: 'Practise telling your project story',
+        body: 'Describe a bug you fixed, what you tried and what changed. Use it in a timed mock interview.',
         href: '/app/career/placements',
         cta: 'Open Placement Prep',
       };
@@ -239,7 +242,7 @@ export default function CareerPage() {
                   {snapshot.csCoreCompleted} / {snapshot.csCoreTotal}
                 </strong>
                 <p className={styles.statSub}>
-                  OS, Networks, and SQL/DBMS modules with logged implementation evidence.
+                  Operating systems, networks and databases.
                 </p>
               </article>
 
@@ -264,7 +267,7 @@ export default function CareerPage() {
             <GraduationCap size={22} className={styles.cardIcon} aria-hidden="true" />
             <h2>Explore internships</h2>
             <p>
-              Month 1–7 readiness checklist, eligibility verification, project proof status, and official India &amp; global career portals.
+              Check graduation-year requirements and find openings on company careers pages.
             </p>
             <div className={styles.cardFooter}>
               <span className={styles.sectionCount}>Checklist &amp; portals</span>
@@ -278,7 +281,7 @@ export default function CareerPage() {
             <FileText size={22} className={styles.cardIcon} aria-hidden="true" />
             <h2>Prepare for placements</h2>
             <p>
-              Draft your STAR behavioral story bank, score timed mock interviews on a 0–2 rubric, and track LLD/HLD/OA readiness.
+              Prepare examples from your projects and practise answering interview questions.
             </p>
             <div className={styles.cardFooter}>
               <span className={styles.sectionCount}>
@@ -294,7 +297,7 @@ export default function CareerPage() {
             <Briefcase size={22} className={styles.cardIcon} aria-hidden="true" />
             <h2>Organize your applications</h2>
             <p>
-              Track saved wishlist roles, applications, OA scores, interview stages, follow-up dates, and post-mortem reflections in one place.
+              Save roles, record assessment scores and see when to follow up.
             </p>
             <div className={styles.cardFooter}>
               <span className={styles.sectionCount}>

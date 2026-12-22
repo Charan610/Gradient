@@ -375,3 +375,8 @@
     text-decoration: underline;
   }
 }
+.related {
+  summary {color:var(--accent);font-weight:600;cursor:pointer;min-height:44px;padding-block:10px}
+  > div {margin-top:12px}
+}
+.projectCard {border-inline-start:4px solid var(--course);background:linear-gradient(112deg,var(--wash),var(--surface) 55%)}

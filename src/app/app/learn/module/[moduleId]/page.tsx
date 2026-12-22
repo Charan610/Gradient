@@ -58,7 +58,7 @@ const ACCESS_LABELS: Record<string, string> = {
   free_text_paid_extras: 'Free text (optional paid extras)',
   free_sheet_paid_extras: 'Free sheet (optional extras)',
   account_free: 'Free account required',
-  mixed_or_unconfirmed: 'Mixed raw access — free fallback attached',
+  mixed_or_unconfirmed: 'Access varies',
 };
 
 const STATUS_LABELS: Record<ModuleProgressV2['status'], string> = {
@@ -754,7 +754,7 @@ function ResourceCard({ resource }: { resource: EnrichedResource }) {
         <ArrowUpRight size={15} aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      {resource.isMixedOrUnconfirmed && <p className={styles.resourceNote}>{resource.accessNote}</p>}
+      {resource.isMixedOrUnconfirmed && <p className={styles.resourceNote}>Some material may require payment or an account.</p>}
     </article>
   );
 }

@@ -90,3 +90,36 @@
 
 .hero { position:relative; isolation:isolate; }
 .heroCopy,.heroPreview { position:relative; z-index:1; }
+
+.home {
+  background:radial-gradient(ellipse 55% 600px at 72% 350px, #352721 0%, transparent 95%), #181818;
+}
+.heroCopy h1 {
+  background:none; color:#fffaf2; -webkit-text-fill-color:currentColor;
+  line-height:1.06; text-wrap:balance;
+  span {color:var(--landing-accent)}
+}
+.heroCopy > p {line-height:1.65;font-size:17px}
+.heroCopy .heroNote {font-size:14px;line-height:1.5}
+.heroCopy .primary {padding:14px 22px;border-radius:12px;font-weight:650}
+.heroPreview {
+  .previewNote span {color:var(--landing-accent);font-size:13px}
+  > section {box-shadow:0 22px 56px #0004; border-color:#614b40}
+}
+.proof {
+  margin-top:28px;gap:24px;
+  > div {flex-direction:column;align-items:flex-start;gap:4px}
+  > div + div {border-left:1px solid #554942;padding-left:24px}
+  strong {font-size:29px;line-height:1.2}
+  span {font-size:14px;max-width:none}
+}
+.course {background:linear-gradient(140deg,#2b221f,#1e1d1c 70%)}
+.course:nth-child(2) {background:linear-gradient(140deg,#232921,#1e1d1c 70%)}
+@media(max-width:760px) {
+  .heroCopy .heading-1 {font-size:clamp(36px,10vw,48px);line-height:1.08}
+  .hero {padding-top:38px;gap:38px}
+  .heroCopy > p {font-size:16px}
+  .proof {gap:14px}
+  .proof > div + div {padding-left:16px}
+}
+@media(forced-colors:active){.heroCopy h1 {-webkit-text-fill-color:CanvasText}}

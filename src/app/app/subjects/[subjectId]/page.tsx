@@ -583,7 +583,7 @@ export default function SubjectDetailPage({
                       ['all', 'All'],
                       ['recommended', 'Recommended'],
                       ['stretch', 'Stretch'],
-                      ['needs_revision', 'Due revision'],
+                      ['needs_revision', 'Review due'],
                       ['unsolved', 'Unsolved'],
                     ] as const
                   ).map(([id, label]) => (
@@ -601,7 +601,7 @@ export default function SubjectDetailPage({
                   <Search size={16} aria-hidden="true" />
                   <input
                     aria-label="Search DSA patterns or problems"
-                    placeholder="Search problem title, slug, or pattern…"
+                    placeholder="Search by problem or pattern…"
                     value={problemQuery}
                     onChange={e => setProblemQuery(e.target.value)}
                   />
@@ -918,7 +918,7 @@ export default function SubjectDetailPage({
                   ['all', 'All (50)'],
                   ['recommended', 'Recommended'],
                   ['stretch', 'Stretch'],
-                  ['needs_revision', 'Due revision'],
+                  ['needs_revision', 'Review due'],
                   ['unsolved', 'Unsolved'],
                 ] as const
               ).map(([id, label]) => (
@@ -1074,7 +1074,7 @@ export default function SubjectDetailPage({
             language={language}
             dailyMinutes={dailyBudget}
             title="Course modules"
-            subtitle="Six guided steps from resource reading to spaced recall"
+            subtitle="Learn the idea, try it yourself, then review it later."
             modules={mods}
             modulesProgress={modulesProgress}
           />

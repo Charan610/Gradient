@@ -11,6 +11,7 @@ export function CppCourse({completedIds, activeSequence, saved, dailyMinutes = 9
   completedIds: readonly string[]; activeSequence: number; saved: ModuleProgressMapV2; dailyMinutes?: number;
 }) {
   const completed = new Set(completedIds);
+  const countDone = LEARNING_DAYS.filter(d => d.phase_id === 'P0' && completed.has(d.id)).length;
   const active = LEARNING_DAYS.find(d => d.phase_id === 'P0' && d.sequence_index === activeSequence);
   const standalone = cppChapters.find(c => !c.lessons.length && !['mastered','evidence_logged'].includes(saved[c.id]?.status));
   const target = active ? '/app/learn/P0/' + active.id : standalone ? '/app/learn/module/' + standalone.id : '/app/subjects/dsa';
@@ -18,8 +19,9 @@ export function CppCourse({completedIds, activeSequence, saved, dailyMinutes = 9
     <header>
       <Link href="/app/subjects">← Courses</Link>
       <h1>C++ foundations</h1>
-      <p>{LEARNING_DAYS.filter(d => d.phase_id === 'P0' && completed.has(d.id)).length} of 30 lessons complete</p>
-      <Link href={target} className="buttonPrimary">Continue · {active?.title ?? standalone?.title ?? 'Data structures'}</Link>
+      <p>{countDone} of 30 lessons complete</p>
+      <progress aria-label="C++ lessons completed" max={30} value={countDone} />
+      <Link href={target} className="buttonPrimary">{countDone ? 'Continue' : 'Start'} · {active?.title ?? standalone?.title ?? 'Data structures'}</Link>
     </header>
     {cppChapters.map(({id,title,lessons}) => {
       const count = lessons.filter(l => completed.has(l.legacyLessonId)).length;

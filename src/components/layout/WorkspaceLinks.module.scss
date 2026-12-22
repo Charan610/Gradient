@@ -48,3 +48,7 @@
     @include focus-ring;
   }
 }
+@media(max-width:600px){
+  .links {flex-wrap:wrap;gap:4px;margin-bottom:20px;padding-bottom:10px}
+  .links a {font-size:13px;padding:9px 10px;flex:1 0 auto;justify-content:center}
+}

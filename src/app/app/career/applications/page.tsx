@@ -297,9 +297,9 @@ export default function ApplicationsPage() {
         <header className={styles.header}>
           <div className={styles.headerCopy}>
             <span className={styles.eyebrow}>PRIVATE APPLICATION TRACKER</span>
-            <h1 className={styles.title}>Keep your next opportunity in sight.</h1>
+            <h1 className={styles.title}>Your applications</h1>
             <p className={styles.subtitle}>
-              Track wishlist roles, applications, OA scores, interview stages, follow-up dates, and honest post-mortem reflections locally in your workspace.
+              Save jobs, track assessments and interviews, and plan your next follow-up. Your notes stay in this browser.
             </p>
           </div>
           <div className={styles.headerActions}>

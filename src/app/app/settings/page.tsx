@@ -425,8 +425,7 @@ export default function SettingsPage() {
               <form className={styles.card} onSubmit={handleConfirmTrackSwitch}>
                 <h2>Study plan</h2>
                 <p>
-                  Switch paths or language/backend tracks anytime. Completed modules and problem
-                  attempts stay saved in your history.
+                  Change your goal, language or backend at any time. Your completed work stays saved.
                 </p>
 
                 <div className={styles.field}>
@@ -446,7 +445,7 @@ export default function SettingsPage() {
 
                 <div className={styles.twoCol}>
                   <div className={styles.field}>
-                    <label htmlFor="settings-language">Primary Language</label>
+                    <label htmlFor="settings-language">Programming language</label>
                     <select
                       id="settings-language"
                       value={language}
@@ -458,7 +457,7 @@ export default function SettingsPage() {
                   </div>
 
                   <div className={styles.field}>
-                    <label htmlFor="settings-backend">Backend Track</label>
+                    <label htmlFor="settings-backend">Backend framework</label>
                     <select
                       id="settings-backend"
                       value={backend}

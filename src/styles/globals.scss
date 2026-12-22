@@ -313,3 +313,9 @@ $subjects: (
     --course: #{list.nth($colors, 2)};
   }
 }
+
+html {scroll-padding-block:86px 100px}
+:where(main) :where(input,textarea,select):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:680px) {
+  main :is(input:not([type='checkbox'],[type='radio']),select,textarea) {font-size:16px}
+}

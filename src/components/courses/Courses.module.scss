@@ -679,3 +679,38 @@
   > p {font-size:14px;padding:14px}
   > a[aria-current='step'] {box-shadow:inset 4px 0 var(--course);font-weight:650}
 }
+
+.syllabus header {
+  padding:clamp(18px,3vw,30px); border-radius:18px;
+  background:linear-gradient(112deg,var(--surface),color-mix(in srgb,var(--accent-soft) 65%,var(--surface)));
+  border:1px solid var(--hairline);
+  > a:first-child {display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-size:14px}
+  > a:last-child {margin-top:18px;white-space:normal;line-height:1.45}
+}
+.syllabus header progress {
+  display:block; width:min(350px,100%); margin-top:14px; height:8px;
+  background:var(--hairline); border:0; border-radius:10px; overflow:hidden; accent-color:var(--accent);
+  &::-webkit-progress-bar {background:var(--hairline)}
+  &::-webkit-progress-value {background:var(--accent);border-radius:10px}
+}
+.chapter > a:focus-visible {outline-offset:-4px}
+.chapter > a small {font-size:13px}
+.chapter > a > b {font-variant-numeric:tabular-nums;min-width:23px}
+.search:focus-within {outline:2px solid var(--accent);outline-offset:2px}
+.search input:focus-visible {outline:none}
+@media(max-width:660px){
+  .chapter > a:has(> span) {
+    display:grid;grid-template-columns:26px 1fr;gap:4px 10px;align-items:center;
+    padding:14px 16px;
+    > b, > svg:first-child {grid-column:1;grid-row:1 / span 2;justify-self:center}
+    > b {text-align:center}
+    > span {grid-column:2; font-size:15px; font-weight:600}
+    > small {grid-column:2; margin:0; justify-self:start; text-align:left}
+    > svg:last-child {display:none}
+  }
+  .filters {
+    background:transparent; padding:0; gap:6px;
+    button {flex:0 0 auto; padding:8px 11px; border:1px solid var(--hairline); background:var(--surface);border-radius:20px}
+    button[aria-pressed='true'] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  }
+}

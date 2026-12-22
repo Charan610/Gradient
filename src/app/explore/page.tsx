@@ -66,7 +66,7 @@ export default function ExplorePage() {
             <span>Start learning</span>
           </Link>
           <Link href="/app/today" className="buttonPrimary">
-            <span>Enter Workspace</span>
+            <span>Open workspace</span>
             <span className="iconCapsule">
               <ArrowUpRight size={14} aria-hidden="true" />
             </span>
@@ -77,13 +77,13 @@ export default function ExplorePage() {
       <main style={{ maxWidth: '1040px', margin: '0 auto', padding: '48px 24px 80px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
         <section>
           <span style={{ display: 'block', fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '10px' }}>
-            PUBLIC CURRICULUM OVERVIEW
+            COURSE GUIDE
           </span>
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 38px)', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--ink)', marginBottom: '12px' }}>
-            One calm, structured path from fundamentals to placements.
+            Choose your learning path
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.65, maxWidth: '72ch' }}>
-            Gradient organizes {allModules.length} curriculum modules, {allPatterns.length} DSA patterns, {dsaCount} DSA + {sqlCount} SQL problems, and {sourceResourceCount} verified free resources ({allResources.length} including official fallbacks) across Foundations, 30-Week Internship, and Placement paths. Sign in or open your workspace to save progress locally on your device.
+            Start with programming basics or jump to interview practice. You can change your goal and study time in Settings.
           </p>
 
           <div
@@ -99,7 +99,7 @@ export default function ExplorePage() {
               { value: String(allPatterns.length), label: 'DSA patterns' },
               { value: `${dsaCount} + ${sqlCount}`, label: 'DSA + SQL problems' },
               { value: String(sourceResourceCount), label: 'Verified resources' },
-              { value: '30 weeks', label: 'Internship & placement paths' },
+              { value: '30 weeks', label: 'Internship plan' },
             ].map(stat => (
               <div
                 key={stat.label}
@@ -126,11 +126,11 @@ export default function ExplorePage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Layers size={18} color="var(--accent)" aria-hidden="true" />
             <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--ink)' }}>
-              3 Study Paths &amp; 6 Engineering Domains
+              What you’ll learn
             </h2>
           </div>
           <p style={{ fontSize: '14px', color: 'var(--ink-secondary)', lineHeight: 1.6, maxWidth: '70ch' }}>
-            Choose <strong>Foundations</strong> (early C++/Java &amp; core DSA), the <strong>30-Week Internship Path</strong> (Java/C++ + FastAPI/Spring + Projects A &amp; B), or the <strong>Placement Path</strong> (adding LLD, HLD, and full mock interview prep).
+            <strong>Foundations</strong> teaches C++ or Java and basic algorithms. <strong>Internship preparation</strong> adds two backend projects over 30 weeks. <strong>Placement preparation</strong> adds system design and mock interviews.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
@@ -175,7 +175,7 @@ export default function ExplorePage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <FolderGit2 size={18} color="var(--accent)" aria-hidden="true" />
             <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--ink)' }}>
-              Real Test-Backed Portfolio Projects
+              Projects you can build
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
@@ -193,7 +193,7 @@ export default function ExplorePage() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="phaseBadge">{project.legacyProjectId}</span>
+                  <span className="phaseBadge">Project {project.legacyProjectId.replace('PROJ-', '')}</span>
                   <span style={{ fontFamily: 'monospace', fontSize: '12px', color: 'var(--muted)' }}>
                     Weeks {project.weekRange[0]}–{project.weekRange[project.weekRange.length - 1]}
                   </span>
@@ -213,7 +213,7 @@ export default function ExplorePage() {
         {/* 9-Phase Mastery Sequence */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--ink)' }}>
-            Phase-by-Phase Readiness Sequence (P0–P8)
+            Your roadmap
           </h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -230,7 +230,7 @@ export default function ExplorePage() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '12px', flexWrap: 'wrap' }}>
-                    <span className="phaseBadge">{phase.phase_code}</span>
+                    <span className="phaseBadge">Phase {phase.phase_code.replace(/^P/, '')}</span>
                     <span style={{ fontFamily: 'monospace', fontSize: '12px', color: 'var(--muted)' }}>
                       {phase.estimated_hours} · {phase.approx_study_days}
                     </span>
@@ -246,7 +246,7 @@ export default function ExplorePage() {
                   <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: 'var(--surface-soft)', marginBottom: '16px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
                       <ShieldCheck size={14} color="var(--accent)" aria-hidden="true" />
-                      <span>Readiness Gate: {phase.gate_definition.title}</span>
+                      <span>Checkpoint · {phase.gate_definition.title}</span>
                     </div>
                     <div style={{ fontSize: '12.5px', color: 'var(--ink-secondary)' }}>
                       {phase.gate_definition.pass_criteria}
@@ -268,10 +268,7 @@ export default function ExplorePage() {
                           color: 'var(--ink)',
                         }}
                       >
-                        <span style={{ fontFamily: 'monospace', color: 'var(--accent)', fontWeight: 600, marginRight: '6px' }}>
-                          {m.stable_code}
-                        </span>
-                        <span>{m.title}</span>
+                        <span>{m.title.replace(/P\d+ Exit Gate/g, 'final checkpoint')}</span>
                       </div>
                     ))}
                   </div>

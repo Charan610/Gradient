@@ -1,4 +1,5 @@
 'use client';
+import { projectSummary, projectDescription } from '@/lib/curriculum/project-summary';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -51,13 +52,8 @@ export default function ProjectsPage() {
     <AppShell>
       <div className={styles.page}>
         <header className={styles.headerArea}>
-          <span className={styles.eyebrow}>PORTFOLIO & PROOF-OF-WORK</span>
-          <h1 className={styles.title}>Engineering Project Portfolio</h1>
-          <p className={styles.subtitle}>
-            Two flagship backend engineering builds (TaskFlow & CampusFlow) plus one optional
-            post-internship AI retrieval exercise. Track milestones, acceptance criteria, live demo
-            links, and resume impact bullets in one place.
-          </p>
+          <h1 className={styles.title}>Projects</h1>
+          <p className={styles.subtitle}>Start with TaskFlow, then build CampusFlow. Open a project to check off milestones and save your work.</p>
         </header>
 
         <div className={styles.projectList}>
@@ -66,16 +62,7 @@ export default function ProjectsPage() {
             const state = bridgedStates[proj.id];
             const isOptionalPostInternship = proj.id === 'project-c';
 
-            const completedMilestones = state
-              ? proj.milestones.filter(
-                  (m, idx) =>
-                    Boolean(state.legacy.milestones[`ms-w${m.week}-${idx}`]) ||
-                    Boolean(
-                      template?.milestones[idx] &&
-                        state.legacy.milestones[template.milestones[idx].code]
-                    )
-                ).length
-              : 0;
+            const { done: completedMilestones } = projectSummary(proj.id, state?.legacy.milestones);
 
             const completedAcceptance = state
               ? proj.acceptance.filter((_, idx) =>
@@ -90,7 +77,7 @@ export default function ProjectsPage() {
             );
 
             return (
-              <article key={proj.id} className={styles.projectCard}>
+              <article key={proj.id} data-course={proj.id === 'project-a' ? 'programming' : proj.id === 'project-b' ? 'sql-dbms' : 'dsa'} className={styles.projectCard}>
                 <div className={styles.cardHeader}>
                   <div className={styles.badgeRow}>
                     <span
@@ -113,15 +100,15 @@ export default function ProjectsPage() {
                     </span>
                   </div>
                   <span className={styles.monoMeta}>
-                    {completedMilestones}/{proj.milestones.length} milestones ·{' '}
-                    {completedAcceptance}/{proj.acceptance.length} acceptance checks
+                    {proj.milestones.length > 0 && `${completedMilestones}/${proj.milestones.length} milestones · `}
+                    {completedAcceptance}/{proj.acceptance.length} acceptance {proj.acceptance.length === 1 ? 'check' : 'checks'}
                   </span>
                 </div>
 
                 <h2 className={styles.cardTitle}>{proj.title}</h2>
-                {template && <p className={styles.tagline}>{template.tagline}</p>}
-                <p className={styles.description}>{proj.description}</p>
-
+                <p className={styles.description}>{projectDescription(proj)}</p>
+                <details className={styles.related}>
+                  <summary>Related lessons and tools</summary>
                 <div className={styles.pillWrap}>
                   {linkedModuleIds.map(mid => {
                     const mod = getEnrichedModuleById(mid);
@@ -137,7 +124,7 @@ export default function ProjectsPage() {
                   })}
                 </div>
 
-                {template && (
+                {template && activeBackend !== 'spring' && (
                   <div className={styles.pillWrap}>
                     {template.tech_stack.map(tech => (
                       <span key={tech} className={styles.techTag}>
@@ -147,6 +134,7 @@ export default function ProjectsPage() {
                   </div>
                 )}
 
+                </details>
                 <div className={styles.cardFooter}>
                   <div className={styles.badgeRow}>
                     {state?.legacy.repoUrl && (

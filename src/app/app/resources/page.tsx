@@ -85,7 +85,7 @@ function getAccessBadge(res: EnrichedResource): { label: string; isFallback: boo
     if (res.isFreeFallback) {
       return { label: 'Free official', isFallback: false };
     }
-    return { label: 'Free fallback provided', isFallback: true };
+    return { label: 'Free option', isFallback: true };
   }
   if (res.access === 'free_sheet_paid_extras') {
     return { label: 'Free sheet', isFallback: false };
@@ -207,7 +207,7 @@ export default function ResourcesPage() {
             onChange={e => setShowFallbacks(e.target.checked)}
           />
           <span>
-            Include standalone verified fallback entries ({allEnrichedResources.length} total)
+            Show all resources, including free alternatives ({allEnrichedResources.length} total)
           </span>
         </label>
       </div>
@@ -270,11 +270,11 @@ export default function ResourcesPage() {
                 <span>{formatDifficultyLabel(r.difficulty)}</span>
               </div>
 
-              <p className={styles.notes}>{r.accessNote}</p>
+              <p className={styles.notes}>{r.isMixedOrUnconfirmed ? 'Some material may require payment or an account.' : r.accessNote}</p>
 
               {fallbacks.length > 0 && (
                 <div className={styles.fallbackBox}>
-                  <strong>Verified free fallback{fallbacks.length > 1 ? 's' : ''}:</strong>
+                  <strong>Free alternative{fallbacks.length > 1 ? 's' : ''}:</strong>
                   {fallbacks.map(fb => (
                     <a key={fb.id} href={fb.url} target="_blank" rel="noopener noreferrer">
                       <span>{fb.title}</span>

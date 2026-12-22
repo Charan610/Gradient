@@ -35,3 +35,15 @@ and session estimates computed from the learner's own daily budget (`300 min` at
 `90 min/day` renders as `5 h, about 4 sessions`). On `/app/subjects`, merging My path
 with the grouped lessons under a single primary `Continue` CTA eliminates the extra
 navigation row while preserving access to C++ chapters, Java tracks, Practice, and outlines.
+
+### Phase 3 follow-up — Clearer lessons and progress
+
+Today shows the current lesson first and separates the next preview from the
+main action. Course rows keep their labels and status together on narrow screens.
+The first roadmap checklist follows the selected language so Java students can
+practise with the tools they use in class.
+
+Projects, Career and Internships count the same ten core milestones. Acceptance
+checks have their own total. Reading the current milestone flag first and falling
+back to the older code preserves saved progress, including an explicit uncheck.
+No storage keys or backup formats changed.

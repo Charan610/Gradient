@@ -1,4 +1,5 @@
 'use client';
+import { milestoneDone, projectDescription } from '@/lib/curriculum/project-summary';
 
 import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -112,9 +113,9 @@ export default function ProjectDetailPage({ params }: PageProps) {
     new Set([...trackModuleIds, ...proj.sharedModules])
   );
 
-  const toggleKey = async (key: string) => {
+  const toggleKey = async (key: string, legacyCode?: string) => {
     setSaveError(null);
-    const nextVal = !milestonesMap[key];
+    const nextVal = !milestoneDone(milestonesMap,key,legacyCode);
     try {
       const saved = await saveProjectProgress(proj.legacyProjectId, {
         milestones: { [key]: nextVal },
@@ -197,12 +198,12 @@ export default function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           <h1 className={styles.title}>{proj.title}</h1>
-          <p className={styles.subtitle}>{proj.description}</p>
+          <p className={styles.subtitle}>{projectDescription(proj)}</p>
         </header>
 
         <div className={styles.detailGrid}>
           <div className={styles.sectionColumn}>
-            <section className={styles.panel} aria-labelledby="milestones-heading">
+            {proj.milestones.length > 0 && <section className={styles.panel} aria-labelledby="milestones-heading">
               <h2 id="milestones-heading" className={styles.sectionHeading}>
                 Week-by-Week Milestones ({proj.milestones.length})
               </h2>
@@ -211,9 +212,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 {proj.milestones.map((m, idx) => {
                   const key = `ms-w${m.week}-${idx}`;
                   const legacyCode = template?.milestones[idx]?.code;
-                  const isDone =
-                    Boolean(milestonesMap[key]) ||
-                    Boolean(legacyCode && milestonesMap[legacyCode]);
+                  const isDone = milestoneDone(milestonesMap,key,legacyCode);
                   return (
                     <div key={key} className={styles.checkCard} data-done={isDone}>
                       <button
@@ -222,14 +221,14 @@ export default function ProjectDetailPage({ params }: PageProps) {
                         aria-checked={isDone}
                         aria-label={`Milestone Week ${m.week}: ${m.task}`}
                         className={styles.checkBtn}
-                        onClick={() => void toggleKey(key)}
+                        onClick={() => void toggleKey(key, legacyCode)}
                       >
                         {isDone && <Check size={14} strokeWidth={2.5} aria-hidden="true" />}
                       </button>
                       <div className={styles.checkContent} data-done={isDone}>
                         <span className={styles.monoMeta}>Week {m.week}</span>
                         <h3>{m.task}</h3>
-                        {template?.milestones[idx] && (
+                        {activeBackend !== 'spring' && template?.milestones[idx] && (
                           <p>
                             Deliverables: {template.milestones[idx].deliverables.join(' · ')}
                           </p>
@@ -239,7 +238,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                   );
                 })}
               </div>
-            </section>
+            </section>}
 
             <section className={styles.panel} aria-labelledby="acceptance-heading">
               <h2 id="acceptance-heading" className={styles.sectionHeading}>
@@ -272,7 +271,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
 
             <section className={styles.panel} aria-labelledby="linked-modules-heading">
               <h2 id="linked-modules-heading" className={styles.sectionHeading}>
-                Linked Modules ({activeBackend === 'spring' ? 'Spring Boot' : 'FastAPI'} & Shared)
+                Related lessons
               </h2>
               <div className={styles.pillWrap}>
                 {linkedModuleIds.map(mid => {

@@ -458,14 +458,14 @@ function ProblemRow({
 
       {expanded && (
         <div className={styles.drawer}>
-          <p className={styles.accessNote}>{problem.accessNote}</p>
+          <p className={styles.accessNote}>{problem.accessStatus === 'mixed_or_unconfirmed' ? 'Some material may require payment or an account.' : problem.accessNote}</p>
 
           {(problem.accessStatus === 'mixed_or_unconfirmed' ||
             problem.domain === 'sql' ||
             fallbackResources.length > 0) &&
             fallbackResources.length > 0 && (
               <div className={styles.fallbacks}>
-                <span>Free fallbacks:</span>
+                <span>Free alternatives</span>
                 {fallbackResources.map((fb) => (
                   <a
                     key={fb.id}

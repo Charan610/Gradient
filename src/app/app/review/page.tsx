@@ -445,11 +445,11 @@ export default function ReviewPage() {
         )
       ) : displayedDueList.length === 0 ? (
         <div className={styles.emptyState}>
-          <h2>{upcomingItems.length > 0 ? 'All caught up for now.' : 'Room for your next idea.'}</h2>
+          <h2>{upcomingItems.length > 0 ? 'All caught up for now.' : 'Nothing to review yet'}</h2>
           <p>
             {upcomingItems.length > 0
               ? 'No items in this view are due right now. Check Upcoming to preview scheduled intervals.'
-              : 'Solve a DSA/SQL problem, log module steps, or finish a guided lesson to populate your spaced-recall queue.'}
+              : 'Complete a lesson or try a practice problem. When it’s time to review, your questions will appear here.'}
           </p>
           <div className={styles.emptyActions}>
             {laterLegacyReviews.length > 0 && (

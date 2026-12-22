@@ -472,11 +472,7 @@ export default function RoadmapPage() {
                 or pauses affected weeks and shifts remaining capacity forward.
               </p>
               <p className={styles.panelText}>
-                <strong>Legacy P0–P8 gates:</strong> Switch to the Legacy Phases tab or visit{' '}
-                <Link href="/app/roadmap/P0" style={{ textDecoration: 'underline' }}>
-                  /app/roadmap/P0
-                </Link>{' '}
-                anytime to complete historical gate rubrics.
+                Open <strong>Skills checklist</strong> to review what you’ve learned in each phase.
               </p>
             </aside>
           </div>

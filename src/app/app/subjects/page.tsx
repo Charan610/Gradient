@@ -249,6 +249,8 @@ export default function SubjectsPage() {
               </p>
             )
           )}
+          {!v2Loading && !v2Error && trackModules.length > 0 &&
+            <progress max={trackModules.length} value={completedModulesCount} aria-label="Modules completed" />}
           {!v2Loading && !v2Error && (
             <Link href={continueAction.href} className="buttonPrimary">
               {continueAction.label}

@@ -1,4 +1,5 @@
 'use client';
+import { projectSummary } from '@/lib/curriculum/project-summary';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -204,9 +205,9 @@ export default function InternshipsPage() {
         <header className={styles.header}>
           <div className={styles.headerCopy}>
             <span className={styles.eyebrow}>MONTH 1–7 INTERNSHIP READINESS</span>
-            <h1 className={styles.title}>Find your first opportunity.</h1>
+            <h1 className={styles.title}>Internships</h1>
             <p className={styles.subtitle}>
-              Target summer internships once your core DSA patterns and Project A are test-backed. Always verify graduating batch eligibility directly on official company portals.
+              Prepare your résumé and a working project. Check the graduation years listed on each employer’s careers page before applying.
             </p>
           </div>
           <div className={styles.headerActions}>
@@ -237,7 +238,7 @@ export default function InternshipsPage() {
                 <div className={styles.sectionHeader}>
                   <h2 id="resume-checklist-heading" className={styles.sectionTitle}>
                     <ShieldCheck size={18} aria-hidden="true" />
-                    <span>Resume &amp; Month 1–7 Readiness</span>
+                    <span>Résumé checklist</span>
                   </h2>
                   <span className={styles.sectionCount}>
                     {resumeDone} / {resumeTotal} checked
@@ -304,8 +305,7 @@ export default function InternshipsPage() {
                       { id: 'project-a', name: 'Project A · TaskFlow Backend', state: projectA },
                       { id: 'project-b', name: 'Project B · CampusFlow Platform', state: projectB },
                     ].map(({ id, name, state }) => {
-                      const done = state?.completedMilestoneCount ?? 0;
-                      const total = state?.totalMilestoneCount ?? 0;
+                      const {done,total} = projectSummary(id, state?.legacy.milestones);
                       const hasRepo = Boolean(state?.legacy.repoUrl.trim() || state?.extension.deployedDemoUrl);
                       const hasTests = Boolean(state?.extension.testSuiteSummary.trim());
                       return (

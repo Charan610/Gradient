@@ -19,7 +19,6 @@ import {
   type EnrichedModule,
 } from '@/lib/curriculum/catalog-enriched';
 import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
-import { LEGACY_PHASE_MAP } from '@/lib/curriculum/legacy-map';
 import { MODULES, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import type { GateAttempt } from '@/lib/db/types';
@@ -67,7 +66,6 @@ export default function PhaseDetailPage({ params }: PageProps) {
   const phaseId = rawSlug.toUpperCase();
   const phase = PHASES.find(p => p.id === phaseId) || PHASES[0];
   const phaseModules = MODULES.filter(m => m.phase_id === phase.id);
-  const legacyPhaseBridge = LEGACY_PHASE_MAP[phase.id];
 
   const { preferences, modulesProgress } = useV2Workspace();
 
@@ -265,6 +263,27 @@ export default function PhaseDetailPage({ params }: PageProps) {
       if (enriched) bridgedModulesMap.set(enriched.id, enriched);
     }
   }
+  const javaBasics = phase.id === 'P0' && schedulePrefs.language === 'java';
+  const topics = javaBasics ? phaseModules.map(mod => {
+    switch (mod.id) {
+      case 'P0.02':
+        return { ...mod, title: 'Java setup and debugging', learning_outcomes: [
+          'Install a JDK and set up your editor',
+          'Compile Hello.java with javac and run it with java Hello',
+          'Tell compile errors, runtime errors and logic bugs apart',
+        ] };
+      case 'P0.03':
+        return { ...mod, learning_outcomes: mod.learning_outcomes.map(out => out.replace('bool)', 'boolean)')) };
+      case 'P0.04':
+        return { ...mod, title: 'Methods, parameters, scope and arrays', learning_outcomes: [
+          'Write methods that each do one job',
+          'Trace local variables and method calls',
+          'Work with arrays and Java strings',
+        ] };
+      default:
+        return mod;
+    }
+  }) : phaseModules;
   const bridgedModules = Array.from(bridgedModulesMap.values());
 
   const toggleRubric = (id: string) => {
@@ -279,14 +298,14 @@ export default function PhaseDetailPage({ params }: PageProps) {
     const allChecked = rubricItems.every(r => checkedRubric[r.id]);
 
     if (!evidenceText.trim()) {
-      setFeedback('Please provide written evidence or code reflection for your gate defense.');
+      setFeedback('Add a link to your work or explain how you solved the task.');
       setIsSubmitting(false);
       return;
     }
 
     if (!allChecked) {
       setFeedback(
-        `Gate check incomplete. You must verify and confirm all ${rubricItems.length} rubric criteria before recording a successful self-assessment.`
+        `Check all ${rubricItems.length} items before saving your self-assessment.`
       );
       setIsSubmitting(false);
       return;
@@ -316,7 +335,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
         </Link>
 
         <div className={roadmapStyles.inlineMetaRow}>
-          <span className="phaseBadge">{phase.phase_code}</span>
+          <span className="phaseBadge">Phase {phase.phase_code.replace(/^P/, '')}</span>
           <span className={roadmapStyles.monoMeta}>
             {phase.estimated_hours} · {phase.approx_study_days} · Weeks {wStart}–{wEnd}
           </span>
@@ -326,7 +345,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
           <Link
             href={
               phase.id === 'P0'
-                ? '/app/subjects/cpp'
+                ? (javaBasics ? '/app/subjects/java' : '/app/subjects/cpp')
                 : phase.id === 'P2'
                   ? '/app/subjects/dsa'
                   : '/app/subjects'
@@ -334,9 +353,9 @@ export default function PhaseDetailPage({ params }: PageProps) {
             className="buttonSecondary"
           >
             {phase.id === 'P0'
-              ? 'Browse all 30 foundation lessons'
+              ? (javaBasics ? 'Open Java foundations' : 'Browse all 30 foundation lessons')
               : phase.id === 'P2'
-                ? 'Open DSA Pattern Explorer & P2 lessons'
+                ? 'Explore DSA patterns and lessons'
                 : 'Explore related courses'}
           </Link>
           <Link href="/app/roadmap" className="buttonSecondary">
@@ -346,18 +365,17 @@ export default function PhaseDetailPage({ params }: PageProps) {
         </div>
 
         <h1 className={detailStyles.title}>{phase.title}</h1>
-        <p className={detailStyles.description}>{phase.description}</p>
+        <p className={detailStyles.description}>{javaBasics ? 'Learn how Java programs run, then practise loops, methods, arrays and problem solving.' : phase.description}</p>
       </div>
 
       {bridgedModules.length > 0 && (
-        <section className={roadmapStyles.bridgeBox} aria-label="Bridged enriched modules">
+        <section className={roadmapStyles.bridgeBox} aria-label="Weekly modules">
           <div className={roadmapStyles.monthHeader}>
             <h2 className={roadmapStyles.sectionTitle} style={{ marginBottom: 0 }}>
-              Bridged Weekly Modules (Weeks {wStart}–{wEnd})
+              Weekly modules (Weeks {wStart}–{wEnd})
             </h2>
             <span className={roadmapStyles.monoMeta}>{bridgedModules.length} modules</span>
           </div>
-          {legacyPhaseBridge && <p className={roadmapStyles.metaText}>{legacyPhaseBridge.note}</p>}
           <div className={roadmapStyles.modulePills}>
             {bridgedModules.map(mod => {
               const isDone = completedModuleIds.includes(mod.id);
@@ -386,16 +404,15 @@ export default function PhaseDetailPage({ params }: PageProps) {
       <div className={detailStyles.detailGrid}>
         <section aria-labelledby="modules-heading">
           <h2 id="modules-heading" className={roadmapStyles.sectionTitle}>
-            Phase Curriculum Modules ({phaseModules.length})
+            Topics in this phase ({phaseModules.length})
           </h2>
           <div className={detailStyles.moduleList}>
-            {phaseModules.map(mod => (
+            {topics.map(mod => (
               <div key={mod.id} className={detailStyles.moduleCard}>
                 <div className={detailStyles.moduleHeader}>
-                  <span className={detailStyles.moduleCode}>{mod.stable_code}</span>
-                  <span className={roadmapStyles.monoMeta}>~{mod.expected_minutes} min</span>
+                  <span className={roadmapStyles.monoMeta}>{formatModuleDuration(mod.expected_minutes, resolveDailyBudget(preferences?.dailyMinutes))}</span>
                 </div>
-                <h3 className={detailStyles.moduleTitle}>{mod.title}</h3>
+                <h3 className={detailStyles.moduleTitle}>{mod.title.replace(/P\d+ Exit Gate/g, 'final checkpoint')}</h3>
                 <ul className={detailStyles.outcomeList}>
                   {mod.learning_outcomes.map((out, idx) => (
                     <li key={idx}>{out}</li>
@@ -414,7 +431,9 @@ export default function PhaseDetailPage({ params }: PageProps) {
             </h2>
           </div>
 
-          <p className={detailStyles.gateInstructions}>{phase.gate_definition.instructions}</p>
+          <p className={detailStyles.gateInstructions}> {javaBasics
+            ? 'Start with a blank file and work without AI help. Write Java methods to find the minimum, maximum, average and frequency of the numbers a user enters. Explain how the JVM runs your compiled code.'
+            : phase.gate_definition.instructions}</p>
 
           <div className={roadmapStyles.inlineMetaRow}>
             <Clock size={13} aria-hidden="true" />
@@ -425,7 +444,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
 
           <div style={{ marginBottom: '16px' }}>
             <div className={roadmapStyles.monoMeta} style={{ marginBottom: '8px', fontWeight: 600 }}>
-              RUBRIC CRITERIA CHECKLIST
+              What to check
             </div>
             {phase.gate_definition.rubric_items.map(item => (
               <label key={item.id} className={detailStyles.rubricItem}>
@@ -436,7 +455,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
                   disabled={gateAttempt?.passed}
                 />
                 <span>
-                  {item.criterion} ({item.weight}%)
+                  {javaBasics && item.id === 'p0-r4' ? 'Explain how javac turns source code into bytecode and how the JVM runs it' : item.criterion} ({item.weight}%)
                 </span>
               </label>
             ))}
@@ -448,7 +467,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
               className={roadmapStyles.metaText}
               style={{ display: 'block', marginBottom: '6px', fontWeight: 600, color: 'var(--ink)' }}
             >
-              Artifact Evidence or Code Reflection
+              Your work or reflection
             </label>
             <textarea
               id="gate-evidence"
@@ -473,7 +492,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
           {gateAttempt?.passed ? (
             <div className={roadmapStyles.gatePassedRow}>
               <Check size={16} strokeWidth={2.5} aria-hidden="true" />
-              <span>Readiness Gate Verified & Passed</span>
+              <span>Self-assessment complete</span>
             </div>
           ) : (
             <button
@@ -482,7 +501,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
               onClick={handleGateSubmit}
               disabled={isSubmitting}
             >
-              <span>{isSubmitting ? 'Evaluating...' : 'Submit Gate for Verification'}</span>
+              <span>{isSubmitting ? 'Saving…' : 'Save self-assessment'}</span>
               <span className="iconCapsule">✓</span>
             </button>
           )}

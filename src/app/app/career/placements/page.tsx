@@ -306,9 +306,9 @@ export default function PlacementsPage() {
         <header className={styles.header}>
           <div className={styles.headerCopy}>
             <span className={styles.eyebrow}>PLACEMENT &amp; INTERVIEW WORKSPACE</span>
-            <h1 className={styles.title}>Prepare to tell your story.</h1>
+            <h1 className={styles.title}>Interview practice</h1>
             <p className={styles.subtitle}>
-              Build your behavioral STAR story bank linked to real projects, score timed mock interviews on an honest 0–2 rubric, and connect directly to LLD, HLD, and OA modules.
+              Use the STAR method to describe a situation, your task, the action you took and the result. Then practise in a timed mock interview.
             </p>
           </div>
           <div className={styles.headerActions}>
@@ -339,7 +339,7 @@ export default function PlacementsPage() {
                 <div className={styles.sectionHeader}>
                   <h2 id="star-bank-heading" className={styles.sectionTitle}>
                     <MessageSquare size={18} aria-hidden="true" />
-                    <span>STAR Behavioral Story Bank</span>
+                    <span>Interview stories</span>
                   </h2>
                   <span className={styles.sectionCount}>
                     {careerPrep.starStories.length} saved

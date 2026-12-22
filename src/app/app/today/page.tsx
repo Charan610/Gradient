@@ -9,6 +9,8 @@ import {
   ChevronRight,
   Coffee,
   SlidersHorizontal,
+  BookOpen,
+  Clock,
 } from 'lucide-react';
 import { BackupReminder } from '@/components/backup/BackupReminder';
 import { AppShell } from '@/components/layout/AppShell';
@@ -352,6 +354,9 @@ export default function TodayPage() {
   const guidedDay = legacyDay?.phase_id === 'P0' && plan?.primaryAction.moduleId &&
     (data?.v2Prefs.activePath === 'foundations' || chapterHref(plan.primaryAction.moduleId,'cpp').startsWith('/app/subjects/'))
     ? legacyDay : undefined;
+  const courseDone = data?.legacyCompleted.filter(id => id.startsWith('P0-D')).length ?? 0;
+  const nextLesson = guidedDay && LEARNING_DAYS.find(day =>
+    day.phase_id === 'P0' && day.sequence_index === guidedDay.sequence_index + 1);
   const legacyHref = legacyDay ? `/app/learn/${legacyDay.phase_id}/${legacyDay.id}` : '/app/subjects';
 
   const completedCountTotal = data
@@ -538,15 +543,15 @@ export default function TodayPage() {
               <section className={styles.focusCard} aria-labelledby="current-focus-title">
                 <div className={styles.lessonHero}>
                   <div>
-                    <span className={styles.kicker}>{PATH_LABELS[data.v2Prefs.activePath]} · {data.v2Prefs.language === 'cpp' ? 'C++' : 'Java'} · Week {plan.weekNumber}</span>
+                    <span className={styles.kicker}><BookOpen size={17} aria-hidden/>{PATH_LABELS[data.v2Prefs.activePath]} · {data.v2Prefs.language === 'cpp' ? 'C++' : 'Java'} · Week {plan.weekNumber}</span>
                     <h2 id="current-focus-title">{guidedDay?.title ?? plan.primaryAction.title}</h2>
-                    <p>{guidedDay?.goal ?? plan.primaryAction.reason}</p>
+                    <p>{guidedDay?.sequence_index === 1 ? 'Run a program that prints a greeting. Then fix a missing semicolon and see why it matters.' : guidedDay?.goal ?? plan.primaryAction.reason}</p>
                     <div className={styles.focusCtas}>
                       <Link href={focusHref} className="buttonPrimary" id="continue-learning-action">
                         {guidedDay ? (guidedDay.sequence_index > 1 || Object.keys(data.legacyTasks).length ? 'Continue lesson' : 'Start lesson') : plan.primaryAction.moduleId ? data.v2Modules[plan.primaryAction.moduleId] ? 'Continue lesson' : 'Start lesson' : 'Start review'}
                         <ArrowRight size={17} aria-hidden="true" />
                       </Link>
-                      <span>{plan.plannedMinutes} min today</span>
+                      <span className={styles.studyTime}><Clock size={16} aria-hidden/>{plan.plannedMinutes} min today</span>
                     </div>
                   </div>
                   <aside className={styles.planSummary}>
@@ -556,7 +561,11 @@ export default function TodayPage() {
                     <Link href="/app/roadmap">View roadmap <ChevronRight size={15}/></Link>
                   </aside>
                 </div>
-                {guidedDay ? <Link className={styles.chapterLink} href="/app/subjects/cpp">C++ foundations · Lesson {guidedDay.sequence_index} of 30</Link> : <details className={styles.planDetails}>
+                {guidedDay ? <Link className={styles.chapterLink} href="/app/subjects/cpp">
+                  <span>C++ foundations <ChevronRight size={15} aria-hidden/></span>
+                  <small>{courseDone} of 30 complete</small>
+                  <progress max={30} value={courseDone} aria-label="Completed C++ lessons" />
+                </Link> : <details className={styles.planDetails}>
                   <summary>Today’s checklist <span>{plan.steps.filter(step => isDailyStepCompleted(plan.date,step,completedSessionKeys)).length} of {plan.steps.length} done</span></summary>
                   {plan.backlogSummary.message && (
                     <p className={styles.backlogNote}>{plan.backlogSummary.message}</p>
@@ -642,6 +651,14 @@ export default function TodayPage() {
                 </details>}
               </section>
             )}
+
+            {nextLesson && <section className={styles.nextLesson} aria-label="Up next">
+              <span>Up next · Lesson {nextLesson.sequence_index}</span>
+              <Link href={'/app/learn/P0/'+nextLesson.id}>
+                <strong>{nextLesson.title}</strong>
+                <span>Preview <ChevronRight size={16} aria-hidden/></span>
+              </Link>
+            </section>}
 
             {duePreview.length > 0 && <section className={styles.recallPreview} aria-labelledby="revisit-title">
               <div>
