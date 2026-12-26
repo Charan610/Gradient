@@ -175,6 +175,7 @@ function buildValidV2Bundle(overrides: Record<string, unknown> = {}) {
       resumeBullets: ['Built owner-scoped REST API with PostgreSQL and 24 integration tests.'],
       updatedAt: '2026-12-20T11:45:00.000Z',
     }),
+    [V2_STORAGE_KEYS.practice]: JSON.stringify({ 'backend-w1:0': true }),
     [V2_STORAGE_KEYS.careerPrep]: JSON.stringify({
       starStories: [
         {
@@ -339,6 +340,7 @@ describe('additive v2 backup contract validator', () => {
     expect(parsed.localRecords['foundation_proj_PROJ-A']).toBe(bundle.local_records['foundation_proj_PROJ-A']);
     expect(parsed.v2Records[v2ProjectExtensionKey('PROJ-A')]).toBe(bundle.v2_records[v2ProjectExtensionKey('PROJ-A')]);
     expect(parsed.v2Records[V2_STORAGE_KEYS.preferences]).toBe(bundle.v2_records[V2_STORAGE_KEYS.preferences]);
+    expect(parsed.v2Records[V2_STORAGE_KEYS.practice]).toBe(bundle.v2_records[V2_STORAGE_KEYS.practice]);
     expect(parsed.v2Records[V2_STORAGE_KEYS.mastery]).toBe(bundle.v2_records[V2_STORAGE_KEYS.mastery]);
   });
 

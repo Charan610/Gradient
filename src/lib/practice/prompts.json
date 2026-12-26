@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Understand a concept",
+    "promptText": "Act as my personal tutor. I am learning [TOPIC] at [LEVEL]. Ask what I already know. Explain the concept using a simple example followed by a technical example. Ask me one question at a time and wait for my response. If I am wrong, give me a hint before explaining the mistake. Finish by asking me to explain the concept in my own words."
+  },
+  {
+    "title": "Prepare for an exam",
+    "promptText": "Help me prepare for [SUBJECT/TOPIC] using my uploaded syllabus and notes as primary sources. Identify the concepts I need to understand, then generate practice questions by difficulty. Let me attempt each question before revealing the solution. Explain the reasoning, identify common mistakes, and distinguish information supported by my notes from anything that needs verification."
+  },
+  {
+    "title": "Debug code",
+    "promptText": "Help me debug this code without immediately rewriting everything. First ask what I expected and what actually happened. Inspect the error, explain the likely cause, and give me a minimal hint. Help me test a fix, identify edge cases, and understand why the solution works. Never claim that code has passed a test unless it has actually been run."
+  },
+  {
+    "title": "Build a real project",
+    "promptText": "Act as my technical mentor for [PROJECT]. Ask about my experience, goals, requirements, and constraints. Help me define a small working version, choose an appropriate stack, and divide the project into milestones. Guide me through implementation one step at a time, explain important decisions, and help me test each milestone. Do not hide errors or invent successful test results."
+  }
+]

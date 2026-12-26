@@ -1,0 +1,146 @@
+[
+  {
+    "id": "cs-os",
+    "title": "Operating Systems (OS)",
+    "focus": "Process management, threads, concurrency, and virtual memory systems.",
+    "tasks": [
+      "Explain with an example: Process vs Thread",
+      "Explain with an example: CPU Scheduling (RR, SJF)",
+      "Explain with an example: Deadlocks & Banker's Algo",
+      "Explain with an example: Paging & Virtual Memory",
+      "Explain with an example: Semaphores & Mutex"
+    ]
+  },
+  {
+    "id": "cs-dbms",
+    "title": "Database Management Systems (DBMS)",
+    "focus": "Relational data design, SQL queries, normalization, and ACID guarantees.",
+    "tasks": [
+      "Explain with an example: SQL Joins & Group By",
+      "Explain with an example: Normalization (1NF to BCNF)",
+      "Explain with an example: ACID Properties & Transactions",
+      "Explain with an example: B-Trees & Database Indexing",
+      "Explain with an example: NoSQL vs SQL"
+    ]
+  },
+  {
+    "id": "cs-cn",
+    "title": "Computer Networks (CN)",
+    "focus": "OSI 7-Layer model, TCP/IP protocol stack, routing, and Web HTTP security.",
+    "tasks": [
+      "Explain with an example: OSI & TCP/IP Layers",
+      "Explain with an example: TCP vs UDP Handshakes",
+      "Explain with an example: HTTP vs HTTPS & SSL/TLS",
+      "Explain with an example: DNS Resolution Flow",
+      "Explain with an example: IP Addressing & Subnetting"
+    ]
+  },
+  {
+    "id": "cs-oop",
+    "title": "Object-Oriented Programming (OOP)",
+    "focus": "Encapsulation, Inheritance, Polymorphism, Abstraction, and SOLID design rules.",
+    "tasks": [
+      "Explain with an example: 4 Pillars of OOP",
+      "Explain with an example: Method Overloading vs Overriding",
+      "Explain with an example: Abstract Classes vs Interfaces",
+      "Explain with an example: SOLID Principles",
+      "Explain with an example: Design Patterns (Singleton, Factory)"
+    ]
+  },
+  {
+    "id": "cs-dmgt",
+    "title": "Discrete Mathematics & Graph Theory (DMGT)",
+    "focus": "Set theory, logic proofs, combinatorics, graph theory, and recurrence relations.",
+    "tasks": [
+      "Explain with an example: Propositional Logic",
+      "Explain with an example: Pigeonhole Principle",
+      "Explain with an example: Graph Isomorphism & Euler Paths",
+      "Explain with an example: Recurrence Relations (Master Theorem)"
+    ]
+  },
+  {
+    "id": "cs-dlco",
+    "title": "Digital Logic & Computer Organization (DLCO)",
+    "focus": "Logic gates, Boolean algebra, CPU registers, pipelining, and cache memory hierarchy.",
+    "tasks": [
+      "Explain with an example: K-Maps & Boolean Reduction",
+      "Explain with an example: Multiplexers & Flip-Flops",
+      "Explain with an example: Instruction Set Architecture (ISA)",
+      "Explain with an example: Cache Memory (Direct, Associative)"
+    ]
+  },
+  {
+    "id": "webdev-foundation",
+    "title": "WebDev · Foundation",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "HTML5 & Modern CSS3 — Semantic tags, Flexbox, CSS Grid, Responsive Design, CSS Variables.",
+      "JavaScript ES6+ Core — Event Loop, Closures, Promises, Async/Await, Prototypes, DOM manipulation."
+    ]
+  },
+  {
+    "id": "webdev-intermediate",
+    "title": "WebDev · Intermediate",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "React 19 & State Management — Components, Hooks (useEffect, useMemo), Context API, Zustand/Redux.",
+      "Next.js (App Router) — Server Components (RSC), SSR, SSG, Route Handlers, SEO Optimization.",
+      "Node.js & Express APIs — RESTful API architecture, Middleware, Middleware pipelines, Input validation."
+    ]
+  },
+  {
+    "id": "webdev-advanced",
+    "title": "WebDev · Advanced",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Databases (SQL & NoSQL) — PostgreSQL schema design, Indexing, MongoDB aggregation, ORMs (Prisma).",
+      "Authentication & Security — JWT tokens, OAuth 2.0, NextAuth, HTTPS, CORS, Password hashing (bcrypt)."
+    ]
+  },
+  {
+    "id": "webdev-interview-ready",
+    "title": "WebDev · Interview-Ready",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Deployment & CI/CD — Vercel, Docker basics, GitHub Actions, AWS S3/EC2 hosting, Nginx reverse proxy."
+    ]
+  },
+  {
+    "id": "dsa-foundation",
+    "title": "DSA · Foundation",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Arrays & Time Complexity — Two pointers, Sliding window, Prefix sums, Kadane’s Algorithm.",
+      "Strings & Pattern Matching — Anagrams, Palindromes, KMP algorithm, Rabin-Karp hashing.",
+      "Linked List (Singly & Doubly) — Reversing, Fast/Slow pointers, Cycle detection, Merge sort LL."
+    ]
+  },
+  {
+    "id": "dsa-intermediate",
+    "title": "DSA · Intermediate",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Stacks & Queues — Next Greater Element, Monotonic Stack, LRU Cache implementation.",
+      "Binary Trees & BST — Pre/In/Post Traversal, Height/Diameter, LCA, Lowest Common Ancestor.",
+      "Heaps & Priority Queues — Top K Frequent elements, Median in stream, K-way merge.",
+      "Greedy Algorithms — Activity selection, Fractional Knapsack, N meetings in one room."
+    ]
+  },
+  {
+    "id": "dsa-advanced",
+    "title": "DSA · Advanced",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Graphs & Network Algorithms — BFS/DFS, Dijkstra, Bellman-Ford, Topological Sort, Disjoint Set Union (DSU).",
+      "Dynamic Programming (DP) — 1D/2D DP, 0/1 Knapsack, LCS, LIS, Matrix Chain Multiplication, Digit DP."
+    ]
+  },
+  {
+    "id": "dsa-interview-ready",
+    "title": "DSA · Interview-Ready",
+    "focus": "Make a small working example for each topic and explain it from memory.",
+    "tasks": [
+      "Tries & Advanced Trees — Prefix trees, Auto-complete engines, Segment Trees, Fenwick Trees."
+    ]
+  }
+]

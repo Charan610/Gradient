@@ -41,6 +41,7 @@ export const V2_STORAGE_KEYS = Object.freeze({
   problemAttempts: 'foundation_v2_problem_attempts',
   mastery: 'foundation_v2_mastery',
   projectExtPrefix: 'foundation_v2_project_ext_',
+  practice: 'foundation_v2_practice',
   careerPrep: 'foundation_v2_career_prep',
 } as const);
 
@@ -52,6 +53,7 @@ export const V2_SINGLETON_KEYS: readonly string[] = Object.freeze([
   V2_STORAGE_KEYS.tasks,
   V2_STORAGE_KEYS.problemAttempts,
   V2_STORAGE_KEYS.mastery,
+  V2_STORAGE_KEYS.practice,
   V2_STORAGE_KEYS.careerPrep,
 ]);
 
@@ -998,6 +1000,8 @@ function validateLegacyRecordsMap(
   return records;
 }
 
+export const PracticeSchema = z.record(z.string().regex(/^[a-zA-Z0-9-]{1,64}:\d{1,3}$/), z.literal(true));
+
 function schemaForV2Key(key: string): z.ZodTypeAny | null {
   switch (key) {
     case V2_STORAGE_KEYS.preferences:
@@ -1014,6 +1018,8 @@ function schemaForV2Key(key: string): z.ZodTypeAny | null {
       return ProblemAttemptsListV2Schema;
     case V2_STORAGE_KEYS.mastery:
       return ObjectiveMasteryMapV2Schema;
+    case V2_STORAGE_KEYS.practice:
+      return PracticeSchema;
     case V2_STORAGE_KEYS.careerPrep:
       return CareerPrepV2Schema;
     default:

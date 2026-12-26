@@ -1,0 +1,1246 @@
+[
+  {
+    "id": "backend-w1",
+    "title": "Week 1 · Python syntax and control flow",
+    "focus": "Types, expressions, conditions, loops, collections, functions",
+    "tasks": [
+      "Install Python, editor; run scripts; explain variables/types.",
+      "Write type conversion, conditions and operators exercises.",
+      "Solve eight loop and iteration problems.",
+      "Manipulate lists, dictionaries, sets and strings.",
+      "Write reusable functions and test five cases.",
+      "BUILD: CLI Contact Manager with add/search/edit/delete."
+    ],
+    "checkpoint": "Uses functions and collections; handles missing contacts gracefully.",
+    "links": [
+      {
+        "title": "Python official tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "title": "Python venv",
+        "url": "https://docs.python.org/3/library/venv.html"
+      },
+      {
+        "title": "Python Full Course",
+        "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w2",
+    "title": "Week 2 · Python modules, files and OOP",
+    "focus": "Packages, exceptions, JSON/CSV, classes and type hints",
+    "tasks": [
+      "Use virtualenv and install a dependency.",
+      "Read/write JSON and CSV with safe error handling.",
+      "Implement classes and object composition.",
+      "Practice inheritance, dataclasses and enums.",
+      "Add type hints, comprehensions and generators.",
+      "BUILD: JSON Expense Tracker with CSV export."
+    ],
+    "checkpoint": "Persists across runs and reports malformed files.",
+    "links": [
+      {
+        "title": "Python official tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "title": "Python venv",
+        "url": "https://docs.python.org/3/library/venv.html"
+      },
+      {
+        "title": "PyPA packaging user guide",
+        "url": "https://packaging.python.org/en/latest/tutorials/installing-packages/"
+      },
+      {
+        "title": "Python Full Course",
+        "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w3",
+    "title": "Week 3 · Practical Python engineering",
+    "focus": "Typing, tests, logging, profiling and async introduction",
+    "tasks": [
+      "Structure a Python package and configure logs.",
+      "Add pytest and debug a failing function.",
+      "Implement iterator/generator and a decorator.",
+      "Experiment with asyncio coroutines and await.",
+      "Retrieve JSON from a public API, validate input.",
+      "BUILD: CLI API Data Fetcher with tests."
+    ],
+    "checkpoint": "Uses defensive exception handling and at least ten tests.",
+    "links": [
+      {
+        "title": "Python official tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "title": "Python asyncio",
+        "url": "https://docs.python.org/3/library/asyncio.html"
+      },
+      {
+        "title": "pytest docs",
+        "url": "https://docs.pytest.org/en/stable/"
+      },
+      {
+        "title": "Python Full Course",
+        "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0"
+      },
+      {
+        "title": "Python AsyncIO – Complete Guide",
+        "url": "https://www.youtube.com/watch?v=oAkLSJNr5zY"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w4",
+    "title": "Week 4 · HTTP and networking fundamentals",
+    "focus": "DNS, TLS, request-response, cookies and headers",
+    "tasks": [
+      "Diagram client-server and DNS lookup.",
+      "Inspect TCP, ports, HTTPS and TLS.",
+      "Read HTTP headers and JSON bodies in DevTools.",
+      "Trace cookies, sessions, status and proxies.",
+      "Send curl requests and classify status codes.",
+      "BUILD: HTTP request inspector and cheat sheet."
+    ],
+    "checkpoint": "Explains request/response lifecycle and common status codes.",
+    "links": [
+      {
+        "title": "MDN HTTP overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+      },
+      {
+        "title": "HTTP Semantics RFC 9110",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "APIs for Beginners – How to use an API",
+        "url": "https://www.youtube.com/watch?v=WXsD0ZgxjRw"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w5",
+    "title": "Week 5 · Git, API tooling and REST design",
+    "focus": "Version control, Postman, endpoint naming and method semantics",
+    "tasks": [
+      "Initialize Git repo and make clean commits.",
+      "Clone, branch, merge, resolve a conflict.",
+      "Run API requests in Postman and curl.",
+      "Design resources, methods and error responses.",
+      "Create versioned API spec and Postman collection.",
+      "BUILD: Task API contract with ten requests."
+    ],
+    "checkpoint": "Complete README, Postman collection and endpoint schema.",
+    "links": [
+      {
+        "title": "Pro Git",
+        "url": "https://git-scm.com/book/en/v2"
+      },
+      {
+        "title": "GitHub Docs",
+        "url": "https://docs.github.com/en/get-started"
+      },
+      {
+        "title": "Postman learning center",
+        "url": "https://learning.postman.com/docs/getting-started/quick-start"
+      },
+      {
+        "title": "HTTP Semantics RFC 9110",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "Git & GitHub Crash Course for Beginners [2026]",
+        "url": "https://www.youtube.com/watch?v=mAFoROnOfHs"
+      },
+      {
+        "title": "APIs for Beginners – How to use an API",
+        "url": "https://www.youtube.com/watch?v=WXsD0ZgxjRw"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w6",
+    "title": "Week 6 · First working REST API",
+    "focus": "Basic FastAPI CRUD with no database",
+    "tasks": [
+      "Run a FastAPI app and view /docs.",
+      "Implement create and list endpoints.",
+      "Implement get/update/delete task routes.",
+      "Validate bodies, path values and HTTP errors.",
+      "Test success and error cases manually/automatically.",
+      "BUILD: In-memory Task Manager API."
+    ],
+    "checkpoint": "Independent CRUD implementation; correct 201/204/404 behavior.",
+    "links": [
+      {
+        "title": "FastAPI tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      },
+      {
+        "title": "FastAPI response models",
+        "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+      },
+      {
+        "title": "FastAPI testing",
+        "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w7",
+    "title": "Week 7 · FastAPI core",
+    "focus": "ASGI, routes, query/path validation, APIRouter and docs",
+    "tasks": [
+      "Understand ASGI vs HTTP and run server.",
+      "Create path and query parameter routes.",
+      "Define request/response models and status codes.",
+      "Split routes with APIRouter.",
+      "Inspect Swagger UI, OpenAPI and error responses.",
+      "BUILD: Book Library API."
+    ],
+    "checkpoint": "CRUD endpoints plus OpenAPI response examples.",
+    "links": [
+      {
+        "title": "FastAPI tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      },
+      {
+        "title": "FastAPI response models",
+        "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w8",
+    "title": "Week 8 · Pydantic for reliable APIs",
+    "focus": "Typed schemas, nested validation and controlled responses",
+    "tasks": [
+      "Create models with required/optional/default fields.",
+      "Use Field constraints and strict values.",
+      "Create nested objects and custom validators.",
+      "Serialize, exclude secrets and use model config.",
+      "Separate Create/Update/Response schemas; test validation.",
+      "BUILD: Student Registration API."
+    ],
+    "checkpoint": "Invalid data rejected, sensitive fields never returned.",
+    "links": [
+      {
+        "title": "Pydantic concepts",
+        "url": "https://docs.pydantic.dev/latest/concepts/models/"
+      },
+      {
+        "title": "Pydantic validators",
+        "url": "https://docs.pydantic.dev/latest/concepts/validators/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w9",
+    "title": "Week 9 · FastAPI dependencies and middleware",
+    "focus": "Depends, lifespan, CORS, settings, logging",
+    "tasks": [
+      "Build reusable Depends dependencies.",
+      "Implement yield cleanup dependency.",
+      "Create logging middleware and CORS policy.",
+      "Handle custom exceptions and lifespan events.",
+      "Build upload endpoint and typed settings.",
+      "BUILD: Document Management API."
+    ],
+    "checkpoint": "Trace middleware order and dependency cleanup.",
+    "links": [
+      {
+        "title": "FastAPI dependencies",
+        "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"
+      },
+      {
+        "title": "FastAPI settings",
+        "url": "https://fastapi.tiangolo.com/advanced/settings/"
+      },
+      {
+        "title": "FastAPI CORS",
+        "url": "https://fastapi.tiangolo.com/tutorial/cors/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w10",
+    "title": "Week 10 · REST API design for real clients",
+    "focus": "Pagination, contracts, errors and idempotency",
+    "tasks": [
+      "Design resources and URI standards.",
+      "Add sorting, filtering and pagination.",
+      "Standardize errors and document versions.",
+      "Experiment with ETag, idempotency keys.",
+      "Write OpenAPI examples and contract tests.",
+      "BUILD: Product Catalog API v1."
+    ],
+    "checkpoint": "Consistent API design and deterministic pagination.",
+    "links": [
+      {
+        "title": "HTTP Semantics RFC 9110",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "HTTP Caching RFC 9111",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111"
+      },
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      },
+      {
+        "title": "FastAPI response models",
+        "url": "https://fastapi.tiangolo.com/tutorial/response-model/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "APIs for Beginners – How to use an API",
+        "url": "https://www.youtube.com/watch?v=WXsD0ZgxjRw"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w11",
+    "title": "Week 11 · FastAPI multi-module integration",
+    "focus": "Composition, pagination, refactoring, test seams",
+    "tasks": [
+      "Split project into routers, schema and configuration.",
+      "Implement product/category endpoints.",
+      "Add reusable search/filter functions.",
+      "Centralize handlers and dependency boundaries.",
+      "Add basic unit/API tests and API docs.",
+      "BUILD: Refactor Product Catalog to modular app."
+    ],
+    "checkpoint": "At least 15 tested endpoints and readable structure.",
+    "links": [
+      {
+        "title": "FastAPI tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      },
+      {
+        "title": "FastAPI dependencies",
+        "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"
+      },
+      {
+        "title": "FastAPI testing",
+        "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w12",
+    "title": "Week 12 · FastAPI level assessment",
+    "focus": "Independent project build with validation and docs",
+    "tasks": [
+      "Review weak spots in routes and Pydantic.",
+      "Fix intentionally broken endpoints.",
+      "Implement CRUD for an unfamiliar entity.",
+      "Add pagination, error handling and middleware.",
+      "Write tests and short API consumer guide.",
+      "BUILD: Independent Product Management assessment."
+    ],
+    "checkpoint": "No tutorial copying, tests demonstrate important errors.",
+    "links": [
+      {
+        "title": "FastAPI tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      },
+      {
+        "title": "Pydantic concepts",
+        "url": "https://docs.pydantic.dev/latest/concepts/models/"
+      },
+      {
+        "title": "FastAPI testing",
+        "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w13",
+    "title": "Week 13 · SQL fundamentals",
+    "focus": "PostgreSQL setup and CRUD queries",
+    "tasks": [
+      "Install PostgreSQL and create a role/database.",
+      "Create tables and perform DDL/DML.",
+      "Use filters, sorting, limit and NULL semantics.",
+      "Apply aggregations, GROUP BY and HAVING.",
+      "Add primary/foreign keys and constraints.",
+      "BUILD: University SQL database + 20 queries."
+    ],
+    "checkpoint": "Data integrity constraints and 20 working queries.",
+    "links": [
+      {
+        "title": "PostgreSQL tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+        "title": "PostgreSQL SQL language",
+        "url": "https://www.postgresql.org/docs/current/sql.html"
+      },
+      {
+        "title": "PostgreSQL Tutorial for Beginners",
+        "url": "https://www.youtube.com/watch?v=SpfIwlAYaKk"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w14",
+    "title": "Week 14 · Advanced SQL and relationships",
+    "focus": "JOINs, CTEs, windows, isolation introduction",
+    "tasks": [
+      "Write inner/left/full joins.",
+      "Use nested queries and correlated subqueries.",
+      "Write CTEs and window analytics.",
+      "Normalize schema and add views.",
+      "Create multi-statement transactions.",
+      "BUILD: Order-reporting SQL lab."
+    ],
+    "checkpoint": "15 analytical queries including ranking and JOINs.",
+    "links": [
+      {
+        "title": "PostgreSQL tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+        "title": "PostgreSQL SQL language",
+        "url": "https://www.postgresql.org/docs/current/sql.html"
+      },
+      {
+        "title": "PostgreSQL concurrency",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "title": "PostgreSQL Tutorial for Beginners",
+        "url": "https://www.youtube.com/watch?v=SpfIwlAYaKk"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w15",
+    "title": "Week 15 · PostgreSQL query plans and transactions",
+    "focus": "Indexes, JSONB, MVCC and EXPLAIN",
+    "tasks": [
+      "Explore roles, schemas, UUID and JSONB.",
+      "Create B-tree, GIN and partial indexes.",
+      "Compare EXPLAIN ANALYZE before/after.",
+      "Investigate MVCC and transaction isolation.",
+      "Simulate locks/deadlock safely in local DB.",
+      "BUILD: Indexed query benchmark report."
+    ],
+    "checkpoint": "Reports actual query plan and controlled benchmark setup.",
+    "links": [
+      {
+        "title": "PostgreSQL indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "title": "PostgreSQL concurrency",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "title": "PostgreSQL EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w16",
+    "title": "Week 16 · SQLAlchemy 2.x and FastAPI",
+    "focus": "Models, sessions, relationships and transactions",
+    "tasks": [
+      "Create engine and SQLAlchemy 2.x ORM models.",
+      "Define session dependency and read records.",
+      "Implement create/update/delete with rollback.",
+      "Model one-to-many/many-to-many relationships.",
+      "Detect N+1 and try eager loading.",
+      "BUILD: PostgreSQL-backed Product Catalog."
+    ],
+    "checkpoint": "Safe session lifecycle and constraints on persistent data.",
+    "links": [
+      {
+        "title": "SQLAlchemy ORM quickstart",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html"
+      },
+      {
+        "title": "SQLAlchemy session basics",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/session_basics.html"
+      },
+      {
+        "title": "SQLAlchemy loading relationships",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w17",
+    "title": "Week 17 · Alembic and database optimization",
+    "focus": "Schema migrations, N+1, pools and backups",
+    "tasks": [
+      "Create Alembic environment and initial revision.",
+      "Generate/review/apply schema migrations.",
+      "Practice backfills and rollback strategy.",
+      "Inspect connection pool and eager loading.",
+      "Compare sync/async SQLAlchemy and backup.",
+      "BUILD: Inventory API with tracked migrations."
+    ],
+    "checkpoint": "Clean database can be recreated via migrations.",
+    "links": [
+      {
+        "title": "Alembic tutorial",
+        "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html"
+      },
+      {
+        "title": "PostgreSQL EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "title": "PostgreSQL backup/restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html"
+      },
+      {
+        "title": "SQLAlchemy async ORM",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w18",
+    "title": "Week 18 · Database final project",
+    "focus": "Transactions, relationships, reporting and integrity",
+    "tasks": [
+      "Model products, stock, suppliers and warehouses.",
+      "Implement atomic stock movements.",
+      "Add relational search and reports.",
+      "Add indexes and query plan checks.",
+      "Test rollback, uniqueness and edge cases.",
+      "BUILD: Complete Inventory Management Backend."
+    ],
+    "checkpoint": "ERD and integration tests for stock integrity.",
+    "links": [
+      {
+        "title": "SQLAlchemy ORM quickstart",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html"
+      },
+      {
+        "title": "Alembic tutorial",
+        "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html"
+      },
+      {
+        "title": "PostgreSQL indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w19",
+    "title": "Week 19 · Authentication, tokens and password security",
+    "focus": "Passwords, JWT, secure login and refresh",
+    "tasks": [
+      "Compare authentication and authorization; Argon2.",
+      "Implement registration with unique emails.",
+      "Issue signed JWT access tokens safely.",
+      "Create refresh rotation/revocation model.",
+      "Protect routes and test expiry/error cases.",
+      "BUILD: Authentication Service v1."
+    ],
+    "checkpoint": "Does not store plaintext passwords or accept invalid JWTs.",
+    "links": [
+      {
+        "title": "FastAPI security JWT",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+      },
+      {
+        "title": "JSON Web Token RFC 7519",
+        "url": "https://www.rfc-editor.org/rfc/rfc7519"
+      },
+      {
+        "title": "OAuth 2.0 Security BCP (RFC 9700)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w20",
+    "title": "Week 20 · OAuth2, OIDC and account recovery",
+    "focus": "External login, PKCE, session cookies and reset",
+    "tasks": [
+      "Draw OAuth roles and authorization flows.",
+      "Study OIDC and identity tokens.",
+      "Set up Authorization Code + PKCE test provider.",
+      "Compare browser cookies and CSRF defenses.",
+      "Build verification/reset and optional MFA outline.",
+      "BUILD: Auth Service v2."
+    ],
+    "checkpoint": "Explains OAuth vs OIDC, handles state and token lifecycle.",
+    "links": [
+      {
+        "title": "OAuth 2.0 Security BCP (RFC 9700)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+      },
+      {
+        "title": "OpenID Connect Core",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      {
+        "title": "OAuth 2.0 RFC 6749",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+      },
+      {
+        "title": "FastAPI security JWT",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w21",
+    "title": "Week 21 · Authorization and OWASP API security",
+    "focus": "RBAC, ownership checks and threat modeling",
+    "tasks": [
+      "Create roles and permissions model.",
+      "Enforce object ownership on every resource.",
+      "Review OWASP BOLA and injection attacks.",
+      "Configure CORS, CSRF and rate limits.",
+      "Write negative tests for privilege escalation.",
+      "BUILD: Multi-role secure API."
+    ],
+    "checkpoint": "Cross-user ID manipulation cannot disclose/alter data.",
+    "links": [
+      {
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      },
+      {
+        "title": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+        "title": "FastAPI CORS",
+        "url": "https://fastapi.tiangolo.com/tutorial/cors/"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w22",
+    "title": "Week 22 · Automated test engineering",
+    "focus": "Pytest, TestClient, fixtures and database isolation",
+    "tasks": [
+      "Create pytest fixtures and parametrized tests.",
+      "Test FastAPI endpoints with TestClient.",
+      "Make isolated disposable test database.",
+      "Use HTTPX async tests and mocks.",
+      "Add security, error and regression cases.",
+      "BUILD: API test suite."
+    ],
+    "checkpoint": "Tests all critical authorization flows and database boundaries.",
+    "links": [
+      {
+        "title": "FastAPI testing",
+        "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+      },
+      {
+        "title": "pytest docs",
+        "url": "https://docs.pytest.org/en/stable/"
+      },
+      {
+        "title": "HTTPX docs",
+        "url": "https://www.python-httpx.org/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w23",
+    "title": "Week 23 · Clean architecture",
+    "focus": "Separating transport, domain and persistence",
+    "tasks": [
+      "Identify coupling and SOLID code smells.",
+      "Create router/service/repository layers.",
+      "Use DTOs and domain entities.",
+      "Add exception boundaries and transaction ownership.",
+      "Apply Ruff, typing and code review checklist.",
+      "BUILD: Refactored Inventory architecture."
+    ],
+    "checkpoint": "Business-rule change does not require HTTP layer edits.",
+    "links": [
+      {
+        "title": "Architecture Patterns with Python",
+        "url": "https://www.cosmicpython.com/book/preface.html"
+      },
+      {
+        "title": "Ruff docs",
+        "url": "https://docs.astral.sh/ruff/"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w24",
+    "title": "Week 24 · Security + architecture assessment",
+    "focus": "Refactoring, verification and review",
+    "tasks": [
+      "Review tokens, permissions and secrets.",
+      "Improve test isolation and negative tests.",
+      "Add audit logging for sensitive actions.",
+      "Write architecture decision records.",
+      "Run full test and security checks.",
+      "BUILD: Secure User/Role Management Backend."
+    ],
+    "checkpoint": "Strong permission tests and explanatory architecture README.",
+    "links": [
+      {
+        "title": "FastAPI security JWT",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+      },
+      {
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      },
+      {
+        "title": "pytest docs",
+        "url": "https://docs.pytest.org/en/stable/"
+      },
+      {
+        "title": "Architecture Patterns with Python",
+        "url": "https://www.cosmicpython.com/book/preface.html"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w25",
+    "title": "Week 25 · Async backend performance",
+    "focus": "AsyncIO, concurrency, blocking I/O and async ORM",
+    "tasks": [
+      "Visualize event loop and coroutines.",
+      "Experiment with asyncio tasks and gather.",
+      "Implement async HTTPX requests.",
+      "Use async SQLAlchemy session safely.",
+      "Benchmark I/O concurrency and diagnose blocking.",
+      "BUILD: Concurrent Data Aggregation API."
+    ],
+    "checkpoint": "Measures impact on I/O; no shared unsafe AsyncSession.",
+    "links": [
+      {
+        "title": "Python asyncio",
+        "url": "https://docs.python.org/3/library/asyncio.html"
+      },
+      {
+        "title": "SQLAlchemy async ORM",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html"
+      },
+      {
+        "title": "HTTPX docs",
+        "url": "https://www.python-httpx.org/"
+      },
+      {
+        "title": "Python AsyncIO – Complete Guide",
+        "url": "https://www.youtube.com/watch?v=oAkLSJNr5zY"
+      },
+      {
+        "title": "Asyncio in Python – Full Tutorial",
+        "url": "https://www.youtube.com/watch?v=Qb9s3UiMSTA"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w26",
+    "title": "Week 26 · Redis and worker reliability",
+    "focus": "Caching, queues, retries and idempotent jobs",
+    "tasks": [
+      "Explore Redis types and TTLs.",
+      "Implement cache-aside with invalidation.",
+      "Compare FastAPI BackgroundTasks with Celery.",
+      "Add worker retry/backoff and failure paths.",
+      "Design idempotency and dead-letter handling.",
+      "BUILD: Notification Service with queue."
+    ],
+    "checkpoint": "Retries do not duplicate business effects.",
+    "links": [
+      {
+        "title": "Redis docs",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "title": "Celery docs",
+        "url": "https://docs.celeryq.dev/en/stable/"
+      },
+      {
+        "title": "FastAPI background tasks",
+        "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w27",
+    "title": "Week 27 · Real-time APIs and webhooks",
+    "focus": "WebSockets, SSE and signature validation",
+    "tasks": [
+      "Build authenticated WebSocket endpoint.",
+      "Handle disconnect/reconnect and multiple clients.",
+      "Implement SSE notifications.",
+      "Verify signed webhook and timestamp tolerance.",
+      "Compare REST/SSE/WebSocket/gRPC tradeoffs.",
+      "BUILD: Realtime Notification API."
+    ],
+    "checkpoint": "Authenticated fanout and webhook replay defense.",
+    "links": [
+      {
+        "title": "FastAPI WebSockets",
+        "url": "https://fastapi.tiangolo.com/advanced/websockets/"
+      },
+      {
+        "title": "MDN Server-Sent Events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w28",
+    "title": "Week 28 · System design foundations",
+    "focus": "Scaling, cache, queues, consistency and failures",
+    "tasks": [
+      "Compare monolith and microservices.",
+      "Sketch load balancing and stateless scaling.",
+      "Design event-based integration with queues.",
+      "Study outbox, eventual consistency and sagas.",
+      "Write capacity assumptions and failure scenarios.",
+      "BUILD: Marketplace architecture design."
+    ],
+    "checkpoint": "Architecture diagram, assumptions, failure & recovery table.",
+    "links": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "title": "PostgreSQL concurrency",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w29",
+    "title": "Week 29 · Transactional e-commerce integration",
+    "focus": "Orders, stock, cache, job processing and payments",
+    "tasks": [
+      "Model cart/order/payment resources.",
+      "Build order endpoints and valid state transitions.",
+      "Implement atomic inventory reservation.",
+      "Cache read-heavy product data and use queues.",
+      "Validate signed payment test webhooks/idempotency.",
+      "BUILD: Integrated E-commerce API."
+    ],
+    "checkpoint": "Repeated callbacks never duplicate fulfillment.",
+    "links": [
+      {
+        "title": "PostgreSQL concurrency",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "title": "Redis docs",
+        "url": "https://redis.io/docs/latest/"
+      },
+      {
+        "title": "Celery docs",
+        "url": "https://docs.celeryq.dev/en/stable/"
+      },
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w30",
+    "title": "Week 30 · Distributed systems assessment",
+    "focus": "Benchmarking, reliability and tradeoffs",
+    "tasks": [
+      "Profile slow sync vs async endpoints.",
+      "Compare cache-hit vs cache-miss performance.",
+      "Inject job queue failure and recovery.",
+      "Test concurrent stock reservations.",
+      "Document consistency and scalability decisions.",
+      "BUILD: E-commerce assessment release."
+    ],
+    "checkpoint": "Recorded benchmarks, tests and failure handling.",
+    "links": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      },
+      {
+        "title": "PostgreSQL EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "title": "Locust documentation",
+        "url": "https://docs.locust.io/en/stable/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w31",
+    "title": "Week 31 · Docker and repeatability",
+    "focus": "Images, Compose, networking, volumes, health checks",
+    "tasks": [
+      "Understand processes, images and containers.",
+      "Write minimal multi-stage Dockerfile.",
+      "Connect API, Postgres, Redis with Compose.",
+      "Configure persistence and internal networking.",
+      "Create health checks and harden images.",
+      "BUILD: Containerized E-commerce Stack."
+    ],
+    "checkpoint": "Clean machine runs documented compose startup.",
+    "links": [
+      {
+        "title": "Docker getting started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "title": "Docker Compose docs",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+        "url": "https://www.youtube.com/watch?v=3c-iBn73dDE"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w32",
+    "title": "Week 32 · CI/CD, deployment and rollback",
+    "focus": "GitHub Actions, secrets, HTTPS and release safety",
+    "tasks": [
+      "Write CI workflow for lint and tests.",
+      "Build/test/push container image.",
+      "Configure staging and secrets safely.",
+      "Deploy via reverse proxy with HTTPS.",
+      "Practice rollback and migration sequencing.",
+      "BUILD: Automated cloud deployment."
+    ],
+    "checkpoint": "All tests run before deployment; documented rollback.",
+    "links": [
+      {
+        "title": "GitHub Actions getting started",
+        "url": "https://docs.github.com/en/actions/get-started"
+      },
+      {
+        "title": "Docker getting started",
+        "url": "https://docs.docker.com/get-started/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w33",
+    "title": "Week 33 · Observability and operations",
+    "focus": "Logs, metrics, traces, SLOs and backups",
+    "tasks": [
+      "Add JSON logs and request correlation.",
+      "Expose application/worker metrics.",
+      "Instrument traces with OpenTelemetry.",
+      "Add alerts and health/readiness endpoints.",
+      "Define SLO, exercise DB restore and incident response.",
+      "BUILD: Observability dashboard."
+    ],
+    "checkpoint": "Can trace a slow request and recover from failure.",
+    "links": [
+      {
+        "title": "OpenTelemetry Python",
+        "url": "https://opentelemetry.io/docs/languages/python/"
+      },
+      {
+        "title": "Prometheus overview",
+        "url": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "title": "Grafana documentation",
+        "url": "https://grafana.com/docs/grafana/latest/"
+      },
+      {
+        "title": "PostgreSQL backup/restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w34",
+    "title": "Week 34 · PostgreSQL production optimization",
+    "focus": "Vacuum, PgBouncer, EXPLAIN, load tests",
+    "tasks": [
+      "Inspect planner statistics and query profiles.",
+      "Study autovacuum, bloat and index maintenance.",
+      "Test PgBouncer and pool sizing.",
+      "Explore partitioning/read replicas conceptually.",
+      "Run Locust with latency/throughput metrics.",
+      "BUILD: Performance tuning report."
+    ],
+    "checkpoint": "Shows p50/p95, throughput, query plans and reproducible test.",
+    "links": [
+      {
+        "title": "PostgreSQL indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "title": "PostgreSQL EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "title": "PgBouncer site",
+        "url": "https://www.pgbouncer.org/"
+      },
+      {
+        "title": "Locust documentation",
+        "url": "https://docs.locust.io/en/stable/"
+      },
+      {
+        "title": "PostgreSQL routine vacuuming",
+        "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w35",
+    "title": "Week 35 · Capstone build sprint",
+    "focus": "Multi-tenant SaaS backend complete features",
+    "tasks": [
+      "Design ERD, tenants and auth model.",
+      "Implement tenant isolation, roles and users.",
+      "Implement audited CRUD, sorting and pagination.",
+      "Integrate caching, workers and notifications.",
+      "Write end-to-end tests and migration checks.",
+      "BUILD: SaaS feature-complete staging build."
+    ],
+    "checkpoint": "No cross-tenant data leaks, end-to-end tests pass.",
+    "links": [
+      {
+        "title": "FastAPI security JWT",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+      },
+      {
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      },
+      {
+        "title": "SQLAlchemy ORM quickstart",
+        "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html"
+      },
+      {
+        "title": "GitHub Actions getting started",
+        "url": "https://docs.github.com/en/actions/get-started"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "FastAPI Beyond CRUD Full Course",
+        "url": "https://www.youtube.com/watch?v=TO4aQ3ghFOc"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "backend-w36",
+    "title": "Week 36 · Final production capstone",
+    "focus": "Production deployment, incident simulation and portfolio",
+    "tasks": [
+      "Finalize API contracts and permissions.",
+      "Deploy with Docker and CI/CD.",
+      "Connect metrics, tracing and alerts.",
+      "Load-test and remove measured bottlenecks.",
+      "Run backup restore and rollback exercise.",
+      "BUILD: Live SaaS capstone demonstration."
+    ],
+    "checkpoint": "Secure, observable, tested, reproducible, documented.",
+    "links": [
+      {
+        "title": "GitHub Actions getting started",
+        "url": "https://docs.github.com/en/actions/get-started"
+      },
+      {
+        "title": "OpenTelemetry Python",
+        "url": "https://opentelemetry.io/docs/languages/python/"
+      },
+      {
+        "title": "PostgreSQL EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      },
+      {
+        "title": "PostgreSQL backup/restore",
+        "url": "https://www.postgresql.org/docs/current/backup.html"
+      },
+      {
+        "title": "Locust documentation",
+        "url": "https://docs.locust.io/en/stable/"
+      },
+      {
+        "title": "Python FastAPI Tutorial: Full Course",
+        "url": "https://www.youtube.com/watch?v=iukOehU5aF4"
+      },
+      {
+        "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+        "url": "https://www.youtube.com/watch?v=3c-iBn73dDE"
+      }
+    ],
+    "problems": []
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "arrays",
+    "title": "Arrays & Dynamic Arrays",
+    "tasks": [
+      "Off-by-one errors: Attempting to access arr[arr.length] instead of arr[arr.length - 1] causes out-of-bounds exceptions.",
+      "Assuming O(1) insertions: Inserting at the beginning or middle of an array requires shifting trailing elements right, making it an O(n) operation.",
+      "Ignoring dynamic resizing overhead: When dynamic arrays reach capacity, reallocation creates a new array of double size and copies elements over, yielding O(n) worst-case resize time (amortized O(1))."
+    ],
+    "focus": "Given an array [10, 20, 30, 40] , what is the exact time complexity of deleting the element at index 0 versus index 3, and why?",
+    "answer": "Deleting index 0 takes O(n) time because all remaining n-1 elements must be shifted one position left to keep memory contiguous. Deleting index 3 (the last element) takes O(1) time because no remaining elements need shifting."
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "tasks": [
+      "Using Binary Search on unsorted input: Binary Search assumes monotonic order. If the input array is unsorted, the decision to discard half the array is invalid and returns incorrect results.",
+      "Integer overflow in mid calculation: Writing mid = (low + high) / 2 can overflow maximum integer limits for huge arrays in languages like C++/Java. Use low + (high - low) / 2 instead.",
+      "Infinite loops with boundary updates: Setting low = mid or high = mid instead of mid + 1 / mid - 1 leads to infinite loops when low and high neighbor each other."
+    ],
+    "focus": "For 1,024 sorted elements, how many midpoint probes can binary search need in the worst case?",
+    "answer": "At most 11 midpoint probes. In the longest path the remaining interval shrinks from 1,024 to 512, 256, 128, 64, 32, 16, 8, 4, 2 and finally 1."
+  },
+  {
+    "id": "linked-list",
+    "title": "Linked List",
+    "tasks": [
+      "Losing the Head reference: Overwriting the head pointer without saving a reference will orphan the rest of the list, causing memory leaks in unmanaged languages.",
+      "Before reading curr.next.data, check that both curr and curr.next exist.",
+      "Confusing singly vs doubly linked lists: Singly linked list nodes cannot traverse backwards because nodes only store forward next references."
+    ],
+    "focus": "How can you reverse a singly linked list iteratively in a single pass? What pointers do you need?",
+    "answer": "You need 3 pointers: prev = null , current = head , and next = null . During iteration: store next = current.next , flip pointer current.next = prev , advance prev = current , and move forward current = next . Takes O(n) time and O(1) auxiliary space ."
+  },
+  {
+    "id": "sorting",
+    "title": "Bubble Sort & Fundamentals",
+    "tasks": [
+      "Redundant inner loop checks: Running inner loop up to n - 1 every time instead of n - i - 1 does unnecessary comparisons on elements that are already sorted at the end.",
+      "Omitting the early-exit swapped check: Without tracking whether a swap occurred during a pass, Bubble Sort executes O(n²) comparisons even if the input array is already completely sorted.",
+      "Confusing stability: Bubble Sort is stable because equal elements are never swapped past each other (only strictly greater elements arr[j] > arr[j+1] swap)."
+    ],
+    "focus": "What makes a sorting algorithm \"Stable\", and is Bubble Sort stable? Why or why not?",
+    "answer": "A sorting algorithm is Stable if elements with equal keys maintain their original relative order after sorting. Bubble Sort is stable because elements are only swapped when arr[j] > arr[j+1] . When adjacent elements are equal, no swap takes place, preserving their original order."
+  },
+  {
+    "id": "stacks-queues",
+    "title": "Stacks & Queues",
+    "tasks": [
+      "Removing the first element with JavaScript shift() or Python list.pop(0) can move every remaining element. Use a deque or a circular buffer instead.",
+      "Stack Underflow: Popping or peeking from an empty stack without an isEmpty() check causes null/undefined access exceptions.",
+      "Unbounded recursion: Recursive call stacks consume function frame memory. Deep recursion without base cases triggers a Maximum Call Stack Size Exceeded error (Stack Overflow)."
+    ],
+    "focus": "How can you implement a Queue using two Stacks (In-Stack and Out-Stack), and what is the amortized time complexity of the enqueue and dequeue operations?",
+    "answer": "Enqueue: Push element onto In-Stack in O(1) time. Dequeue: If Out-Stack is empty, pop all elements from In-Stack and push them into Out-Stack (reversing their order to FIFO). Then pop from Out-Stack . Each element is moved at most twice, yielding an amortized O(1) time complexity for dequeue."
+  }
+]

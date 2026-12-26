@@ -1,0 +1,1937 @@
+[
+  {
+    "id": "dsa-w1",
+    "title": "Week 1 · C++ setup, first programs & variables",
+    "focus": "C++ setup, first programs & variables",
+    "tasks": [
+      "Install modern C++ compiler/IDE, compile a hello-world.",
+      "Study types, literals, integer division and overflow.",
+      "Practice input/output, conditionals and booleans.",
+      "Use loops for number and pattern printing.",
+      "Debug five broken programs; test edge inputs.",
+      "Applied lab / mock: Build CLI grade calculator + 8 warmups."
+    ],
+    "checkpoint": "Explain compilation, input handling, loop invariant basics.",
+    "links": [
+      {
+        "title": "LearnCpp — chapter index",
+        "url": "https://www.learncpp.com/"
+      },
+      {
+        "title": "Bro Code C++ Full Course",
+        "url": "https://www.youtube.com/watch?v=-TkoO8Z07hI"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w2",
+    "title": "Week 2 · C++ functions, strings, vectors",
+    "focus": "C++ functions, strings, vectors",
+    "tasks": [
+      "Functions, value/reference parameters and scope.",
+      "std::string indexing, substrings, conversions.",
+      "C-style array vs std::array vs vector.",
+      "Nested loops, 2D vectors and iteration.",
+      "Solve palindrome, frequency and matrix tasks.",
+      "Applied lab / mock: Build a text analyzer using vector/string and tests."
+    ],
+    "checkpoint": "Use vector and function signatures from memory.",
+    "links": [
+      {
+        "title": "LearnCpp — chapter index",
+        "url": "https://www.learncpp.com/"
+      },
+      {
+        "title": "Bro Code C++ Full Course",
+        "url": "https://www.youtube.com/watch?v=-TkoO8Z07hI"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w3",
+    "title": "Week 3 · C++ memory, pointers, STL",
+    "focus": "C++ memory, pointers, STL",
+    "tasks": [
+      "References, const, pointer basics, lifetime.",
+      "Classes/structs, constructors, RAII principles.",
+      "STL vector/deque/pair and iterator basics.",
+      "map/unordered_map/set/multiset; comparison.",
+      "priority_queue/stack/queue; complexity lookup.",
+      "Applied lab / mock: Create STL cookbook with ten tiny examples."
+    ],
+    "checkpoint": "Choose correct container and identify iterator invalidation.",
+    "links": [
+      {
+        "title": "cppreference: containers",
+        "url": "https://en.cppreference.com/w/cpp/container"
+      },
+      {
+        "title": "cppreference: unordered_map",
+        "url": "https://en.cppreference.com/w/cpp/container/unordered_map"
+      },
+      {
+        "title": "cppreference: priority_queue",
+        "url": "https://en.cppreference.com/w/cpp/container/priority_queue"
+      },
+      {
+        "title": "Bro Code C++ Full Course",
+        "url": "https://www.youtube.com/watch?v=-TkoO8Z07hI"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w4",
+    "title": "Week 4 · C++ modern patterns, recursion & tooling",
+    "focus": "C++ modern patterns, recursion & tooling",
+    "tasks": [
+      "Recursive function calls and base cases.",
+      "Pass-by-reference, copies, const correctness.",
+      "Lambdas, custom comparators, stable vs unstable sorting.",
+      "Complexity of STL operations, bounds and heap API.",
+      "Git, debugging, sanitizers and unit smoke tests.",
+      "Applied lab / mock: Build C++ problem-solving starter kit and 12 warmups."
+    ],
+    "checkpoint": "Explain integer overflow, O() and recursion stack.",
+    "links": [
+      {
+        "title": "LearnCpp — chapter index",
+        "url": "https://www.learncpp.com/"
+      },
+      {
+        "title": "cppreference: algorithms",
+        "url": "https://en.cppreference.com/w/cpp/algorithm"
+      },
+      {
+        "title": "Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w5",
+    "title": "Week 5 · Java language bridge",
+    "focus": "Java language bridge",
+    "tasks": [
+      "Install JDK and run Java class; primitives and I/O.",
+      "Conditions, loops, methods, arrays.",
+      "Classes/objects and ArrayList, generics.",
+      "HashMap, HashSet, ArrayDeque, PriorityQueue.",
+      "Comparator, StringBuilder, int/long overflow.",
+      "Applied lab / mock: Port 5 C++ exercises into Java, compare complexities."
+    ],
+    "checkpoint": "Explain Java collections vs STL analogues.",
+    "links": [
+      {
+        "title": "dev.java: Learn Java",
+        "url": "https://dev.java/learn/"
+      },
+      {
+        "title": "Bro Code Java Full Course 2025",
+        "url": "https://www.youtube.com/watch?v=xTtL8E4LzTQ"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w6",
+    "title": "Week 6 · Python language bridge & language assessment",
+    "focus": "Python language bridge & language assessment",
+    "tasks": [
+      "Python setup, list/tuple/dict/set syntax.",
+      "Functions, comprehensions and recursion.",
+      "deque, Counter, defaultdict, heapq.",
+      "bisect, sort keys and input parsing.",
+      "Compare code complexity and memory across languages.",
+      "Applied lab / mock: Port 5 C++ solutions into Python and complete language exam."
+    ],
+    "checkpoint": "Pick primary C++ and demonstrate alternate-language basics.",
+    "links": [
+      {
+        "title": "Python tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "title": "Python collections",
+        "url": "https://docs.python.org/3/library/collections.html"
+      },
+      {
+        "title": "Python heapq",
+        "url": "https://docs.python.org/3/library/heapq.html"
+      },
+      {
+        "title": "Bro Code Python Full Course 2024",
+        "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w7",
+    "title": "Week 7 · Complexity, proofs & input bounds",
+    "focus": "Complexity, proofs & input bounds",
+    "tasks": [
+      "Big-O, Theta, Omega and growth plots.",
+      "Nested loops, logarithms and amortized complexity.",
+      "Worst/average cases, memory and call stack.",
+      "Loop invariants, correctness proofs by induction.",
+      "Estimate allowable complexity from input constraints.",
+      "Applied lab / mock: Build benchmarking lab for linear vs quadratic vs nlogn."
+    ],
+    "checkpoint": "Derive and justify time/space for 10 snippets.",
+    "links": [
+      {
+        "title": "MIT OCW 6.006 Spring 2020",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w8",
+    "title": "Week 8 · Arrays and basic hashing",
+    "focus": "Arrays and basic hashing",
+    "tasks": [
+      "Static/dynamic arrays and in-place operations.",
+      "Frequency counting with vectors and maps.",
+      "Prefix/suffix sums and difference arrays basics.",
+      "Duplicate detection and Two Sum variants.",
+      "Sliding sum and min/max patterns.",
+      "Applied lab / mock: Solve 12 array/hashing tasks, document tradeoffs."
+    ],
+    "checkpoint": "Implement prefix sums without hints.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "slug": "two-sum"
+      },
+      {
+        "title": "Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/",
+        "slug": "contains-duplicate"
+      },
+      {
+        "title": "Group Anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams/",
+        "slug": "group-anagrams"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w9",
+    "title": "Week 9 · Sorting and comparator design",
+    "focus": "Sorting and comparator design",
+    "tasks": [
+      "Selection, insertion, bubble conceptual comparison.",
+      "Merge sort implementation and stability.",
+      "Quick sort partition, recursion and worst case.",
+      "Counting/radix basics and std::sort comparator.",
+      "Test duplicates, negatives, nearly sorted inputs.",
+      "Applied lab / mock: Implement merge sort, quick sort and benchmark."
+    ],
+    "checkpoint": "Explain O(nlogn), stable vs unstable, partition invariant.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture notes",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "VisuAlgo",
+        "url": "https://visualgo.net/en"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w10",
+    "title": "Week 10 · Binary search mastery",
+    "focus": "Binary search mastery",
+    "tasks": [
+      "Classic binary search boundaries and invariants.",
+      "lower_bound/upper_bound, first/last occurrence.",
+      "Rotated sorted arrays and peaks.",
+      "Binary search on answer/feasibility predicate.",
+      "Floating point binary search caveats.",
+      "Applied lab / mock: Solve 10 binary-search cases including parametric search."
+    ],
+    "checkpoint": "State monotonic predicate and prevent infinite loops.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Binary Search",
+        "url": "https://leetcode.com/problems/binary-search/",
+        "slug": "binary-search"
+      },
+      {
+        "title": "Search in Rotated Sorted Array",
+        "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+        "slug": "search-in-rotated-sorted-array"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w11",
+    "title": "Week 11 · Strings, character counts and KMP intro",
+    "focus": "Strings, character counts and KMP intro",
+    "tasks": [
+      "Character encodings and C++ string functions.",
+      "Anagram, frequency, palindrome algorithms.",
+      "Naive pattern matching, prefix-function intuition.",
+      "KMP prefix-function implementation and tests.",
+      "String hashing as optional concept, collision caution.",
+      "Applied lab / mock: Build string matcher, compare naive and KMP."
+    ],
+    "checkpoint": "Explain KMP prefix fallback with one dry run.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Valid Anagram",
+        "url": "https://leetcode.com/problems/valid-anagram/",
+        "slug": "valid-anagram"
+      },
+      {
+        "title": "Longest Substring Without Repeating Characters",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "slug": "longest-substring-without-repeating-characters"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w12",
+    "title": "Week 12 · Math, bits and foundation checkpoint",
+    "focus": "Math, bits and foundation checkpoint",
+    "tasks": [
+      "GCD/LCM, Euclid and sieve fundamentals.",
+      "Modular arithmetic and fast exponentiation.",
+      "Bitwise ops, shifts, XOR tricks and masks.",
+      "Counting, divisibility, primes and overflow.",
+      "Mixed timed practice and review weak topics.",
+      "Applied lab / mock: Complete 90-minute fundamentals mock + 10 tasks."
+    ],
+    "checkpoint": "Pass foundation gate: arrays, sorting, binary search, complexity.",
+    "links": [
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w13",
+    "title": "Week 13 · Two pointers",
+    "focus": "Two pointers",
+    "tasks": [
+      "Opposite-direction pair sum and sorted arrays.",
+      "Fast/slow pointers and cycle detection intuition.",
+      "Deduplication and partitioning.",
+      "Container area and 3Sum reasoning.",
+      "Solve 5 mixed two-pointer problems.",
+      "Applied lab / mock: Timed medium set + dry-run edge cases."
+    ],
+    "checkpoint": "Choose pointer motion invariant correctly.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "LeetCode 75",
+        "url": "https://leetcode.com/studyplan/leetcode-75/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Valid Palindrome",
+        "url": "https://leetcode.com/problems/valid-palindrome/",
+        "slug": "valid-palindrome"
+      },
+      {
+        "title": "3Sum",
+        "url": "https://leetcode.com/problems/3sum/",
+        "slug": "3sum"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w14",
+    "title": "Week 14 · Sliding windows",
+    "focus": "Sliding windows",
+    "tasks": [
+      "Fixed-size windows and O(n) reuse.",
+      "Variable windows with counts/maps.",
+      "Longest unique substring problems.",
+      "At most K vs exactly K transformations.",
+      "Minimum window and negative-number caveats.",
+      "Applied lab / mock: Solve 8 windows and compare O(n) vs O(n²)."
+    ],
+    "checkpoint": "Derive window validity and shrinking rule.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Best Time to Buy and Sell Stock",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+        "slug": "best-time-to-buy-and-sell-stock"
+      },
+      {
+        "title": "Minimum Window Substring",
+        "url": "https://leetcode.com/problems/minimum-window-substring/",
+        "slug": "minimum-window-substring"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w15",
+    "title": "Week 15 · Prefix sums, maps and subarray patterns",
+    "focus": "Prefix sums, maps and subarray patterns",
+    "tasks": [
+      "One-dimensional and 2D prefix sums.",
+      "Subarray sum = K using hash counts.",
+      "Difference arrays and range updates.",
+      "Modulo prefix and divisibility cases.",
+      "Kadane algorithm and negative-only arrays.",
+      "Applied lab / mock: Build subarray pattern notebook and 8 problems."
+    ],
+    "checkpoint": "Explain when two pointers fails and prefix hash works.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "slug": "two-sum"
+      },
+      {
+        "title": "Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/",
+        "slug": "contains-duplicate"
+      },
+      {
+        "title": "Group Anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams/",
+        "slug": "group-anagrams"
+      },
+      {
+        "title": "Subarray Sum Equals K",
+        "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+        "slug": "subarray-sum-equals-k"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w16",
+    "title": "Week 16 · Recursion and backtracking",
+    "focus": "Recursion and backtracking",
+    "tasks": [
+      "Recursion trees, frames and pruning.",
+      "Subsets and permutations.",
+      "Combination sum with deduplication.",
+      "N-Queens, constraint checking.",
+      "Grid word search and restoration of state.",
+      "Applied lab / mock: Implement generic backtracking templates and 6 tasks."
+    ],
+    "checkpoint": "Explain pruning, duplicate avoidance and recursion space.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Subsets",
+        "url": "https://leetcode.com/problems/subsets/",
+        "slug": "subsets"
+      },
+      {
+        "title": "Combination Sum",
+        "url": "https://leetcode.com/problems/combination-sum/",
+        "slug": "combination-sum"
+      },
+      {
+        "title": "N-Queens",
+        "url": "https://leetcode.com/problems/n-queens/",
+        "slug": "n-queens"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w17",
+    "title": "Week 17 · Linked lists from scratch",
+    "focus": "Linked lists from scratch",
+    "tasks": [
+      "Singly list, node ownership and traversals.",
+      "Insert, delete, reverse and dummy node.",
+      "Cycle detection, midpoint and merge.",
+      "Two-list merge and k-group/reversal variants.",
+      "Doubly list, LRU design intro.",
+      "Applied lab / mock: Implement linked list toolkit and tests."
+    ],
+    "checkpoint": "Handle null, one-node, cycles and memory cleanup.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Reverse Linked List",
+        "url": "https://leetcode.com/problems/reverse-linked-list/",
+        "slug": "reverse-linked-list"
+      },
+      {
+        "title": "Linked List Cycle",
+        "url": "https://leetcode.com/problems/linked-list-cycle/",
+        "slug": "linked-list-cycle"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w18",
+    "title": "Week 18 · Stacks and queues + mixed checkpoint",
+    "focus": "Stacks and queues + mixed checkpoint",
+    "tasks": [
+      "Stack, queue and deque abstraction.",
+      "Balanced brackets, next greater via stack.",
+      "Monotonic stack / daily temperatures.",
+      "Monotonic deque / sliding window max.",
+      "Expression parsing, postfix and evaluation.",
+      "Applied lab / mock: Mixed 90-minute patterns mock and queue mini-lab."
+    ],
+    "checkpoint": "Recognize stack vs deque, derive amortized bound.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Daily Temperatures",
+        "url": "https://leetcode.com/problems/daily-temperatures/",
+        "slug": "daily-temperatures"
+      },
+      {
+        "title": "Largest Rectangle in Histogram",
+        "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+        "slug": "largest-rectangle-in-histogram"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w19",
+    "title": "Week 19 · Binary trees I",
+    "focus": "Binary trees I",
+    "tasks": [
+      "Node representation; DFS traversals recursive.",
+      "Iterative preorder/inorder/postorder.",
+      "Level-order BFS, depth/height.",
+      "Diameter and balanced tree checks.",
+      "Same/symmetric/subtree problems.",
+      "Applied lab / mock: Implement traversal visualizer data + 8 tree tasks."
+    ],
+    "checkpoint": "Explain DFS recursion and level-order space.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "MIT OCW 6.006 Spring 2020",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Binary Tree Level Order Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "slug": "binary-tree-level-order-traversal"
+      },
+      {
+        "title": "Diameter of Binary Tree",
+        "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+        "slug": "diameter-of-binary-tree"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w20",
+    "title": "Week 20 · Binary trees II",
+    "focus": "Binary trees II",
+    "tasks": [
+      "Lowest common ancestor patterns.",
+      "Path sum, root-to-leaf variants.",
+      "Tree construction from traversal arrays.",
+      "Serialize/deserialize trees.",
+      "Views, boundary, vertical-order traversal.",
+      "Applied lab / mock: Implement tree codec and timed tree mock."
+    ],
+    "checkpoint": "Derive tree recursion state and avoid quadratic recomputation.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Binary Tree Level Order Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "slug": "binary-tree-level-order-traversal"
+      },
+      {
+        "title": "Diameter of Binary Tree",
+        "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+        "slug": "diameter-of-binary-tree"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w21",
+    "title": "Week 21 · Binary search trees & balancing",
+    "focus": "Binary search trees & balancing",
+    "tasks": [
+      "BST invariant, search, insert and delete.",
+      "Validate BST and kth smallest.",
+      "Successor/predecessor and bounds.",
+      "Ordered sets/maps and balanced BST overview.",
+      "AVL/RB rotation intuition, no reinventing every library.",
+      "Applied lab / mock: Implement BST and compare against std::set."
+    ],
+    "checkpoint": "Explain BST worst-case vs balanced complexity.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture notes",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      },
+      {
+        "title": "cppreference: containers",
+        "url": "https://en.cppreference.com/w/cpp/container"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Binary Tree Level Order Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "slug": "binary-tree-level-order-traversal"
+      },
+      {
+        "title": "Diameter of Binary Tree",
+        "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+        "slug": "diameter-of-binary-tree"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w22",
+    "title": "Week 22 · Heaps and priority queues",
+    "focus": "Heaps and priority queues",
+    "tasks": [
+      "Binary heap array representation.",
+      "Build heap and heapify operations.",
+      "Kth largest and top-K frequent.",
+      "Merge K sorted lists and heap merging.",
+      "Two-heaps median and interval scheduling prep.",
+      "Applied lab / mock: Build min/max heap from scratch, solve 8 tasks."
+    ],
+    "checkpoint": "Choose heap correctly, compare O(log n) operations.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "cppreference: priority_queue",
+        "url": "https://en.cppreference.com/w/cpp/container/priority_queue"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Kth Largest Element in an Array",
+        "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+        "slug": "kth-largest-element-in-an-array"
+      },
+      {
+        "title": "Find Median from Data Stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+        "slug": "find-median-from-data-stream"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w23",
+    "title": "Week 23 · Hash tables and design tasks",
+    "focus": "Hash tables and design tasks",
+    "tasks": [
+      "Hashing, load factor, collisions and rehash.",
+      "Implement chaining hash table basic.",
+      "Frequency tables, grouping, deduplication.",
+      "LRU cache: hash + doubly list.",
+      "Time/space profiling and pathological collisions.",
+      "Applied lab / mock: Implement LRU cache and check O(1) average operations."
+    ],
+    "checkpoint": "Explain collision resolution and ownership.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "cppreference: unordered_map",
+        "url": "https://en.cppreference.com/w/cpp/container/unordered_map"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "LRU Cache",
+        "url": "https://leetcode.com/problems/lru-cache/",
+        "slug": "lru-cache"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w24",
+    "title": "Week 24 · Tries and core-DS assessment",
+    "focus": "Tries and core-DS assessment",
+    "tasks": [
+      "Trie insert, find and prefix lookup.",
+      "Trie delete and memory model.",
+      "Word dictionary wildcard search.",
+      "Word search II and pruning.",
+      "Autocomplete prefix scoring design.",
+      "Applied lab / mock: Build autocomplete trie + 90-minute DS mock."
+    ],
+    "checkpoint": "Implement trie from memory, state complexity clearly.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Implement Trie",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+        "slug": "implement-trie-prefix-tree"
+      },
+      {
+        "title": "Word Search II",
+        "url": "https://leetcode.com/problems/word-search-ii/",
+        "slug": "word-search-ii"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w25",
+    "title": "Week 25 · Graphs representation and traversal",
+    "focus": "Graphs representation and traversal",
+    "tasks": [
+      "Graph types, adjacency list vs matrix.",
+      "BFS shortest paths in unweighted graphs.",
+      "DFS connectivity and components.",
+      "Grid BFS/DFS, flood fill and island counts.",
+      "Bipartite check using coloring.",
+      "Applied lab / mock: Implement graph toolkit and solve 10 traversal tasks."
+    ],
+    "checkpoint": "Explain visited marking and O(V+E).",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture video index",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/"
+      },
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Number of Islands",
+        "url": "https://leetcode.com/problems/number-of-islands/",
+        "slug": "number-of-islands"
+      },
+      {
+        "title": "Rotting Oranges",
+        "url": "https://leetcode.com/problems/rotting-oranges/",
+        "slug": "rotting-oranges"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w26",
+    "title": "Week 26 · Directed graphs and topological ordering",
+    "focus": "Directed graphs and topological ordering",
+    "tasks": [
+      "Cycle detection undirected via DFS/DSU.",
+      "Directed cycle detection recursion colors.",
+      "Kahn algorithm and indegrees.",
+      "DFS topological ordering and validation.",
+      "Course schedule and dependency planning.",
+      "Applied lab / mock: Build dependency scheduler; test cycles."
+    ],
+    "checkpoint": "Prove topo exists iff DAG.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture notes",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Course Schedule",
+        "url": "https://leetcode.com/problems/course-schedule/",
+        "slug": "course-schedule"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w27",
+    "title": "Week 27 · Shortest paths",
+    "focus": "Shortest paths",
+    "tasks": [
+      "Dijkstra with heap; nonnegative weights.",
+      "Bellman-Ford and negative cycles.",
+      "0-1 BFS and edge-weight constraints.",
+      "Floyd–Warshall all-pairs and memory.",
+      "Choose proper algorithm for constraints.",
+      "Applied lab / mock: Implement 3 shortest-path solvers and compare."
+    ],
+    "checkpoint": "Know negative-weight limitations of Dijkstra.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture video index",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "Network Delay Time",
+        "url": "https://leetcode.com/problems/network-delay-time/",
+        "slug": "network-delay-time"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w28",
+    "title": "Week 28 · MST and disjoint sets",
+    "focus": "MST and disjoint sets",
+    "tasks": [
+      "DSU parent, rank/size, path compression.",
+      "Kruskal and edge sorting.",
+      "Prim with heap and disconnected graphs.",
+      "Cycle detection, islands with DSU.",
+      "Dynamic connectivity conceptual problems.",
+      "Applied lab / mock: Build network cost optimizer + 8 graph questions."
+    ],
+    "checkpoint": "Explain MST cut intuition and DSU amortized cost.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "Number of Connected Components",
+        "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+        "slug": "number-of-connected-components-in-an-undirected-graph"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w29",
+    "title": "Week 29 · Advanced graph patterns",
+    "focus": "Advanced graph patterns",
+    "tasks": [
+      "Multi-source BFS and state graph modeling.",
+      "Graph state BFS (keys, distance, grid).",
+      "Bridges/articulation points low-link intuition.",
+      "SCC Kosaraju/Tarjan basics.",
+      "Eulerian paths and optional network flow intro.",
+      "Applied lab / mock: Solve 8 intermediate graph pattern tasks."
+    ],
+    "checkpoint": "Know when state graph needs extra dimension.",
+    "links": [
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w30",
+    "title": "Week 30 · Graph assessment and contest",
+    "focus": "Graph assessment and contest",
+    "tasks": [
+      "Revisit BFS/DFS/toposort without notes.",
+      "Revisit shortest paths and DSU.",
+      "Proofs: cycles, reachable components, shortest paths.",
+      "Practice 2 medium + 1 hard graph problems.",
+      "Timed graph mock, compare optimized solutions.",
+      "Applied lab / mock: Complete 2.5h graph contest + postmortem."
+    ],
+    "checkpoint": "Pass graph gate, explain memory and weighted edges.",
+    "links": [
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      },
+      {
+        "title": "MIT OCW 6.006 Spring 2020",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w31",
+    "title": "Week 31 · Greedy and interval techniques",
+    "focus": "Greedy and interval techniques",
+    "tasks": [
+      "Greedy proof by exchange argument.",
+      "Activity selection and interval merging.",
+      "Jump Game and reachability.",
+      "Gas station, partitioning and heaps.",
+      "Counterexamples to incorrect greedy choices.",
+      "Applied lab / mock: Solve 10 greedy problems + proof write-up."
+    ],
+    "checkpoint": "Prove or disprove greedy strategy.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "Jump Game",
+        "url": "https://leetcode.com/problems/jump-game/",
+        "slug": "jump-game"
+      },
+      {
+        "title": "Non-overlapping Intervals",
+        "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+        "slug": "non-overlapping-intervals"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w32",
+    "title": "Week 32 · Dynamic programming foundation",
+    "focus": "Dynamic programming foundation",
+    "tasks": [
+      "Recurrence, overlapping subproblems.",
+      "Memoization to tabulation.",
+      "1D DP: stairs, house robber.",
+      "2D DP: grid paths and minimum path sums.",
+      "Space optimization, state definition.",
+      "Applied lab / mock: Solve 8 DP intros; start AtCoder Frog/Vacation."
+    ],
+    "checkpoint": "Explain state, transition, base and iteration order.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture video index",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/"
+      },
+      {
+        "title": "AtCoder Educational DP tasks",
+        "url": "https://atcoder.jp/contests/dp/tasks?lang=en"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      }
+    ],
+    "problems": [
+      {
+        "title": "House Robber",
+        "url": "https://leetcode.com/problems/house-robber/",
+        "slug": "house-robber"
+      },
+      {
+        "title": "Climbing Stairs",
+        "url": "https://leetcode.com/problems/climbing-stairs/",
+        "slug": "climbing-stairs"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w33",
+    "title": "Week 33 · Knapsack, coin change and subsequences",
+    "focus": "Knapsack, coin change and subsequences",
+    "tasks": [
+      "0/1 knapsack and dimensions.",
+      "Unbounded knapsack / coin change.",
+      "Subset sum, partition variants.",
+      "LIS O(n²) and binary-search O(nlogn).",
+      "Target sum and counting formulations.",
+      "Applied lab / mock: Solve AtCoder Knapsack/LCS + 6 equivalents."
+    ],
+    "checkpoint": "Distinguish permutations vs combinations count.",
+    "links": [
+      {
+        "title": "AtCoder Educational DP tasks",
+        "url": "https://atcoder.jp/contests/dp/tasks?lang=en"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AtCoder DP D Knapsack",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_d",
+        "slug": "dp_d"
+      },
+      {
+        "title": "AtCoder DP F LCS",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_f",
+        "slug": "dp_f"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w34",
+    "title": "Week 34 · String DP and interval DP",
+    "focus": "String DP and interval DP",
+    "tasks": [
+      "LCS and reconstructing solution.",
+      "Edit distance and alignment.",
+      "Palindrome substring vs subsequence.",
+      "Interval DP: matrix chain and burst balloons.",
+      "DP state compression and boundary pitfalls.",
+      "Applied lab / mock: Build DP workbook with state tables and 7 tasks."
+    ],
+    "checkpoint": "Reconstruct a DP answer, not only length.",
+    "links": [
+      {
+        "title": "MIT 6.006 lecture video index",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/"
+      },
+      {
+        "title": "AtCoder Educational DP tasks",
+        "url": "https://atcoder.jp/contests/dp/tasks?lang=en"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AtCoder DP D Knapsack",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_d",
+        "slug": "dp_d"
+      },
+      {
+        "title": "AtCoder DP F LCS",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_f",
+        "slug": "dp_f"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w35",
+    "title": "Week 35 · Tree DP, graph DP and bitmask",
+    "focus": "Tree DP, graph DP and bitmask",
+    "tasks": [
+      "Tree take/skip DP and reroot overview.",
+      "DAG longest path and topological DP.",
+      "Bitmask state representation.",
+      "TSP subset DP and matching intuition.",
+      "Digit DP optional stretch and optimization.",
+      "Applied lab / mock: Solve 6 advanced DP tasks, classify complexity."
+    ],
+    "checkpoint": "Identify feasible 2^n constraints and transitions.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AtCoder DP problems",
+        "url": "https://atcoder.jp/contests/dp/tasks?lang=en",
+        "slug": "tasks"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w36",
+    "title": "Week 36 · Advanced DP exam & recurrence review",
+    "focus": "Advanced DP exam & recurrence review",
+    "tasks": [
+      "Translate recursion -> memoization -> tabulation.",
+      "Recover decisions and verify base cases.",
+      "Knapsack/LIS/LCS revisit on fresh tasks.",
+      "Review negative cases and optimization correctness.",
+      "Timed DP mock with two medium + one hard.",
+      "Applied lab / mock: Complete 5-hour DP lab and postmortem."
+    ],
+    "checkpoint": "Pass DP gate by deriving recurrences independently.",
+    "links": [
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      },
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AtCoder DP problems",
+        "url": "https://atcoder.jp/contests/dp/tasks?lang=en",
+        "slug": "tasks"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w37",
+    "title": "Week 37 · Range queries: Fenwick and segment trees",
+    "focus": "Range queries: Fenwick and segment trees",
+    "tasks": [
+      "Prefix sums vs Fenwick suitability.",
+      "Fenwick point-update prefix-query implementation.",
+      "Segment tree build, point update, range query.",
+      "Lazy propagation intro: range update.",
+      "Comparison with sparse table and constraints.",
+      "Applied lab / mock: Implement both structures with random testing."
+    ],
+    "checkpoint": "Pick DS based on update/query operations.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "William Fiset / freeCodeCamp Data Structures",
+        "url": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w38",
+    "title": "Week 38 · Advanced strings",
+    "focus": "Advanced strings",
+    "tasks": [
+      "KMP full implementation and prefix function.",
+      "Z algorithm and substring match.",
+      "Rabin-Karp rolling hash collision awareness.",
+      "Trie, suffix array and LCP concepts.",
+      "Aho-Corasick intro as optional stretch.",
+      "Applied lab / mock: Build multi-algorithm string search lab."
+    ],
+    "checkpoint": "State complexity, hashing collision caveat.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "Striver A2Z DSA Sheet",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "Valid Anagram",
+        "url": "https://leetcode.com/problems/valid-anagram/",
+        "slug": "valid-anagram"
+      },
+      {
+        "title": "Longest Substring Without Repeating Characters",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "slug": "longest-substring-without-repeating-characters"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w39",
+    "title": "Week 39 · Number theory and combinatorics",
+    "focus": "Number theory and combinatorics",
+    "tasks": [
+      "Sieve and segmented sieve ideas.",
+      "Mod inverse, Fermat conditions, Euclid.",
+      "nCr precomputation and modular arithmetic.",
+      "Fast power, factorials and constraints.",
+      "Combinatorics/counting pattern contest.",
+      "Applied lab / mock: Build modular toolkit and 8 tasks."
+    ],
+    "checkpoint": "Use modular inverses only when valid.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w40",
+    "title": "Week 40 · Advanced tree / graph enrichment",
+    "focus": "Advanced tree / graph enrichment",
+    "tasks": [
+      "Euler tour, subtree flattening.",
+      "LCA binary lifting.",
+      "Sparse table and RMQ.",
+      "SCC review, bridges and articulation.",
+      "Optional network flow and matching basics.",
+      "Applied lab / mock: Implement LCA + tree query lab."
+    ],
+    "checkpoint": "Explain logarithmic lifting and preprocessing.",
+    "links": [
+      {
+        "title": "CP-Algorithms",
+        "url": "https://cp-algorithms.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "CSES Intro",
+        "url": "https://cses.fi/problemset/",
+        "slug": "problemset"
+      },
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w41",
+    "title": "Week 41 · Competitive programming workflow",
+    "focus": "Competitive programming workflow",
+    "tasks": [
+      "Learn contest IO speed and safe templates.",
+      "Analyze constraints and choose algorithm.",
+      "Solve mixed A/B/C-style practice.",
+      "Observe editorial after independent attempt.",
+      "One timed contest; build error log.",
+      "Applied lab / mock: Join a public practice contest / virtual contest."
+    ],
+    "checkpoint": "Improve time management and test coverage.",
+    "links": [
+      {
+        "title": "Codeforces",
+        "url": "https://codeforces.com/"
+      },
+      {
+        "title": "USACO Guide",
+        "url": "https://usaco.guide/"
+      },
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w42",
+    "title": "Week 42 · Algorithm mastery diagnostic",
+    "focus": "Algorithm mastery diagnostic",
+    "tasks": [
+      "Mixed easy/medium triage.",
+      "Timed arrays/trees/graphs mock.",
+      "Timed DP/greedy/strings mock.",
+      "Review error log and weak topic microdrills.",
+      "Full 90-minute mixed technical simulation.",
+      "Applied lab / mock: Complete stretch problem and architecture recap."
+    ],
+    "checkpoint": "Meet pacing and communication goals before placement phase.",
+    "links": [
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      },
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "CSES Problem Set",
+        "url": "https://cses.fi/problemset/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w43",
+    "title": "Week 43 · Coding assessment execution",
+    "focus": "Coding assessment execution",
+    "tasks": [
+      "Online assessment structure, proctoring ethics.",
+      "Timed two-question medium mock.",
+      "Debug template failures, test boundaries.",
+      "Complexity and memory under time limits.",
+      "Communicate solution plan verbally.",
+      "Applied lab / mock: 3-hour mock OA plus review + 2 CS quizzes."
+    ],
+    "checkpoint": "Solve under timer without unauthorized assistance.",
+    "links": [
+      {
+        "title": "Microsoft official technical interview tips",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      },
+      {
+        "title": "Amazon official software development topics",
+        "url": "https://prod.gamma.amazon.jobs/content/en/how-we-hire/interview-prep/software-development-topics"
+      },
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w44",
+    "title": "Week 44 · Interview patterns I",
+    "focus": "Interview patterns I",
+    "tasks": [
+      "Arrays/hashing and two pointers rapid review.",
+      "Sliding window and interval patterns.",
+      "Binary search and searching answer.",
+      "Linked list and stack/queue review.",
+      "Live mock: think aloud, test, optimize.",
+      "Applied lab / mock: 2 coding interviews + 1 peer review."
+    ],
+    "checkpoint": "Show brute force to optimized progression.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      },
+      {
+        "title": "Microsoft official technical interview tips",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w45",
+    "title": "Week 45 · Interview patterns II",
+    "focus": "Interview patterns II",
+    "tasks": [
+      "Trees/BST and heaps timed review.",
+      "Graphs BFS/DFS/topo path choices.",
+      "Dynamic programming explanations.",
+      "Backtracking and pruning.",
+      "Mixed interview with ambiguous constraints.",
+      "Applied lab / mock: 2 interviewer-style mocks + behavioral story."
+    ],
+    "checkpoint": "No pattern keyword hints needed.",
+    "links": [
+      {
+        "title": "NeetCode 150 + pattern roadmap",
+        "url": "https://neetcode.io/roadmap"
+      },
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      },
+      {
+        "title": "Microsoft official technical interview tips",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w46",
+    "title": "Week 46 · Core CS + OOP + project evidence",
+    "focus": "Core CS + OOP + project evidence",
+    "tasks": [
+      "OOP design, SOLID basics relevant to coding.",
+      "DBMS SQL/joins/index fundamentals.",
+      "OS processes/threads/memory/deadlocks.",
+      "Networks HTTP/TCP/DNS fundamentals.",
+      "Resume, GitHub, explain a project with tradeoffs.",
+      "Applied lab / mock: Build project walk-through and 30 Q CS flashcards."
+    ],
+    "checkpoint": "Communicate engineering tradeoffs credibly.",
+    "links": [
+      {
+        "title": "Microsoft student interviews",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/student-interviewing"
+      },
+      {
+        "title": "Google Careers job search",
+        "url": "https://www.google.com/about/careers/applications/"
+      },
+      {
+        "title": "Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w47",
+    "title": "Week 47 · Role/company-specific preparation",
+    "focus": "Role/company-specific preparation",
+    "tasks": [
+      "Target role and geography research via official careers.",
+      "Tailor mock to relevant DS topics, not folklore.",
+      "Amazon LP STAR stories / Microsoft testing & design.",
+      "Optional online aptitude / verbal / SQL as posting demands.",
+      "Behavioral + code review mock.",
+      "Applied lab / mock: Conduct 2 role-targeted mock loops and revise resume."
+    ],
+    "checkpoint": "Source each company claim to official posting or prep page.",
+    "links": [
+      {
+        "title": "Amazon official university SDE online assessment preparation",
+        "url": "https://www.amazon.jobs/content/en/how-we-hire/university/sde-oa"
+      },
+      {
+        "title": "Microsoft official technical interview tips",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      },
+      {
+        "title": "Google Careers job search",
+        "url": "https://www.google.com/about/careers/applications/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  },
+  {
+    "id": "dsa-w48",
+    "title": "Week 48 · Final placement-readiness assessment",
+    "focus": "Final placement-readiness assessment",
+    "tasks": [
+      "90-min independent mock OA with reports.",
+      "45-min interactive DSA interview + tests.",
+      "45-min second DSA interview, alternate pattern.",
+      "Behavioral round + project discussion.",
+      "Review failure log; make future 8-week plan.",
+      "Applied lab / mock: Final capstone: multi-round simulated loop and portfolio submission."
+    ],
+    "checkpoint": "Final gate: independent solution, tests, explanations, ethical record.",
+    "links": [
+      {
+        "title": "Microsoft official technical interview tips",
+        "url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing"
+      },
+      {
+        "title": "Amazon official software development topics",
+        "url": "https://prod.gamma.amazon.jobs/content/en/how-we-hire/interview-prep/software-development-topics"
+      },
+      {
+        "title": "LeetCode Top Interview 150",
+        "url": "https://leetcode.com/studyplan/top-interview-150/"
+      }
+    ],
+    "problems": [
+      {
+        "title": "AlgoMaster · DSA patterns sheet",
+        "url": "https://algomaster.io/practice/dsa-patterns",
+        "slug": "dsa-patterns"
+      }
+    ]
+  }
+]

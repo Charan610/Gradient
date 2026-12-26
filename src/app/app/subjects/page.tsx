@@ -250,6 +250,9 @@ export default function SubjectsPage() {
             </Link>
           )}
         </header>
+        <Link href="/app/subjects/practice" className={styles.back}>
+          Practice library · DSA drills, weekly plans, CS and system design <ArrowRight size={16} aria-hidden="true" />
+        </Link>
 
         <div className={styles.searchRow}>
           <label className={styles.search}>

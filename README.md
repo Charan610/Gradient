@@ -77,3 +77,16 @@ Phase 2 verification and known limits are recorded in `docs/PHASE2_DELIVERY.md`.
 ## Phase 3 design and public metadata
 
 The UI uses locally served Manrope (license in public/fonts/OFL.txt), a flat surface system and keyboard-accessible navigation/search. Public metadata, favicon/social cards, sitemap, privacy, terms and a branded 404 are included. Private workspace and sign-in routes are marked noindex. Set NEXT_PUBLIC_SITE_URL to the actual production origin when deploying; local fallback is http://localhost:3000. See docs/PHASE3_DELIVERY.md for audit results and remaining validation limits.
+
+## Practice library
+
+Open **Courses → Practice library** or use workspace search. The optional plans work alongside the main sequence. Checklist marks are scoped to your workspace and included in version 2 study backups. A checked item does not advance a lesson or count as a solved problem. For matching DSA questions, logging an attempt uses the same record as the DSA course. Other links open external resources. Prompt text is copied locally on request.
+
+The editable study material in `src/lib/practice/` consolidates these public projects from the same account.
+
+- [CourseCairn](https://github.com/Charan610/COURSE-CAIRN) supplies 48 weeks of C++ and DSA, 36 weeks of backend practice, and three published system design lessons with quizzes.
+- [DSA Guide](https://github.com/Charan610/DSA-GUIDE) supplies five practice challenges and pitfalls, with step-by-step examples in Gradient.
+- [CSE website](https://github.com/Charan610/cse-website) supplies CS, web and DSA topic checklists.
+- [Motivation Code](https://github.com/Charan610/website-motive-code) supplies four study prompts.
+
+Keep unit IDs and task positions stable when editing. Saved checks use the unit ID and zero-based task position. These are snapshots of study content. No other service or account is required, and prior study records from other apps are not imported.

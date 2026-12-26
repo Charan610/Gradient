@@ -24,6 +24,11 @@ interface SearchEntry extends LibraryResult {
 
 const destinations: LibraryResult[] = [
   { id: 'today', title: 'Home · your next learning step', href: '/app/today', kind: 'Workspace' },
+  { id: 'practice', title: 'Practice library · DSA drills and study prompts', href: '/app/subjects/practice', kind: 'Workspace' },
+  { id: 'backend-plan', title: 'Backend · 36-week Python plan', href: '/app/subjects/practice?track=backend', kind: 'Practice' },
+  { id: 'dsa-plan', title: 'DSA · 48-week plan', href: '/app/subjects/practice?track=dsa', kind: 'Practice' },
+  { id: 'design-practice', title: 'System design exercises', href: '/app/subjects/practice?track=design', kind: 'Practice' },
+  { id: 'roadmap-practice', title: 'CS core and web development checklists', href: '/app/subjects/practice?track=roadmaps', kind: 'Practice' },
   { id: 'courses', title: 'Learn · browse your courses', href: '/app/subjects', kind: 'Workspace' },
   { id: 'progress', title: 'Progress · your saved learning', href: '/app/insights', kind: 'Workspace' },
   { id: 'career', title: 'Career · projects and opportunities', href: '/app/career', kind: 'Workspace' },
