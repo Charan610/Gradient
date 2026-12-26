@@ -1,4 +1,6 @@
 'use client';
+import { resolveDailyBudget } from '@/lib/curriculum/display';
+import { sessionPacing } from '@/lib/curriculum/session-pacing';
 
 import { StudyGuide } from '@/components/learn/StudyGuide';
 import React, { use, useEffect, useState } from 'react';
@@ -24,6 +26,7 @@ export default function LearnDayPage({ params }: PageProps) {
   const { phaseId, dayId } = resolvedParams;
 
   const [day, setDay] = useState<LearningDay | null>(null);
+  const [initialTasks, setInitialTasks] = useState<Record<string, UserTaskProgress>>({});
   const [taskMap, setTaskMap] = useState<Record<string, UserTaskProgress>>({});
   const [isDayCompleted, setIsDayCompleted] = useState(false);
   const [notes,setNotes]=useState('');
@@ -44,10 +47,11 @@ export default function LearnDayPage({ params }: PageProps) {
         ProgressRepository.getV2Preferences('local_user'),
       ]);
       if (prefs.language !== 'cpp') { setDay(null); return; }
-      setMinutes(profile.preferred_daily_minutes);
+      setMinutes(resolveDailyBudget(prefs.dailyMinutes, profile.preferred_daily_minutes));
       setActiveSequence(profile.active_day_index);
       setNotes(dayProg?.notes||'');
       setDay(foundDay);
+      setInitialTasks(tasks);
       setTaskMap(tasks);
       setIsDayCompleted(dayProg?.state === 'completed');
     } catch { setLoadError(true); }
@@ -106,20 +110,30 @@ export default function LearnDayPage({ params }: PageProps) {
 
           {day.phase_id !== 'P0' && <p className={styles.goalText}>{day.goal}</p>}
 
+          {isPreview && <div className={styles.previewNotice} role="note"><strong>You’re previewing a future lesson.</strong><p>You can read ahead. Finish your current lesson before completing this one.</p><Link href="/app/today">Return to your current lesson →</Link></div>}
+          {!isPreview && !isDayCompleted && <p className={styles.goalText}>
+            {sessionPacing(day.tasks.filter(t => taskMap[t.id]?.status !== 'completed'), minutes)}
+          </p>}
           {hasWork&&!isDayCompleted&&<section className={styles.resume}><h2>Pick up where you left off</h2><p>Your saved notes and checked activities are here.</p><a href={resumeTask?`#task-row-${resumeTask.id}`:'#finish-day-button'}>{resumeTask?`Resume: ${resumeTask.title}`:'Finish this lesson'} →</a></section>}
           <StudyGuide key={day.id} day={day} minutes={minutes} />
 
-          {isPreview && <div className={styles.previewNotice} role="note"><strong>You’re previewing a future lesson.</strong><p>You can read ahead. Finish your current lesson before completing this one.</p><Link href="/app/today">Return to your current lesson →</Link></div>}
 
-          {isDayCompleted && <section className={styles.completion} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {checkpoint ? 'Return to the course for the remaining modules.' : nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p><Link className="buttonPrimary" href={checkpoint ? '/app/subjects/cpp' : nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{checkpoint ? 'Continue C++ foundations' : nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link></div></section>}
+
+          {isDayCompleted && <section className={styles.completion} id="lesson-complete" tabIndex={-1} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {checkpoint ? 'Return to the course for the remaining modules.' : nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p><Link className="buttonPrimary" href={checkpoint ? '/app/subjects/cpp' : nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{checkpoint ? 'Continue C++ foundations' : nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link>
+            {(nextDay || checkpoint) && <Link className="buttonSecondary" href="/app/review">Review now</Link>}
+          </div></section>}
 
           <div style={{ marginTop: '24px' }}>
             <TaskChecklist
               key={day.id}
               day={day}
-              initialTaskMap={taskMap}
+              initialTaskMap={initialTasks}
+              onProgressChange={setTaskMap}
               isDayCompleted={isDayCompleted}
-              onDayCompletedChange={loadDayData}
+              onDayCompletedChange={async () => {
+                await loadDayData();
+                requestAnimationFrame(() => document.getElementById('lesson-complete')?.focus());
+              }}
             />
           </div>
         </div>
@@ -130,8 +144,8 @@ export default function LearnDayPage({ params }: PageProps) {
             <div className={styles.sideHeading}>Make this fit your day</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', marginBottom: '12px' }}>
               <Clock size={16} color="var(--accent)" />
-              <strong>{day.estimated_minutes} Minutes</strong>
-              <span style={{ color: 'var(--muted)', fontSize: '12px' }}>(Recommended pacing)</span>
+              <strong>{day.estimated_minutes} min</strong>
+              <span style={{ color: 'var(--muted)', fontSize: '12px' }}>(Including optional work)</span>
             </div>
             <p style={{ fontSize: '13px', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
               Your session preference is {minutes} minutes. Take breaks whenever you need. This lesson stays here until you finish its required activities.

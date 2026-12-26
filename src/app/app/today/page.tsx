@@ -1,4 +1,5 @@
 'use client';
+import { reviewsForLanguage } from '@/lib/curriculum/review-language';
 import {TodayActions} from '@/components/study/Connections';
 import { chapterProgress, chapterHref, type ProgressView } from '@/lib/curriculum/cpp-chapters';
 
@@ -147,7 +148,7 @@ export default function TodayPage() {
         v2Modules: chapterProgress(v2Modules,legacyCompleted,v2Prefs.language),
         v2Attempts,
         v2Schedule,
-        revisionQueue,
+        revisionQueue: reviewsForLanguage(revisionQueue, v2Prefs.language),
       });
 
       setDraftPath(v2Prefs.activePath);

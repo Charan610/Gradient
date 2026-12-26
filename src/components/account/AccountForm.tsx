@@ -1,5 +1,6 @@
 'use client';
-import {useState} from 'react';
+import {workspaceDestination} from '@/lib/account/destination';
+import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {ArrowUpRight,Eye,EyeOff,LockKeyhole} from 'lucide-react';
 import {signupSchema,signinSchema} from '@/lib/account/validation';
@@ -7,6 +8,11 @@ import {ProgressRepository} from '@/lib/db/progress-repository';
 import {useAccount,accountRequest} from './AccountProvider';
 import styles from './Account.module.scss';
 export function AccountForm({signin=false,compact=false}:{signin?:boolean;compact?:boolean}){
+ const [suffix,setSuffix]=useState('');
+ useEffect(()=>{
+  const target=workspaceDestination(new URL(window.location.href));
+  setSuffix(target==='/app/today'?'':'?next='+encodeURIComponent(target));
+ },[]);
  const {loading,configured,error:serviceError}=useAccount();
  const [username,setUsername]=useState('');const [password,setPassword]=useState('');const [protect,setProtect]=useState(true);const [visible,setVisible]=useState(false);
  const [minutes,setMinutes]=useState(90);const [semester,setSemester]=useState('2-2');const [busy,setBusy]=useState(false);const [error,setError]=useState('');
@@ -32,7 +38,7 @@ export function AccountForm({signin=false,compact=false}:{signin?:boolean;compac
     }
     else if(!signin){await ProgressRepository.updateProfile('local_user',{alias:result.data.username,preferred_daily_minutes:minutes,academic_semester:semester});localStorage.setItem('gradient_onboarding_complete','yes');}
     else throw new Error('Account sign-in is temporarily unavailable. Please try again later.');
-    window.location.assign('/app/today');
+    window.location.assign(workspaceDestination(new URL(window.location.href)));
    }catch(caught){setError(caught instanceof Error?caught.message:'Could not save your details. Please try again.');setBusy(false);}
   }}>
    <label htmlFor={compact?'welcome-username':'account-username'}>Your username</label>
@@ -45,6 +51,6 @@ export function AccountForm({signin=false,compact=false}:{signin?:boolean;compac
    {serviceError?<button className="buttonPrimary" type="button" onClick={()=>window.location.reload()}>Retry account connection</button>:<button className="buttonPrimary" disabled={busy||loading}>{busy?'Opening your workspace…':loading?'Checking account access…':signin?'Sign in':configured?'Create my workspace':'Start on this device'}<ArrowUpRight size={16}/></button>}
   </form>
   {!loading&&!serviceError&&<p className="workspaceEntryNote">{configured?(signin?'Your study progress stays in this browser. Use a backup to move it.':protect?'Your password protects sign-in. Your progress stays in this browser. Use a backup to move it.':'Without a password, access stays with this browser. You can add a password later in Settings.'):'Account sign-in is unavailable here. You can still start a local study profile on this device.'}</p>}
-  <p className={styles.switch}>{signin?<>New to Gradient? <Link href="/sign-up">Create a workspace</Link></>:configured?<>Already have a password? <Link href="/sign-in">Sign in</Link></>:<Link href="/">Back to Gradient</Link>}</p>
+  <p className={styles.switch}>{signin?<>New to Gradient? <Link href={'/sign-up'+suffix}>Create a workspace</Link></>:configured?<>Already have a password? <Link href={'/sign-in'+suffix}>Sign in</Link></>:<Link href="/">Back to Gradient</Link>}</p>
  </section>;
 }

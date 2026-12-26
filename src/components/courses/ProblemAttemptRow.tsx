@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { getEnrichedResourceById } from '@/lib/curriculum/resource-reader';
 import type { EnrichedProblem } from '@/lib/curriculum/catalog-build';
@@ -51,10 +52,10 @@ export function ProblemAttemptRow({
 }) {
   const [open, setOpen] = useState(false);
   const [attemptStatus, setAttemptStatus] = useState<ProblemAttemptStatusV2>(
-    status?.latestAttempt?.status ?? 'solved_independent'
+    'attempted'
   );
   const [confidence, setConfidence] = useState<ProblemAttemptConfidenceV2>(
-    status?.latestConfidence ?? 'ok'
+    'ok'
   );
   const [explanationNote, setExplanationNote] = useState(
     status?.latestAttempt?.explanationNote ?? ''
@@ -62,12 +63,8 @@ export function ProblemAttemptRow({
   const [complexityNote, setComplexityNote] = useState(
     status?.latestAttempt?.complexityNote ?? ''
   );
-  const [edgeCasesTested, setEdgeCasesTested] = useState(
-    status?.latestAttempt?.edgeCasesTested ?? false
-  );
-  const [durationMinutes, setDurationMinutes] = useState<number>(
-    status?.latestAttempt?.durationMinutes ?? problem.estimatedMinutes
-  );
+  const [edgeCasesTested, setEdgeCasesTested] = useState(false);
+  const [durationMinutes, setDurationMinutes] = useState('');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -84,20 +81,23 @@ export function ProblemAttemptRow({
     setFeedback(null);
     setSaveError(null);
     try {
-      const safeDuration = Number.isFinite(durationMinutes)
-        ? Math.max(0, Math.min(1440, Math.round(durationMinutes)))
-        : problem.estimatedMinutes;
-      await recordProblemAttempt('local_user', {
+      const recorded = await recordProblemAttempt('local_user', {
         problemId: problem.providerKey,
         status: attemptStatus,
         confidence,
         explanationNote: explanationNote.trim(),
         complexityNote: complexityNote.trim(),
         edgeCasesTested,
-        durationMinutes: safeDuration,
+        durationMinutes: Number(durationMinutes),
       });
       await onLogged();
-      setFeedback('Attempt saved.');
+      setAttemptStatus('attempted');
+      setDurationMinutes('');
+      setConfidence('ok');
+      setEdgeCasesTested(false);
+      setFeedback(recorded.nextRevisitAt
+        ? `Attempt saved. Review on ${new Date(recorded.nextRevisitAt).toLocaleDateString()}.`
+        : 'Attempt saved.');
       setOpen(false);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : 'Could not save attempt.');
@@ -112,15 +112,7 @@ export function ProblemAttemptRow({
         <div className={styles.problemInfo}>
           <div className={styles.pillRow}>
             <span className={styles.pill}>#{problem.sheetOrder}</span>
-            <span
-              className={`${styles.pill} ${
-                problem.difficulty === 'hard'
-                  ? styles.pillWarning
-                  : problem.difficulty === 'easy'
-                    ? styles.pillSage
-                    : ''
-              }`}
-            >
+            <span className={styles.pill} data-difficulty={problem.difficulty}>
               {formatDifficultyLabel(problem.difficulty)}
             </span>
             <span
@@ -137,9 +129,9 @@ export function ProblemAttemptRow({
           <h4>{problem.displayTitle}</h4>
           <p className={styles.moduleMeta}>
             {formatMinutesLabel(problem.estimatedMinutes)}
-            {status?.attemptCount ? ` · ${status.attemptCount} attempt(s)` : ''}
+            {status?.attemptCount ? ` · ${status.attemptCount} ${status.attemptCount === 1 ? 'attempt' : 'attempts'}` : ''}
             {status?.nextRevisitAt
-              ? ` · Next revisit ${status.nextRevisitAt.slice(0, 10)}`
+              ? ` · Next revisit ${new Date(status.nextRevisitAt).toLocaleDateString()}`
               : ''}
           </p>
         </div>
@@ -194,7 +186,7 @@ export function ProblemAttemptRow({
 
       {feedback && !open && (
         <p className={styles.statusMessage} role="status">
-          {feedback}
+          {feedback} <Link href="/app/review?tab=upcoming">View schedule →</Link>
         </p>
       )}
 
@@ -221,19 +213,19 @@ export function ProblemAttemptRow({
                 onChange={e => setConfidence(e.target.value as ProblemAttemptConfidenceV2)}
               >
                 <option value="needs_work">Needs work (1 day revisit)</option>
-                <option value="ok">OK (3+ days revisit)</option>
-                <option value="confident">Confident (7+ days revisit)</option>
+                <option value="ok">OK</option>
+                <option value="confident">Confident</option>
               </select>
             </label>
 
             <label className={styles.fieldLabel}>
-              Minutes spent
+              Minutes spent (optional)
               <input
                 type="number"
                 min={0}
                 max={1440}
                 value={durationMinutes}
-                onChange={e => setDurationMinutes(Number(e.target.value))}
+                onChange={e => setDurationMinutes(e.target.value)}
               />
             </label>
           </div>

@@ -171,23 +171,6 @@
   color: var(--ink-secondary);
   white-space: nowrap;
 
-  &[data-difficulty='easy'] {
-    color: var(--sage);
-    background: var(--sage-soft);
-    border-color: transparent;
-  }
-
-  &[data-difficulty='medium'] {
-    color: var(--warning);
-    background: var(--warning-soft);
-    border-color: transparent;
-  }
-
-  &[data-difficulty='hard'] {
-    color: var(--danger);
-    background: var(--danger-soft);
-    border-color: transparent;
-  }
 }
 
 .statusPill {

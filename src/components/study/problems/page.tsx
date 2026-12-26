@@ -1,4 +1,5 @@
 'use client';
+import { formatDifficultyLabel } from '@/lib/curriculum/display';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -72,7 +73,7 @@ function Bank() {
         <select aria-label="Difficulty" value={difficulty} onChange={(e) => level(e.target.value)}>
           <option value="">All levels</option>
           {['easy', 'medium', 'hard'].map((k) => (
-            <option key={k}>{k}</option>
+            <option key={k} value={k}>{formatDifficultyLabel(k)}</option>
           ))}
         </select>
         <select aria-label="Progress" value={status} onChange={(e) => show(e.target.value)}>
@@ -114,7 +115,15 @@ function Bank() {
           ))}
         </details>
       )}
-      {results.slice(0, limit).map((p) => (
+      {!results.length && !supplemental.length && (
+        <p role="status">No matching problems. Try a different title or clear the filters.</p>
+      )}
+      {results.slice(0, limit).map((p) => {
+        const draft = (['cpp', 'python'] as const)
+          .map(lang => ({ lang, entry: entries['code-' + lang + '-problem-' + p.slug] }))
+          .filter(({ entry }) => entry?.code !== undefined)
+          .sort((a, b) => b.entry.updated - a.entry.updated)[0];
+        return (
         <details key={p.slug} className={s.problem} open={params.get('problem') === p.slug}>
           <summary>
             <span className={s.order}>{p.sheetOrder}</span>
@@ -125,7 +134,7 @@ function Bank() {
               </strong>
               <small>{p.patternId?.replace('pattern-', '').replaceAll('-', ' ')}</small>
             </span>
-            <span data-level={p.difficulty}>{p.difficulty}</span>
+            <span data-difficulty={p.difficulty}>{p.difficulty}</span>
             <span>
               {(problemStates[p.providerKey]?.state ?? 'not_started').replaceAll('_', ' ')}
             </span>
@@ -150,8 +159,11 @@ function Bank() {
                   Related guide & labs →
                 </Link>
               )}
-              <Link className={s.external} href={'/app/labs?mode=code&sample=problem-' + p.slug}>
-                Open coding workspace →
+              <Link
+                className={s.external}
+                href={'/app/labs?mode=code&sample=problem-' + p.slug + (draft ? '&lang=' + draft.lang : '')}
+              >
+                {draft ? `Resume ${draft.lang === 'python' ? 'Python' : 'C++'} draft →` : 'Open coding workspace →'}
               </Link>
             </div>
             <details open={params.get('problem') === p.slug}>
@@ -164,7 +176,8 @@ function Bank() {
             </details>
           </div>
         </details>
-      ))}
+        );
+      })}
       {results.length > limit && (
         <button className="buttonSecondary" onClick={() => more(limit + 15)}>
           Show more

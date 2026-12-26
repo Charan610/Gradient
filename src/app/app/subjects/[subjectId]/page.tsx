@@ -181,10 +181,12 @@ export default function SubjectDetailPage({
     'pattern-two-pointers': true,
   });
   const [problemFilter, setProblemFilter] = useState<ProblemFilter>('all');
-  const [problemQuery, setProblemQuery] = useState('');
+  const [patternSearch, setPatternSearch] = useState('');
 
   const { loading: legacyLoading, error: legacyError, completedIds, activeSequence } = useStudyLibrary();
   const { query, setQuery, filter, setFilter } = useLibraryFilters(LESSON_FILTERS);
+  const problemQuery = slug === 'sql' ? query : patternSearch;
+  const setProblemQuery = slug === 'sql' ? setQuery : setPatternSearch;
   const {
     modulesProgress,
     problemStates,

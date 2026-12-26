@@ -320,3 +320,23 @@ html {scroll-padding-block:86px 100px}
 @media (max-width:680px) {
   main :is(input:not([type='checkbox'],[type='radio']),select,textarea) {font-size:16px}
 }
+
+// Difficulty uses its own palette so it stays distinct from completion status.
+span[data-difficulty='easy'] {
+  --level-ink: light-dark(#373a40, #e0e2e5);
+  --level-bg: light-dark(#e9eaec, #36393e);
+}
+span[data-difficulty='medium'] {
+  --level-ink: light-dark(#ad370a, #ffa67f);
+  --level-bg: light-dark(#ffe8dc, #49281d);
+}
+span[data-difficulty='hard'] {
+  --level-ink: light-dark(#a11338, #ff95ac);
+  --level-bg: light-dark(#ffe1e8, #471c2a);
+}
+span[data-difficulty]:is([data-difficulty='easy'], [data-difficulty='medium'], [data-difficulty='hard']) {
+  color: var(--level-ink);
+  background-color: var(--level-bg);
+  border-color: transparent;
+  font-weight: 700;
+}

@@ -13,6 +13,7 @@ interface TaskChecklistProps {
   day: LearningDay;
   initialTaskMap: Record<string, UserTaskProgress>;
   isDayCompleted: boolean;
+  onProgressChange?: (tasks: Record<string, UserTaskProgress>) => void;
   onDayCompletedChange?: () => void;
 }
 
@@ -20,6 +21,7 @@ export function TaskChecklist({
   day,
   initialTaskMap,
   isDayCompleted,
+  onProgressChange,
   onDayCompletedChange
 }: TaskChecklistProps) {
   const router = useRouter();
@@ -42,6 +44,10 @@ export function TaskChecklist({
     setValidationError(null);
     setSuccessMessage(null);
   }, [day.id, initialTaskMap]);
+
+  useEffect(() => {
+    onProgressChange?.(taskMap);
+  }, [onProgressChange, taskMap]);
 
   const updateStatus = async (taskId: string, status: UserTaskProgress['status'], offerUndo = true) => {
     if (locks.current.has(taskId) || finishing.current) return;

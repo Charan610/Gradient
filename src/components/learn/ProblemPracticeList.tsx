@@ -303,13 +303,13 @@ function ProblemRow({
 }: ProblemRowProps) {
   const latest = status.latestAttempt;
   const [attemptStatus, setAttemptStatus] = useState<ProblemAttemptStatusV2>(
-    latest?.status ?? 'solved_independent'
+    'attempted'
   );
   const [confidence, setConfidence] = useState<ProblemAttemptConfidenceV2>(
-    latest?.confidence ?? 'ok'
+    'ok'
   );
   const [durationMinutes, setDurationMinutes] = useState<string>(
-    latest?.durationMinutes ? String(latest.durationMinutes) : String(problem.estimatedMinutes)
+    ''
   );
   const [explanationNote, setExplanationNote] = useState<string>(
     latest?.explanationNote ?? ''
@@ -318,26 +318,16 @@ function ProblemRow({
     latest?.complexityNote ?? ''
   );
   const [edgeCasesTested, setEdgeCasesTested] = useState<boolean>(
-    latest?.edgeCasesTested ?? false
+    false
   );
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (latest) {
-      setAttemptStatus(latest.status);
-      setConfidence(latest.confidence);
-      setExplanationNote(latest.explanationNote);
-      setComplexityNote(latest.complexityNote);
-      setEdgeCasesTested(latest.edgeCasesTested);
-      setDurationMinutes(
-        latest.durationMinutes > 0
-          ? String(latest.durationMinutes)
-          : String(problem.estimatedMinutes)
-      );
-    }
-  }, [latest, problem.estimatedMinutes]);
+    setExplanationNote(latest?.explanationNote ?? '');
+    setComplexityNote(latest?.complexityNote ?? '');
+  }, [latest?.explanationNote, latest?.complexityNote]);
 
   const fallbackResources = useMemo(
     () =>
@@ -368,6 +358,10 @@ function ProblemRow({
         durationMinutes: safeDuration,
       });
       await onSaved();
+      setAttemptStatus('attempted');
+      setConfidence('ok');
+      setEdgeCasesTested(false);
+      setDurationMinutes('');
       setSaveMessage(
         recorded.nextRevisitAt
           ? `Attempt saved. Next spaced revisit: ${formatShortDate(recorded.nextRevisitAt)}.`
@@ -505,13 +499,13 @@ function ProblemRow({
                   onChange={(e) => setConfidence(e.target.value as ProblemAttemptConfidenceV2)}
                 >
                   <option value="needs_work">Needs work (revisit in 1 day)</option>
-                  <option value="ok">OK (spaced [1, 3, 7, 14, 30]d)</option>
+                  <option value="ok">OK</option>
                   <option value="confident">Confident</option>
                 </select>
               </div>
 
               <div className={styles.field}>
-                <label htmlFor={`${formIdPrefix}-duration`}>Minutes spent</label>
+                <label htmlFor={`${formIdPrefix}-duration`}>Minutes spent (optional)</label>
                 <input
                   id={`${formIdPrefix}-duration`}
                   type="number"

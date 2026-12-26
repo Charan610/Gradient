@@ -1,4 +1,5 @@
 'use client';
+import { reviewsForLanguage } from '@/lib/curriculum/review-language';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -45,6 +46,12 @@ interface UpcomingDisplayItem {
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+function problemHref(problem: NonNullable<ReturnType<typeof getProblemByProviderKey>>) {
+  return problem.domain === 'sql'
+    ? '/app/subjects/sql?q=' + encodeURIComponent(problem.slug)
+    : '/app/problems?problem=' + encodeURIComponent(problem.slug);
+}
+
 export default function ReviewPage() {
   const [language, setLanguage] = useState<'cpp' | 'java'>('cpp');
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -53,7 +60,20 @@ export default function ReviewPage() {
   const [problemStates, setProblemStates] = useState<Record<string, UnifiedProblemStatus>>({});
   const [modulesProgress, setModulesProgress] = useState<ModuleProgressMapV2>({});
 
-  const [activeTab, setActiveTab] = useState<ReviewTab>('due');
+  const [activeTab, selectTab] = useState<ReviewTab>('due');
+  useEffect(() => {
+    const sync = () => {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      selectTab(tab === 'upcoming' || tab === 'concepts' || tab === 'problems' ? tab : 'due');
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+  function setActiveTab(tab: ReviewTab) {
+    selectTab(tab);
+    window.history.replaceState(null, '', tab === 'due' ? '/app/review' : '/app/review?tab=' + tab);
+  }
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [scratchNotes, setScratchNotes] = useState<Record<string, string>>({});
 
@@ -76,10 +96,7 @@ export default function ReviewPage() {
       ]);
       setLanguage(prefs.language);
       setProfile(prof);
-      setDueQueue(unified.filter(item => {
-        if (item.source === 'legacy_concept') return prefs.language === 'cpp';
-        return item.source !== 'v2_module' || !!moduleForLanguage(getEnrichedModuleById(item.targetId), prefs.language);
-      }));
+      setDueQueue(reviewsForLanguage(unified, prefs.language));
       setAllLegacyReviews(prefs.language === 'cpp' ? legacyAll : []);
       setProblemStates(deriveProblemStates(attempts));
       setModulesProgress(modMap);
@@ -132,9 +149,9 @@ export default function ReviewPage() {
         id: `upcoming-prob:${status.providerKey}`,
         kindLabel: prob ? `${prob.domain.toUpperCase()} Problem` : 'Problem',
         title: prob?.displayTitle ?? status.providerKey,
-        subtitle: `Status: ${formatProblemStateLabel(status.state)} · ${status.attemptCount} attempt(s)`,
-        scheduleLabel: `Next revisit ${status.nextRevisitAt.slice(0, 10)}`,
-        href: prob?.patternId ? `/app/learn/module/${prob.patternId}` : '/app/subjects/dsa',
+        subtitle: `Status: ${formatProblemStateLabel(status.state)} · ${status.attemptCount} ${status.attemptCount === 1 ? 'attempt' : 'attempts'}`,
+        scheduleLabel: `Next revisit ${new Date(status.nextRevisitAt).toLocaleDateString()}`,
+        href: prob ? problemHref(prob) : '/app/problems',
       });
     }
 
@@ -163,7 +180,7 @@ export default function ReviewPage() {
         kindLabel: 'Module Recall',
         title: mod?.title ?? modProg.moduleId,
         subtitle: `Module status: ${formatModuleStatus(modProg.status)}`,
-        scheduleLabel: `Scheduled ${new Date(dueMs).toISOString().slice(0, 10)} (every ${intervalDays} days)`,
+        scheduleLabel: `Scheduled ${new Date(dueMs).toLocaleDateString()} (every ${intervalDays} days)`,
         href: `/app/learn/module/${modProg.moduleId}`,
       });
     }
@@ -173,7 +190,7 @@ export default function ReviewPage() {
         id: `upcoming-legacy:${rev.id}`,
         kindLabel: 'Guided Concept',
         title: rev.concept_prompt,
-        subtitle: `Interval step ${rev.interval_step} · ${rev.latest_confidence}`,
+        subtitle: `Review ${rev.interval_step} · ${rev.latest_confidence === 'stable' ? 'Recalled independently' : 'Needs revision'}`,
         scheduleLabel: `Learning step ${rev.next_due_day_index}`,
       });
     }
@@ -223,13 +240,10 @@ export default function ReviewPage() {
           status,
           confidence,
           explanationNote:
-            recallNote || prev?.latestAttempt?.explanationNote || 'Reviewed via active recall.',
+            recallNote || prev?.latestAttempt?.explanationNote || '',
           complexityNote: prev?.latestAttempt?.complexityNote ?? '',
-          edgeCasesTested:
-            outcome === 'independent'
-              ? true
-              : (prev?.latestAttempt?.edgeCasesTested ?? false),
-          durationMinutes: 10,
+          edgeCasesTested: false,
+          durationMinutes: 0,
         });
       } else if (item.source === 'v2_module') {
         const existing = modulesProgress[item.targetId];
@@ -267,6 +281,7 @@ export default function ReviewPage() {
         await ProgressRepository.recordReviewAttempt('local_user', item.legacyReview.id, rating);
       }
 
+      setScratchNotes(prev => ({ ...prev, [item.id]: '' }));
       setRevealedMap(prev => {
         const next = { ...prev };
         delete next[item.id];
@@ -431,7 +446,7 @@ export default function ReviewPage() {
                   {item.href && (
                     <div className={styles.buttonRow}>
                       <Link href={item.href} className="buttonSecondary">
-                        Open workspace
+                        {item.id.startsWith('upcoming-prob:') ? 'Try problem again' : 'Open module'}
                       </Link>
                     </div>
                   )}
@@ -512,7 +527,7 @@ export default function ReviewPage() {
               <article key={item.id} className={styles.card}>
                 <div className={styles.cardHeader}>
                   <div className={styles.badgeGroup}>
-                    <span className={styles.intervalBadge}>{badgeLabel}</span>
+                    <span className={styles.intervalBadge} data-difficulty={prob?.difficulty}>{badgeLabel}</span>
                     <span
                       className={clsx(
                         styles.priorityBadge,
@@ -524,7 +539,7 @@ export default function ReviewPage() {
                     </span>
                   </div>
                   <span className={styles.monoMeta}>
-                    {item.dueAt ? `Due ${item.dueAt.slice(0, 10)}` : `Step ${item.dueDayIndex}`}
+                    {item.dueAt ? `Due ${new Date(item.dueAt).toLocaleDateString()}` : `Step ${item.dueDayIndex}`}
                   </span>
                 </div>
 
@@ -533,7 +548,7 @@ export default function ReviewPage() {
                 {item.source === 'v2_problem' && (
                   <p className={styles.promptDetail}>
                     Try recalling the invariant, edge cases, and time/space complexity before
-                    revealing your prior notes or opening LeetCode.
+                    revealing your prior notes. <Link className={styles.extLink} href={prob ? problemHref(prob) : '/app/problems'}>Try problem again →</Link>
                   </p>
                 )}
 
@@ -544,8 +559,10 @@ export default function ReviewPage() {
                   </p>
                 )}
 
-                <label className="sr-only" htmlFor={`recall-note-${item.id}`}>
-                  Your recall attempt notes
+                <label className={styles.promptDetail} htmlFor={`recall-note-${item.id}`}>
+                  {item.source === 'legacy_concept' ? 'Scratchpad · cleared after rating'
+                    : item.source === 'v2_problem' ? 'Optional · replaces your explanation when rated'
+                    : 'Optional · added to your module notes when rated'}
                 </label>
                 <textarea
                   id={`recall-note-${item.id}`}
@@ -648,14 +665,14 @@ export default function ReviewPage() {
                       <RotateCcw size={13} aria-hidden="true" />
                       <span>Needs revision</span>
                     </button>
-                    <button
+                    {item.source !== 'legacy_concept' && <button
                       type="button"
                       className="buttonSecondary"
                       disabled={saving}
                       onClick={() => void handleRecordOutcome(item, 'with_help')}
                     >
-                      <span>Solved with help</span>
-                    </button>
+                      <span>{item.source === 'v2_problem' ? 'Solved with help' : 'Needed a hint'}</span>
+                    </button>}
                     <button
                       type="button"
                       className="buttonPrimary"
@@ -663,7 +680,7 @@ export default function ReviewPage() {
                       onClick={() => void handleRecordOutcome(item, 'independent')}
                     >
                       <Check size={14} aria-hidden="true" />
-                      <span>Solved independently</span>
+                      <span>{item.source === 'v2_problem' ? 'Solved independently' : 'Recalled independently'}</span>
                     </button>
                   </div>
                 )}

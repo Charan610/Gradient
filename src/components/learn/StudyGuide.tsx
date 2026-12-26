@@ -14,13 +14,12 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
   const [attempt, setAttempt] = useState('');
   const guide = STUDY_GUIDANCE[day.sequence_index];
   if (!guide) return null;
-  const requiredMinutes = day.tasks.filter(t => t.required).reduce((sum, t) => sum + t.estimate_minutes, 0);
   return (
     <section className={styles.card} aria-labelledby={`guide-${day.id}`}>
       {guide.example?.code ? <>
         <h2>The idea</h2>
         <p className={styles.explanation}>{guide.explanation}</p>
-        {day.sequence_index === 1 && <Link href="/setup/cpp">Need a compiler? Set up C++</Link>}
+        {day.sequence_index === 1 && <Link href="/setup/cpp" target="_blank" rel="noopener">Need a compiler? Set up C++</Link>}
         <h2>Worked example</h2>
         <pre className={styles.program}><code>{guide.example.code}</code></pre>
         {guide.example.input && <p>Input · <code>{guide.example.input}</code></p>}
@@ -44,7 +43,7 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
         <p className={styles.note}>These answers are for practice. Save anything you want to keep in lesson notes.</p>
       </> : <>
         <h2>Learn and practise</h2>
-        <p className={styles.pacing}>{requiredMinutes} min of required work · {minutes} min per session</p>
+        <p className={styles.pacing}>{minutes} min per session</p>
       {guide.explanation && <div className={styles.source}><h3>The idea</h3><p>{guide.explanation}</p></div>}
       {guide.example && <div className={styles.source}><h3>Trace a worked example</h3><p><strong>Input:</strong> {guide.example.input}</p><p><strong>Expected output:</strong> {guide.example.output}</p><p>{guide.example.reasoning}</p></div>}
       <ol className={styles.steps}>
@@ -84,7 +83,7 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
         <p>Save your code link, one normal input, one boundary case, and the result you expected. Add a sentence about an error you fixed. Mark the task complete only when you can explain the solution without copying.</p>
         <p>Next session, try the recall question before opening your notes. If you cannot answer yet, review the explanation and try a fresh example.</p>
       </details>
-      <p className={styles.note}>Checks are self-assessed. This lesson does not run or grade your code. <Link href="/app/labs?mode=code">Trace an example in Visual labs →</Link></p>
+      <p className={styles.note}>Checks are self-assessed. This lesson does not run or grade your code. <Link href="/app/labs?mode=code">Explore an array example in Visual labs →</Link></p>
     </section>
   );
 }
