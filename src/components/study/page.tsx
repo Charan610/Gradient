@@ -1,13 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { unitUrl, trackRoutes } from '@/lib/practice/routes';
+import { usePathname, useSearchParams, useRouter } from 'next/navigation';
 import { Notes, useBook } from './notebook';
-import { useV2Workspace } from '@/components/courses/useStudyLibrary';
-import { ProblemAttemptRow } from '@/components/courses/ProblemAttemptRow';
-import { getProblemByProviderKey } from '@/lib/curriculum/problem-reader';
 import { tracks, searchUnits, type Unit } from '@/lib/practice/catalog';
-import extras from '@/lib/practice/extras.json';
 import { traces } from '@/lib/practice/traces';
 import prompts from '@/lib/practice/prompts.json';
 import { practiceProgress } from '@/lib/practice/progress';
@@ -115,53 +112,35 @@ function StudyPrompts({ topic }: { topic: string }) {
   );
 }
 
-function Problems({ problems }: { problems: NonNullable<Unit['problems']> }) {
-  const { problemStates, refresh, loading, error } = useV2Workspace();
-  if (loading) return <p role="status">Loading practice history…</p>;
-  if (error) return <p role="alert">Could not load attempts. Reload to retry.</p>;
-  return (
-    <section>
-      <h3>Practice problems and sheets</h3>
-      {problems.map((p) => {
-        const match = getProblemByProviderKey(p.slug);
-        const extra = extras.find((e) => e.slug === p.slug);
-        if (extra)
-          return (
-            <Link
-              key={p.slug}
-              className={s.external}
-              href={'/app/subjects/practice?track=extra&unit=' + extra.id}
-            >
-              {p.title} · checklist & code →
-            </Link>
-          );
-        return match?.domain === 'dsa' ? (
-          <ProblemAttemptRow
-            key={p.slug}
-            problem={match}
-            status={problemStates[match.providerKey]}
-            onLogged={refresh}
-          />
-        ) : (
-          <a
-            className={s.external}
-            key={p.url}
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {p.title} ↗
-          </a>
-        );
-      })}
-    </section>
-  );
-}
+const Problems = lazy(() => import('./PlanProblems'));
 
 function Library() {
   const params = useSearchParams();
   const router = useRouter();
-  const track = tracks.find((t) => t.id === params.get('track')) ?? tracks[0];
+  const path = usePathname();
+  const plans = tracks.filter((t) => trackRoutes[t.id].startsWith('/app/plans?'));
+  const isPlan = path === '/app/plans';
+  const track =
+    (isPlan
+      ? plans.find((t) => t.id === params.get('track'))
+      : tracks.find((t) => trackRoutes[t.id] === path)) ?? plans[0];
+  const titles: Record<string, string> = {
+    builds: 'Project ideas',
+    patterns: 'Pattern guides',
+    extra: 'Extra problems',
+    career: 'Interview prep',
+    drills: 'DSA drills',
+    books: 'Study methods',
+  };
+  const help: Record<string, string> = {
+    builds: 'Pick a brief, work through its milestones and save a demo link in your notebook.',
+    patterns: 'Recognize a problem, reason through its constraints and try a related lab.',
+    extra: 'These ten challenges have separate checklists and leave your course total unchanged.',
+    career: 'Check your interview skills and prepare examples from your own work.',
+    drills: 'Predict the result, step through an example and test your own input.',
+    books: 'Use these short workflows to plan, test and explain your work.',
+  };
+
   const { entries } = useBook();
   const unit = params.get('unit');
   const [expanded, expand] = useState<Record<string, boolean>>(unit ? { [unit]: true } : {});
@@ -223,32 +202,40 @@ function Library() {
   const total = track.units.filter((u) => count(u) === u.tasks.length).length;
   return (
     <div>
-      <h2>Study plans</h2>
-      <p>Optional practice. Your main lesson sequence stays the same.</p>
-      <select
-        className={s.trackSelect}
-        aria-label="Choose a study plan"
-        value={track.id}
-        onChange={(e) => router.push('/app/subjects/practice?track=' + e.target.value)}
-      >
-        {tracks.map((t) => (
-          <option key={t.id} value={t.id}>
-            {t.title} · {t.units.length}
-          </option>
-        ))}
-      </select>
-      <nav className={s.row + ' ' + s.tracks} aria-label="Practice tracks">
-        {tracks.map((t) => (
-          <Link
-            key={t.id}
-            href={'/app/subjects/practice?track=' + t.id}
-            aria-current={track === t ? 'page' : undefined}
-            onClick={() => setQuery('')}
+      <h1>{isPlan ? 'Study plans' : titles[track.id]}</h1>
+      <p>
+        {isPlan
+          ? 'Choose a self-paced plan alongside your course. Your daily lesson order stays the same.'
+          : help[track.id]}
+      </p>
+      {isPlan && (
+        <>
+          <select
+            className={s.trackSelect}
+            aria-label="Choose a study plan"
+            value={track.id}
+            onChange={(e) => router.push('/app/plans?track=' + e.target.value)}
           >
-            {t.title}
-          </Link>
-        ))}
-      </nav>
+            {plans.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.title} · {t.units.length}
+              </option>
+            ))}
+          </select>
+          <nav className={s.row + ' ' + s.tracks} aria-label="Study plans">
+            {plans.map((t) => (
+              <Link
+                key={t.id}
+                href={'/app/plans?track=' + t.id}
+                aria-current={track === t ? 'page' : undefined}
+                onClick={() => setQuery('')}
+              >
+                {t.title}
+              </Link>
+            ))}
+          </nav>
+        </>
+      )}
       <div className={s.row}>
         <input
           type="search"
@@ -261,7 +248,7 @@ function Library() {
           <input type="checkbox" checked={unfinished} onChange={(e) => filter(e.target.checked)} />
           Unfinished only
         </label>
-        <span>
+        <span aria-live="polite">
           {total} of {track.units.length} complete
         </span>
       </div>
@@ -304,15 +291,12 @@ function Library() {
               <p>{u.focus}</p>
               {u.guide && (
                 <div className={s.row}>
-                  <Link
-                    className={s.external}
-                    href={'/app/subjects/practice?track=patterns&unit=' + u.guide}
-                  >
+                  <Link className={s.external} href={'/app/problems/patterns?unit=' + u.guide}>
                     Related guide & labs →
                   </Link>
                   <Link
                     className={s.external}
-                    href={'/app/subjects/practice/labs?mode=code&sample=problem-' + u.slug}
+                    href={'/app/labs?mode=code&sample=problem-' + u.slug}
                   >
                     Open coding workspace →
                   </Link>
@@ -321,26 +305,18 @@ function Library() {
               {u.labs && (
                 <div className={s.row}>
                   {u.labs.map((l) => (
-                    <Link
-                      key={l.id}
-                      className={s.external}
-                      href={'/app/subjects/practice/labs?lab=' + l.id}
-                    >
+                    <Link key={l.id} className={s.external} href={'/app/labs?lab=' + l.id}>
                       {l.title} →
                     </Link>
                   ))}
                 </div>
               )}
               {u.snippet && <pre>{u.snippet}</pre>}
-              {u.lesson && (
-                <Link href="/app/subjects/practice/labs?mode=system">
-                  Explore system simulations →
-                </Link>
-              )}
+              {u.lesson && <Link href="/app/labs?mode=system">Explore system simulations →</Link>}
               {u.answer && (
                 <Link
                   href={
-                    '/app/subjects/practice/labs?lab=' +
+                    '/app/labs?lab=' +
                     (
                       {
                         arrays: 'array',
@@ -356,7 +332,7 @@ function Library() {
                 </Link>
               )}
               {track.id === 'dsa' && (
-                <Link href={'/app/subjects/practice/labs?week=' + u.id.split('-w')[1]}>
+                <Link href={'/app/labs?week=' + u.id.split('-w')[1]}>
                   Find labs for this week →
                 </Link>
               )}
@@ -410,12 +386,12 @@ function Library() {
                   ))}
                 </section>
               ) : null}
-              {!!u.problems?.length && <Problems problems={u.problems} />}
-              <Notes
-                id={'unit-' + u.id}
-                title={u.title}
-                route={'/app/subjects/practice?track=' + track.id + '&unit=' + u.id}
-              />
+              {!!u.problems?.length && (
+                <Suspense fallback={<p role="status">Opening problems…</p>}>
+                  <Problems problems={u.problems} />
+                </Suspense>
+              )}
+              <Notes id={'unit-' + u.id} title={u.title} route={unitUrl(track.id, u.id)} />
               <StudyPrompts topic={u.title} />
             </div>
           )}

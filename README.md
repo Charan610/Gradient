@@ -78,9 +78,9 @@ Phase 2 verification and known limits are recorded in `docs/PHASE2_DELIVERY.md`.
 
 The UI uses locally served Manrope (license in public/fonts/OFL.txt), a flat surface system and keyboard-accessible navigation/search. Public metadata, favicon/social cards, sitemap, privacy, terms and a branded 404 are included. Private workspace and sign-in routes are marked noindex. Set NEXT_PUBLIC_SITE_URL to the actual production origin when deploying; local fallback is http://localhost:3000. See docs/PHASE3_DELIVERY.md for audit results and remaining validation limits.
 
-## Practice library
+## Workspace navigation
 
-Open **Courses → Practice library** or use workspace search. The optional plans work alongside the main sequence. Checklist marks are scoped to your workspace and included in version 2 study backups. A checked item does not advance a lesson or count as a solved problem. For matching DSA questions, logging an attempt uses the same record as the DSA course. Other links open external resources. Prompt text is copied locally on request.
+Use the sidebar or the navigation menu on smaller screens. Search with Ctrl+K or Command+K to open a specific problem, exercise, lab or deck. Today offers shortcuts and recent notebook entries. Progress keeps independent study totals separate from the guided sequence. The optional plans work alongside the main sequence. Checklist marks are scoped to your workspace and included in version 2 study backups. A checked item does not advance a lesson or count as a solved problem. For matching DSA questions, logging an attempt uses the same record as the DSA course. Other links open external resources. Prompt text is copied locally on request.
 
 The editable study material in `src/lib/practice/` consolidates these public projects from the same account.
 
@@ -93,15 +93,17 @@ Keep unit IDs and task positions stable when editing. Saved checks use the unit 
 
 ### Where to find each feature
 
-| Practice section | What you can do |
+| Area | What you can do |
 | --- | --- |
-| [Study plans](https://gradient-inky.vercel.app/app/subjects/practice) | Choose a plan, filter unfinished units, keep notes or bookmark a topic. The 31 pattern guides link to related labs. Projects, interview preparation and study methods have separate checklists. |
-| [Problem finder](https://gradient-inky.vercel.app/app/subjects/practice/problems) | Filter the 300 course problems by pattern, difficulty and progress. Ten supplementary problems have their own checklists and stay outside the course total. |
-| [Visual labs](https://gradient-inky.vercel.app/app/subjects/practice/labs) | Edit inputs for 50 algorithms, compare eight system models, or trace C++ and Python. Step, scrub, play or pause. Save a session to reopen its inputs and position. Run saved code again to regenerate its trace. |
-| [Recall & tools](https://gradient-inky.vercel.app/app/subjects/practice/review) | Use nine flashcard and quiz decks. Mark learned cards, revisit missed questions and copy reusable prompt templates. |
-| [Notebook](https://gradient-inky.vercel.app/app/subjects/practice/saved) | Search saved sessions, bookmarks, notes and quiz results. Remove individual records or export a complete study backup in Settings. |
+| [Learn](https://gradient-inky.vercel.app/app/subjects) | Follow a course, check your roadmap or open a self-paced study plan. Resources includes tools, prompts and study methods. |
+| [Problems](https://gradient-inky.vercel.app/app/problems) | Browse 300 DSA problems, 31 pattern guides, five drills and ten supplemental problems. Expand a problem to log an attempt, take notes or write code. |
+| [Visual labs](https://gradient-inky.vercel.app/app/labs) | Edit inputs for 50 algorithms, compare eight system models or trace C++ and Python. Save a session to reopen its inputs and position. Run saved code again to regenerate its trace. |
+| [Projects](https://gradient-inky.vercel.app/app/projects) | Work on active projects or choose a new brief from Project ideas. |
+| [Review](https://gradient-inky.vercel.app/app/review) | Clear the scheduled queue or choose one of nine independent flashcard and quiz decks. |
+| [Career](https://gradient-inky.vercel.app/app/career) | Prepare for interviews, explore internships and placements, or track applications. |
+| [Notebook](https://gradient-inky.vercel.app/app/notebook) | Filter saved sessions, bookmarks, notes and quiz results. Remove individual records or export a complete study backup in Settings. |
 
-The focus timer lasts for the current Practice visit. Use **Save session** before leaving an editor or switching languages. Problem drafts are separate per language. The notebook uses the existing workspace lock, restore revision and version 2 backup validator. A notebook can hold up to 1.5 MB of JSON within the overall 5 MB backup limit. Save only non-sensitive examples.
+Older links under `/app/subjects/practice` redirect to the corresponding section. The underlying records and IDs are unchanged. The focus timer stays active across workspace navigation and resets on a full page reload. Use **Save session** before leaving an editor or switching languages. Problem drafts are separate per language. The notebook uses the existing workspace lock, restore revision and version 2 backup validator. A notebook can hold up to 1.5 MB of JSON within the overall 5 MB backup limit. Save only non-sensitive examples.
 
 ### Integration notes
 

@@ -1,3 +1,4 @@
+import studyLinks from '../generated/study-links.json';
 import { LEARNING_DAYS, PHASES, RESOURCES } from './curriculum-data';
 import { COURSE_GUIDES } from './course-guides';
 import {
@@ -23,18 +24,22 @@ interface SearchEntry extends LibraryResult {
 }
 
 const destinations: LibraryResult[] = [
-  { id: 'today', title: 'Home · your next learning step', href: '/app/today', kind: 'Workspace' },
-  { id: 'pattern-guides', title: 'Pattern guides · DSA strategies and labs', href: '/app/subjects/practice?track=patterns', kind: 'Practice' },
-  { id: 'project-briefs', title: 'Project briefs · portfolio exercises', href: '/app/subjects/practice?track=builds', kind: 'Practice' },
-  { id: 'practice-labs', title: 'Algorithm visualizer · C++ and Python code tracing · system simulations', href: '/app/subjects/practice/labs', kind: 'Practice' },
-  { id: 'practice-review', title: 'Flashcards, quizzes, tools and prompts', href: '/app/subjects/practice/review', kind: 'Practice' },
-  { id: 'practice-saved', title: 'Saved practice · bookmarks and notes', href: '/app/subjects/practice/saved', kind: 'Practice' },
-  { id: 'practice-problems', title: 'DSA problem finder', href: '/app/subjects/practice/problems', kind: 'Practice' },
-  { id: 'practice', title: 'Practice library · DSA drills and study prompts', href: '/app/subjects/practice', kind: 'Workspace' },
-  { id: 'backend-plan', title: 'Backend · 36-week Python plan', href: '/app/subjects/practice?track=backend', kind: 'Practice' },
-  { id: 'dsa-plan', title: 'DSA · 48-week plan', href: '/app/subjects/practice?track=dsa', kind: 'Practice' },
-  { id: 'design-practice', title: 'System design exercises', href: '/app/subjects/practice?track=design', kind: 'Practice' },
-  { id: 'roadmap-practice', title: 'CS core and web development checklists', href: '/app/subjects/practice?track=roadmaps', kind: 'Practice' },
+  { id: 'today', title: 'Today · your next learning step', href: '/app/today', kind: 'Workspace' },
+  { id: 'pattern-guides', title: 'Pattern guides · DSA strategies and labs', href: '/app/problems/patterns', kind: 'Workspace' },
+  { id: 'project-briefs', title: 'Project briefs · portfolio exercises', href: '/app/projects/ideas', kind: 'Workspace' },
+  { id: 'practice-labs', title: 'Algorithm visualizer · C++ and Python code tracing · system simulations', href: '/app/labs', kind: 'Workspace' },
+  { id: 'practice-review', title: 'Flashcards & quizzes', href: '/app/flashcards', kind: 'Workspace' },
+  { id: 'practice-saved', title: 'Notebook · bookmarks, notes and saved code', href: '/app/notebook', kind: 'Workspace' },
+  { id: 'practice-problems', title: 'DSA problem finder', href: '/app/problems', kind: 'Workspace' },
+  { id:'tracer',title:'Code tracer · C++ and Python editor',href:'/app/labs?mode=code',kind:'Lab' },
+  { id:'tools',title:'Tools & prompts',href:'/app/resources/tools',kind:'Resources' },
+  { id:'methods',title:'Study methods',href:'/app/resources/methods',kind:'Resources' },
+  { id:'interview',title:'Interview prep',href:'/app/career/interview',kind:'Career' },
+  { id: 'practice', title: 'Study plans · DSA, backend, design and CS', href: '/app/plans', kind: 'Workspace' },
+  { id: 'backend-plan', title: 'Backend · 36-week Python plan', href: '/app/plans?track=backend', kind: 'Workspace' },
+  { id: 'dsa-plan', title: 'DSA · 48-week plan', href: '/app/plans?track=dsa', kind: 'Workspace' },
+  { id: 'design-practice', title: 'System design exercises', href: '/app/plans?track=design', kind: 'Workspace' },
+  { id: 'roadmap-practice', title: 'CS core and web development checklists', href: '/app/plans?track=roadmaps', kind: 'Workspace' },
   { id: 'courses', title: 'Learn · browse your courses', href: '/app/subjects', kind: 'Workspace' },
   { id: 'progress', title: 'Progress · your saved learning', href: '/app/insights', kind: 'Workspace' },
   { id: 'career', title: 'Career · projects and opportunities', href: '/app/career', kind: 'Workspace' },
@@ -62,6 +67,9 @@ function buildSearchIndex(): SearchEntry[] {
     });
   }
 
+  for(const link of studyLinks){
+    entries.push({...link,exactKeys:[link.title.toLowerCase()],searchHaystack:(link.title+' '+link.kind).toLowerCase()})
+  }
   for (const course of COURSE_GUIDES) {
     entries.push({
       id: `course-${course.id}`,
@@ -110,7 +118,7 @@ function buildSearchIndex(): SearchEntry[] {
     entries.push({
       id: `pattern-${pattern.id}`,
       title: `Pattern #${pattern.order} · ${pattern.title}`,
-      href: `/app/subjects/dsa?pattern=${encodeURIComponent(pattern.id)}`,
+      href: `/app/problems?pattern=${encodeURIComponent(pattern.id)}`,
       kind: 'Pattern',
       exactKeys: [pattern.id.toLowerCase(), pattern.title.toLowerCase()],
       searchHaystack: `${pattern.id} ${pattern.title} ${pattern.readyWhen}`.toLowerCase(),
@@ -118,11 +126,11 @@ function buildSearchIndex(): SearchEntry[] {
   }
 
   for (const prob of getAllProblemsEnriched()) {
-    const baseHref = prob.domain === 'sql' ? '/app/subjects/sql' : '/app/subjects/dsa';
+    const baseHref = prob.domain === 'sql' ? '/app/subjects/sql?q=' : '/app/problems?problem=';
     entries.push({
       id: `problem-${prob.providerKey}`,
       title: `${prob.displayTitle} (${formatDifficultyLabel(prob.difficulty)})`,
-      href: `${baseHref}?q=${encodeURIComponent(prob.slug)}`,
+      href: `${baseHref}${encodeURIComponent(prob.slug)}`,
       kind: prob.domain === 'sql' ? 'SQL Problem' : 'DSA Problem',
       exactKeys: [
         prob.id.toLowerCase(),

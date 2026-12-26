@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Flag, Search } from 'lucide-react';
 import libraryStyles from '@/components/courses/Courses.module.scss';
-import { AppShell } from '@/components/layout/AppShell';
 import { getAllModulesEnriched } from '@/lib/curriculum/module-reader';
 import { getAllResourcesEnriched, getEnrichedResourceById } from '@/lib/curriculum/resource-reader';
 import { type EnrichedModule, type EnrichedResource } from '@/lib/curriculum/catalog-build';
@@ -153,7 +152,7 @@ export default function ResourcesPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <header className={libraryStyles.heading}>
         <div>
           <h1>Resources</h1>
@@ -329,6 +328,6 @@ export default function ResourcesPage() {
           );
         })}
       </div>
-    </AppShell>
+    </>
   );
 }

@@ -11,7 +11,6 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
 import { getEnrichedMonthlyPlan } from '@/lib/curriculum/plan-reader';
@@ -145,7 +144,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
     const monthWeeks = weeklyTimeline.filter(w => w.monthNumber === monthPlan.month);
 
     return (
-      <AppShell>
+      <>
         <div className={detailStyles.header}>
           <Link href="/app/roadmap" className={detailStyles.backLink}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -247,7 +246,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
             ))}
           </div>
         </section>
-      </AppShell>
+      </>
     );
   }
 
@@ -325,7 +324,7 @@ export default function PhaseDetailPage({ params }: PageProps) {
   };
 
   return (
-    <AppShell>
+    <>
       <div className={detailStyles.header}>
         <Link href="/app/roadmap" className={detailStyles.backLink}>
           <ArrowLeft size={14} aria-hidden="true" />
@@ -505,6 +504,6 @@ export default function PhaseDetailPage({ params }: PageProps) {
           )}
         </aside>
       </div>
-    </AppShell>
+    </>
   );
 }

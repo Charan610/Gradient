@@ -84,7 +84,7 @@ export function StudyGuide({ day, minutes = 90 }: { day: LearningDay; minutes?: 
         <p>Save your code link, one normal input, one boundary case, and the result you expected. Add a sentence about an error you fixed. Mark the task complete only when you can explain the solution without copying.</p>
         <p>Next session, try the recall question before opening your notes. If you cannot answer yet, review the explanation and try a fresh example.</p>
       </details>
-      <p className={styles.note}>Checks are self-assessed. This lesson does not run or grade your code. Use Visual labs in Practice to trace an example.</p>
+      <p className={styles.note}>Checks are self-assessed. This lesson does not run or grade your code. <Link href="/app/labs?mode=code">Trace an example in Visual labs →</Link></p>
     </section>
   );
 }

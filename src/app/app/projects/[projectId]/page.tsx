@@ -4,7 +4,6 @@ import { milestoneDone, projectDescription } from '@/lib/curriculum/project-summ
 import React, { use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Check, ExternalLink, HelpCircle, Plus, Trash2 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { findCourseModule } from '@/lib/curriculum/course-index';
 import {
@@ -86,7 +85,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
 
   if (!proj) {
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <Link href="/app/projects" className={styles.backLink}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -102,7 +101,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
             </Link>
           </div>
         </div>
-      </AppShell>
+      </>
     );
   }
 
@@ -170,7 +169,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const isOptionalPostInternship = proj.id === 'project-c';
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.headerArea}>
           <Link href="/app/projects" className={styles.backLink}>
@@ -440,6 +439,6 @@ export default function ProjectDetailPage({ params }: PageProps) {
           </aside>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

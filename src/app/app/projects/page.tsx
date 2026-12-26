@@ -4,7 +4,6 @@ import { projectSummary, projectDescription } from '@/lib/curriculum/project-sum
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { findCourseModule } from '@/lib/curriculum/course-index';
 import {
@@ -49,7 +48,7 @@ export default function ProjectsPage() {
   const activePath = preferences?.activePath ?? 'internship-30w';
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.headerArea}>
           <h1 className={styles.title}>Projects</h1>
@@ -173,6 +172,6 @@ export default function ProjectsPage() {
           })}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

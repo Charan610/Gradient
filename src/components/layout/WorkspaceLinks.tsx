@@ -1,31 +1,24 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { WORKSPACE_LINKS, workspaceGroup } from './workspace-navigation';
-import styles from './WorkspaceLinks.module.scss';
-
+import { views } from './workspace-navigation';
+import s from './AppShell.module.scss';
 export function WorkspaceLinks() {
-  const pathname = usePathname();
-  const group = workspaceGroup(pathname);
-  if (pathname.startsWith('/app/learn/') || group === 'home' || group === 'profile') return null;
-
+  const path = usePathname();
+  const group = views.find((items) => items.some(([url]) => url === path));
+  if (!group) return null;
   return (
-    <nav className={styles.links} aria-label={`${group} navigation`}>
-      {WORKSPACE_LINKS[group].map(link => {
-        const isActive =
-          pathname === link.href ||
-          (link.href === '/app/subjects' && pathname.startsWith('/app/subjects/') && !pathname.startsWith('/app/subjects/practice')) ||
-          (link.href !== '/app/career' && link.href !== '/app/subjects' && pathname.startsWith(`${link.href}/`));
-        return (
-          <Link prefetch={false}
-            key={link.href}
-            href={link.href}
-            aria-current={isActive ? 'page' : undefined}
-          >
-            {link.label}
-          </Link>
-        );
-      })}
+    <nav className={s.views} aria-label={group[0][1] + ' sections'}>
+      {group.map(([url, label]) => (
+        <Link
+          key={url}
+          href={url}
+          prefetch={false}
+          aria-current={path === url ? 'page' : undefined}
+        >
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }

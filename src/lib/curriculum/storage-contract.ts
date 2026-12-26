@@ -1004,7 +1004,7 @@ function validateLegacyRecordsMap(
 
 export const EntrySchema = z.object({
   title: z.string().max(200).optional(),
-  route: z.string().regex(/^\/app\/subjects\/practice(?:\/[a-z]+)?(?:\?[a-zA-Z0-9_=&-]+)?$/).max(300).optional(),
+  route: z.string().regex(/^\/app\/(?:subjects\/practice(?:\/[a-z]+)?|plans|labs|problems(?:\/(?:patterns|extra|drills))?|flashcards|projects\/ideas|career\/interview|resources\/methods)(?:\?[a-zA-Z0-9_=&-]+)?$/).max(300).optional(),
   note: z.string().max(3000).optional(),
   pinned: z.boolean().optional(),
   code: z.string().max(20000).optional(),

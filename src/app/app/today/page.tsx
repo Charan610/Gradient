@@ -1,4 +1,5 @@
 'use client';
+import {TodayActions} from '@/components/study/Connections';
 import { chapterProgress, chapterHref, type ProgressView } from '@/lib/curriculum/cpp-chapters';
 
 import Link from 'next/link';
@@ -13,7 +14,6 @@ import {
   Clock,
 } from 'lucide-react';
 import { BackupReminder } from '@/components/backup/BackupReminder';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { getModulesForPath } from '@/lib/curriculum/course-index';
 import {
@@ -379,7 +379,7 @@ export default function TodayPage() {
   const duePreview = data ? data.revisionQueue.slice(0, 3) : [];
 
   return (
-    <AppShell>
+    <>
       <div className={styles.home}>
         <header className={styles.heading}>
           <h1>Today</h1>
@@ -652,6 +652,7 @@ export default function TodayPage() {
               </section>
             )}
 
+            <TodayActions due={data.revisionQueue.length}/>
             {nextLesson && <section className={styles.nextLesson} aria-label="Up next">
               <span>Up next · Lesson {nextLesson.sequence_index}</span>
               <Link prefetch={false} href={'/app/learn/P0/'+nextLesson.id}>
@@ -719,6 +720,6 @@ export default function TodayPage() {
           </>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

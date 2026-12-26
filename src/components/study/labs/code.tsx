@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import extraProblems from '@/lib/practice/extras.json';
+import Link from 'next/link';
 import cpp from '@/lib/labs/cpp-trace';
 import python from '@/lib/labs/python-examples';
 import { runPython, type Execution } from '@/lib/labs/python';
@@ -143,8 +145,8 @@ function Editor({ name, language, source }: { name: string; language: string; so
       <Notes
         key={key}
         id={key}
-        route={'/app/subjects/practice/labs?mode=code&lang=' + language + '&sample=' + name}
-        title={(py ? 'Python' : 'C++') + ' · ' + name}
+        route={'/app/labs?mode=code&lang=' + language + '&sample=' + name}
+        title={(py ? 'Python' : 'C++') + ' · ' + name.replace(/^problem-/, '').replaceAll('-', ' ')}
         session={{ code: text, input: stdin, step }}
       />
     </>
@@ -192,8 +194,17 @@ export function Code({ lang, sample }: { lang: string | null; sample: string | n
       </div>
       {problem && (
         <p>
-          Use your own examples for this problem. Save a separate draft per language. Running a
-          trace does not grade your answer.
+          <Link
+            className={s.external}
+            href={
+              extraProblems.some((p) => p.slug === problem.slice(8))
+                ? '/app/problems/extra?unit=extra-' + problem.slice(8).replaceAll('_', '-')
+                : '/app/problems?problem=' + problem.slice(8)
+            }
+          >
+            ← Back to problem
+          </Link>
+          Save a separate draft per language. Running a trace does not grade your answer.
         </p>
       )}
       <Editor key={language + name} language={language} name={name} source={examples[name]} />

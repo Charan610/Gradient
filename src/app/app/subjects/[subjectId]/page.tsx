@@ -15,7 +15,6 @@ import {
   Play,
   Search,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { StudyGuide } from '@/components/learn/StudyGuide';
 import { CourseInterest } from '@/components/courses/CourseInterest';
 import {
@@ -202,8 +201,8 @@ export default function SubjectDetailPage({
   const allPatterns = useMemo(() => getAllPatternsEnriched(), []);
   const sqlProblems = useMemo(() => getSqlProblemsEnriched(), []);
 
-  if (v2Loading) return <AppShell><p role="status">Loading courses…</p></AppShell>;
-  if (!preferences) return <AppShell><p role="alert">Could not load your language preference. Please reload.</p></AppShell>;
+  if (v2Loading) return <><p role="status">Loading courses…</p></>;
+  if (!preferences) return <><p role="alert">Could not load your language preference. Please reload.</p></>;
 
   const subject = SUBJECTS.find(
     item => item.id.toLowerCase() === slug || item.slug === slug
@@ -251,7 +250,7 @@ export default function SubjectDetailPage({
     const hasActiveProblemQuery = problemQuery.trim().length > 0;
 
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -261,7 +260,7 @@ export default function SubjectDetailPage({
           <header className={styles.heading}>
             <div>
               <h1>Data structures and algorithms</h1>
-              <Link className={styles.back} href="/app/subjects/practice?track=dsa">48-week plan and interactive drills →</Link>
+              <Link className={styles.back} href="/app/plans?track=dsa">48-week plan →</Link> <Link className={styles.back} href="/app/problems">Problem bank →</Link>
               <p>{solvedDsa} of {totalDsa} problems solved. Pick a pattern, try a problem and save your attempt.</p>
             </div>
             <Link href="/app/review" className="buttonSecondary">
@@ -534,7 +533,7 @@ export default function SubjectDetailPage({
             </>
           )}
         </div>
-      </AppShell>
+      </>
     );
   }
 
@@ -550,7 +549,7 @@ export default function SubjectDetailPage({
     ).length;
 
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -695,7 +694,7 @@ export default function SubjectDetailPage({
             );
           })}
         </div>
-      </AppShell>
+      </>
     );
   }
 
@@ -759,18 +758,18 @@ export default function SubjectDetailPage({
   };
 
   if ((language === 'cpp' && ['java', 'spring'].includes(slug)) || (language === 'java' && slug === 'cpp')) {
-    return <AppShell><div className={styles.page}>
+    return <><div className={styles.page}>
       <h1>This course uses a different language</h1>
       <Link href="/app/subjects">Back to your courses</Link>
       <Link href="/app/settings">Change language</Link>
-    </div></AppShell>;
+    </div></>;
   }
 
   if (v2TrackConfigs[slug]) {
     const cfg = v2TrackConfigs[slug];
     const mods = allModules.filter(cfg.filter);
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <Link href="/app/subjects" className={styles.back}>
             <ArrowLeft size={14} aria-hidden="true" />
@@ -781,8 +780,8 @@ export default function SubjectDetailPage({
               <span className={styles.eyebrow}>{cfg.eyebrow}</span>
               <h1>{cfg.title}</h1>
               <p>{cfg.description}</p>
-              {slug === 'fastapi' && <Link className={styles.back} href="/app/subjects/practice?track=backend">36-week backend plan →</Link>}
-              {slug === 'cs-core' && <Link className={styles.back} href="/app/subjects/practice?track=design">System design exercises →</Link>}
+              {slug === 'fastapi' && <Link className={styles.back} href="/app/plans?track=backend">36-week backend plan →</Link>}
+              {slug === 'cs-core' && <Link className={styles.back} href="/app/plans?track=design">System design exercises →</Link>}
             </div>
             <Link href="/app/roadmap" className="buttonSecondary">
               View in 30-week roadmap
@@ -798,14 +797,14 @@ export default function SubjectDetailPage({
             modulesProgress={modulesProgress}
           />
         </div>
-      </AppShell>
+      </>
     );
   }
 
   // 4. LEGACY COURSE & SLUG SUPPORT (cpp / C / CS / BE / AI) + ENRICHED MODULES BRIDGE
   if (!course && slug !== 'c') {
     return (
-      <AppShell>
+      <>
         <div className={styles.empty}>
           <h1>Course not found</h1>
           <p>This course is not in your learning library.</p>
@@ -813,16 +812,16 @@ export default function SubjectDetailPage({
             Browse courses
           </Link>
         </div>
-      </AppShell>
+      </>
     );
   }
 
   const resolvedCourse = course ?? COURSE_GUIDES[0];
-  if (resolvedCourse.id === 'CPP') return <AppShell>
+  if (resolvedCourse.id === 'CPP') return <>
     {legacyLoading ? <p role="status">Loading lessons…</p> : legacyError ?
       <p role="alert">Could not load your lessons. Reload to try again.</p> :
       <CppCourse activeSequence={activeSequence} completedIds={completedIds} saved={modulesProgress} dailyMinutes={dailyBudget} />}
-  </AppShell>;
+  </>;
   const guided = GUIDED_COURSES.some(item => item.id === resolvedCourse.id);
   const courseDays = courseLessons(resolvedCourse.id);
   const courseCompletedIds = courseDays
@@ -847,7 +846,7 @@ export default function SubjectDetailPage({
   });
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <Link href="/app/subjects" className={styles.back}>
           <ArrowLeft size={14} aria-hidden="true" />
@@ -1075,6 +1074,6 @@ export default function SubjectDetailPage({
           </aside>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

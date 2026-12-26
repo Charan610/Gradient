@@ -58,7 +58,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         }} />
       <button className={styles.close} onClick={onClose} aria-label="Close search"><X size={18} aria-hidden="true" /></button>
     </div>
-    <div id={hintId} className={styles.hint}>Search lessons, 66 modules, 37 DSA patterns, 350 DSA &amp; SQL problems, resources, or projects (⌘K).</div>
+    <div id={hintId} className={styles.hint}>Find lessons, problems, labs, decks, projects and resources.</div>
     <div className={styles.resultCount} role="status" aria-atomic="true">{results.length} {results.length === 1 ? 'result' : 'results'}</div>
     <ul id={resultsId} className={styles.resultsList} aria-label="Search results"
       onKeyDown={event => {

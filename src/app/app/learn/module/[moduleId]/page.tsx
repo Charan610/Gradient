@@ -15,7 +15,6 @@ import {
   Clock,
   RotateCcw,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { ProblemPracticeList } from '@/components/learn/ProblemPracticeList';
 import {
@@ -170,15 +169,15 @@ export default function ModuleLearnPage({ params }: PageProps) {
 
   if (loading) {
     return (
-      <AppShell>
+      <>
         <WorkspaceSkeleton />
-      </AppShell>
+      </>
     );
   }
 
   if (loadError) {
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <section className={styles.emptyCard} role="alert">
             <h1>Module workspace unavailable</h1>
@@ -188,13 +187,13 @@ export default function ModuleLearnPage({ params }: PageProps) {
             </button>
           </section>
         </div>
-      </AppShell>
+      </>
     );
   }
 
   if (!mod) {
     return (
-      <AppShell>
+      <>
         <div className={styles.page}>
           <section className={styles.emptyCard}>
             <h1>Module unavailable</h1>
@@ -211,7 +210,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
             </div>
           </section>
         </div>
-      </AppShell>
+      </>
     );
   }
 
@@ -327,7 +326,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
   const durationLabel = formatModuleDuration(mod.estimatedMinutes, dailyBudget);
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <nav className={styles.topNav} aria-label="Module navigation">
           <div className={styles.backLinks}>
@@ -356,6 +355,9 @@ export default function ModuleLearnPage({ params }: PageProps) {
           </div>
           <h1 className={styles.title}>{mod.title}</h1>
           <p>{mod.learningGoals.join(' · ')}</p>
+          {mod.id.startsWith('pattern-')&&<Link className="buttonSecondary" href={'/app/problems?pattern='+encodeURIComponent(mod.id)}>Solve related problems</Link>}
+          {mod.track==='programming'&&<Link className="buttonSecondary" href="/app/labs?mode=code">Trace an example</Link>}
+          {mod.track==='design'&&<Link className="buttonSecondary" href="/app/labs?mode=system">Simulate a system</Link>}
           {mod.prerequisiteModuleIds.length > 0 && (
             <div className={styles.prereqBar}>
               <span>Prerequisites:</span>
@@ -728,7 +730,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
           </div>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }
 

@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import clsx from 'clsx';
 import { Check, ExternalLink, HelpCircle, RotateCcw } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
 import { getProblemByProviderKey } from '@/lib/curriculum/problem-reader';
 import {
@@ -283,7 +282,7 @@ export default function ReviewPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <div className={styles.headerArea}>
         <h1 className={styles.title}>Review</h1>
         <p className={styles.subtitle}>Try answering from memory before you check your notes.</p>
@@ -308,7 +307,7 @@ export default function ReviewPage() {
             <strong>{loading ? '—' : upcomingItems.length}</strong>
           </div>
         </div>
-        <Link href="/app/subjects/dsa" className="buttonSecondary">
+        <Link href="/app/problems" className="buttonSecondary">
           Practise algorithms
         </Link>
       </div>
@@ -478,6 +477,7 @@ export default function ReviewPage() {
                 Practice next guided set
               </button>
             )}
+            <Link href="/app/flashcards" className="buttonPrimary">Study flashcards</Link>
             <Link href="/app/today" className="buttonSecondary">
               Back to Today
             </Link>
@@ -672,6 +672,6 @@ export default function ReviewPage() {
           })}
         </div>
       )}
-    </AppShell>
+    </>
   );
 }

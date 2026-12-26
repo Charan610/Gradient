@@ -51,3 +51,16 @@ save('schedule', {
     suggested_week_range, module_id, priority, estimated_minutes,
   })),
 });
+
+// The command palette needs titles and deep links, not the lab engines or lesson bodies.
+import { tracks } from '../src/lib/practice/catalog';
+import { unitUrl } from '../src/lib/practice/routes';
+import engine from '../src/lib/labs/visual-engine';
+import systems from '../src/lib/labs/system-design-models';
+import decks from '../src/lib/practice/decks.json';
+save('study-links', [
+  ...tracks.flatMap(t=>t.units.map(u=>({id:'unit-'+u.id,title:u.title,kind:t.title,href:unitUrl(t.id,u.id)}))),
+  ...engine.modules.map(m=>({id:'lab-'+m.id,title:m.title,kind:'Visual lab',href:'/app/labs?lab='+m.id})),
+  ...systems.scenes.map(m=>({id:'system-'+m.id,title:m.title,kind:'Simulation',href:'/app/labs?mode=system&scene='+m.id})),
+  ...decks.map((d,i)=>({id:'deck-'+i,title:d.title,kind:'Flashcards',href:'/app/flashcards?deck='+i})),
+]);

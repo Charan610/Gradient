@@ -11,7 +11,6 @@ import {
   ChevronDown,
   ChevronRight,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { PhaseRail } from '@/components/roadmap/PhaseRail';
 import { useV2Workspace, useStudyLibrary } from '@/components/courses/useStudyLibrary';
 import { getEnrichedModuleById } from '@/lib/curriculum/module-reader';
@@ -158,7 +157,7 @@ export default function RoadmapPage() {
   const activeDay = LEARNING_DAYS.find(day => day.sequence_index === profile?.active_day_index);
 
   return (
-    <AppShell>
+    <>
       <div className={styles.headerArea}>
         <div className={styles.headerTop}>
           <div>
@@ -499,6 +498,6 @@ export default function RoadmapPage() {
           </aside>
         </div>
       )}
-    </AppShell>
+    </>
   );
 }

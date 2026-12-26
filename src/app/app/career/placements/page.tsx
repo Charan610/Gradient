@@ -14,7 +14,6 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { formatModuleStatus } from '@/lib/curriculum/display';
 import { ProgressRepository } from '@/lib/db/progress-repository';
@@ -301,7 +300,7 @@ export default function PlacementsPage() {
   })();
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
@@ -898,6 +897,6 @@ export default function PlacementsPage() {
           </button>
         </div>
       </dialog>
-    </AppShell>
+    </>
   );
 }

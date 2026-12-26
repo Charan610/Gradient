@@ -5,7 +5,6 @@ import { AlertTriangle, CalendarOff, Moon, Plus, Sun, Trash2 } from 'lucide-reac
 import { AccountSettings } from '@/components/account/AccountSettings';
 import { BackupPanel } from '@/components/backup/BackupPanel';
 import { useTheme } from '@/components/context/ThemeContext';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import {
   deriveProblemStates,
@@ -404,7 +403,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <h1>Settings</h1>
@@ -818,6 +817,6 @@ export default function SettingsPage() {
           </div>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

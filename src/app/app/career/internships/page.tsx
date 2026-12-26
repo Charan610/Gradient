@@ -13,7 +13,6 @@ import {
   Plus,
   ShieldCheck,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { COMPANY_PORTALS } from '@/lib/db/curriculum-data';
 import { ProgressRepository } from '@/lib/db/progress-repository';
@@ -200,7 +199,7 @@ export default function InternshipsPage() {
   const eligTotal = careerPrep?.eligibilityChecklist.length ?? 0;
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
@@ -427,6 +426,6 @@ export default function InternshipsPage() {
           </>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

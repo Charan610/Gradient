@@ -1,4 +1,5 @@
 'use client';
+import {StudyStats} from '@/components/study/Connections';
 import { chapterProgress, type ProgressView } from '@/lib/curriculum/cpp-chapters';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -13,7 +14,6 @@ import {
   Compass,
   RotateCcw,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { allPatterns, dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
 import { findCourseModule, getModulesForPath, type CourseSummary } from '@/lib/curriculum/course-index';
@@ -228,7 +228,7 @@ export default function InsightsPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
@@ -243,6 +243,7 @@ export default function InsightsPage() {
             </Link>
           </div>
         </header>
+        <StudyStats/>
 
         {error ? (
           <section className={styles.errorBanner} role="alert">
@@ -567,6 +568,6 @@ export default function InsightsPage() {
           </>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

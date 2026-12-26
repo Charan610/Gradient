@@ -5,7 +5,6 @@ import React, { use, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {LessonNotes} from '@/components/learn/LessonNotes';
 import { ArrowLeft, Clock, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { TaskChecklist } from '@/components/today/TaskChecklist';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
 import { courseLessons, guidedCourseFor, lessonPosition } from '@/lib/db/guided-courses';
@@ -60,17 +59,17 @@ export default function LearnDayPage({ params }: PageProps) {
     void loadDayData();
   }, [loadDayData]);
 
-  if (loadError) return <AppShell><section className={styles.sideCard} role="alert"><h1>Your lesson couldn’t be loaded</h1><p>Your saved progress has not been reset. Check browser storage, then retry.</p><button className="buttonSecondary" onClick={loadDayData}>Try again</button></section></AppShell>;
+  if (loadError) return <><section className={styles.sideCard} role="alert"><h1>Your lesson couldn’t be loaded</h1><p>Your saved progress has not been reset. Check browser storage, then retry.</p><button className="buttonSecondary" onClick={loadDayData}>Try again</button></section></>;
 
-  if (!loading && !day) return <AppShell><h1>Lesson unavailable</h1><Link href="/app/today">Return to your active lesson</Link></AppShell>;
+  if (!loading && !day) return <><h1>Lesson unavailable</h1><Link href="/app/today">Return to your active lesson</Link></>;
 
   if (loading || !day) {
     return (
-      <AppShell>
+      <>
         <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--muted)' }}>
           Loading study session...
         </div>
-      </AppShell>
+      </>
     );
   }
 
@@ -86,7 +85,7 @@ export default function LearnDayPage({ params }: PageProps) {
   const checkpoint = day.phase_id === 'P0' && day.sequence_index === 30;
   const nextDay = !checkpoint && currentIndex < LEARNING_DAYS.length - 1 ? LEARNING_DAYS[currentIndex + 1] : null;
   return (
-    <AppShell>
+    <>
       <div className={styles.learnLayout}>
         <div className={styles.mainColumn}>
           <div className={styles.headerBar}>
@@ -171,6 +170,6 @@ export default function LearnDayPage({ params }: PageProps) {
         </div>
       </div>
 
-    </AppShell>
+    </>
   );
 }

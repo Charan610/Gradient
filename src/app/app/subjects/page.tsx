@@ -1,11 +1,11 @@
 'use client';
+import {CourseActions} from '@/components/study/Connections';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Search } from 'lucide-react';
 import { CourseIcon } from '@/components/courses/CourseIcon';
 import { CourseInterest } from '@/components/courses/CourseInterest';
-import { AppShell } from '@/components/layout/AppShell';
 import { useStudyLibrary, useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { chapterHref, chapterProgress } from '@/lib/curriculum/cpp-chapters';
 import { courseSummaries, getModulesForPath, type CourseSummary } from '@/lib/curriculum/course-index';
@@ -227,7 +227,7 @@ export default function SubjectsPage() {
   );
 
   return (
-    <AppShell>
+    <>
       <div className={styles.syllabus}>
         <header>
           <h1>Courses</h1>
@@ -250,10 +250,7 @@ export default function SubjectsPage() {
             </Link>
           )}
         </header>
-        <Link href="/app/subjects/practice" className={styles.back}>
-          Practice library · DSA drills, weekly plans, CS and system design <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-
+        <CourseActions/>
         <div className={styles.searchRow}>
           <label className={styles.search}>
             <Search size={16} aria-hidden="true" />
@@ -385,6 +382,6 @@ export default function SubjectsPage() {
           </details>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

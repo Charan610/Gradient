@@ -14,7 +14,6 @@ import {
   GraduationCap,
   MessageSquare,
 } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { courseSummaries } from '@/lib/curriculum/course-index';
 import { dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
@@ -160,7 +159,7 @@ export default function CareerPage() {
   const nextStep = snapshot ? computeNextStep(snapshot) : null;
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
@@ -313,6 +312,6 @@ export default function CareerPage() {
           Readiness checks are self-assessed and grounded in your saved evidence. Always confirm graduating batch eligibility on the employer’s official listing.
         </p>
       </div>
-    </AppShell>
+    </>
   );
 }

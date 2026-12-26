@@ -7,8 +7,8 @@ import styles from './Home.module.scss';
 const questions = [
   ['Can I start without coding experience?', 'Yes. C++ Foundations begins with your first program. You’ll need a computer and a C++ compiler for the exercises. The first lesson helps you get set up.'],
   ['What is included in the guided curriculum?', 'Choose foundations, a 30-week internship plan or longer-term placement preparation. Practise with 300 data structures and algorithms problems and 50 SQL exercises. Adjust your study time and exam breaks in Settings.'],
-  ['Does Gradient run or grade my code?', 'No. Compile and test your code in your own development environment, then compare your work with the lesson criteria. The example on this page is a prediction exercise.'],
-  ['How do I review a lesson?', 'Open Progress and choose Review. Try answering a question from memory before you look at your notes.'],
+  ['Does Gradient run or grade my code?', 'Visual labs can run Python and trace a teaching subset of C++ in your browser. Lessons are self-assessed. Use your own development environment for full projects.'],
+  ['How do I review a lesson?', 'Open the Review queue for scheduled questions or choose Flashcards for a quick self-test. Try answering a question from memory before you look at your notes.'],
   ['Where is my progress saved?', 'Your study progress and notes stay in this browser. Export a JSON backup in Settings to move or restore them. Automatic cloud sync is not available. Signing in on another device does not transfer your progress.'],
   ['What if a lesson takes more than one session?', 'Keep going at your own pace. Your progress is saved as you finish activities. The time shown is an estimate.'],
 ];
@@ -47,7 +47,7 @@ export default function HomePage() {
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>A rhythm for learning</span><h2 id="approach-heading" className={styles['heading-2']}>Read it. Try it. Recall it.</h2></div><p>Each learning step gives an idea somewhere to go, from understanding to practice.</p></div>
         <div className={styles.steps}>{[
           ['01', 'Understand one idea', 'Read a focused lesson and work through the example. Start with a question you can answer.'],
-          ['02', 'Put it into practice', 'Write and test code in your own environment. Keep your code links and notes beside the lesson.'],
+          ['02', 'Put it into practice', 'Explore an algorithm in Visual labs. Change an input, step through the result and save what you learned in Notebook.'],
           ['03', 'Bring it back to mind', 'Use Review to revisit earlier lessons. Try each question from memory, then check your answer.'],
         ].map(([number, title, text]) => <article key={number}><span className={styles.stepNumber}>{number}</span><h3 className={styles['heading-6']}>{title}</h3><p>{text}</p></article>)}</div>
       </section>

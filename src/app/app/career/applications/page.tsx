@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Briefcase, ExternalLink, Pencil, Plus, Trash2, X } from 'lucide-react';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import type {
@@ -292,7 +291,7 @@ export default function ApplicationsPage() {
     filterStatus === 'all' ? apps : apps.filter(a => a.status === filterStatus);
 
   return (
-    <AppShell>
+    <>
       <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>
@@ -779,6 +778,6 @@ export default function ApplicationsPage() {
           </button>
         </div>
       </dialog>
-    </AppShell>
+    </>
   );
 }

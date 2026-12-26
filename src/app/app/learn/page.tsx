@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { findCourseModule } from '@/lib/curriculum/course-index';
 import {
@@ -119,8 +118,8 @@ export default function LearnIndexPage() {
   }, [router]);
 
   return (
-    <AppShell>
+    <>
       <WorkspaceSkeleton />
-    </AppShell>
+    </>
   );
 }

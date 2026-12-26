@@ -28,7 +28,7 @@ const labs = engine.modules as Lab[];
 type Scene = (typeof systems.scenes)[number];
 type Frame = { label: string; vars: Record<string, unknown> };
 type Run = { events: Frame[]; result: unknown };
-const root = '/app/subjects/practice/labs';
+const root = '/app/labs';
 const escapeXml = (v: unknown) =>
   String(v)
     .replaceAll('&', '&amp;')
@@ -80,74 +80,84 @@ function Algorithm({ lab }: { lab: Lab }) {
   const svg = renderer.render(event, escapeXml);
   return (
     <>
-      <h3>{lab.title}</h3>
-      <p>{lab.condition}</p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          execute(data);
-        }}
-        onChange={() => dirty(true)}
-      >
-        <label htmlFor="values">{lab.inputLabel ?? 'Integers separated by spaces or commas'}</label>
-        <textarea
-          id="values"
-          rows={2}
-          maxLength={1500}
-          value={data.text}
-          onChange={(e) => set({ ...data, text: e.target.value })}
-        />
-        <div className={s.row}>
-          {lab.params.map((label, i) => (
-            <label key={label}>
-              {label}
-              <input
-                type="number"
-                required
-                value={Number.isNaN(i ? data.b : data.a) ? '' : i ? data.b : data.a}
-                onChange={(e) => set({ ...data, [i ? 'b' : 'a']: e.target.valueAsNumber })}
-              />
+      <div className={s.workbench}>
+        <div className={s.controls}>
+          <h2>{lab.title}</h2>
+          <p>{lab.condition}</p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              execute(data);
+            }}
+            onChange={() => dirty(true)}
+          >
+            <label htmlFor="values">
+              {lab.inputLabel ?? 'Integers separated by spaces or commas'}
             </label>
-          ))}
-          <button type="submit" className="buttonPrimary">
-            Run example
-          </button>
-          <button type="button" className="buttonSecondary" onClick={() => execute(defaults)}>
-            Reset input
-          </button>
-        </div>
-      </form>
-      {error && <p role="alert">{error}</p>}
-      {pending ? (
-        <p>Run your input to see the updated steps.</p>
-      ) : (
-        <>
-          <div className={s.diagram}>
-            <img
-              alt={event.label}
-              src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
+            <textarea
+              id="values"
+              rows={2}
+              maxLength={1500}
+              value={data.text}
+              onChange={(e) => set({ ...data, text: e.target.value })}
             />
-          </div>
-          <Player step={step} seek={seek} count={run.events.length} />
-          <p aria-live="polite">{event.label}</p>
-          <pre>
-            {Object.entries(event.vars)
-              .map(([k, v]) => k + ' = ' + JSON.stringify(v))
-              .join('\n') || 'Initial state'}
-          </pre>
-          {step === run.events.length - 1 && <pre>Result · {JSON.stringify(run.result)}</pre>}
-          <details>
-            <summary>Reasoning & complexity</summary>
-            <p>{lab.invariant}</p>
-            <p>{lab.complexity}</p>
-          </details>
-          <Notes
-            id={id}
-            title={lab.title}
-            route={root + '?lab=' + lab.id}
-            session={{ input: JSON.stringify(data), step }}
-          />
-        </>
+            <div className={s.row}>
+              {lab.params.map((label, i) => (
+                <label key={label}>
+                  {label}
+                  <input
+                    type="number"
+                    required
+                    value={Number.isNaN(i ? data.b : data.a) ? '' : i ? data.b : data.a}
+                    onChange={(e) => set({ ...data, [i ? 'b' : 'a']: e.target.valueAsNumber })}
+                  />
+                </label>
+              ))}
+              <button type="submit" className="buttonPrimary">
+                Run example
+              </button>
+              <button type="button" className="buttonSecondary" onClick={() => execute(defaults)}>
+                Reset input
+              </button>
+            </div>
+          </form>
+          {error && <p role="alert">{error}</p>}
+        </div>
+        <div className={s.playback}>
+          {pending ? (
+            <p>Run your input to see the updated steps.</p>
+          ) : (
+            <>
+              <div className={s.diagram}>
+                <img
+                  alt={event.label}
+                  src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
+                />
+              </div>
+              <Player step={step} seek={seek} count={run.events.length} />
+              <p aria-live="polite">{event.label}</p>
+              <pre>
+                {Object.entries(event.vars)
+                  .map(([k, v]) => k + ' = ' + JSON.stringify(v))
+                  .join('\n') || 'Initial state'}
+              </pre>
+              {step === run.events.length - 1 && <pre>Result · {JSON.stringify(run.result)}</pre>}
+              <details>
+                <summary>Reasoning & complexity</summary>
+                <p>{lab.invariant}</p>
+                <p>{lab.complexity}</p>
+              </details>
+            </>
+          )}{' '}
+        </div>
+      </div>
+      {!pending && (
+        <Notes
+          id={id}
+          title={lab.title}
+          route={root + '?lab=' + lab.id}
+          session={{ input: JSON.stringify(data), step }}
+        />
       )}
     </>
   );
@@ -199,7 +209,10 @@ function Algorithms() {
         <select
           aria-label="Algorithm"
           value={options.includes(lab) ? lab.id : ''}
-          onChange={(e) => pick(labs.find((m) => m.id === e.target.value)!)}
+          onChange={(e) => {
+            pick(labs.find((m) => m.id === e.target.value)!);
+            search('');
+          }}
         >
           <option disabled value="">
             {options.length ? 'Choose a matching lab' : 'No matches'}
@@ -211,6 +224,26 @@ function Algorithms() {
           ))}
         </select>
       </div>
+      {q && (
+        <div className={s.row}>
+          {options.length === 0 ? (
+            <p role="status">No matching labs. Try a different topic.</p>
+          ) : (
+            options.slice(0, 5).map((m) => (
+              <button
+                className="buttonSecondary"
+                key={m.id}
+                onClick={() => {
+                  pick(m);
+                  search('');
+                }}
+              >
+                {m.title}
+              </button>
+            ))
+          )}
+        </div>
+      )}
       <Algorithm key={lab.id} lab={lab} />
     </>
   );
@@ -321,7 +354,7 @@ export default function Labs() {
   const mode = params.get('mode') ?? 'algorithms';
   return (
     <>
-      <h2>Visual labs</h2>
+      <h1>Visual labs</h1>
       <nav className={s.row} aria-label="Lab modes">
         {[
           ['algorithms', 'Algorithms'],
@@ -334,7 +367,7 @@ export default function Labs() {
         ))}
       </nav>
       {mode === 'system' ? (
-        <Systems id={params.get('scene')} />
+        <Systems key={params.toString()} id={params.get('scene')} />
       ) : mode === 'code' ? (
         <Code key={params.toString()} lang={params.get('lang')} sample={params.get('sample')} />
       ) : (

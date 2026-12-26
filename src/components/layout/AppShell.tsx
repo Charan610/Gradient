@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { MobileTabBar } from './MobileTabBar';
 import { WorkspaceLinks } from './WorkspaceLinks';
+import { SidebarNavigation } from './SidebarNavigation';
 import { TopHeader } from './TopHeader';
 import { ProgressRepository } from '@/lib/db/progress-repository';
 import { UserProfile } from '@/lib/db/types';
@@ -14,7 +15,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const refresh = () => {
       ProgressRepository.getProfile()
-        .then(p => setProfile(p))
+        .then((p) => setProfile(p))
         .catch(() => setProfile(null));
     };
     refresh();
@@ -24,12 +25,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={styles.shellContainer}>
-      <a href="#workspace-content" className={styles.skipLink}>Skip to content</a>
+      <a href="#workspace-content" className={styles.skipLink}>
+        Skip to content
+      </a>
+      <aside className={styles.sidebar}>
+        <SidebarNavigation />
+      </aside>
       <div className={styles.mainWrapper}>
-        <TopHeader
-          userAlias={profile?.alias}
-          semester={profile?.academic_semester}
-        />
+        <TopHeader userAlias={profile?.alias} />
         <main tabIndex={-1} id="workspace-content" className={styles.contentContainer}>
           <WorkspaceLinks />
           {children}
