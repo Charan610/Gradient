@@ -1,0 +1,179 @@
+[
+  {
+    "id": "interview-skills",
+    "title": "Interview readiness",
+    "focus": "Prepare a concrete example for each skill. Mark it when you can explain what you built and why.",
+    "tasks": [
+      "Git & GitHub Workflow",
+      "DSA & Problem Solving",
+      "Full-Stack Web (React/Next + Node)",
+      "RESTful APIs & JSON Schema",
+      "Database Design (PostgreSQL / MongoDB)",
+      "System Design Awareness (LLD/HLD)",
+      "Authentication & Security (JWT/OAuth)",
+      "Docker Containerization Basics",
+      "Technical Communication & Resume Stories"
+    ]
+  },
+  {
+    "id": "lang-cpp",
+    "title": "C++ (STL)",
+    "focus": "Low-level feel with direct memory management pointers, fast I/O, and rich STL templates.",
+    "tasks": [
+      "Identify the collection operations used below.",
+      "Run the example locally and change the input.",
+      "Explain the runtime and memory cost."
+    ],
+    "snippet": "// C++ Fast I/O & Vector Sorting\n#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    vector<int> nums = {5, 2, 9, 1};\n    sort(nums.begin(), nums.end());\n    return 0;\n}"
+  },
+  {
+    "id": "lang-java",
+    "title": "Java (Collections)",
+    "focus": "Strictly object-oriented, strongly typed, verbose syntax, garbage collection.",
+    "tasks": [
+      "Identify the collection operations used below.",
+      "Run the example locally and change the input.",
+      "Explain the runtime and memory cost."
+    ],
+    "snippet": "// Java HashMap & PriorityQueue\nimport java.util.*;\n\npublic class Solution {\n    public static void main(String[] args) {\n        Map<String, Integer> map = new HashMap<>();\n        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());\n        pq.add(42);\n    }\n}"
+  },
+  {
+    "id": "lang-python",
+    "title": "Python 3",
+    "focus": "Pseudo-code like clarity, dynamic typing, minimal syntax noise, highly expressive.",
+    "tasks": [
+      "Identify the collection operations used below.",
+      "Run the example locally and change the input.",
+      "Explain the runtime and memory cost."
+    ],
+    "snippet": "# Python Heap & Dictionary Comprehension\nimport heapq\n\nnums = [5, 2, 9, 1]\nheapq.heapify(nums)  # O(N) min-heap creation\ntop_val = heapq.heappop(nums)\nfreq = {x: nums.count(x) for x in set(nums)}"
+  },
+  {
+    "id": "cse-y1-core",
+    "title": "Algorithmic Problem Solving in C (Pointers & Structs)",
+    "focus": "A terminal-based student record ledger storing binary records on disk with zero external dependencies.",
+    "tasks": [
+      "Stack vs Heap",
+      "Pointer arithmetic",
+      "Struct memory alignment",
+      "File I/O in standard C"
+    ],
+    "checkpoint": "Compiles with -Wall -Werror and persists records across process restarts.",
+    "links": [
+      {
+        "title": "CS50x Harvard: Memory & C",
+        "url": "https://cs50.harvard.edu/x/"
+      }
+    ]
+  },
+  {
+    "id": "cse-y1-build",
+    "title": "Git Version Control & Terminal Literacy",
+    "focus": "Create a GitHub repository with GitHub Actions CI workflow that compiles and tests your C code on every push.",
+    "tasks": [
+      "Git branch hygiene",
+      "SSH keys configuration",
+      "Shell scripting (Bash / Zsh)",
+      "Clean commit conventions"
+    ],
+    "checkpoint": "Public GitHub repo link with passing GitHub Actions workflow.",
+    "links": [
+      {
+        "title": "Pro Git Book (Free Official Guide)",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    ]
+  },
+  {
+    "id": "cse-y2-core",
+    "title": "Data Structures & Algorithmic Patterns (LeetCode 150)",
+    "focus": "Implement a Trie (Prefix Tree) autocomplete engine in C++ or Java and benchmark lookup latency.",
+    "tasks": [
+      "Binary Search on Answer",
+      "Graph BFS/DFS traversals",
+      "Dynamic Programming state transitions",
+      "Hash Map invariants"
+    ],
+    "checkpoint": "Solving 75 medium questions across 14 distinct patterns on NeetCode/LeetCode.",
+    "links": [
+      {
+        "title": "NeetCode 150 Roadmap",
+        "url": "https://neetcode.io/roadmap"
+      }
+    ]
+  },
+  {
+    "id": "cse-y2-build",
+    "title": "Relational Database Schema Design & ACID API",
+    "focus": "A RESTful Inventory Management API backed by SQLite/PostgreSQL with transaction safety and concurrency unit tests.",
+    "tasks": [
+      "3rd Normal Form vs Denormalization",
+      "B-Tree Indexes & EXPLAIN QUERY PLAN",
+      "REST/JSON API design in Node.js or Go"
+    ],
+    "checkpoint": "Repository with ER diagram, database migrations, and 100% passing integration tests.",
+    "links": [
+      {
+        "title": "Use The Index, Luke! SQL Indexing Guide",
+        "url": "https://use-the-index-luke.com/"
+      }
+    ]
+  },
+  {
+    "id": "cse-y3-core",
+    "title": "Operating Systems & Networking: Socket Protocols",
+    "focus": "A multi-threaded HTTP/1.1 static file server from raw sockets with zero third-party web frameworks.",
+    "tasks": [
+      "POSIX Sockets API (bind, listen, accept)",
+      "TCP windowing vs UDP datagrams",
+      "Process threads & Mutex locks",
+      "Epoll / Event loops"
+    ],
+    "checkpoint": "Benchmark showing server handling 2,000+ requests/sec with zero memory leaks.",
+    "links": [
+      {
+        "title": "Beej’s Guide to Network Programming",
+        "url": "https://beej.us/guide/bgnet/"
+      },
+      {
+        "title": "Operating Systems: Three Easy Pieces (OSTEP)",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ]
+  },
+  {
+    "id": "cse-y3-build",
+    "title": "Docker Containerization & Multi-Stage Deployment",
+    "focus": "Containerize a full-stack service (Reverse Proxy + Web Backend + Database) producing an image under 80MB.",
+    "tasks": [
+      "Linux cgroups & namespaces",
+      "Multi-stage Dockerfile optimization",
+      "Docker Compose service orchestration"
+    ],
+    "checkpoint": "docker-compose.yml with automated healthchecks passing in production.",
+    "links": [
+      {
+        "title": "Docker Official Documentation",
+        "url": "https://docs.docker.com/"
+      }
+    ]
+  },
+  {
+    "id": "cse-y4-core",
+    "title": "System Design: Distributed Scaling & Caching Layers",
+    "focus": "A distributed Rate-Limiter service deployed across two server instances with shared Redis state.",
+    "tasks": [
+      "CAP Theorem & PACELC trade-offs",
+      "Redis cache invalidation strategies",
+      "Asynchronous message queues (RabbitMQ / Kafka)",
+      "Rate limiting algorithms (Token Bucket)"
+    ],
+    "checkpoint": "Excalidraw architecture design diagram + load test telemetry log.",
+    "links": [
+      {
+        "title": "System Design Primer (GitHub)",
+        "url": "https://github.com/donnemartin/system-design-primer"
+      }
+    ]
+  }
+]

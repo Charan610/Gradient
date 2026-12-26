@@ -11,7 +11,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 it('keeps study plans, drills and published lessons complete and uniquely keyed', () => {
-  expect(tracks.map((t) => t.units.length)).toEqual([5, 48, 36, 3, 14]);
+  expect(tracks.map((t) => t.units.length)).toEqual([5, 48, 36, 3, 14, 23, 11, 3, 31, 10]);
   const units = tracks.flatMap((t) => t.units);
   expect(new Set(units.map((u) => u.id)).size).toBe(units.length);
   for (const u of units) {

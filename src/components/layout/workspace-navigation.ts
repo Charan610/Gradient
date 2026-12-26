@@ -21,6 +21,7 @@ export function workspaceGroup(path: string) {
 export const WORKSPACE_LINKS = {
   learn: [
     { label: 'Courses', href: '/app/subjects' },
+    { label: 'Practice', href: '/app/subjects/practice' },
     { label: 'Roadmap', href: '/app/roadmap' },
     { label: 'Resources', href: '/app/resources' },
     { label: 'Projects', href: '/app/projects' },

@@ -41,6 +41,7 @@ export const V2_STORAGE_KEYS = Object.freeze({
   problemAttempts: 'foundation_v2_problem_attempts',
   mastery: 'foundation_v2_mastery',
   projectExtPrefix: 'foundation_v2_project_ext_',
+  notebook: 'foundation_v2_notebook',
   practice: 'foundation_v2_practice',
   careerPrep: 'foundation_v2_career_prep',
 } as const);
@@ -53,6 +54,7 @@ export const V2_SINGLETON_KEYS: readonly string[] = Object.freeze([
   V2_STORAGE_KEYS.tasks,
   V2_STORAGE_KEYS.problemAttempts,
   V2_STORAGE_KEYS.mastery,
+  V2_STORAGE_KEYS.notebook,
   V2_STORAGE_KEYS.practice,
   V2_STORAGE_KEYS.careerPrep,
 ]);
@@ -1000,6 +1002,19 @@ function validateLegacyRecordsMap(
   return records;
 }
 
+export const EntrySchema = z.object({
+  title: z.string().max(200).optional(),
+  route: z.string().regex(/^\/app\/subjects\/practice(?:\/[a-z]+)?(?:\?[a-zA-Z0-9_=&-]+)?$/).max(300).optional(),
+  note: z.string().max(3000).optional(),
+  pinned: z.boolean().optional(),
+  code: z.string().max(20000).optional(),
+  input: z.string().max(10000).optional(),
+  step: z.number().int().min(0).max(10000).optional(),
+  score: z.number().int().min(0).max(100).optional(),
+  updated: z.number().int().nonnegative(),
+}).strict();
+export const NotebookSchema = z.record(z.string().regex(/^(unit|problem|lab|code|quiz|card|system)-[a-zA-Z0-9_-]{1,120}$/), EntrySchema);
+
 export const PracticeSchema = z.record(z.string().regex(/^[a-zA-Z0-9-]{1,64}:\d{1,3}$/), z.literal(true));
 
 function schemaForV2Key(key: string): z.ZodTypeAny | null {
@@ -1018,6 +1033,8 @@ function schemaForV2Key(key: string): z.ZodTypeAny | null {
       return ProblemAttemptsListV2Schema;
     case V2_STORAGE_KEYS.mastery:
       return ObjectiveMasteryMapV2Schema;
+    case V2_STORAGE_KEYS.notebook:
+      return NotebookSchema;
     case V2_STORAGE_KEYS.practice:
       return PracticeSchema;
     case V2_STORAGE_KEYS.careerPrep:

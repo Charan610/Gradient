@@ -175,6 +175,7 @@ function buildValidV2Bundle(overrides: Record<string, unknown> = {}) {
       resumeBullets: ['Built owner-scoped REST API with PostgreSQL and 24 integration tests.'],
       updatedAt: '2026-12-20T11:45:00.000Z',
     }),
+    [V2_STORAGE_KEYS.notebook]: JSON.stringify({ 'unit-arrays': { pinned: true, updated: 1 } }),
     [V2_STORAGE_KEYS.practice]: JSON.stringify({ 'backend-w1:0': true }),
     [V2_STORAGE_KEYS.careerPrep]: JSON.stringify({
       starStories: [

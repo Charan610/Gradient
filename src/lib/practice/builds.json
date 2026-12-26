@@ -1,0 +1,215 @@
+[
+  {
+    "id": "idea-proj-1",
+    "title": "Interactive DSA Algorithm Visualizer",
+    "focus": "An animated step-by-step canvas rendering graph traversals (BFS/DFS), Sorting algorithms, and Dynamic Programming state transitions in real time.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: React, TypeScript, Canvas API / Framer Motion, Tailwind CSS",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "idea-proj-2",
+    "title": "Full-Stack Campus Placement Portal",
+    "focus": "End-to-end recruitment management dashboard with role-based auth (Students, TPO Officers, Recruiters), resume parsing, and interview slot booking.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: Next.js, Node.js, PostgreSQL, Prisma ORM, Tailwind CSS",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "idea-proj-3",
+    "title": "AI-Powered Code Reviewer & DSA Coach",
+    "focus": "LLM-driven assistant that analyzes student code submissions, highlights time-complexity inefficiencies, and generates test case hints without revealing answers.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: React, Next.js Route Handlers, Google Gemini API, Tailwind CSS",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "idea-proj-4",
+    "title": "Real-Time Collaborative Code Editor",
+    "focus": "Multi-user browser code workspace with real-time cursor tracking, syntax highlighting, and WebSockets synchronization.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: React, Node.js, Socket.io / WebSockets, Monaco Editor",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "idea-proj-5",
+    "title": "Mini OS Shell & Memory Allocator Simulator",
+    "focus": "Web interface modeling Operating System process scheduling algorithms (Round Robin, Priority) and First-Fit memory allocation blocks.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: TypeScript, React, Chart.js, OS Mechanics",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "idea-proj-6",
+    "title": "High-Concurrency E-Commerce Order API",
+    "focus": "Backend microservice engineered with Redis caching and rate-limiting to prevent race conditions during high-volume flash sales.",
+    "tasks": [
+      "Outline the data model and sketch one user flow.",
+      "Build and test a minimal version. Suggested tools: Node.js / Go, Redis, PostgreSQL, Docker, Swagger Docs",
+      "Document a tradeoff and record a demo."
+    ]
+  },
+  {
+    "id": "build-DSA-P01",
+    "title": "Programming Languages independent gate",
+    "focus": "DSA · Week 6",
+    "tasks": [
+      "Pick primary C++ and demonstrate alternate-language basics.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P02",
+    "title": "Fundamental DSA independent gate",
+    "focus": "DSA · Week 12",
+    "tasks": [
+      "Pass foundation gate: arrays, sorting, binary search, complexity.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P03",
+    "title": "Interview Patterns I independent gate",
+    "focus": "DSA · Week 18",
+    "tasks": [
+      "Recognize stack vs deque, derive amortized bound.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P04",
+    "title": "Trees and DS Design independent gate",
+    "focus": "DSA · Week 24",
+    "tasks": [
+      "Implement trie from memory, state complexity clearly.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P05",
+    "title": "Graphs independent gate",
+    "focus": "DSA · Week 30",
+    "tasks": [
+      "Pass graph gate, explain memory and weighted edges.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P06",
+    "title": "Greedy and Dynamic Programming independent gate",
+    "focus": "DSA · Week 36",
+    "tasks": [
+      "Pass DP gate by deriving recurrences independently.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P07",
+    "title": "Advanced Algorithms and Contests independent gate",
+    "focus": "DSA · Week 42",
+    "tasks": [
+      "Meet pacing and communication goals before placement phase.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-DSA-P08",
+    "title": "Product-Company Placement Readiness independent gate",
+    "focus": "DSA · Week 48",
+    "tasks": [
+      "Final gate: independent solution, tests, explanations, ethical record.",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P01",
+    "title": "CLI contact + expense management",
+    "focus": "Backend · Week 1–2",
+    "tasks": [
+      "Files, collections, functions, exceptions",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P02",
+    "title": "Task Manager REST API",
+    "focus": "Backend · Week 5–6",
+    "tasks": [
+      "HTTP CRUD, request validation, errors",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P03",
+    "title": "Book and Student APIs",
+    "focus": "Backend · Week 7–8",
+    "tasks": [
+      "Routers, Pydantic schemas, docs",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P04",
+    "title": "Product Catalog",
+    "focus": "Backend · Week 10–12, 16",
+    "tasks": [
+      "Filtering, pagination, SQLAlchemy persistence",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P05",
+    "title": "PostgreSQL Inventory",
+    "focus": "Backend · Week 17–18",
+    "tasks": [
+      "Relationships, atomic stock, Alembic",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P06",
+    "title": "Secure Identity API",
+    "focus": "Backend · Week 19–24",
+    "tasks": [
+      "Argon2, JWT, OAuth concepts, RBAC, tests",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P07",
+    "title": "Realtime Notification Worker",
+    "focus": "Backend · Week 26–27",
+    "tasks": [
+      "Redis, Celery, websockets/SSE, webhook security",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P08",
+    "title": "E-commerce API",
+    "focus": "Backend · Week 28–30",
+    "tasks": [
+      "Transactions, idempotency, failures, caching",
+      "Attach a test case or demo link in your notes."
+    ]
+  },
+  {
+    "id": "build-P09",
+    "title": "Multi-tenant SaaS capstone",
+    "focus": "Backend · Week 35–36",
+    "tasks": [
+      "Isolation, CI/CD, metrics, tests, rollback, restore",
+      "Attach a test case or demo link in your notes."
+    ]
+  }
+]

@@ -14,7 +14,8 @@ export function WorkspaceLinks() {
       {WORKSPACE_LINKS[group].map(link => {
         const isActive =
           pathname === link.href ||
-          (link.href !== '/app/career' && pathname.startsWith(`${link.href}/`));
+          (link.href === '/app/subjects' && pathname.startsWith('/app/subjects/') && !pathname.startsWith('/app/subjects/practice')) ||
+          (link.href !== '/app/career' && link.href !== '/app/subjects' && pathname.startsWith(`${link.href}/`));
         return (
           <Link prefetch={false}
             key={link.href}

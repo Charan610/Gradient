@@ -1,0 +1,182 @@
+[
+  {
+    "id": "extra-two-sum",
+    "title": "Two Sum",
+    "slug": "two-sum",
+    "guide": "guide-hashing",
+    "focus": "leetcode.com · DSA plan · Weeks 8, 15",
+    "links": [
+      {
+        "title": "Open Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-contains-duplicate",
+    "title": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "guide": "guide-hashing",
+    "focus": "leetcode.com · DSA plan · Weeks 8, 15",
+    "links": [
+      {
+        "title": "Open Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-binary-search",
+    "title": "Binary Search",
+    "slug": "binary-search",
+    "guide": "guide-binary",
+    "focus": "leetcode.com · DSA plan · Weeks 10",
+    "links": [
+      {
+        "title": "Open Binary Search",
+        "url": "https://leetcode.com/problems/binary-search/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-valid-anagram",
+    "title": "Valid Anagram",
+    "slug": "valid-anagram",
+    "guide": "guide-hashing",
+    "focus": "leetcode.com · DSA plan · Weeks 11, 38",
+    "links": [
+      {
+        "title": "Open Valid Anagram",
+        "url": "https://leetcode.com/problems/valid-anagram/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-linked-list-cycle",
+    "title": "Linked List Cycle",
+    "slug": "linked-list-cycle",
+    "guide": "guide-linked",
+    "focus": "leetcode.com · DSA plan · Weeks 17",
+    "links": [
+      {
+        "title": "Open Linked List Cycle",
+        "url": "https://leetcode.com/problems/linked-list-cycle/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-course-schedule",
+    "title": "Course Schedule",
+    "slug": "course-schedule",
+    "guide": "guide-topo",
+    "focus": "leetcode.com · DSA plan · Weeks 26",
+    "links": [
+      {
+        "title": "Open Course Schedule",
+        "url": "https://leetcode.com/problems/course-schedule/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components",
+    "slug": "number-of-connected-components-in-an-undirected-graph",
+    "guide": "guide-traversal",
+    "focus": "leetcode.com · DSA plan · Weeks 28",
+    "links": [
+      {
+        "title": "Open Number of Connected Components",
+        "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-jump-game",
+    "title": "Jump Game",
+    "slug": "jump-game",
+    "guide": "guide-greedy",
+    "focus": "leetcode.com · DSA plan · Weeks 31",
+    "links": [
+      {
+        "title": "Open Jump Game",
+        "url": "https://leetcode.com/problems/jump-game/"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-dp-d",
+    "title": "AtCoder DP D Knapsack",
+    "slug": "dp_d",
+    "guide": "guide-subsequence",
+    "focus": "atcoder.jp · DSA plan · Weeks 33, 34",
+    "links": [
+      {
+        "title": "Open AtCoder DP D Knapsack",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_d"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  },
+  {
+    "id": "extra-dp-f",
+    "title": "AtCoder DP F LCS",
+    "slug": "dp_f",
+    "guide": "guide-string-dp",
+    "focus": "atcoder.jp · DSA plan · Weeks 33, 34",
+    "links": [
+      {
+        "title": "Open AtCoder DP F LCS",
+        "url": "https://atcoder.jp/contests/dp/tasks/dp_f"
+      }
+    ],
+    "tasks": [
+      "Explain a baseline solution and its complexity.",
+      "Implement a solution and test a boundary case.",
+      "Rebuild it without hints and record what changed."
+    ]
+  }
+]

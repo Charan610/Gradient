@@ -1,12 +1,13 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { AppShell } from '@/components/layout/AppShell';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { Notes, useBook } from './notebook';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { ProblemAttemptRow } from '@/components/courses/ProblemAttemptRow';
 import { getProblemByProviderKey } from '@/lib/curriculum/problem-reader';
 import { tracks, searchUnits, type Unit } from '@/lib/practice/catalog';
+import extras from '@/lib/practice/extras.json';
 import { traces } from '@/lib/practice/traces';
 import prompts from '@/lib/practice/prompts.json';
 import { practiceProgress } from '@/lib/practice/progress';
@@ -24,20 +25,13 @@ function Trace({ id }: { id: string }) {
         <p>{frames[step][1]}</p>
       </div>
       <div className={s.row}>
-        <button
-          className="buttonSecondary"
-          disabled={!step}
-          onClick={() => setStep(step - 1)}
-        >
+        <button className="buttonSecondary" disabled={!step} onClick={() => setStep(step - 1)}>
           Previous
         </button>
         <span>
           {step + 1} / {frames.length}
         </span>
-        <button
-          className="buttonSecondary"
-          onClick={() => setStep((step + 1) % frames.length)}
-        >
+        <button className="buttonSecondary" onClick={() => setStep((step + 1) % frames.length)}>
           {step === frames.length - 1 ? 'Restart' : 'Next step'}
         </button>
       </div>
@@ -63,12 +57,7 @@ function Lesson({ lesson }: { lesson: NonNullable<Unit['lesson']> }) {
         <legend>{quiz.question}</legend>
         {quiz.options.map((option, i) => (
           <label key={option}>
-            <input
-              type="radio"
-              name="answer"
-              checked={choice === i}
-              onChange={() => pick(i)}
-            />
+            <input type="radio" name="answer" checked={choice === i} onChange={() => pick(i)} />
             {option}
           </label>
         ))}
@@ -129,13 +118,23 @@ function StudyPrompts({ topic }: { topic: string }) {
 function Problems({ problems }: { problems: NonNullable<Unit['problems']> }) {
   const { problemStates, refresh, loading, error } = useV2Workspace();
   if (loading) return <p role="status">Loading practice history…</p>;
-  if (error)
-    return <p role="alert">Could not load attempts. Reload to retry.</p>;
+  if (error) return <p role="alert">Could not load attempts. Reload to retry.</p>;
   return (
     <section>
       <h3>Practice problems and sheets</h3>
       {problems.map((p) => {
         const match = getProblemByProviderKey(p.slug);
+        const extra = extras.find((e) => e.slug === p.slug);
+        if (extra)
+          return (
+            <Link
+              key={p.slug}
+              className={s.external}
+              href={'/app/subjects/practice?track=extra&unit=' + extra.id}
+            >
+              {p.title} · checklist & code →
+            </Link>
+          );
         return match?.domain === 'dsa' ? (
           <ProblemAttemptRow
             key={p.slug}
@@ -161,8 +160,15 @@ function Problems({ problems }: { problems: NonNullable<Unit['problems']> }) {
 
 function Library() {
   const params = useSearchParams();
+  const router = useRouter();
   const track = tracks.find((t) => t.id === params.get('track')) ?? tracks[0];
-  const [expanded, expand] = useState<Record<string, boolean>>({});
+  const { entries } = useBook();
+  const unit = params.get('unit');
+  const [expanded, expand] = useState<Record<string, boolean>>(unit ? { [unit]: true } : {});
+  useEffect(() => {
+    if (unit) document.getElementById('study-' + unit)?.scrollIntoView();
+  }, [unit]);
+  const [unfinished, filter] = useState(false);
   const [query, setQuery] = useState('');
   const [saved, update] = useState<Record<string, true>>({});
   const [pending, setPending] = useState<Record<string, boolean>>({});
@@ -209,19 +215,29 @@ function Library() {
       });
     }
   }
-  const units = searchUnits(track.units, query);
-  const count = (u: Unit) =>
-    u.tasks.filter((_, i) => done[u.id + ':' + i]).length;
+
+  const count = (u: Unit) => u.tasks.filter((_, i) => done[u.id + ':' + i]).length;
+  const units = searchUnits(track.units, query).filter(
+    (u) => !unfinished || count(u) < u.tasks.length,
+  );
   const total = track.units.filter((u) => count(u) === u.tasks.length).length;
   return (
-    <div className={s.page}>
-      <Link href="/app/subjects">← Courses</Link>
-      <h1>Practice library</h1>
-      <p>
-        Work at your own pace. These checklists save in this workspace and leave
-        your lesson sequence unchanged.
-      </p>
-      <nav className={s.row} aria-label="Practice tracks">
+    <div>
+      <h2>Study plans</h2>
+      <p>Optional practice. Your main lesson sequence stays the same.</p>
+      <select
+        className={s.trackSelect}
+        aria-label="Choose a study plan"
+        value={track.id}
+        onChange={(e) => router.push('/app/subjects/practice?track=' + e.target.value)}
+      >
+        {tracks.map((t) => (
+          <option key={t.id} value={t.id}>
+            {t.title} · {t.units.length}
+          </option>
+        ))}
+      </select>
+      <nav className={s.row + ' ' + s.tracks} aria-label="Practice tracks">
         {tracks.map((t) => (
           <Link
             key={t.id}
@@ -241,19 +257,25 @@ function Library() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <label>
+          <input type="checkbox" checked={unfinished} onChange={(e) => filter(e.target.checked)} />
+          Unfinished only
+        </label>
         <span>
           {total} of {track.units.length} complete
         </span>
       </div>
-      {failure && (
-        <p role="alert">
-          Could not access saved checks. Reload before continuing.
-        </p>
-      )}
+      {failure && <p role="alert">Could not access saved checks. Reload before continuing.</p>}
       {!units.length && (
         <p>
           No matches.{' '}
-          <button className="buttonSecondary" onClick={() => setQuery('')}>
+          <button
+            className="buttonSecondary"
+            onClick={() => {
+              setQuery('');
+              filter(false);
+            }}
+          >
             Clear search
           </button>
         </p>
@@ -261,6 +283,7 @@ function Library() {
       {units.map((u) => (
         <details
           className={s.unit}
+          id={'study-' + u.id}
           key={u.id}
           open={!!expanded[u.id]}
           onToggle={(event) => {
@@ -269,6 +292,7 @@ function Library() {
           }}
         >
           <summary>
+            {entries['unit-' + u.id]?.pinned ? '★ ' : ''}
             {u.title}
             <span>
               {count(u)}/{u.tasks.length}
@@ -278,6 +302,64 @@ function Library() {
             <div className={s.body}>
               {u.lesson && <Lesson lesson={u.lesson} />}
               <p>{u.focus}</p>
+              {u.guide && (
+                <div className={s.row}>
+                  <Link
+                    className={s.external}
+                    href={'/app/subjects/practice?track=patterns&unit=' + u.guide}
+                  >
+                    Related guide & labs →
+                  </Link>
+                  <Link
+                    className={s.external}
+                    href={'/app/subjects/practice/labs?mode=code&sample=problem-' + u.slug}
+                  >
+                    Open coding workspace →
+                  </Link>
+                </div>
+              )}
+              {u.labs && (
+                <div className={s.row}>
+                  {u.labs.map((l) => (
+                    <Link
+                      key={l.id}
+                      className={s.external}
+                      href={'/app/subjects/practice/labs?lab=' + l.id}
+                    >
+                      {l.title} →
+                    </Link>
+                  ))}
+                </div>
+              )}
+              {u.snippet && <pre>{u.snippet}</pre>}
+              {u.lesson && (
+                <Link href="/app/subjects/practice/labs?mode=system">
+                  Explore system simulations →
+                </Link>
+              )}
+              {u.answer && (
+                <Link
+                  href={
+                    '/app/subjects/practice/labs?lab=' +
+                    (
+                      {
+                        arrays: 'array',
+                        'binary-search': 'binary',
+                        'linked-list': 'linked',
+                        sorting: 'bubble',
+                        'stacks-queues': 'stack',
+                      } as Record<string, string>
+                    )[u.id]
+                  }
+                >
+                  Try your own input →
+                </Link>
+              )}
+              {track.id === 'dsa' && (
+                <Link href={'/app/subjects/practice/labs?week=' + u.id.split('-w')[1]}>
+                  Find labs for this week →
+                </Link>
+              )}
               {u.answer && (
                 <>
                   <details>
@@ -289,11 +371,7 @@ function Library() {
               )}
               <fieldset>
                 <legend>
-                  {u.answer
-                    ? 'Mistakes to review'
-                    : u.lesson
-                      ? 'Key takeaways'
-                      : 'Checklist'}
+                  {u.answer ? 'Mistakes to review' : u.lesson ? 'Key takeaways' : 'Checklist'}
                 </legend>
                 {u.tasks.map((task, i) => {
                   const id = u.id + ':' + i;
@@ -312,7 +390,7 @@ function Library() {
               </fieldset>
               {u.checkpoint && (
                 <section>
-                  <h3>Checkpoint</h3>
+                  <h3>{u.labs ? 'Watch for' : 'Checkpoint'}</h3>
                   <p>{u.checkpoint}</p>
                 </section>
               )}
@@ -333,6 +411,11 @@ function Library() {
                 </section>
               ) : null}
               {!!u.problems?.length && <Problems problems={u.problems} />}
+              <Notes
+                id={'unit-' + u.id}
+                title={u.title}
+                route={'/app/subjects/practice?track=' + track.id + '&unit=' + u.id}
+              />
               <StudyPrompts topic={u.title} />
             </div>
           )}
@@ -343,11 +426,6 @@ function Library() {
 }
 
 export default function Practice() {
-  return (
-    <AppShell>
-      <Suspense fallback={<p>Loading practice…</p>}>
-        <Library />
-      </Suspense>
-    </AppShell>
-  );
+  const params = useSearchParams();
+  return <Library key={params.toString()} />;
 }

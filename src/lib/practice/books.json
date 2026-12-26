@@ -1,0 +1,35 @@
+[
+  {
+    "id": "book-0",
+    "title": "The 4-Stage Protocol Execution Checklist",
+    "focus": "Most developers use AI to bypass friction. This protocol inverts the relationship: using LLMs as strict Socratic interrogators to build lasting technical retention and zero-reliance recall.",
+    "tasks": [
+      "The Cold Diagnostic (10 min) — Write down a plain-English explanation and pseudo-code on a blank page without internet access. Identify the exact step where your certainty degrades.",
+      "Targeted Gap Interrogation — Feed only your specific point of confusion into the model using the Socratic diagnostic prompt. Never ask \"explain the whole topic\".",
+      "Whiteboard or Physical Sketch — Diagram the memory allocation, message flow, or execution thread on paper or Excalidraw.",
+      "The Zero-Prompt Scratch Implementation — Open your terminal, create a blank file `scratch.ts`, and implement the logic cleanly from scratch without referencing the conversation."
+    ]
+  },
+  {
+    "id": "book-1",
+    "title": "Production LLM Integration Pipeline",
+    "focus": "A disciplined framework for integrating AI code generation into serious codebases: strict type constraints, isolated scratch environments, and automated verification before merging.",
+    "tasks": [
+      "Draft Interfaces First — Define unambiguous TypeScript contracts and input/output validation schemas (Zod/TypeBox) before asking for implementations.",
+      "Generate in an Isolated Scratch File — Never allow AI code directly into your production directory. Generate into `scratch/trial.ts` and run tests.",
+      "Line-by-Line Manual Code Review — Use `git diff` with patience. Inspect every imported dependency for size, security, and edge cases."
+    ]
+  },
+  {
+    "id": "book-2",
+    "title": "From question to capability",
+    "focus": "Test your understanding before and after using an assistant.",
+    "tasks": [
+      "Define — State the problem and your desired outcome.",
+      "Contextualise — Share relevant notes, code, requirements, and constraints.",
+      "Collaborate — Ask for explanations, hints, and manageable steps.",
+      "Verify — Test code and check claims against reliable sources.",
+      "Apply — Demonstrate understanding without relying on AI."
+    ]
+  }
+]

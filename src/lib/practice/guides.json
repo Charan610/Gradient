@@ -1,0 +1,650 @@
+[
+  {
+    "id": "guide-foundations",
+    "title": "Programming foundations · Input, loops & STL",
+    "focus": "Translate a precise input/output contract into small, testable steps.",
+    "tasks": [
+      "Write the simplest correct implementation, then measure repeated operations.",
+      "State what each loop has processed and which values remain valid."
+    ],
+    "checkpoint": "Choose a container by operations, not familiarity. A vector erase inside a loop can invalidate iterators.",
+    "labs": [
+      {
+        "id": "array",
+        "title": "Array insertion"
+      }
+    ]
+  },
+  {
+    "id": "guide-hashing",
+    "title": "Arrays & hashing · Frequency maps & complements",
+    "focus": "Use a map when a previously seen key or frequency can answer the current query.",
+    "tasks": [
+      "Compare nested pair scans with a complement map, or repeated counts with one frequency pass.",
+      "The map describes exactly the processed prefix; choose lookup-before-insert when indices must differ."
+    ],
+    "checkpoint": "Hashing does not preserve sorted order; expected constant time is not a worst-case guarantee.",
+    "labs": [
+      {
+        "id": "hash",
+        "title": "Hash table · linear probing"
+      }
+    ]
+  },
+  {
+    "id": "guide-sort",
+    "title": "Sorting · Stable order & partitioning",
+    "focus": "Sorting can expose adjacency, enable binary search, or make safe greedy choices possible.",
+    "tasks": [
+      "Start with pairwise comparisons; compare insertion, merge, and partition-based sorting.",
+      "Prove each sorted prefix, merged interval, or pivot partition before claiming a sorted output."
+    ],
+    "checkpoint": "Quicksort and selection sort need not be stable. Counting/radix require bounded keys or digit constraints.",
+    "labs": [
+      {
+        "id": "sorting",
+        "title": "Stable insertion sort"
+      },
+      {
+        "id": "bubble",
+        "title": "Bubble sort"
+      },
+      {
+        "id": "selection",
+        "title": "Selection sort"
+      },
+      {
+        "id": "merge",
+        "title": "Merge sort"
+      },
+      {
+        "id": "quick",
+        "title": "Quicksort · Lomuto partition"
+      },
+      {
+        "id": "counting",
+        "title": "Counting sort"
+      },
+      {
+        "id": "radix",
+        "title": "Radix sort · base 10"
+      }
+    ]
+  },
+  {
+    "id": "guide-binary",
+    "title": "Binary search · Bounds & monotone decisions",
+    "focus": "Use an ordered domain or a decision predicate that changes truth value only once.",
+    "tasks": [
+      "Compare a linear scan with a half-open bound search; write the predicate before moving endpoints.",
+      "All candidates outside the maintained interval have been ruled out by the predicate."
+    ],
+    "checkpoint": "A rotated array needs additional reasoning; an arbitrary unsorted array is not a binary-search domain.",
+    "labs": [
+      {
+        "id": "binary",
+        "title": "Binary search · first occurrence"
+      }
+    ]
+  },
+  {
+    "id": "guide-strings",
+    "title": "Strings · Character counts & string scans",
+    "focus": "Character frequency or prefix information can replace repeated rescanning.",
+    "tasks": [
+      "Compare repeated substring scans with a frequency table or prefix preprocessing.",
+      "Track the exact characters represented by the current count or matched prefix."
+    ],
+    "checkpoint": "Byte-oriented C++ char operations do not automatically handle Unicode grapheme clusters.",
+    "labs": [
+      {
+        "id": "kmp",
+        "title": "String matching · KMP"
+      },
+      {
+        "id": "trie",
+        "title": "Trie · insert & prefix search"
+      }
+    ]
+  },
+  {
+    "id": "guide-bits",
+    "title": "Bit operations · Masks & subset membership",
+    "focus": "Represent a small fixed universe with one bit per member.",
+    "tasks": [
+      "Compare a boolean membership array with bounded unsigned mask operations.",
+      "Bit i is set exactly when item i belongs to the represented subset."
+    ],
+    "checkpoint": "Shifting beyond the type width or shifting signed negative values is unsafe in C++.",
+    "labs": [
+      {
+        "id": "bitmask",
+        "title": "Bitmask · set, test, clear"
+      }
+    ]
+  },
+  {
+    "id": "guide-pointers",
+    "title": "Two pointers · Opposite ends & safe elimination",
+    "focus": "Use sorted order, symmetry, or another property that proves one endpoint cannot help.",
+    "tasks": [
+      "Compare all pairs with endpoint elimination; preserve original IDs if the output needs them.",
+      "Every discarded endpoint cannot participate in an undiscovered valid answer."
+    ],
+    "checkpoint": "The sorted pair-sum rule fails on unsorted input. Sorting also changes original indices.",
+    "labs": [
+      {
+        "id": "pointers",
+        "title": "Two pointers · sorted pair sum"
+      }
+    ]
+  },
+  {
+    "id": "guide-window",
+    "title": "Sliding window · Fixed windows & feasible intervals",
+    "focus": "Use fixed-size aggregation or a condition whose feasibility changes predictably as endpoints move.",
+    "tasks": [
+      "Compare recomputing each window with one incoming/outgoing update; justify any variable-window rule.",
+      "The tracked aggregate describes exactly the current interval; update the answer only when it is valid."
+    ],
+    "checkpoint": "Shrink-on-sum can miss answers with negative numbers, for example [1, −1, 5] and target 5.",
+    "labs": [
+      {
+        "id": "window",
+        "title": "Fixed window · maximum sum"
+      }
+    ]
+  },
+  {
+    "id": "guide-prefix",
+    "title": "Prefix sums · Range sums & prefix frequencies",
+    "focus": "Repeated range queries or subarray equations can use cumulative quantities.",
+    "tasks": [
+      "Compare scanning each range with prefix[r+1]−prefix[l]; then derive prefix-difference counts.",
+      "prefix[i] summarizes exactly indices [0,i); a frequency map contains prior eligible prefixes."
+    ],
+    "checkpoint": "A prefix sum alone does not find arbitrary target subarrays without an additional map or search condition.",
+    "labs": [
+      {
+        "id": "prefix",
+        "title": "Prefix sums · range query"
+      },
+      {
+        "id": "fenwick",
+        "title": "Fenwick tree · build & prefix query"
+      }
+    ]
+  },
+  {
+    "id": "guide-backtrack",
+    "title": "Recursion & backtracking · Choose, explore, undo",
+    "focus": "Enumerate decisions when pruning can eliminate invalid partial candidates.",
+    "tasks": [
+      "Enumerate all candidates first, then prune impossible states and remove duplicate paths deliberately.",
+      "The path reflects only the active branch; undo restores the parent state before the next branch."
+    ],
+    "checkpoint": "Pruning requires a proof; skipping a branch merely because it looks unpromising loses valid solutions.",
+    "labs": [
+      {
+        "id": "subsets",
+        "title": "Backtracking · subsets"
+      },
+      {
+        "id": "recursion",
+        "title": "Recursion tree · Fibonacci"
+      }
+    ]
+  },
+  {
+    "id": "guide-linked",
+    "title": "Linked lists · Relink, reverse & fast/slow",
+    "focus": "Use node identity and next pointers for reversal, middle, cycle and intersection tasks.",
+    "tasks": [
+      "Compare auxiliary node storage with pointer rewiring; compare a visited set with Floyd’s cycle detection.",
+      "The reversed prefix and untouched suffix remain disjoint; fast/slow positions follow the stated step counts."
+    ],
+    "checkpoint": "Equal node values do not imply identical nodes. Save next before overwriting a link.",
+    "labs": [
+      {
+        "id": "linked",
+        "title": "Linked list · reverse"
+      },
+      {
+        "id": "cycle",
+        "title": "Cycle finding · Floyd"
+      }
+    ]
+  },
+  {
+    "id": "guide-stack",
+    "title": "Stacks & queues · Monotonic stack & ordered processing",
+    "focus": "Maintain pending candidates in monotone order when a new value can settle earlier queries.",
+    "tasks": [
+      "Compare scanning all future positions with pushing and popping each candidate once.",
+      "Each stack entry is an unresolved candidate; FIFO order is required for equal-distance BFS layers."
+    ],
+    "checkpoint": "The choice of < versus ≤ controls duplicate handling; it must match the problem definition.",
+    "labs": [
+      {
+        "id": "stack",
+        "title": "Stack & queue · removal order"
+      }
+    ]
+  },
+  {
+    "id": "guide-trees",
+    "title": "Binary trees · Traversal, postorder & subtree summaries",
+    "focus": "Return a compact summary from each child when the parent answer depends on subtrees.",
+    "tasks": [
+      "Compare repeated subtree scans with a single postorder computation; use BFS for level order.",
+      "Each returned summary is correct for the complete subtree rooted at the current node."
+    ],
+    "checkpoint": "A diameter counts a path, not necessarily a root-to-leaf height; state whether lengths count edges or nodes.",
+    "labs": [
+      {
+        "id": "bst",
+        "title": "Binary search tree · insert & inorder"
+      },
+      {
+        "id": "recursion",
+        "title": "Recursion tree · Fibonacci"
+      }
+    ]
+  },
+  {
+    "id": "guide-bst",
+    "title": "Binary search trees · Ordered search & balancing",
+    "focus": "Use the ordering invariant to discard a whole subtree during search or insertion.",
+    "tasks": [
+      "Compare linear lookup with ordered-tree navigation; rotate when maintaining AVL height bounds.",
+      "Left keys are smaller and right keys greater; AVL subtree heights differ by at most one."
+    ],
+    "checkpoint": "BST does not imply balanced. A sorted insertion sequence makes an unbalanced tree linear in height.",
+    "labs": [
+      {
+        "id": "bst",
+        "title": "Binary search tree · insert & inorder"
+      },
+      {
+        "id": "avl",
+        "title": "AVL tree · insertion rotations"
+      }
+    ]
+  },
+  {
+    "id": "guide-heap",
+    "title": "Heaps & priority queues · Best candidate & top-k",
+    "focus": "A priority queue repeatedly exposes the current smallest or largest candidate without fully sorting.",
+    "tasks": [
+      "Compare full sorting after every insertion with heap push/pop and a bounded top-k heap.",
+      "The root is globally minimal/maximal among current entries, and parent-child order holds."
+    ],
+    "checkpoint": "A heap array is not globally sorted; two heaps need a balance invariant for stream medians.",
+    "labs": [
+      {
+        "id": "heap",
+        "title": "Binary min heap · build & extract"
+      }
+    ]
+  },
+  {
+    "id": "guide-design",
+    "title": "Hash tables & design · Lookup plus linked ordering",
+    "focus": "Combine a key-indexed map with a linked ordering when updates and eviction must both be efficient.",
+    "tasks": [
+      "Compare scanning for each key/eviction with a map and doubly linked list.",
+      "The lookup index and ordering structure contain exactly the same live entries."
+    ],
+    "checkpoint": "A map alone does not make arbitrary order removal constant time; retain valid node handles.",
+    "labs": [
+      {
+        "id": "hash",
+        "title": "Hash table · linear probing"
+      },
+      {
+        "id": "linked",
+        "title": "Linked list · reverse"
+      }
+    ]
+  },
+  {
+    "id": "guide-trie",
+    "title": "Tries · Prefix sharing & terminal markers",
+    "focus": "Share character prefixes when many words are searched or extended incrementally.",
+    "tasks": [
+      "Compare independent full-word comparisons with shared prefix traversal.",
+      "A root-to-node path spells one prefix; terminal markers identify accepted complete words."
+    ],
+    "checkpoint": "Finding a prefix node does not mean a complete word exists; check its terminal marker.",
+    "labs": [
+      {
+        "id": "trie",
+        "title": "Trie · insert & prefix search"
+      },
+      {
+        "id": "suffix-tree",
+        "title": "Suffix tree · compressed suffix trie"
+      }
+    ]
+  },
+  {
+    "id": "guide-traversal",
+    "title": "Graphs · BFS, DFS & component discovery",
+    "focus": "Use BFS for unweighted shortest distances and DFS for reachability/finishing relationships.",
+    "tasks": [
+      "Compare repeated reachability scans with one visited traversal and explicit adjacency.",
+      "Each discovered vertex enters the frontier once; every explored edge is checked against visited state."
+    ],
+    "checkpoint": "Mark on discovery to avoid duplicate work; BFS is not a weighted shortest-path algorithm.",
+    "labs": [
+      {
+        "id": "graph",
+        "title": "Graph structures · adjacency matrix"
+      },
+      {
+        "id": "bfs",
+        "title": "Breadth-first search"
+      },
+      {
+        "id": "dfs",
+        "title": "Depth-first search"
+      }
+    ]
+  },
+  {
+    "id": "guide-topo",
+    "title": "Graphs · Dependency order & cycle detection",
+    "focus": "Model prerequisites as directed edges; eliminate zero-indegree vertices or use DFS coloring.",
+    "tasks": [
+      "Compare trying candidate orders with indegree updates as dependencies are removed.",
+      "Every output vertex has no remaining unprocessed predecessor."
+    ],
+    "checkpoint": "A partial Kahn output is not a topological order when a directed cycle remains.",
+    "labs": [
+      {
+        "id": "topological",
+        "title": "Topological sort · Kahn"
+      }
+    ]
+  },
+  {
+    "id": "guide-shortest",
+    "title": "Graphs · Relaxation & shortest paths",
+    "focus": "Match the algorithm to edge weights: unit weights, nonnegative weights, or possible negative weights.",
+    "tasks": [
+      "Compare path enumeration with repeated relaxation; select the required finalization rule.",
+      "Distances are feasible upper bounds; a finalized Dijkstra label cannot improve under nonnegative weights."
+    ],
+    "checkpoint": "Dijkstra is invalid with negative edges; a reachable negative cycle destroys finite shortest-path values.",
+    "labs": [
+      {
+        "id": "dijkstra",
+        "title": "Shortest paths · Dijkstra"
+      },
+      {
+        "id": "bellman",
+        "title": "Shortest paths · Bellman–Ford"
+      },
+      {
+        "id": "bfs",
+        "title": "Breadth-first search"
+      }
+    ]
+  },
+  {
+    "id": "guide-mst",
+    "title": "Graphs · Cuts, spanning trees & DSU",
+    "focus": "Find a minimum-cost connected backbone of an undirected weighted graph.",
+    "tasks": [
+      "Compare spanning-tree enumeration with cheapest safe cut edges and cycle rejection.",
+      "Chosen edges remain acyclic and can be extended to an optimal spanning forest."
+    ],
+    "checkpoint": "An MST minimizes total chosen edge weight, not distances from one source. Disconnected input yields a forest.",
+    "labs": [
+      {
+        "id": "kruskal",
+        "title": "Minimum spanning forest · Kruskal"
+      },
+      {
+        "id": "prim",
+        "title": "Minimum spanning forest · Prim"
+      },
+      {
+        "id": "dsu",
+        "title": "Union-find · rank & compression"
+      }
+    ]
+  },
+  {
+    "id": "guide-advanced-graphs",
+    "title": "Graphs · Components, matching & augmentation",
+    "focus": "Use SCCs for mutually reachable regions; use augmenting paths for constrained allocation and flow.",
+    "tasks": [
+      "Start with bounded exhaustive candidates; replace with structural algorithms only when their conditions hold.",
+      "An augmentation preserves feasibility while improving the objective; component labels partition vertices."
+    ],
+    "checkpoint": "A greedy unmatched edge is not always part of a maximum matching. General vertex cover is not solved by a greedy rule.",
+    "labs": [
+      {
+        "id": "scc",
+        "title": "Strongly connected components · Kosaraju"
+      },
+      {
+        "id": "matching",
+        "title": "Bipartite matching · augmenting paths"
+      },
+      {
+        "id": "flow",
+        "title": "Maximum flow · Edmonds–Karp"
+      },
+      {
+        "id": "cover",
+        "title": "Minimum vertex cover · exact subsets"
+      },
+      {
+        "id": "steiner",
+        "title": "Steiner tree · exact edge subsets"
+      },
+      {
+        "id": "polygon",
+        "title": "Polygon · signed area & perimeter"
+      },
+      {
+        "id": "hull",
+        "title": "Convex hull · monotone chain"
+      }
+    ]
+  },
+  {
+    "id": "guide-greedy",
+    "title": "Greedy & intervals · Exchange arguments & reachable frontiers",
+    "focus": "A locally preferred choice needs an exchange argument or a maintained feasibility frontier.",
+    "tasks": [
+      "Compare exhaustive decision sequences with a proved exchange rule and one sorted scan.",
+      "The chosen prefix can still be extended to an optimal solution."
+    ],
+    "checkpoint": "Choosing the largest immediate value is not a general optimization strategy; knapsack needs stronger conditions.",
+    "labs": [
+      {
+        "id": "pointers",
+        "title": "Two pointers · sorted pair sum"
+      }
+    ]
+  },
+  {
+    "id": "guide-dp-foundation",
+    "title": "Dynamic programming · State, transition & base cases",
+    "focus": "Reuse answers to overlapping subproblems; define exactly what each state represents.",
+    "tasks": [
+      "Write the recurrence recursively, then memoize or order the states iteratively.",
+      "Every state uses only already correct predecessor states and an explicit base case."
+    ],
+    "checkpoint": "Memoizing the wrong state omits information. Base cases must match whether empty choices are allowed.",
+    "labs": [
+      {
+        "id": "recursion",
+        "title": "Recursion tree · Fibonacci"
+      },
+      {
+        "id": "kadane",
+        "title": "Kadane · maximum subarray"
+      }
+    ]
+  },
+  {
+    "id": "guide-subsequence",
+    "title": "Dynamic programming · 0/1 choices, capacity & LIS",
+    "focus": "Use item/capacity or endpoint states when the next choice depends on a bounded summary.",
+    "tasks": [
+      "Compare subset enumeration with capacity DP; compare subsequence enumeration with endpoint DP.",
+      "The DP value describes exactly the item prefix, capacity, or sequence endpoint named in the state."
+    ],
+    "checkpoint": "Ascending capacity updates reuse an item in 0/1 knapsack; equal values do not extend strict LIS.",
+    "labs": [
+      {
+        "id": "knapsack",
+        "title": "0/1 knapsack · capacity DP"
+      },
+      {
+        "id": "lis",
+        "title": "Dynamic programming · LIS"
+      },
+      {
+        "id": "subsets",
+        "title": "Backtracking · subsets"
+      }
+    ]
+  },
+  {
+    "id": "guide-string-dp",
+    "title": "Dynamic programming · String prefixes & interval decisions",
+    "focus": "Use pairs of prefix lengths or interval boundaries when the recurrence removes characters from either end.",
+    "tasks": [
+      "Compare subsequence enumeration with a two-dimensional prefix table and traceback.",
+      "dp[i][j] is the answer for exactly the first i and j characters."
+    ],
+    "checkpoint": "Substring requires contiguity; subsequence does not. The recurrences are different.",
+    "labs": [
+      {
+        "id": "lcs",
+        "title": "Longest common subsequence"
+      }
+    ]
+  },
+  {
+    "id": "guide-state-dp",
+    "title": "Dynamic programming · Bitmask, tree & graph states",
+    "focus": "Augment the state with a visited mask, subtree boundary, or limited path history when needed.",
+    "tasks": [
+      "Compare all histories with a memo keyed by the smallest complete future-relevant state.",
+      "Equivalent states have identical available continuations and objective values."
+    ],
+    "checkpoint": "Exponential state spaces must stay small; replacing a full history with a mask is valid only when order no longer matters.",
+    "labs": [
+      {
+        "id": "tsp",
+        "title": "Traveling salesperson · exact enumeration"
+      },
+      {
+        "id": "bitmask",
+        "title": "Bitmask · set, test, clear"
+      },
+      {
+        "id": "recursion",
+        "title": "Recursion tree · Fibonacci"
+      }
+    ]
+  },
+  {
+    "id": "guide-range",
+    "title": "Range queries · Fenwick & segment decomposition",
+    "focus": "Use Fenwick for invertible prefix aggregates and segment trees for composable interval summaries.",
+    "tasks": [
+      "Compare rescanning ranges with a decomposition into logarithmically many stored blocks.",
+      "Stored blocks summarize their exact intervals; queried disjoint blocks cover the requested range once."
+    ],
+    "checkpoint": "Arbitrary range minimum cannot be recovered by subtracting two prefix minima.",
+    "labs": [
+      {
+        "id": "fenwick",
+        "title": "Fenwick tree · build & prefix query"
+      },
+      {
+        "id": "segment",
+        "title": "Segment tree · inclusive range sum"
+      }
+    ]
+  },
+  {
+    "id": "guide-advanced-strings",
+    "title": "Advanced strings · Borders, suffixes & repeated work",
+    "focus": "Reuse prefix/suffix relationships to avoid restarting a comparison at every text position.",
+    "tasks": [
+      "Compare naive matching with prefix fallback; compare all suffix strings with an ordered suffix index.",
+      "The border length or suffix order represents the exact processed text relationship."
+    ],
+    "checkpoint": "Naive compressed suffix-trie construction is not a linear-time suffix-tree algorithm.",
+    "labs": [
+      {
+        "id": "kmp",
+        "title": "String matching · KMP"
+      },
+      {
+        "id": "suffix-array",
+        "title": "Suffix array & LCP"
+      },
+      {
+        "id": "suffix-tree",
+        "title": "Suffix tree · compressed suffix trie"
+      }
+    ]
+  },
+  {
+    "id": "guide-math",
+    "title": "Number theory · Divisibility, counting & modular arithmetic",
+    "focus": "Use algebraic invariants for divisibility, combinations and modular computation.",
+    "tasks": [
+      "Compare brute-force enumeration with gcd reduction, sieve preprocessing, or a counting recurrence.",
+      "Every transformation preserves the claimed congruence, count, or gcd."
+    ],
+    "checkpoint": "Division modulo m requires an inverse; an inverse exists only under appropriate coprimality conditions.",
+    "labs": [
+      {
+        "id": "bitmask",
+        "title": "Bitmask · set, test, clear"
+      }
+    ]
+  },
+  {
+    "id": "guide-contests",
+    "title": "Assessment & placement · Model, implement, test & explain",
+    "focus": "Choose a technique by its input conditions; explain why each assumption holds before coding.",
+    "tasks": [
+      "Write a baseline and boundary tests; improve only after a clear invariant and complexity argument.",
+      "The implemented contract, test evidence and explanation agree on input limits and outputs."
+    ],
+    "checkpoint": "Recognizing a keyword does not prove a pattern applies. A watched trace is not independent coding evidence.",
+    "labs": [
+      {
+        "id": "reduction",
+        "title": "Reduction · vertex cover ↔ independent set"
+      },
+      {
+        "id": "binary",
+        "title": "Binary search · first occurrence"
+      },
+      {
+        "id": "window",
+        "title": "Fixed window · maximum sum"
+      },
+      {
+        "id": "bfs",
+        "title": "Breadth-first search"
+      },
+      {
+        "id": "knapsack",
+        "title": "0/1 knapsack · capacity DP"
+      }
+    ]
+  }
+]

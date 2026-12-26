@@ -1,0 +1,740 @@
+[
+  {
+    "title": "CS foundations",
+    "questions": [
+      {
+        "id": "diag-cse-1",
+        "branch": "CSE",
+        "minYear": 1,
+        "topic": "Pointer & Heap Memory Mechanics",
+        "question": "In C/C++, if an allocated pointer is freed (`free(p);`), what happens if your program immediately accesses `*p`?",
+        "options": [
+          "It always prints 0 safely.",
+          "It triggers a clean compile-time error.",
+          "Undefined behavior (dangling pointer access to deallocated memory).",
+          "It automatically reallocates 4 bytes."
+        ],
+        "correctIndex": 2,
+        "explanation": "Calling free() marks heap memory as available to the OS allocator. Accessing it is undefined behavior—it may read garbage or cause a segmentation fault in production.",
+        "prerequisiteTag": "c_memory_pointers"
+      },
+      {
+        "id": "diag-cse-2",
+        "branch": "CSE",
+        "minYear": 2,
+        "topic": "Data Structure Complexity Invariants",
+        "question": "Which data structure has average O(1) lookup but can take O(n) when many keys collide?",
+        "options": [
+          "Red-Black Balanced Tree",
+          "Hash Map / Hash Table",
+          "Binary Heap",
+          "Trie / Prefix Tree"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hash tables operate in O(1) average time, but degrade to O(N) if all keys hash to the same bucket without balanced collision resolution.",
+        "prerequisiteTag": "algorithmic_invariants"
+      },
+      {
+        "id": "diag-cse-3",
+        "branch": "CSE",
+        "minYear": 2,
+        "topic": "Concurrency & Database Isolation",
+        "question": "When two concurrent user threads attempt to update the same row in a relational database simultaneously, what prevents race conditions?",
+        "options": [
+          "Frontend React state hooks",
+          "ACID transactions with row-level locking or optimistic concurrency checks",
+          "Fast network internet speeds",
+          "Writing JavaScript promises"
+        ],
+        "correctIndex": 1,
+        "explanation": "Coordinate conflicting writes with an appropriate transaction and locking or version checks. Retry conflicts when needed.",
+        "prerequisiteTag": "dbms_concurrency"
+      }
+    ],
+    "cards": [
+      {
+        "front": "In C/C++, if an allocated pointer is freed (`free(p);`), what happens if your program immediately accesses `*p`?",
+        "back": "Undefined behavior (dangling pointer access to deallocated memory)."
+      },
+      {
+        "front": "Which data structure has average O(1) lookup but can take O(n) when many keys collide?",
+        "back": "Hash Map / Hash Table"
+      },
+      {
+        "front": "When two concurrent user threads attempt to update the same row in a relational database simultaneously, what prevents race conditions?",
+        "back": "ACID transactions with row-level locking or optimistic concurrency checks"
+      }
+    ]
+  },
+  {
+    "title": "You're Using AI Wrong",
+    "questions": [
+      {
+        "id": "q-1",
+        "question": "Which mistake can you make when an AI explanation feels immediately clear?",
+        "options": [
+          "Dunning-Kruger Effect",
+          "Fluency Illusion (Recognition without Recall)",
+          "Confirmation Bias",
+          "Sunk Cost Fallacy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Fluency illusion occurs when high readability tricks the brain into mistaking effortless comprehension for durable independent competence."
+      },
+      {
+        "id": "q-2",
+        "question": "How can you ask for feedback on your draft instead of asking for a complete answer?",
+        "options": [
+          "Ask for failure modes and a critique of your reasoning.",
+          "Architect prompts are 1,000 words longer.",
+          "Junior prompts use smaller models.",
+          "Architect prompts only request Python code."
+        ],
+        "correctIndex": 0,
+        "explanation": "A review of your own draft helps you identify assumptions that you need to test."
+      },
+      {
+        "id": "q-3",
+        "question": "In the 4-Stage Active AI Protocol, what MUST happen before opening the AI chat window?",
+        "options": [
+          "Install three new VS Code extensions.",
+          "Write a 5-minute unassisted Cold Recall Draft on a blank page.",
+          "Search GitHub issues.",
+          "Read 10 medium blog posts."
+        ],
+        "correctIndex": 1,
+        "explanation": "The unassisted Cold Recall Draft isolates the exact boundary where certainty breaks down, priming neural networks to retain the answer."
+      },
+      {
+        "id": "q-4",
+        "question": "Why should software developers learn local-first offline tools like Ollama and Anki?",
+        "options": [
+          "Because cloud servers are always shut down.",
+          "To ensure cognitive and tooling capability remains intact when offline, without vendor lock-in.",
+          "Because open-source models are always faster than frontier models.",
+          "To save 5 dollars on cloud bills."
+        ],
+        "correctIndex": 1,
+        "explanation": "Local tools can keep working without an internet connection once configured."
+      },
+      {
+        "id": "q-5",
+        "question": "What is the \"Jargon Hunter\" test designed to detect?",
+        "options": [
+          "Grammar errors in your code comments.",
+          "Hand-wavy filler words (like \"basically\" or \"under the hood\") used to disguise gaps in mechanical understanding.",
+          "Unsupported TypeScript syntax.",
+          "Slow HTTP response headers."
+        ],
+        "correctIndex": 1,
+        "explanation": "Students frequently use technical jargon as a defense mechanism when they cannot describe what actually happens to pointers or memory at runtime."
+      }
+    ],
+    "cards": [
+      {
+        "id": "fc-1",
+        "front": "What is the \"Fluency Illusion\" when using AI for coding?",
+        "back": "Recognizing a clear explanation can feel like mastery. Test this by solving a similar problem from memory.",
+        "hint": "Think about the difference between recognition vs recall."
+      },
+      {
+        "front": "How can you test whether you understand an example?",
+        "back": "Close the solution. Rebuild it, explain each decision, then change the input and predict the result."
+      },
+      {
+        "id": "fc-3",
+        "front": "What is the core rule of the Socratic Sparring Prompt?",
+        "back": "Forbid the model from outputting direct code or definitions. Require it to ask one probing technical edge-case question at a time.",
+        "hint": "Transforms the AI from an oracle into an examiner."
+      },
+      {
+        "id": "fc-4",
+        "front": "What is the \"Cold Recall Draft\" step in the protocol?",
+        "back": "Taking 5 to 10 minutes with zero internet access to sketch out your initial mental model and pseudo-code on a blank canvas.",
+        "hint": "The friction of initial failure primes the brain."
+      }
+    ]
+  },
+  {
+    "title": "The Illusion of 100 Browser Tabs",
+    "questions": [
+      {
+        "id": "q-r1-1",
+        "question": "Which habit lets you close research tabs without losing useful references?",
+        "options": [
+          "Buy a 49-inch curved monitor.",
+          "Dump references into an offline scratch markdown note and close the browser.",
+          "Use a tab suspender extension.",
+          "Open more browser windows."
+        ],
+        "correctIndex": 1,
+        "explanation": "Externalizing references into an active text file releases working memory loops."
+      }
+    ],
+    "cards": [
+      {
+        "front": "How can you return to a reference without keeping a tab open?",
+        "back": "Save the URL with a one-line note about when and why to use it."
+      }
+    ]
+  },
+  {
+    "title": "You're in Engineering: What Should You Learn Next?",
+    "questions": [
+      {
+        "id": "q-r3-1",
+        "question": "What can you do when a missing prerequisite blocks your project?",
+        "options": [
+          "Ignore the past and try to build a complex full-stack web application.",
+          "Run a focused 2-week recovery bridge to master the foundational gap (e.g. C pointers or circuit laws) before advancing.",
+          "Enroll in three new paid bootcamp certifications.",
+          "Switch branches."
+        ],
+        "correctIndex": 1,
+        "explanation": "Targeted recovery bridges restore the cognitive prerequisites necessary for durable higher-level reasoning."
+      },
+      {
+        "id": "q-r3-2",
+        "question": "In the Motivation Code framework, how do you verify you are ready to progress to the next milestone?",
+        "options": [
+          "By spending 20 hours watching video lectures.",
+          "By passing observable competency criteria and executing verifiable build projects with tests.",
+          "By getting 100% on an unproctored quiz.",
+          "By asking an AI to write your lab record."
+        ],
+        "correctIndex": 1,
+        "explanation": "Observable builds and unassisted explanation are the only reliable criteria of engineering readiness."
+      }
+    ],
+    "cards": [
+      {
+        "id": "fc-r3-1",
+        "front": "What is a \"Recovery Bridge\" in engineering learning?",
+        "back": "A targeted, short remediation module that repairs missing foundational concepts (e.g. C pointers or circuit theorems) before advancing.",
+        "hint": "Repairing prerequisites before scaling."
+      },
+      {
+        "id": "fc-r3-2",
+        "front": "Why should milestone completion require an observable build project?",
+        "back": "Watching a video only builds passive recognition. Building an artifact with passing test cases proves cognitive retention and execution competence.",
+        "hint": "Recognition vs. recall."
+      }
+    ]
+  },
+  {
+    "title": "How Senior Engineers Read Documentation",
+    "questions": [
+      {
+        "id": "q-r4-1",
+        "question": "Which sources can help you check the contract of a TypeScript library?",
+        "options": [
+          "Search random Medium tutorials.",
+          "Inspect the exported TypeScript interfaces and unit test suite.",
+          "Ask on Reddit.",
+          "Wait for a YouTube course."
+        ],
+        "correctIndex": 1,
+        "explanation": "Unit tests and type definitions explicitly document expected inputs, failure conditions, and intended design."
+      }
+    ],
+    "cards": [
+      {
+        "front": "How do you check what a TypeScript library accepts?",
+        "back": "Inspect its exported types, implementation and tests for the installed version. Look for examples of error handling."
+      }
+    ]
+  },
+  {
+    "title": "DSA patterns · 1–8",
+    "cards": [
+      {
+        "front": "Programming foundations · Input, loops & STL — When would you use it?",
+        "back": "Translate a precise input/output contract into small, testable steps. State what each loop has processed and which values remain valid."
+      },
+      {
+        "front": "Arrays & hashing · Frequency maps & complements — When would you use it?",
+        "back": "Use a map when a previously seen key or frequency can answer the current query. The map describes exactly the processed prefix; choose lookup-before-insert when indices must differ."
+      },
+      {
+        "front": "Sorting · Stable order & partitioning — When would you use it?",
+        "back": "Sorting can expose adjacency, enable binary search, or make safe greedy choices possible. Prove each sorted prefix, merged interval, or pivot partition before claiming a sorted output."
+      },
+      {
+        "front": "Binary search · Bounds & monotone decisions — When would you use it?",
+        "back": "Use an ordered domain or a decision predicate that changes truth value only once. All candidates outside the maintained interval have been ruled out by the predicate."
+      },
+      {
+        "front": "Strings · Character counts & string scans — When would you use it?",
+        "back": "Character frequency or prefix information can replace repeated rescanning. Track the exact characters represented by the current count or matched prefix."
+      },
+      {
+        "front": "Bit operations · Masks & subset membership — When would you use it?",
+        "back": "Represent a small fixed universe with one bit per member. Bit i is set exactly when item i belongs to the represented subset."
+      },
+      {
+        "front": "Two pointers · Opposite ends & safe elimination — When would you use it?",
+        "back": "Use sorted order, symmetry, or another property that proves one endpoint cannot help. Every discarded endpoint cannot participate in an undiscovered valid answer."
+      },
+      {
+        "front": "Sliding window · Fixed windows & feasible intervals — When would you use it?",
+        "back": "Use fixed-size aggregation or a condition whose feasibility changes predictably as endpoints move. The tracked aggregate describes exactly the current interval; update the answer only when it is valid."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Translate a precise input/output contract into small, testable steps. Which guide covers this idea?",
+        "options": [
+          "Arrays & hashing · Frequency maps & complements",
+          "Programming foundations · Input, loops & STL",
+          "Bit operations · Masks & subset membership",
+          "Binary trees · Traversal, postorder & subtree summaries"
+        ],
+        "correctIndex": 1,
+        "explanation": "Write the simplest correct implementation, then measure repeated operations."
+      },
+      {
+        "question": "Use a map when a previously seen key or frequency can answer the current query. Which guide covers this idea?",
+        "options": [
+          "Arrays & hashing · Frequency maps & complements",
+          "Sorting · Stable order & partitioning",
+          "Two pointers · Opposite ends & safe elimination",
+          "Binary search trees · Ordered search & balancing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare nested pair scans with a complement map, or repeated counts with one frequency pass."
+      },
+      {
+        "question": "Sorting can expose adjacency, enable binary search, or make safe greedy choices possible. Which guide covers this idea?",
+        "options": [
+          "Binary search · Bounds & monotone decisions",
+          "Sliding window · Fixed windows & feasible intervals",
+          "Heaps & priority queues · Best candidate & top-k",
+          "Sorting · Stable order & partitioning"
+        ],
+        "correctIndex": 3,
+        "explanation": "Start with pairwise comparisons; compare insertion, merge, and partition-based sorting."
+      },
+      {
+        "question": "Use an ordered domain or a decision predicate that changes truth value only once. Which guide covers this idea?",
+        "options": [
+          "Strings · Character counts & string scans",
+          "Prefix sums · Range sums & prefix frequencies",
+          "Binary search · Bounds & monotone decisions",
+          "Hash tables & design · Lookup plus linked ordering"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare a linear scan with a half-open bound search; write the predicate before moving endpoints."
+      },
+      {
+        "question": "Character frequency or prefix information can replace repeated rescanning. Which guide covers this idea?",
+        "options": [
+          "Bit operations · Masks & subset membership",
+          "Strings · Character counts & string scans",
+          "Recursion & backtracking · Choose, explore, undo",
+          "Tries · Prefix sharing & terminal markers"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare repeated substring scans with a frequency table or prefix preprocessing."
+      },
+      {
+        "question": "Represent a small fixed universe with one bit per member. Which guide covers this idea?",
+        "options": [
+          "Bit operations · Masks & subset membership",
+          "Two pointers · Opposite ends & safe elimination",
+          "Linked lists · Relink, reverse & fast/slow",
+          "Graphs · BFS, DFS & component discovery"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare a boolean membership array with bounded unsigned mask operations."
+      },
+      {
+        "question": "Use sorted order, symmetry, or another property that proves one endpoint cannot help. Which guide covers this idea?",
+        "options": [
+          "Sliding window · Fixed windows & feasible intervals",
+          "Stacks & queues · Monotonic stack & ordered processing",
+          "Graphs · Dependency order & cycle detection",
+          "Two pointers · Opposite ends & safe elimination"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare all pairs with endpoint elimination; preserve original IDs if the output needs them."
+      },
+      {
+        "question": "Use fixed-size aggregation or a condition whose feasibility changes predictably as endpoints move. Which guide covers this idea?",
+        "options": [
+          "Prefix sums · Range sums & prefix frequencies",
+          "Binary trees · Traversal, postorder & subtree summaries",
+          "Sliding window · Fixed windows & feasible intervals",
+          "Graphs · Relaxation & shortest paths"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare recomputing each window with one incoming/outgoing update; justify any variable-window rule."
+      }
+    ]
+  },
+  {
+    "title": "DSA patterns · 9–16",
+    "cards": [
+      {
+        "front": "Prefix sums · Range sums & prefix frequencies — When would you use it?",
+        "back": "Repeated range queries or subarray equations can use cumulative quantities. prefix[i] summarizes exactly indices [0,i); a frequency map contains prior eligible prefixes."
+      },
+      {
+        "front": "Recursion & backtracking · Choose, explore, undo — When would you use it?",
+        "back": "Enumerate decisions when pruning can eliminate invalid partial candidates. The path reflects only the active branch; undo restores the parent state before the next branch."
+      },
+      {
+        "front": "Linked lists · Relink, reverse & fast/slow — When would you use it?",
+        "back": "Use node identity and next pointers for reversal, middle, cycle and intersection tasks. The reversed prefix and untouched suffix remain disjoint; fast/slow positions follow the stated step counts."
+      },
+      {
+        "front": "Stacks & queues · Monotonic stack & ordered processing — When would you use it?",
+        "back": "Maintain pending candidates in monotone order when a new value can settle earlier queries. Each stack entry is an unresolved candidate; FIFO order is required for equal-distance BFS layers."
+      },
+      {
+        "front": "Binary trees · Traversal, postorder & subtree summaries — When would you use it?",
+        "back": "Return a compact summary from each child when the parent answer depends on subtrees. Each returned summary is correct for the complete subtree rooted at the current node."
+      },
+      {
+        "front": "Binary search trees · Ordered search & balancing — When would you use it?",
+        "back": "Use the ordering invariant to discard a whole subtree during search or insertion. Left keys are smaller and right keys greater; AVL subtree heights differ by at most one."
+      },
+      {
+        "front": "Heaps & priority queues · Best candidate & top-k — When would you use it?",
+        "back": "A priority queue repeatedly exposes the current smallest or largest candidate without fully sorting. The root is globally minimal/maximal among current entries, and parent-child order holds."
+      },
+      {
+        "front": "Hash tables & design · Lookup plus linked ordering — When would you use it?",
+        "back": "Combine a key-indexed map with a linked ordering when updates and eviction must both be efficient. The lookup index and ordering structure contain exactly the same live entries."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Repeated range queries or subarray equations can use cumulative quantities. Which guide covers this idea?",
+        "options": [
+          "Recursion & backtracking · Choose, explore, undo",
+          "Prefix sums · Range sums & prefix frequencies",
+          "Binary search trees · Ordered search & balancing",
+          "Graphs · Cuts, spanning trees & DSU"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare scanning each range with prefix[r+1]−prefix[l]; then derive prefix-difference counts."
+      },
+      {
+        "question": "Enumerate decisions when pruning can eliminate invalid partial candidates. Which guide covers this idea?",
+        "options": [
+          "Recursion & backtracking · Choose, explore, undo",
+          "Linked lists · Relink, reverse & fast/slow",
+          "Heaps & priority queues · Best candidate & top-k",
+          "Graphs · Components, matching & augmentation"
+        ],
+        "correctIndex": 0,
+        "explanation": "Enumerate all candidates first, then prune impossible states and remove duplicate paths deliberately."
+      },
+      {
+        "question": "Use node identity and next pointers for reversal, middle, cycle and intersection tasks. Which guide covers this idea?",
+        "options": [
+          "Stacks & queues · Monotonic stack & ordered processing",
+          "Hash tables & design · Lookup plus linked ordering",
+          "Greedy & intervals · Exchange arguments & reachable frontiers",
+          "Linked lists · Relink, reverse & fast/slow"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare auxiliary node storage with pointer rewiring; compare a visited set with Floyd’s cycle detection."
+      },
+      {
+        "question": "Maintain pending candidates in monotone order when a new value can settle earlier queries. Which guide covers this idea?",
+        "options": [
+          "Binary trees · Traversal, postorder & subtree summaries",
+          "Tries · Prefix sharing & terminal markers",
+          "Stacks & queues · Monotonic stack & ordered processing",
+          "Dynamic programming · State, transition & base cases"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare scanning all future positions with pushing and popping each candidate once."
+      },
+      {
+        "question": "Return a compact summary from each child when the parent answer depends on subtrees. Which guide covers this idea?",
+        "options": [
+          "Binary search trees · Ordered search & balancing",
+          "Binary trees · Traversal, postorder & subtree summaries",
+          "Graphs · BFS, DFS & component discovery",
+          "Dynamic programming · 0/1 choices, capacity & LIS"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare repeated subtree scans with a single postorder computation; use BFS for level order."
+      },
+      {
+        "question": "Use the ordering invariant to discard a whole subtree during search or insertion. Which guide covers this idea?",
+        "options": [
+          "Binary search trees · Ordered search & balancing",
+          "Heaps & priority queues · Best candidate & top-k",
+          "Graphs · Dependency order & cycle detection",
+          "Dynamic programming · String prefixes & interval decisions"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare linear lookup with ordered-tree navigation; rotate when maintaining AVL height bounds."
+      },
+      {
+        "question": "A priority queue repeatedly exposes the current smallest or largest candidate without fully sorting. Which guide covers this idea?",
+        "options": [
+          "Hash tables & design · Lookup plus linked ordering",
+          "Graphs · Relaxation & shortest paths",
+          "Dynamic programming · Bitmask, tree & graph states",
+          "Heaps & priority queues · Best candidate & top-k"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare full sorting after every insertion with heap push/pop and a bounded top-k heap."
+      },
+      {
+        "question": "Combine a key-indexed map with a linked ordering when updates and eviction must both be efficient. Which guide covers this idea?",
+        "options": [
+          "Tries · Prefix sharing & terminal markers",
+          "Graphs · Cuts, spanning trees & DSU",
+          "Hash tables & design · Lookup plus linked ordering",
+          "Range queries · Fenwick & segment decomposition"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare scanning for each key/eviction with a map and doubly linked list."
+      }
+    ]
+  },
+  {
+    "title": "DSA patterns · 17–24",
+    "cards": [
+      {
+        "front": "Tries · Prefix sharing & terminal markers — When would you use it?",
+        "back": "Share character prefixes when many words are searched or extended incrementally. A root-to-node path spells one prefix; terminal markers identify accepted complete words."
+      },
+      {
+        "front": "Graphs · BFS, DFS & component discovery — When would you use it?",
+        "back": "Use BFS for unweighted shortest distances and DFS for reachability/finishing relationships. Each discovered vertex enters the frontier once; every explored edge is checked against visited state."
+      },
+      {
+        "front": "Graphs · Dependency order & cycle detection — When would you use it?",
+        "back": "Model prerequisites as directed edges; eliminate zero-indegree vertices or use DFS coloring. Every output vertex has no remaining unprocessed predecessor."
+      },
+      {
+        "front": "Graphs · Relaxation & shortest paths — When would you use it?",
+        "back": "Match the algorithm to edge weights: unit weights, nonnegative weights, or possible negative weights. Distances are feasible upper bounds; a finalized Dijkstra label cannot improve under nonnegative weights."
+      },
+      {
+        "front": "Graphs · Cuts, spanning trees & DSU — When would you use it?",
+        "back": "Find a minimum-cost connected backbone of an undirected weighted graph. Chosen edges remain acyclic and can be extended to an optimal spanning forest."
+      },
+      {
+        "front": "Graphs · Components, matching & augmentation — When would you use it?",
+        "back": "Use SCCs for mutually reachable regions; use augmenting paths for constrained allocation and flow. An augmentation preserves feasibility while improving the objective; component labels partition vertices."
+      },
+      {
+        "front": "Greedy & intervals · Exchange arguments & reachable frontiers — When would you use it?",
+        "back": "A locally preferred choice needs an exchange argument or a maintained feasibility frontier. The chosen prefix can still be extended to an optimal solution."
+      },
+      {
+        "front": "Dynamic programming · State, transition & base cases — When would you use it?",
+        "back": "Reuse answers to overlapping subproblems; define exactly what each state represents. Every state uses only already correct predecessor states and an explicit base case."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Share character prefixes when many words are searched or extended incrementally. Which guide covers this idea?",
+        "options": [
+          "Graphs · BFS, DFS & component discovery",
+          "Tries · Prefix sharing & terminal markers",
+          "Graphs · Components, matching & augmentation",
+          "Advanced strings · Borders, suffixes & repeated work"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare independent full-word comparisons with shared prefix traversal."
+      },
+      {
+        "question": "Use BFS for unweighted shortest distances and DFS for reachability/finishing relationships. Which guide covers this idea?",
+        "options": [
+          "Graphs · BFS, DFS & component discovery",
+          "Graphs · Dependency order & cycle detection",
+          "Greedy & intervals · Exchange arguments & reachable frontiers",
+          "Number theory · Divisibility, counting & modular arithmetic"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare repeated reachability scans with one visited traversal and explicit adjacency."
+      },
+      {
+        "question": "Model prerequisites as directed edges; eliminate zero-indegree vertices or use DFS coloring. Which guide covers this idea?",
+        "options": [
+          "Graphs · Relaxation & shortest paths",
+          "Dynamic programming · State, transition & base cases",
+          "Assessment & placement · Model, implement, test & explain",
+          "Graphs · Dependency order & cycle detection"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare trying candidate orders with indegree updates as dependencies are removed."
+      },
+      {
+        "question": "Match the algorithm to edge weights: unit weights, nonnegative weights, or possible negative weights. Which guide covers this idea?",
+        "options": [
+          "Graphs · Cuts, spanning trees & DSU",
+          "Dynamic programming · 0/1 choices, capacity & LIS",
+          "Graphs · Relaxation & shortest paths",
+          "Programming foundations · Input, loops & STL"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare path enumeration with repeated relaxation; select the required finalization rule."
+      },
+      {
+        "question": "Find a minimum-cost connected backbone of an undirected weighted graph. Which guide covers this idea?",
+        "options": [
+          "Graphs · Components, matching & augmentation",
+          "Graphs · Cuts, spanning trees & DSU",
+          "Dynamic programming · String prefixes & interval decisions",
+          "Arrays & hashing · Frequency maps & complements"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare spanning-tree enumeration with cheapest safe cut edges and cycle rejection."
+      },
+      {
+        "question": "Use SCCs for mutually reachable regions; use augmenting paths for constrained allocation and flow. Which guide covers this idea?",
+        "options": [
+          "Graphs · Components, matching & augmentation",
+          "Greedy & intervals · Exchange arguments & reachable frontiers",
+          "Dynamic programming · Bitmask, tree & graph states",
+          "Sorting · Stable order & partitioning"
+        ],
+        "correctIndex": 0,
+        "explanation": "Start with bounded exhaustive candidates; replace with structural algorithms only when their conditions hold."
+      },
+      {
+        "question": "A locally preferred choice needs an exchange argument or a maintained feasibility frontier. Which guide covers this idea?",
+        "options": [
+          "Dynamic programming · State, transition & base cases",
+          "Range queries · Fenwick & segment decomposition",
+          "Binary search · Bounds & monotone decisions",
+          "Greedy & intervals · Exchange arguments & reachable frontiers"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare exhaustive decision sequences with a proved exchange rule and one sorted scan."
+      },
+      {
+        "question": "Reuse answers to overlapping subproblems; define exactly what each state represents. Which guide covers this idea?",
+        "options": [
+          "Dynamic programming · 0/1 choices, capacity & LIS",
+          "Advanced strings · Borders, suffixes & repeated work",
+          "Dynamic programming · State, transition & base cases",
+          "Strings · Character counts & string scans"
+        ],
+        "correctIndex": 2,
+        "explanation": "Write the recurrence recursively, then memoize or order the states iteratively."
+      }
+    ]
+  },
+  {
+    "title": "DSA patterns · 25–31",
+    "cards": [
+      {
+        "front": "Dynamic programming · 0/1 choices, capacity & LIS — When would you use it?",
+        "back": "Use item/capacity or endpoint states when the next choice depends on a bounded summary. The DP value describes exactly the item prefix, capacity, or sequence endpoint named in the state."
+      },
+      {
+        "front": "Dynamic programming · String prefixes & interval decisions — When would you use it?",
+        "back": "Use pairs of prefix lengths or interval boundaries when the recurrence removes characters from either end. dp[i][j] is the answer for exactly the first i and j characters."
+      },
+      {
+        "front": "Dynamic programming · Bitmask, tree & graph states — When would you use it?",
+        "back": "Augment the state with a visited mask, subtree boundary, or limited path history when needed. Equivalent states have identical available continuations and objective values."
+      },
+      {
+        "front": "Range queries · Fenwick & segment decomposition — When would you use it?",
+        "back": "Use Fenwick for invertible prefix aggregates and segment trees for composable interval summaries. Stored blocks summarize their exact intervals; queried disjoint blocks cover the requested range once."
+      },
+      {
+        "front": "Advanced strings · Borders, suffixes & repeated work — When would you use it?",
+        "back": "Reuse prefix/suffix relationships to avoid restarting a comparison at every text position. The border length or suffix order represents the exact processed text relationship."
+      },
+      {
+        "front": "Number theory · Divisibility, counting & modular arithmetic — When would you use it?",
+        "back": "Use algebraic invariants for divisibility, combinations and modular computation. Every transformation preserves the claimed congruence, count, or gcd."
+      },
+      {
+        "front": "Assessment & placement · Model, implement, test & explain — When would you use it?",
+        "back": "Choose a technique by its input conditions; explain why each assumption holds before coding. The implemented contract, test evidence and explanation agree on input limits and outputs."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Use item/capacity or endpoint states when the next choice depends on a bounded summary. Which guide covers this idea?",
+        "options": [
+          "Dynamic programming · String prefixes & interval decisions",
+          "Dynamic programming · 0/1 choices, capacity & LIS",
+          "Number theory · Divisibility, counting & modular arithmetic",
+          "Bit operations · Masks & subset membership"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare subset enumeration with capacity DP; compare subsequence enumeration with endpoint DP."
+      },
+      {
+        "question": "Use pairs of prefix lengths or interval boundaries when the recurrence removes characters from either end. Which guide covers this idea?",
+        "options": [
+          "Dynamic programming · String prefixes & interval decisions",
+          "Dynamic programming · Bitmask, tree & graph states",
+          "Assessment & placement · Model, implement, test & explain",
+          "Two pointers · Opposite ends & safe elimination"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare subsequence enumeration with a two-dimensional prefix table and traceback."
+      },
+      {
+        "question": "Augment the state with a visited mask, subtree boundary, or limited path history when needed. Which guide covers this idea?",
+        "options": [
+          "Range queries · Fenwick & segment decomposition",
+          "Programming foundations · Input, loops & STL",
+          "Sliding window · Fixed windows & feasible intervals",
+          "Dynamic programming · Bitmask, tree & graph states"
+        ],
+        "correctIndex": 3,
+        "explanation": "Compare all histories with a memo keyed by the smallest complete future-relevant state."
+      },
+      {
+        "question": "Use Fenwick for invertible prefix aggregates and segment trees for composable interval summaries. Which guide covers this idea?",
+        "options": [
+          "Advanced strings · Borders, suffixes & repeated work",
+          "Arrays & hashing · Frequency maps & complements",
+          "Range queries · Fenwick & segment decomposition",
+          "Prefix sums · Range sums & prefix frequencies"
+        ],
+        "correctIndex": 2,
+        "explanation": "Compare rescanning ranges with a decomposition into logarithmically many stored blocks."
+      },
+      {
+        "question": "Reuse prefix/suffix relationships to avoid restarting a comparison at every text position. Which guide covers this idea?",
+        "options": [
+          "Number theory · Divisibility, counting & modular arithmetic",
+          "Advanced strings · Borders, suffixes & repeated work",
+          "Sorting · Stable order & partitioning",
+          "Recursion & backtracking · Choose, explore, undo"
+        ],
+        "correctIndex": 1,
+        "explanation": "Compare naive matching with prefix fallback; compare all suffix strings with an ordered suffix index."
+      },
+      {
+        "question": "Use algebraic invariants for divisibility, combinations and modular computation. Which guide covers this idea?",
+        "options": [
+          "Number theory · Divisibility, counting & modular arithmetic",
+          "Assessment & placement · Model, implement, test & explain",
+          "Binary search · Bounds & monotone decisions",
+          "Linked lists · Relink, reverse & fast/slow"
+        ],
+        "correctIndex": 0,
+        "explanation": "Compare brute-force enumeration with gcd reduction, sieve preprocessing, or a counting recurrence."
+      },
+      {
+        "question": "Choose a technique by its input conditions; explain why each assumption holds before coding. Which guide covers this idea?",
+        "options": [
+          "Programming foundations · Input, loops & STL",
+          "Strings · Character counts & string scans",
+          "Stacks & queues · Monotonic stack & ordered processing",
+          "Assessment & placement · Model, implement, test & explain"
+        ],
+        "correctIndex": 3,
+        "explanation": "Write a baseline and boundary tests; improve only after a clear invariant and complexity argument."
+      }
+    ]
+  }
+]

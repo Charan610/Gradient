@@ -24,6 +24,12 @@ interface SearchEntry extends LibraryResult {
 
 const destinations: LibraryResult[] = [
   { id: 'today', title: 'Home · your next learning step', href: '/app/today', kind: 'Workspace' },
+  { id: 'pattern-guides', title: 'Pattern guides · DSA strategies and labs', href: '/app/subjects/practice?track=patterns', kind: 'Practice' },
+  { id: 'project-briefs', title: 'Project briefs · portfolio exercises', href: '/app/subjects/practice?track=builds', kind: 'Practice' },
+  { id: 'practice-labs', title: 'Algorithm visualizer · C++ and Python code tracing · system simulations', href: '/app/subjects/practice/labs', kind: 'Practice' },
+  { id: 'practice-review', title: 'Flashcards, quizzes, tools and prompts', href: '/app/subjects/practice/review', kind: 'Practice' },
+  { id: 'practice-saved', title: 'Saved practice · bookmarks and notes', href: '/app/subjects/practice/saved', kind: 'Practice' },
+  { id: 'practice-problems', title: 'DSA problem finder', href: '/app/subjects/practice/problems', kind: 'Practice' },
   { id: 'practice', title: 'Practice library · DSA drills and study prompts', href: '/app/subjects/practice', kind: 'Workspace' },
   { id: 'backend-plan', title: 'Backend · 36-week Python plan', href: '/app/subjects/practice?track=backend', kind: 'Practice' },
   { id: 'dsa-plan', title: 'DSA · 48-week plan', href: '/app/subjects/practice?track=dsa', kind: 'Practice' },

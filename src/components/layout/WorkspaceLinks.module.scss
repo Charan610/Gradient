@@ -52,3 +52,8 @@
   .links {flex-wrap:wrap;gap:4px;margin-bottom:20px;padding-bottom:10px}
   .links a {font-size:13px;padding:9px 10px;flex:1 0 auto;justify-content:center}
 }
+
+@media (min-width: 360px) and (max-width: 600px) {
+  .links { gap: 2px; margin-bottom: 14px; padding-bottom: 6px; }
+  .links a { font-size: 12px; padding: 8px 4px; }
+}

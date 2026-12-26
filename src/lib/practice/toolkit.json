@@ -1,0 +1,106 @@
+{
+  "tools": [
+    {
+      "name": "ChatGPT Study Mode",
+      "description": "Guided explanations, practice questions, and knowledge checks with your study materials.",
+      "url": "https://chatgpt.com/studymode",
+      "limitations": "Sign-in and account limits apply. Upload availability depends on your account. Answers can contain mistakes; verify against your course materials."
+    },
+    {
+      "name": "Google Gemini",
+      "description": "Explore explanations, research questions, and learning workflows.",
+      "url": "https://gemini.google.com/",
+      "limitations": "Account, region, and age requirements may apply. Student offers depend on eligibility and current terms. Check important claims against original sources."
+    },
+    {
+      "name": "GitHub Copilot",
+      "description": "Coding assistance within your development workflow.",
+      "url": "https://github.com/features/copilot",
+      "limitations": "A GitHub account and supported integration are required; features depend on access and plan. Inspect, test, and understand generated code."
+    },
+    {
+      "name": "Ollama — Local LLM Runner",
+      "description": "Get up and running with Llama 3, Mistral, Qwen 2.5 Coder, and DeepSeek locally on macOS, Linux, and Windows via a simple CLI.",
+      "url": "https://ollama.com/",
+      "limitations": "Requires minimum 8GB RAM for 7B/8B models; large parameter models require dedicated Apple Silicon or GPU compute."
+    },
+    {
+      "name": "Bruno — Offline-First Git-Friendly API Client",
+      "description": "A modern, fast open-source desktop API client that saves request collections directly in plain text files in your Git repository.",
+      "url": "https://www.usebruno.com/",
+      "limitations": "GUI is focused purely on REST/GraphQL; not designed for heavy synthetic load testing."
+    },
+    {
+      "name": "Anki — Spaced Repetition Engine",
+      "description": "The golden standard of spaced repetition software. Retain algorithms, systems design principles, and syntax cold without prompts.",
+      "url": "https://apps.ankiweb.net/",
+      "limitations": "Desktop UI is utilitarian; creating effective flashcards requires upfront synthesis."
+    },
+    {
+      "name": "Excalidraw",
+      "description": "Virtual collaborative whiteboard tool that lets you sketch diagrams with a hand-drawn aesthetic.",
+      "url": "https://excalidraw.com/",
+      "limitations": "Free web version uses browser local storage unless hosted or integrated with Obsidian."
+    },
+    {
+      "name": "Obsidian — Second Brain Markdown Graph",
+      "description": "A powerful, local-first knowledge base that sits on top of a local folder of plain Markdown files with bidirectional linking.",
+      "url": "https://obsidian.md/",
+      "limitations": "End-to-end sync across mobile requires iCloud or optional paid Obsidian Sync service."
+    },
+    {
+      "name": "Bundlephobia",
+      "description": "Inspect the performance cost, minified byte size, and tree-shakeability of any npm package before installing.",
+      "url": "https://bundlephobia.com/",
+      "limitations": "Analyzes client-side JavaScript packages; not applicable for backend-only native binary modules."
+    },
+    {
+      "name": "Remotion — Code-Driven Video Creation",
+      "description": "Create videos programmatically using React, TypeScript, CSS, and modern browser APIs rendered via Chromium & FFmpeg.",
+      "url": "https://www.remotion.dev/",
+      "limitations": "Requires React and TypeScript knowledge; heavier render pipeline than pre-rendered video editors."
+    }
+  ],
+  "prompts": [
+    {
+      "title": "Understand a concept",
+      "promptText": "Act as my personal tutor. I am learning [TOPIC] at [LEVEL]. Ask what I already know. Explain the concept using a simple example followed by a technical example. Ask me one question at a time and wait for my response. If I am wrong, give me a hint before explaining the mistake. Finish by asking me to explain the concept in my own words."
+    },
+    {
+      "title": "Prepare for an exam",
+      "promptText": "Help me prepare for [SUBJECT/TOPIC] using my uploaded syllabus and notes as primary sources. Identify the concepts I need to understand, then generate practice questions by difficulty. Let me attempt each question before revealing the solution. Explain the reasoning, identify common mistakes, and distinguish information supported by my notes from anything that needs verification."
+    },
+    {
+      "title": "Debug code",
+      "promptText": "Help me debug this code without immediately rewriting everything. First ask what I expected and what actually happened. Inspect the error, explain the likely cause, and give me a minimal hint. Help me test a fix, identify edge cases, and understand why the solution works. Never claim that code has passed a test unless it has actually been run."
+    },
+    {
+      "title": "Build a real project",
+      "promptText": "Act as my technical mentor for [PROJECT]. Ask about my experience, goals, requirements, and constraints. Help me define a small working version, choose an appropriate stack, and divide the project into milestones. Guide me through implementation one step at a time, explain important decisions, and help me test each milestone. Do not hide errors or invent successful test results."
+    },
+    {
+      "title": "Type Contract Planner",
+      "promptText": "Act as a Staff Systems Architect.\nGiven these domain requirements for [DOMAIN]:\n\"\"\"\n[FEATURE_REQUIREMENTS]\n\"\"\"\n\nOutput ONLY the exact TypeScript type definitions, interfaces, domain error union types, and pure function signatures.\nRules:\n1. No `any` or unconstrained `unknown` types.\n2. Every error condition must be represented in a Discriminated Union.\n3. DO NOT write the function implementations yet (use `throw new Error(\"unimplemented\")`).\nExplain the domain boundaries after the types."
+    },
+    {
+      "title": "Root-Cause Exception Callstack Investigator",
+      "promptText": "Here is a runtime exception trace:\n\"\"\"\n[EXCEPTION_LOG]\n\"\"\"\n\nSurrounding context:\n\"\"\"\n[SURROUNDING_CODE]\n\"\"\"\n\nDO NOT provide the corrected code.\nExplain:\n1. The exact sequence of runtime call frames leading to the illegal state.\n2. Which variable assumed a value that violated the function precondition?\n3. Ask me 1 targeted question to verify whether my database query or state transition caused the invalid state."
+    },
+    {
+      "title": "100x Scaling Bottleneck Pressure-Tester",
+      "promptText": "Analyze this endpoint architecture:\n\"\"\"\n[API_OR_DATABASE_SCHEMA]\n\"\"\"\n\nCurrent traffic is baseline, but will scale by 100x ([TRAFFIC_PROFILE]).\nList the top 3 single points of failure:\n1. Database contention (locks, connection pool exhaustion, N+1 queries).\n2. Memory footprint or event loop blocking.\n3. Cache invalidation race conditions.\nFor each bottleneck, describe the symptom and ask me how I plan to decouple it. Do not solve it for me."
+    },
+    {
+      "title": "Socratic Mental Gap Diagnostic",
+      "promptText": "I am trying to learn [TARGET_CONCEPT]. Ask me 3 questions in order of increasing complexity:\n1. One about core operational mechanics (how it functions in memory or runtime).\n2. One about an edge case where it fails.\n3. One about a concrete architectural tradeoff compared to an alternative.\nDo NOT give hints or answers. Only output the 3 questions."
+    },
+    {
+      "title": "Code Review Interrogation",
+      "promptText": "Analyze my code below:\n\"\"\"\n[MY_CODE]\n\"\"\"\n\nDo not provide refactored code. Point out the single line with the highest cognitive overhead or performance penalty, and ask me what alternative data structure could resolve it."
+    },
+    {
+      "title": "Type-First Contract Enforcement",
+      "promptText": "Given these requirements:\n\"\"\"\n[FEATURE_REQUIREMENTS]\n\"\"\"\n\nOutput ONLY the exact TypeScript type definitions, interfaces, and function signatures. \nInclude JSDoc explaining error conditions and invariants.\nDO NOT implement any function bodies (use `throw new Error(\"unimplemented\")`)."
+    }
+  ]
+}

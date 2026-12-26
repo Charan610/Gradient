@@ -13,7 +13,7 @@ A browser-local learning companion for undergraduate programming preparation. Ke
 
 ## Limits
 
-Beyond P0 and the 20 guided DSA lessons in P2, roadmap material remains self-directed outlines. The DSA path introduces the basics; it does not complete all Phase 2 topics. Tasks and rubrics are self-assessed: this app does not execute code, verify repository evidence, or certify interview readiness. Resource links and chapter labels can change; the unit tests do not verify live URLs.
+Beyond P0 and the 20 guided DSA lessons in P2, roadmap material remains self-directed outlines. The DSA path introduces the basics; it does not complete all Phase 2 topics. Tasks and rubrics are self-assessed: the app does not grade code, verify repository evidence, or certify interview readiness. Practice includes optional browser-based tracing. Resource links and chapter labels can change; the unit tests do not verify live URLs.
 
 The study UI uses browser-local records scoped to the current workspace. Supabase stores account identity, optional password hashes, and account preferences; it does not automatically sync study progress. Sign-in uses HttpOnly cookies. Settings provides version-1 JSON export and a validated restore preview. Keep a separate backup before clearing browser data. Resetting local progress does not delete the remote account.
 
@@ -54,7 +54,7 @@ Learning references consulted during the improvement pass: [LearnCpp loop explan
 
 Open `/app/subjects` for six course tracks. C++ has 30 guided lessons and DSA in C++ has 20. SQL, CS core, backend, and AI remain self-directed outlines with resource shelves and browser-local saved interests. Saved interests do not subscribe to notifications. Search or filter lessons, revisit completed work, and preview future lessons. Press Ctrl+K (Windows/Linux) or Command+K (macOS) to search lessons, courses, phases, projects, and resources. Use arrow keys and Enter or normal Tab navigation.
 
-The responsive UI is checked from 390px to 2560px, with scrolling sidebar navigation on short desktop windows. The full test suite has 69 tests. Course guidance lives in `src/lib/db/course-guides.ts`; library filtering and workspace search have dedicated regression tests.
+The responsive UI is checked from 390px to 2560px, with scrolling sidebar navigation on short desktop windows. Course guidance lives in `src/lib/db/course-guides.ts`; library filtering and workspace search have dedicated regression tests.
 
 
 ## Moving study progress between devices or website addresses
@@ -89,4 +89,24 @@ The editable study material in `src/lib/practice/` consolidates these public pro
 - [CSE website](https://github.com/Charan610/cse-website) supplies CS, web and DSA topic checklists.
 - [Motivation Code](https://github.com/Charan610/website-motive-code) supplies four study prompts.
 
-Keep unit IDs and task positions stable when editing. Saved checks use the unit ID and zero-based task position. These are snapshots of study content. No other service or account is required, and prior study records from other apps are not imported.
+Keep unit IDs and task positions stable when editing. Saved checks use the unit ID and zero-based task position. These are snapshots of study content. Prior study records from other apps are not imported.
+
+### Where to find each feature
+
+| Practice section | What you can do |
+| --- | --- |
+| [Study plans](https://gradient-inky.vercel.app/app/subjects/practice) | Choose a plan, filter unfinished units, keep notes or bookmark a topic. The 31 pattern guides link to related labs. Projects, interview preparation and study methods have separate checklists. |
+| [Problem finder](https://gradient-inky.vercel.app/app/subjects/practice/problems) | Filter the 300 course problems by pattern, difficulty and progress. Ten supplementary problems have their own checklists and stay outside the course total. |
+| [Visual labs](https://gradient-inky.vercel.app/app/subjects/practice/labs) | Edit inputs for 50 algorithms, compare eight system models, or trace C++ and Python. Step, scrub, play or pause. Save a session to reopen its inputs and position. Run saved code again to regenerate its trace. |
+| [Recall & tools](https://gradient-inky.vercel.app/app/subjects/practice/review) | Use nine flashcard and quiz decks. Mark learned cards, revisit missed questions and copy reusable prompt templates. |
+| [Notebook](https://gradient-inky.vercel.app/app/subjects/practice/saved) | Search saved sessions, bookmarks, notes and quiz results. Remove individual records or export a complete study backup in Settings. |
+
+The focus timer lasts for the current Practice visit. Use **Save session** before leaving an editor or switching languages. Problem drafts are separate per language. The notebook uses the existing workspace lock, restore revision and version 2 backup validator. A notebook can hold up to 1.5 MB of JSON within the overall 5 MB backup limit. Save only non-sensitive examples.
+
+### Integration notes
+
+The algorithm engine, diagrams, system models and tracing components in `src/lib/labs` and `public/practice` were adapted from CourseCairn. The C++ interpreter supports a bounded teaching subset. Python loads Pyodide on demand from jsDelivr inside a sandboxed frame and disposable worker. The frame has its own content security policy. Neither runner submits solutions for scoring. The system models use illustrative numbers.
+
+Study plans use content from the four public sources above. Problem filtering, per-language scratch work, focus sessions and notebook features use Gradient's own UI and storage. Private study datasets, unrelated services, external accounts and separate deployment configurations were excluded.
+
+Run `npm test`, `npx tsc --noEmit` and `npm run build` to check changes. The lab tests exercise every preset and simulation mode, pattern mappings, bounded C++ execution, quiz choices and account isolation. In a browser, also verify Python loading, a saved session after reload, and notebook records in a downloaded study backup.
