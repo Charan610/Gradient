@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">45-Minute Coding Interview Time Budget</title>
+  <desc id="svg-desc">Timeline pacing checkpoints for 45-minute technical interviews.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 43 · INTERVIEW PLAYBOOK</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">45-Minute Interview Budget &amp; Checkpoints</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="28" y="104" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">45-MINUTE CODING INTERVIEW PACING BUDGET</text>
+  <rect x="28" y="124" width="86" height="86" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="71" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#A54C35">0–5m</text>
+  <text x="71" y="170" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">Clarify</text>
+  <text x="71" y="192" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#514D45">Constraints &amp; examples</text>
+  <rect x="118" y="124" width="118" height="86" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="177" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#A54C35">5–12m</text>
+  <text x="177" y="170" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">Plan + Big O</text>
+  <text x="177" y="192" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#514D45">Invariant &amp; trade-offs</text>
+  <rect x="240" y="124" width="340" height="86" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="410" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#A54C35">12–32m</text>
+  <text x="410" y="170" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">Clean Implementation</text>
+  <text x="410" y="192" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#514D45">Modular helpers, readable names, live narration</text>
+  <rect x="584" y="124" width="134" height="86" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="651" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#A54C35">32–40m</text>
+  <text x="651" y="170" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">Dry-Run Tests</text>
+  <text x="651" y="192" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#514D45">Empty, 1, dups, bounds</text>
+  <rect x="722" y="124" width="86" height="86" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="765" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#A54C35">40–45m</text>
+  <text x="765" y="170" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">Wrap-up</text>
+  <text x="765" y="192" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#514D45">Follow-ups</text>
+  <rect x="28" y="240" width="382" height="134" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="48" y="268" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">CHECKPOINTS TO PREVENT STALLS</text>
+  <text x="48" y="294" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Min 12: Get verbal buy-in on approach before coding</text>
+  <text x="48" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Min 25: Core loop working; skip micro-optimizations</text>
+  <text x="48" y="342" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Min 32: Freeze edits and trace concrete sample</text>
+  <rect x="430" y="240" width="382" height="134" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="450" y="268" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">HIGH-SIGNAL COMMUNICATION HABITS</text>
+  <text x="450" y="294" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Explain &quot;why&quot; before &quot;how&quot; when picking structures</text>
+  <text x="450" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Catch your own off-by-one bugs during dry run</text>
+  <text x="450" y="342" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• State exact Time + Aux Space without prompting</text>
+</svg>

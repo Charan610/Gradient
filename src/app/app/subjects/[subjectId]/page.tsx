@@ -18,6 +18,7 @@ import {
 import { AppShell } from '@/components/layout/AppShell';
 import { StudyGuide } from '@/components/learn/StudyGuide';
 import { CourseInterest } from '@/components/courses/CourseInterest';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import {
   useLibraryFilters,
   useStudyLibrary,
@@ -460,6 +461,7 @@ export default function SubjectDetailPage({
 }) {
   const { subjectId } = use(params);
   const slug = subjectId.toLowerCase();
+  const { enabled: dsaLearnPreview } = useDsaLearnPreviewFlag();
 
   const [dsaTab, setDsaTab] = useState<'patterns' | 'legacy'>('patterns');
   const [expandedPatterns, setExpandedPatterns] = useState<Record<string, boolean>>({
@@ -547,10 +549,23 @@ export default function SubjectDetailPage({
               <h1>Data structures and algorithms</h1>
               <p>{solvedDsa} of {totalDsa} problems solved. Pick a pattern, try a problem and save your attempt.</p>
             </div>
-            <Link href="/app/review" className="buttonSecondary">
-              Review due items ({dueDsa})
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {dsaLearnPreview && (
+                <>
+                  <Link href="/app/subjects/dsa/learn" className="buttonPrimary">
+                    Learn · DSA Course
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                  <Link href="/app/subjects/dsa/learn?view=roadmap" className="buttonSecondary">
+                    DSA Roadmap
+                  </Link>
+                </>
+              )}
+              <Link href="/app/review" className="buttonSecondary">
+                Review due items ({dueDsa})
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </header>
 
           {language === 'cpp' && <div className={styles.tabsBar} role="tablist" aria-label="DSA views">

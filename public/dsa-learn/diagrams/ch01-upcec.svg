@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">UPCEC 5-Step Coding Interview Framework</title>
+  <desc id="svg-desc">Understand, Plan, Code, Evaluate edge cases, and Complexity verification cycle.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 01 · PROBLEM SOLVING LOOP</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">The UPCEC Coding Interview Method</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="28" y="100" width="148" height="210" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <circle cx="56" cy="128" r="15" fill="#292723" />
+  <text x="56" y="133" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">U</text>
+  <text x="80" y="133" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#292723">Understand</text>
+  <line x1="42" y1="152" x2="162" y2="152" stroke="#E3DACE" stroke-width="1" />
+  <text x="42" y="178" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Clarify constraints &amp; types</text>
+  <text x="42" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Ask about bounds / nulls</text>
+  <text x="42" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Write 2 tiny examples</text>
+  <line x1="176" y1="205" x2="185" y2="205" stroke="#A54C35" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+  <rect x="187" y="100" width="148" height="210" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <circle cx="215" cy="128" r="15" fill="#292723" />
+  <text x="215" y="133" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">P</text>
+  <text x="239" y="133" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#292723">Plan</text>
+  <line x1="201" y1="152" x2="321" y2="152" stroke="#E3DACE" stroke-width="1" />
+  <text x="201" y="178" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• State brute-force baseline</text>
+  <text x="201" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Match clue -&gt; pattern</text>
+  <text x="201" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Confirm invariant &amp; Big O</text>
+  <line x1="335" y1="205" x2="344" y2="205" stroke="#A54C35" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+  <rect x="346" y="100" width="148" height="210" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <circle cx="374" cy="128" r="15" fill="#292723" />
+  <text x="374" y="133" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">C</text>
+  <text x="398" y="133" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#292723">Code</text>
+  <line x1="360" y1="152" x2="480" y2="152" stroke="#E3DACE" stroke-width="1" />
+  <text x="360" y="178" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Write clear helper names</text>
+  <text x="360" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Guard boundaries first</text>
+  <text x="360" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Narrate invariants live</text>
+  <line x1="494" y1="205" x2="503" y2="205" stroke="#A54C35" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+  <rect x="505" y="100" width="148" height="210" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <circle cx="533" cy="128" r="15" fill="#292723" />
+  <text x="533" y="133" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">E</text>
+  <text x="557" y="133" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#292723">Evaluate</text>
+  <line x1="519" y1="152" x2="639" y2="152" stroke="#E3DACE" stroke-width="1" />
+  <text x="519" y="178" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Trace empty / size-1 cases</text>
+  <text x="519" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Check off-by-one loops</text>
+  <text x="519" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Verify duplicate/negatives</text>
+  <line x1="653" y1="205" x2="662" y2="205" stroke="#A54C35" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+  <rect x="664" y="100" width="148" height="210" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <circle cx="692" cy="128" r="15" fill="#292723" />
+  <text x="692" y="133" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">C</text>
+  <text x="716" y="133" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#292723">Complexity</text>
+  <line x1="678" y1="152" x2="798" y2="152" stroke="#E3DACE" stroke-width="1" />
+  <text x="678" y="178" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Tight Time &amp; Aux Space</text>
+  <text x="678" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Discuss trade-offs</text>
+  <text x="678" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">• Note follow-up scaling</text>
+  
+  <rect x="28" y="332" width="784" height="52" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" /><text x="420" y="355" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#292723">Golden Rule: Spend the first 8–10 minutes in Understand + Plan before writing a single line of code.</text><text x="420" y="374" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#655D53">A clean invariant caught early prevents mid-interview rewrites.</text>
+</svg>

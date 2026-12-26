@@ -1,0 +1,341 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.card {
+  @include surface-card;
+  padding: clamp(16px, 2.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.markerBadge,
+.supplementalBadge,
+.externalBadge,
+.networkBadge,
+.optionalBadge,
+.durationBadge {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  border: 1px solid var(--hairline);
+}
+
+.markerBadge {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--hairline));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.supplementalBadge {
+  background: var(--sage-soft);
+  border-color: color-mix(in srgb, var(--sage) 40%, var(--hairline));
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.externalBadge,
+.networkBadge {
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--hairline));
+  color: var(--warning);
+}
+
+.optionalBadge,
+.durationBadge {
+  background: var(--canvas);
+  color: var(--ink-secondary);
+}
+
+.creator {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.externalCopy {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+.playerFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141311;
+  border: 1px solid var(--hairline);
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 4px;
+}
+
+.speedGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.controlLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.speedBtn,
+.resumeBtn,
+.fallbackToggle {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: $radius-md;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 650;
+  }
+
+  @include focus-ring;
+}
+
+.resumeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumeBtn {
+  background: var(--sage-soft);
+  border-color: color-mix(in srgb, var(--sage) 45%, var(--hairline));
+  color: var(--sage);
+}
+
+.fallbackToggle {
+  background: transparent;
+  color: var(--muted);
+}
+
+.resilienceBox {
+  background: var(--canvas);
+  border: 1px dashed var(--hairline);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resilienceTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.resilienceText {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-secondary);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.captionsDisclosure {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  background: var(--canvas);
+  border: 1px solid var(--hairline-subtle);
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.bookmarksPanel {
+  border-top: 1px solid var(--hairline-subtle);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bookmarkForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.inputField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 124px;
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: $radius-md;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+  }
+}
+
+.labelField {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.bookmarkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.errorText {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.statusText {
+  font-size: 12.5px;
+  color: var(--sage);
+}
+
+.bookmarkList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bookmarkItem {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--hairline);
+  border-radius: $radius-md;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.bookmarkJump {
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  @include focus-ring;
+}
+
+.bookmarkTime {
+  @include mono-label;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.bookmarkText {
+  color: var(--ink-secondary);
+}
+
+.bookmarkRemove {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--hairline);
+  color: var(--muted);
+
+  &:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  @include focus-ring;
+}

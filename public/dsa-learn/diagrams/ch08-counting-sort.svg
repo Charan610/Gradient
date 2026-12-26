@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Counting Sort Frequency &amp; Stable Placement</title>
+  <desc id="svg-desc">Non-comparative sorting via frequency counting for bounded integers.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 08 · LINEAR SORTING</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Counting Sort: Frequency Buckets to Linear O(n + k) Output</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="102" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#514D45">1. INPUT ARRAY (n = 6, values in 0..5)</text>
+  <rect x="40" y="114" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="69" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="69" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="102" y="114" width="58" height="40" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="131" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="131" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="164" y="114" width="58" height="40" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="193" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="193" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="226" y="114" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="255" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">5</text>
+  <text x="255" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="288" y="114" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="317" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="317" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="350" y="114" width="58" height="40" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="379" y="139" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="379" y="171" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <text x="40" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">2. COUNT BUCKETS (freq[v] = occurrences of v)</text>
+  <rect x="40" y="210" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="69" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">0</text>
+  <text x="69" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="102" y="210" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="131" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="131" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="164" y="210" width="58" height="40" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="193" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#A54C35">3</text>
+  <text x="193" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="226" y="210" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="255" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">0</text>
+  <text x="255" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="288" y="210" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="317" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="317" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="350" y="210" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="379" y="235" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="379" y="267" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <text x="460" y="232" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#A54C35">freq[2] = 3 → emits three 2s</text>
+  <text x="40" y="294" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">3. SORTED OUTPUT (O(n + k) time, O(k) extra space)</text>
+  <rect x="40" y="306" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="69" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="69" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="102" y="306" width="58" height="40" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="131" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="131" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="164" y="306" width="58" height="40" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="193" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="193" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="226" y="306" width="58" height="40" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="255" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="255" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="288" y="306" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="317" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="317" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="350" y="306" width="58" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="379" y="331" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">5</text>
+  <text x="379" y="363" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <rect x="460" y="286" width="352" height="82" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="478" y="312" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#292723">Stability with Prefix Offsets</text>
+  <text x="478" y="332" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">Iterate input right-to-left using prefix</text>
+  <text x="478" y="350" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">end positions to preserve equal-key order.</text>
+</svg>

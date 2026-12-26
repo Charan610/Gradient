@@ -207,6 +207,13 @@ import type { BackendTrack, LanguageTrack, PathId } from '@/lib/curriculum/schem
 import type {
   CareerPrepV2,
   DailyMinutesPreset,
+  DsaLearnExerciseProgressV2,
+  DsaLearnLanguage,
+  DsaLearnLessonStatusRecordV2,
+  DsaLearnNoteRecordV2,
+  DsaLearnReaderSettingsV2,
+  DsaLearnStateV2,
+  DsaLearnVideoBookmarkV2,
   ExamWindowV2,
   LessonProgressMapV2,
   LessonProgressV2,
@@ -234,6 +241,13 @@ export type {
   BackendTrack,
   CareerPrepV2,
   DailyMinutesPreset,
+  DsaLearnExerciseProgressV2,
+  DsaLearnLanguage,
+  DsaLearnLessonStatusRecordV2,
+  DsaLearnNoteRecordV2,
+  DsaLearnReaderSettingsV2,
+  DsaLearnStateV2,
+  DsaLearnVideoBookmarkV2,
   ExamWindowV2,
   LanguageTrack,
   LessonProgressMapV2,
@@ -328,7 +342,7 @@ export interface CareerPrepWithEligibilityV2 extends CareerPrepV2 {
   eligibilityChecklist: ResumeChecklistItemV2[];
 }
 
-export type UnifiedRevisionSource = 'v2_problem' | 'v2_module' | 'legacy_concept';
+export type UnifiedRevisionSource = 'v2_problem' | 'v2_module' | 'legacy_concept' | 'v2_dsa_learn';
 
 export interface UnifiedRevisionItem {
   id: string;
@@ -344,6 +358,7 @@ export interface UnifiedRevisionItem {
   legacyReview?: ConceptReview;
   problemStatus?: UnifiedProblemStatus;
   moduleProgress?: ModuleProgressV2;
+  dsaLearnNote?: DsaLearnNoteRecordV2;
 }
 
 export interface BackupSummaryCounts {
@@ -357,4 +372,6 @@ export interface BackupSummaryCounts {
   legacyProjects: number;
   v2ProjectExtensions: number;
   applications: number;
+  dsaLearnCompleted?: number;
+  dsaLearnNotes?: number;
 }

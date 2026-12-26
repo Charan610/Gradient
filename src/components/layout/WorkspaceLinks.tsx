@@ -2,12 +2,20 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { WORKSPACE_LINKS, workspaceGroup } from './workspace-navigation';
+import { isDsaLearnPreviewEnabled } from '@/lib/feature-flags';
 import styles from './WorkspaceLinks.module.scss';
 
 export function WorkspaceLinks() {
   const pathname = usePathname();
   const group = workspaceGroup(pathname);
-  if (pathname.startsWith('/app/learn/') || group === 'home' || group === 'profile') return null;
+  if (
+    pathname.startsWith('/app/learn/') ||
+    (pathname.startsWith('/app/subjects/dsa/learn') && isDsaLearnPreviewEnabled()) ||
+    group === 'home' ||
+    group === 'profile'
+  ) {
+    return null;
+  }
 
   return (
     <nav className={styles.links} aria-label={`${group} navigation`}>

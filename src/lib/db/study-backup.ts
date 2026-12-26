@@ -62,6 +62,8 @@ export function summarizeStudyBackup(
   let legacyProjects = 0;
   let v2ProjectExtensions = 0;
   let applications = 0;
+  let dsaLearnCompleted = 0;
+  let dsaLearnNotes = 0;
   const projectIds = new Set<string>();
 
   for (const [key, raw] of Object.entries(records)) {
@@ -87,6 +89,17 @@ export function summarizeStudyBackup(
     } else if (key.startsWith(V2_STORAGE_KEYS.projectExtPrefix)) {
       v2ProjectExtensions += 1;
       projectIds.add(normalizeBridgeProjectKey(key.slice(V2_STORAGE_KEYS.projectExtPrefix.length)));
+    } else if (key === V2_STORAGE_KEYS.dsaLearn) {
+      const dsaState = JSON.parse(raw) as {
+        lessonStatusBySlug?: Record<string, { state?: string }>;
+        notesBySlug?: Record<string, { text?: string }>;
+      };
+      dsaLearnCompleted = Object.values(dsaState.lessonStatusBySlug ?? {}).filter(
+        s => s?.state === 'completed'
+      ).length;
+      dsaLearnNotes = Object.values(dsaState.notesBySlug ?? {}).filter(
+        n => typeof n?.text === 'string' && n.text.trim().length > 0
+      ).length;
     }
   }
 
@@ -101,6 +114,9 @@ export function summarizeStudyBackup(
     legacyProjects,
     v2ProjectExtensions,
     applications,
+    ...(dsaLearnCompleted > 0 || dsaLearnNotes > 0
+      ? { dsaLearnCompleted, dsaLearnNotes }
+      : {}),
   };
 }
 

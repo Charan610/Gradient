@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, CalendarOff, Moon, Plus, Sun, Trash2 } from 'lucide-react';
+import { AlertTriangle, CalendarOff, Moon, Plus, Sparkles, Sun, Trash2 } from 'lucide-react';
 import { AccountSettings } from '@/components/account/AccountSettings';
 import { BackupPanel } from '@/components/backup/BackupPanel';
 import { useTheme } from '@/components/context/ThemeContext';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import {
@@ -70,6 +71,11 @@ function legacyDailyFromSchedule(
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const {
+    enabled: dsaLearnPreview,
+    mode: dsaLearnFlagMode,
+    setOverride: setDsaLearnPreviewOverride,
+  } = useDsaLearnPreviewFlag();
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -798,6 +804,38 @@ export default function SettingsPage() {
             <div className={styles.column}>
               <AccountSettings />
               <BackupPanel />
+
+              <section className={styles.preference} aria-labelledby="preview-flags-heading">
+                <h2 id="preview-flags-heading" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Sparkles size={16} aria-hidden="true" />
+                  Preview features
+                </h2>
+                <p>
+                  Toggle the staged DSA Learn multi-phase reader (<code>/app/subjects/dsa/learn</code>). Turning preview off restores legacy DSA navigation immediately without deleting any saved notes, attempts, or offline caches.
+                </p>
+                <p className={styles.metaText}>
+                  Status: <strong>{dsaLearnPreview ? 'Enabled' : 'Disabled'}</strong> ({dsaLearnFlagMode.replace('_', ' ')})
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  <button
+                    type="button"
+                    className={dsaLearnPreview ? 'buttonSecondary' : 'buttonPrimary'}
+                    aria-pressed={dsaLearnPreview}
+                    onClick={() => setDsaLearnPreviewOverride(!dsaLearnPreview)}
+                  >
+                    {dsaLearnPreview ? 'Disable DSA Learn Preview' : 'Enable DSA Learn Preview'}
+                  </button>
+                  {(dsaLearnFlagMode === 'override_on' || dsaLearnFlagMode === 'override_off') && (
+                    <button
+                      type="button"
+                      className="buttonSecondary"
+                      onClick={() => setDsaLearnPreviewOverride(null)}
+                    >
+                      Reset to Env Default
+                    </button>
+                  )}
+                </div>
+              </section>
 
               <details className={styles.preference}>
                 <summary>Reset study data</summary>

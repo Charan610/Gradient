@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Prefix Sums &amp; O(1) Range Sum Queries</title>
+  <desc id="svg-desc">1-shifted prefix sum array and O(1) range sum formula.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 11 · PREFIX SUMS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Prefix Sum Array &amp; Subarray Range Subtraction</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#514D45">INPUT ARRAY nums[0..4]</text>
+  <rect x="128" y="114" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="170" y="140" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <text x="170" y="173" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="216" y="114" width="84" height="42" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="258" y="140" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="258" y="173" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="304" y="114" width="84" height="42" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="346" y="140" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-2</text>
+  <text x="346" y="173" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="392" y="114" width="84" height="42" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="434" y="140" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="434" y="173" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="480" y="114" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="522" y="140" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="522" y="173" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <text x="40" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">PREFIX ARRAY pref[0..5] (1-shifted sentinel pref[0] = 0)</text>
+  <rect x="40" y="212" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="82" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">0</text>
+  <text x="82" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="128" y="212" width="84" height="42" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="170" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#5E6B4F">3</text>
+  <text x="170" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="216" y="212" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="258" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="258" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="304" y="212" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="346" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="346" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="392" y="212" width="84" height="42" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="434" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#A54C35">6</text>
+  <text x="434" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="480" y="212" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="522" y="238" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">8</text>
+  <text x="522" y="271" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <path d="M 432 254 L 432 288 L 168 288 L 168 260" fill="none" stroke="#A54C35" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+  <rect x="40" y="306" width="772" height="76" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="60" y="334" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#292723">sum(L = 1 .. R = 3)  =  pref[R + 1] − pref[L]  =  pref[4] − pref[1]  =  6 − 3  =  3</text>
+  <text x="60" y="360" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">Subarray Sum Equals K (with negatives): count previous prefixes equal to (runningPrefix − K) in a HashMap.</text>
+</svg>

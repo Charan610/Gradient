@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Binary Search on a Monotonic Predicate</title>
+  <desc id="svg-desc">Lower-bound invariant and search on answer pattern.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 13 · BINARY SEARCH</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Monotonic Predicate Boundary &amp; Binary Search on Answer</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">MONOTONIC PREDICATE  ok(x)  →  Find first True (lower bound)</text>
+  <rect x="70" y="140" width="92" height="48" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="116" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#655D53">F</text>
+  <text x="116" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <text x="116" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#514D45">lo = 0</text>
+  <line x1="116" y1="123" x2="116" y2="136" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-accent)" />
+  <rect x="166" y="140" width="92" height="48" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="212" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#655D53">F</text>
+  <text x="212" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="262" y="140" width="92" height="48" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="308" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#655D53">F</text>
+  <text x="308" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="358" y="140" width="92" height="48" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="404" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#5E6B4F">T*</text>
+  <text x="404" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <text x="404" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#A54C35">mid = 3 (T)</text>
+  <line x1="404" y1="123" x2="404" y2="136" stroke="#A54C35" stroke-width="1.6" marker-end="url(#arrow-accent)" />
+  <rect x="454" y="140" width="92" height="48" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="500" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">T</text>
+  <text x="500" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="550" y="140" width="92" height="48" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="596" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">T</text>
+  <text x="596" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <rect x="646" y="140" width="92" height="48" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="692" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">T</text>
+  <text x="692" y="205" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[6]</text>
+  <text x="692" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#5E6B4F">hi = 6</text>
+  <line x1="692" y1="123" x2="692" y2="136" stroke="#5E6B4F" stroke-width="1.6" marker-end="url(#arrow-accent)" />
+  <rect x="40" y="240" width="370" height="134" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="58" y="266" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">LOWER BOUND INVARIANT</text>
+  <text x="58" y="290" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">while (lo &lt; hi):</text>
+  <text x="58" y="312" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">  mid = lo + ((hi - lo) &gt;&gt; 1)</text>
+  <text x="58" y="334" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#5E6B4F">  if ok(mid): hi = mid   // keep candidate</text>
+  <text x="58" y="356" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#A54C35">  else:       lo = mid + 1</text>
+  <rect x="430" y="240" width="382" height="134" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="448" y="266" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">PARAMETRIC SEARCH ON ANSWER</text>
+  <text x="448" y="292" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Koko Eating Bananas (speed k)</text>
+  <text x="448" y="316" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Ship Capacity Within D Days</text>
+  <text x="448" y="340" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Split Array Largest Sum</text>
+  <text x="448" y="362" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#655D53">Each halves [lo..hi] in O(log Range) checks.</text>
+</svg>

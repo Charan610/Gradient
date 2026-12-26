@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Kadane&apos;s Algorithm Local vs Global State Transition</title>
+  <desc id="svg-desc">Maximum subarray DP state transition across array indices.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 12 · KADANE&apos;S ALGORITHM</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Kadane&apos;s Algorithm: Extend vs Restart Transition</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="102" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">nums[i]</text>
+  <rect x="125" y="82" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="164" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-2</text>
+  <rect x="207" y="82" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="246" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <rect x="289" y="82" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="328" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-3</text>
+  <rect x="371" y="82" width="78" height="38" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="410" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <rect x="453" y="82" width="78" height="38" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="492" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-1</text>
+  <rect x="535" y="82" width="78" height="38" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="574" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <rect x="617" y="82" width="78" height="38" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="656" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <rect x="699" y="82" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="738" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-5</text>
+  <text x="40" y="158" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#A54C35">cur</text>
+  <rect x="125" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="164" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-2</text>
+  <rect x="207" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="246" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <rect x="289" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="328" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-2</text>
+  <rect x="371" y="138" width="78" height="38" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="410" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#A54C35">4</text>
+  <rect x="453" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="492" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <rect x="535" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="574" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">5</text>
+  <rect x="617" y="138" width="78" height="38" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="656" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#5E6B4F">6</text>
+  <rect x="699" y="138" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="738" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="40" y="214" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#5E6B4F">best</text>
+  <rect x="125" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="164" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">-2</text>
+  <text x="164" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="207" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="246" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="246" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="289" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="328" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="328" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="371" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="410" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="410" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="453" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="492" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="492" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="535" y="194" width="78" height="38" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="574" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">5</text>
+  <text x="574" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[5]</text>
+  <rect x="617" y="194" width="78" height="38" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="656" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#5E6B4F">6</text>
+  <text x="656" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[6]</text>
+  <rect x="699" y="194" width="78" height="38" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="738" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#5E6B4F">6</text>
+  <text x="738" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[7]</text>
+  <rect x="40" y="282" width="772" height="98" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="60" y="310" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#292723">Recurrence:  cur = max(x, cur + x)    |    best = max(best, cur)</text>
+  <text x="60" y="336" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#A54C35">At i = 3 (x = 4): prior cur was −2, so restarting at 4 beats extending (−2 + 4 = 2).</text>
+  <text x="60" y="358" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">Maximum contiguous subarray [4, −1, 2, 1] totals 6 in O(n) time, O(1) space.</text>
+</svg>

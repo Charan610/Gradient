@@ -13,6 +13,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { BackupReminder } from '@/components/backup/BackupReminder';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { AppShell } from '@/components/layout/AppShell';
 import { WorkspaceSkeleton } from '@/components/ui/WorkspaceSkeleton';
 import { getModulesForPath } from '@/lib/curriculum/course-index';
@@ -27,6 +28,7 @@ import {
   deferOrSkipScheduleItem,
   deriveProblemStates,
   getUnifiedRevisionQueue,
+  getV2DsaLearnState,
   getV2ModulesProgress,
   getV2Preferences,
   getV2ProblemAttempts,
@@ -39,6 +41,7 @@ import type {
   BackendTrack,
   ConceptReview,
   DailyMinutesPreset,
+  DsaLearnStateV2,
   LanguageTrack,
   PathId,
   ProblemAttemptsListV2,
@@ -74,6 +77,7 @@ type TodayData = {
   v2Attempts: ProblemAttemptsListV2;
   v2Schedule: ScheduleStateV2;
   revisionQueue: UnifiedRevisionItem[];
+  dsaLearn: DsaLearnStateV2;
 };
 
 const PATH_LABELS: Record<PathId, string> = {
@@ -101,6 +105,7 @@ function mapUnifiedStateToScheduleStatus(
 }
 
 export default function TodayPage() {
+  const { enabled: dsaLearnPreview } = useDsaLearnPreviewFlag();
   const [data, setData] = useState<TodayData | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -123,6 +128,7 @@ export default function TodayPage() {
         v2Attempts,
         v2Schedule,
         revisionQueue,
+        dsaLearn,
       ] = await Promise.all([
         ProgressRepository.getProfile(),
         Promise.all(
@@ -133,6 +139,7 @@ export default function TodayPage() {
         getV2ProblemAttempts(),
         getV2ScheduleState(),
         getUnifiedRevisionQueue(),
+        getV2DsaLearnState(),
       ]);
 
       const day = LEARNING_DAYS.find((item) => item.sequence_index === profile.active_day_index);
@@ -148,6 +155,7 @@ export default function TodayPage() {
         v2Attempts,
         v2Schedule,
         revisionQueue,
+        dsaLearn,
       });
 
       setDraftPath(v2Prefs.activePath);
@@ -659,6 +667,27 @@ export default function TodayPage() {
                 <span>Preview <ChevronRight size={16} aria-hidden/></span>
               </Link>
             </section>}
+
+            {dsaLearnPreview && (
+              <section className={styles.nextLesson} aria-label="Continue DSA Learn">
+                <span>
+                  DSA Learn · Resume{' '}
+                  {Object.values(data.dsaLearn.lessonStatusBySlug).filter(s => s.state === 'completed').length} completed ·{' '}
+                  {data.dsaLearn.starredSlugs.length} starred
+                </span>
+                <Link
+                  prefetch={false}
+                  href={`/app/subjects/dsa/learn/${data.dsaLearn.lastLessonSlug || 'course-introduction'}`}
+                >
+                  <strong>
+                    Continue DSA Learn ({data.dsaLearn.lastLessonSlug || 'course-introduction'})
+                  </strong>
+                  <span>
+                    Open reader <ChevronRight size={16} aria-hidden />
+                  </span>
+                </Link>
+              </section>
+            )}
 
             {duePreview.length > 0 && <section className={styles.recallPreview} aria-labelledby="revisit-title">
               <div>

@@ -1,3 +1,4 @@
+import navigation from '../generated/dsa-navigation.json';
 import { LEARNING_DAYS, PHASES, RESOURCES } from './curriculum-data';
 import { COURSE_GUIDES } from './course-guides';
 import {
@@ -8,6 +9,11 @@ import {
   getEnrichedProjects,
 } from '@/lib/curriculum/catalog-reader';
 import { formatDifficultyLabel, formatTrackLabel } from '@/lib/curriculum/display';
+import {
+  DSA_LEARN_CHAPTERS,
+  DSA_LEARN_PHASES,
+} from '@/lib/dsa-learn/course-structure';
+import { isDsaLearnPreviewEnabled } from '@/lib/feature-flags';
 
 export interface LibraryResult {
   id: string;
@@ -20,6 +26,7 @@ export interface LibraryResult {
 interface SearchEntry extends LibraryResult {
   exactKeys: string[];
   searchHaystack: string;
+  requiresDsaLearnPreview?: boolean;
 }
 
 const destinations: LibraryResult[] = [
@@ -160,6 +167,43 @@ function buildSearchIndex(): SearchEntry[] {
     });
   }
 
+  // DSA Learn chapters, roadmap, and lessons (gated by dsaLearnPreview flag at query time)
+  entries.push({
+    id: 'dsa-learn-roadmap',
+    title: 'DSA Learn · Interactive Course Roadmap',
+    href: '/app/subjects/dsa/learn?view=roadmap',
+    kind: 'DSA Learn',
+    exactKeys: ['dsa learn', 'dsa roadmap', 'course roadmap'],
+    searchHaystack: 'dsa learn interactive roadmap chapters phases algomaster curriculum',
+    requiresDsaLearnPreview: true,
+  });
+
+  for (const chapter of DSA_LEARN_CHAPTERS) {
+    const phase = DSA_LEARN_PHASES.find(p => p.id === chapter.phaseId);
+    const firstSlug = chapter.lessonSlugs[0] ?? 'course-introduction';
+    entries.push({
+      id: `dsa-learn-ch-${chapter.code}`,
+      title: `Ch ${chapter.code} · ${chapter.title}`,
+      href: `/app/subjects/dsa/learn/${firstSlug}`,
+      kind: chapter.optional ? 'DSA Learn (Optional)' : 'DSA Learn',
+      exactKeys: [chapter.code, `ch ${chapter.code}`, chapter.slug.toLowerCase()],
+      searchHaystack: `dsa learn chapter ${chapter.code} ${chapter.title} ${chapter.summary} ${phase?.label ?? ''} ${phase?.title ?? ''} ${chapter.lessonSlugs.join(' ')}`.toLowerCase(),
+      requiresDsaLearnPreview: true,
+    });
+    for (const lessonSlug of chapter.lessonSlugs) {
+      const readable = navigation[lessonSlug as keyof typeof navigation].title;
+      entries.push({
+        id: `dsa-learn-lesson-${lessonSlug}`,
+        title: `${chapter.code} · ${readable}`,
+        href: `/app/subjects/dsa/learn/${lessonSlug}`,
+        kind: chapter.optional ? 'DSA Learn Lesson (Optional)' : 'DSA Learn Lesson',
+        exactKeys: [lessonSlug.toLowerCase()],
+        searchHaystack: `dsa learn ${chapter.code} ${chapter.title} ${readable} ${lessonSlug} ${chapter.summary}`.toLowerCase(),
+        requiresDsaLearnPreview: true,
+      });
+    }
+  }
+
   return entries;
 }
 
@@ -189,9 +233,14 @@ function scoreEntry(entry: SearchEntry, term: string): number {
   return 0;
 }
 
-export function searchLibrary(query: string): LibraryResult[] {
+export function searchLibrary(
+  query: string,
+  options?: { includeDsaLearnPreview?: boolean }
+): LibraryResult[] {
   const term = query.trim().toLowerCase();
   if (!term) return destinations;
+
+  const dsaLearnEnabled = options?.includeDsaLearnPreview ?? isDsaLearnPreviewEnabled();
 
   if (/^p\d+-d\d+$/.test(term)) {
     const exactDay = LEGACY_DAY_BY_CODE.get(term);
@@ -201,6 +250,7 @@ export function searchLibrary(query: string): LibraryResult[] {
   const scored: { entry: SearchEntry; score: number; index: number }[] = [];
   for (let i = 0; i < SEARCH_INDEX.length; i++) {
     const entry = SEARCH_INDEX[i];
+    if (entry.requiresDsaLearnPreview && !dsaLearnEnabled) continue;
     const score = scoreEntry(entry, term);
     if (score > 0) {
       scored.push({ entry, score, index: i });

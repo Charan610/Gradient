@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Search } from 'lucide-react';
 import { CourseIcon } from '@/components/courses/CourseIcon';
 import { CourseInterest } from '@/components/courses/CourseInterest';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { AppShell } from '@/components/layout/AppShell';
 import { useStudyLibrary, useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { chapterHref, chapterProgress } from '@/lib/curriculum/cpp-chapters';
@@ -75,6 +76,7 @@ const SOLVED_PROBLEM_STATES = new Set([
 ]);
 
 export default function SubjectsPage() {
+  const { enabled: dsaLearnPreview } = useDsaLearnPreviewFlag();
   const [showAllTracks, setShowAllTracks] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -338,6 +340,14 @@ export default function SubjectsPage() {
             <span>DSA, SQL, and language references</span>
           </div>
           <div className={styles.practiceList}>
+            {dsaLearnPreview && (
+              <Link prefetch={false} data-course="dsa" href="/app/subjects/dsa/learn">
+                <CourseIcon subject="dsa" />
+                <span>Learn · DSA Course</span>
+                <small>44 chapters · 11 phases</small>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
             {practiceCards.map(({ slug, title, count, subject }) => (
               <Link prefetch={false} key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
                 <CourseIcon subject={subject} />

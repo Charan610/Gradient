@@ -4,6 +4,7 @@ import { chapterProgress, type ProgressView } from '@/lib/curriculum/cpp-chapter
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CourseIcon } from '@/components/courses/CourseIcon';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import {
   AlertCircle,
   ArrowRight,
@@ -20,10 +21,12 @@ import { findCourseModule, getModulesForPath, type CourseSummary } from '@/lib/c
 import { LEARNING_DAYS, PHASES } from '@/lib/db/curriculum-data';
 import { ProgressRepository, deriveProblemStates } from '@/lib/db/progress-repository';
 import type {
+  DsaLearnStateV2,
   SchedulePreferencesV2,
   UnifiedProblemStatus,
   UnifiedRevisionItem,
 } from '@/lib/db/types';
+import { getChapterByLessonSlug } from '@/lib/dsa-learn/course-structure';
 import {
   computeForecast,
   normalizeBackend,
@@ -69,6 +72,7 @@ interface InsightsData {
   forecast: ScheduleForecast;
   legacyCompletedIds: string[];
   applicationsCount: number;
+  dsaLearn: DsaLearnStateV2;
 }
 
 function toScheduleProblemStatus(state: UnifiedProblemStatus['state']): ProblemStatusValue {
@@ -122,12 +126,13 @@ function forecastBadge(status: ScheduleForecast['status']) {
 }
 
 export default function InsightsPage() {
+  const { enabled: dsaLearnPreview } = useDsaLearnPreviewFlag();
   const [data, setData] = useState<InsightsData | null>(null);
   const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const [prefs, saved, attempts, revisionQueue, scheduleState, legacyDayRecords, applications] =
+      const [prefs, saved, attempts, revisionQueue, scheduleState, legacyDayRecords, applications, dsaLearn] =
         await Promise.all([
           ProgressRepository.getV2Preferences(),
           ProgressRepository.getV2ModulesProgress(),
@@ -136,6 +141,7 @@ export default function InsightsPage() {
           ProgressRepository.getV2ScheduleState(),
           Promise.all(LEARNING_DAYS.map(day => ProgressRepository.getDayProgress('local_user', day.id))),
           ProgressRepository.getApplications(),
+          ProgressRepository.getV2DsaLearnState(),
         ]);
 
       const legacyCompletedIds = legacyDayRecords
@@ -187,6 +193,7 @@ export default function InsightsPage() {
         forecast,
         legacyCompletedIds,
         applicationsCount: applications.length,
+        dsaLearn,
       });
       setError(false);
     } catch {
@@ -534,6 +541,64 @@ export default function InsightsPage() {
                 </div>
               );
             })()}
+
+            {dsaLearnPreview &&
+              (data.dsaLearn.starredSlugs.length > 0 ||
+                Object.keys(data.dsaLearn.notesBySlug).length > 0) && (
+                <section className={styles.section} aria-labelledby="dsa-learn-notebook-heading">
+                  <div className={styles.sectionHeader}>
+                    <h2 id="dsa-learn-notebook-heading" className={styles.sectionTitle}>
+                      <BookOpen size={18} aria-hidden="true" />
+                      <span>DSA Learn Notebook &amp; Starred Lessons</span>
+                    </h2>
+                    <span className={styles.sectionMeta}>
+                      {data.dsaLearn.starredSlugs.length} starred ·{' '}
+                      {Object.values(data.dsaLearn.notesBySlug).filter(n => n.text.trim()).length} notes
+                    </span>
+                  </div>
+
+                  <ul className={styles.weakList}>
+                    {data.dsaLearn.starredSlugs.map(slug => {
+                      const ch = getChapterByLessonSlug(slug);
+                      return (
+                        <li key={`star-${slug}`} className={styles.weakItem}>
+                          <div>
+                            <div className={styles.weakTitle}>
+                              Starred · Ch {ch?.code ?? '00'} · {slug}
+                            </div>
+                            <div className={styles.weakMeta}>{ch?.title ?? 'DSA Learn'}</div>
+                          </div>
+                          <Link href={`/app/subjects/dsa/learn/${slug}`} className={styles.linkAction}>
+                            Open <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                    {Object.entries(data.dsaLearn.notesBySlug)
+                      .filter(([, note]) => note.text.trim().length > 0)
+                      .map(([slug, note]) => {
+                        const ch = getChapterByLessonSlug(slug);
+                        return (
+                          <li key={`note-${slug}`} className={styles.weakItem}>
+                            <div>
+                              <div className={styles.weakTitle}>
+                                Note · Ch {ch?.code ?? '00'} · {slug}
+                              </div>
+                              <div className={styles.weakMeta}>
+                                {note.text.slice(0, 140)}
+                                {note.text.length > 140 ? '…' : ''}
+                                {note.reviewQueued ? ' · Synced to Review' : ''}
+                              </div>
+                            </div>
+                            <Link href={`/app/subjects/dsa/learn/${slug}#lesson-notes`} className={styles.linkAction}>
+                              Edit <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                  </ul>
+                </section>
+              )}
 
             {data.legacyCompletedIds.length > 0 && (
               <details className={styles.legacyDetails}>

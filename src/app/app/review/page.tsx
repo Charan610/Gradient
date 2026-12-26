@@ -16,11 +16,15 @@ import {
 import {
   deriveProblemStates,
   getUnifiedRevisionQueue,
+  getV2DsaLearnState,
   ProgressRepository,
   recordProblemAttempt,
+  saveV2DsaLearnState,
   saveV2ModuleProgress,
   V2_REVISION_INTERVAL_DAYS,
 } from '@/lib/db/progress-repository';
+import { getChapterByLessonSlug } from '@/lib/dsa-learn/course-structure';
+import { isDsaLearnPreviewEnabled } from '@/lib/feature-flags';
 import { moduleForLanguage } from '@/lib/curriculum/module-language';
 import { recallStep } from '@/lib/db/review-schedule';
 import type {
@@ -79,6 +83,7 @@ export default function ReviewPage() {
       setProfile(prof);
       setDueQueue(unified.filter(item => {
         if (item.source === 'legacy_concept') return prefs.language === 'cpp';
+        if (item.source === 'v2_dsa_learn') return isDsaLearnPreviewEnabled();
         return item.source !== 'v2_module' || !!moduleForLanguage(getEnrichedModuleById(item.targetId), prefs.language);
       }));
       setAllLegacyReviews(prefs.language === 'cpp' ? legacyAll : []);
@@ -112,7 +117,10 @@ export default function ReviewPage() {
   const dueConceptsAndModules = useMemo(
     () =>
       dueQueue.filter(
-        item => item.source === 'v2_module' || item.source === 'legacy_concept'
+        item =>
+          item.source === 'v2_module' ||
+          item.source === 'legacy_concept' ||
+          item.source === 'v2_dsa_learn'
       ),
     [dueQueue]
   );
@@ -266,6 +274,38 @@ export default function ReviewPage() {
       } else if (item.source === 'legacy_concept' && item.legacyReview) {
         const rating = outcome === 'independent' ? 'stable' : 'needs_work';
         await ProgressRepository.recordReviewAttempt('local_user', item.legacyReview.id, rating);
+      } else if (item.source === 'v2_dsa_learn') {
+        const currentDsa = await getV2DsaLearnState('local_user');
+        const existingNote = currentDsa.notesBySlug[item.targetId];
+        const prevStep = existingNote?.reviewIntervalStep ?? 0;
+        const nextStep =
+          outcome === 'independent'
+            ? Math.min(V2_REVISION_INTERVAL_DAYS.length - 1, prevStep + 1)
+            : outcome === 'with_help'
+              ? prevStep
+              : 0;
+        const nextDays = V2_REVISION_INTERVAL_DAYS[nextStep] ?? 1;
+        const nowIso = new Date().toISOString();
+        const nextReviewAt = new Date(Date.now() + nextDays * MS_PER_DAY).toISOString();
+        const updatedText = recallNote
+          ? [existingNote?.text, `Recall (${nowIso.slice(0, 10)}): ${recallNote}`]
+              .filter(Boolean)
+              .join('\n')
+          : existingNote?.text ?? '';
+
+        await saveV2DsaLearnState('local_user', {
+          notesBySlug: {
+            ...currentDsa.notesBySlug,
+            [item.targetId]: {
+              text: updatedText,
+              reviewQueued: true,
+              reviewIntervalStep: nextStep,
+              lastReviewedAt: nowIso,
+              nextReviewAt,
+              updatedAt: nowIso,
+            },
+          },
+        });
       }
 
       setRevealedMap(prev => {
@@ -492,6 +532,9 @@ export default function ReviewPage() {
             const mod =
               item.source === 'v2_module' ? moduleForLanguage(getEnrichedModuleById(item.targetId), language) : undefined;
 
+            const dsaLearnCh =
+              item.source === 'v2_dsa_learn' ? getChapterByLessonSlug(item.targetId) : undefined;
+
             const badgeLabel =
               item.source === 'v2_problem'
                 ? prob
@@ -499,14 +542,20 @@ export default function ReviewPage() {
                   : 'Problem Revisit'
                 : item.source === 'v2_module'
                   ? 'Module Active Recall'
-                  : `Guided Step ${item.legacyReview?.interval_step ?? 1}`;
+                  : item.source === 'v2_dsa_learn'
+                    ? `DSA Learn · Ch ${dsaLearnCh?.code ?? '00'}`
+                    : `Guided Step ${item.legacyReview?.interval_step ?? 1}`;
 
             const cardTitle =
               item.source === 'v2_problem'
                 ? prob?.displayTitle ?? item.title
                 : item.source === 'v2_module'
                   ? mod?.title ?? item.title
-                  : item.title;
+                  : item.source === 'v2_dsa_learn'
+                    ? dsaLearnCh
+                      ? `${dsaLearnCh.title} (${item.targetId})`
+                      : item.targetId
+                    : item.title;
 
             return (
               <article key={item.id} className={styles.card}>
@@ -623,6 +672,23 @@ export default function ReviewPage() {
 
                     {item.source === 'legacy_concept' && (
                       <p>{item.legacyReview?.concept_answer}</p>
+                    )}
+
+                    {item.source === 'v2_dsa_learn' && (
+                      <div className={styles.answerList}>
+                        <p>
+                          <strong>Saved lesson notes:</strong>{' '}
+                          {item.dsaLearnNote?.text?.trim() || 'No note body yet.'}
+                        </p>
+                        <div className={styles.linkRow}>
+                          <Link
+                            href={`/app/subjects/dsa/learn/${item.targetId}`}
+                            className={styles.extLink}
+                          >
+                            <span>Open DSA Learn lesson</span>
+                          </Link>
+                        </div>
+                      </div>
                     )}
                   </div>
                 ) : (

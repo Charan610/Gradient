@@ -1,0 +1,273 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.panel {
+  @include surface-card;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.offlineBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--warning-soft);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--warning);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.summaryBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.summaryInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 280px;
+  color: var(--sage);
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.summaryTitle {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.honestyBadge {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.drawerToggle {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  @include focus-ring;
+}
+
+.drawerBody {
+  border-top: 1px solid var(--hairline);
+  padding: 16px;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.storageMeter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.quotaDetail {
+  @include mono-label;
+  color: var(--muted);
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.actionCard {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+
+  h4 {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  p {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cachedPill {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: $radius-full;
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.progressBox {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--accent);
+  }
+}
+
+.progressRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.errorBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--hairline));
+  color: var(--danger);
+  font-size: 13px;
+
+  span {
+    flex: 1 1 200px;
+  }
+}
+
+.statusNote {
+  font-size: 13px;
+  color: var(--sage);
+}
+
+.cachedListSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cachedListHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.confirmRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--danger);
+}
+
+.cachedList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cachedItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    strong {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    span {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.removeItemBtn {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: $radius-md;
+  color: var(--muted);
+
+  &:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  @include focus-ring;
+}
