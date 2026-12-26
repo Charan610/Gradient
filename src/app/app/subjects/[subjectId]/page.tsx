@@ -132,7 +132,7 @@ function ModuleCollectionSection({
                   </span>
                   <span>{pct}%</span>
                 </div>
-                <progress max={100} value={pct} aria-label={`${mod.title} progress`} />
+                <progress max={100} value={pct} data-complete={pct === 100} aria-label={`${mod.title} progress`} />
               </div>
               <div className={styles.moduleFooter}>
                 <span className={styles.moduleMeta}>{formatModulePath(mod.path)}</span>

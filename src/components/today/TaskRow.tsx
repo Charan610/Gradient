@@ -46,6 +46,7 @@ export function TaskRow({
 
   return (
     <div
+      data-kind={task.kind}
       className={clsx(styles.taskRow, isCompleted && styles.completed)}
       id={`task-row-${task.id}`}
     >
@@ -66,7 +67,7 @@ export function TaskRow({
 
         <div className={styles.textBlock}>
           <div className={styles.headerRow}>
-            <span className={styles.kindBadge}>{task.kind}</span>
+            <span className={styles.kindBadge}>{task.kind}{isCompleted ? ' · Done' : task.required ? ' · Pending' : ''}</span>
             {!task.required && <span className={styles.optionalBadge}>Optional</span>}
             <span className={styles.estimate}>{task.estimate_minutes} min</span>
           </div>

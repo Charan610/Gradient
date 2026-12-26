@@ -565,7 +565,7 @@ export default function TodayPage() {
                 {guidedDay ? <Link prefetch={false} className={styles.chapterLink} href="/app/subjects/cpp">
                   <span>C++ foundations <ChevronRight size={15} aria-hidden/></span>
                   <small>{courseDone} of 30 complete</small>
-                  <progress max={30} value={courseDone} aria-label="Completed C++ lessons" />
+                  <progress max={30} value={courseDone} data-complete={courseDone === 30} aria-label="Completed C++ lessons" />
                 </Link> : <details className={styles.planDetails}>
                   <summary>Today’s checklist <span>{plan.steps.filter(step => isDailyStepCompleted(plan.date,step,completedSessionKeys)).length} of {plan.steps.length} done</span></summary>
                   {plan.backlogSummary.message && (

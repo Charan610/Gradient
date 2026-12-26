@@ -242,7 +242,7 @@ export default function SubjectsPage() {
             )
           )}
           {!v2Loading && !v2Error && trackModules.length > 0 &&
-            <progress max={trackModules.length} value={completedModulesCount} aria-label="Modules completed" />}
+            <progress max={trackModules.length} value={completedModulesCount} data-complete={completedModulesCount === trackModules.length} aria-label="Modules completed" />}
           {!v2Loading && !v2Error && (
             <Link prefetch={false} href={continueAction.href} className="buttonPrimary">
               {continueAction.label}

@@ -281,7 +281,7 @@ function Library() {
           <summary>
             {entries['unit-' + u.id]?.pinned ? '★ ' : ''}
             {u.title}
-            <span>
+            <span data-tone-state={count(u) === u.tasks.length ? 'complete' : count(u) ? 'progress' : 'pending'}>
               {count(u)}/{u.tasks.length}
             </span>
           </summary>
@@ -352,7 +352,7 @@ function Library() {
                 {u.tasks.map((task, i) => {
                   const id = u.id + ':' + i;
                   return (
-                    <label key={id}>
+                    <label key={id} className={s.task}>
                       <input
                         disabled={!ready || id in pending}
                         type="checkbox"

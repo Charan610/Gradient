@@ -186,19 +186,19 @@
   background: var(--canvas);
   color: var(--muted);
 
-  &[data-state='attempted'],
-  &[data-state='solved_with_help'] {
-    background: var(--warning-soft);
-    color: var(--warning);
+  &[data-state='attempted'] {
+    background: var(--progress-soft);
+    color: var(--progress);
     border-color: transparent;
   }
 
   &[data-state='needs_revision'] {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--revision-soft);
+    color: var(--revision);
     border-color: transparent;
   }
 
+  &[data-state='solved_with_help'],
   &[data-state='solved_independent'],
   &[data-state='reattempted_independent'],
   &[data-state='mastered'] {

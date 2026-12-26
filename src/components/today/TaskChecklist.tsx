@@ -140,7 +140,7 @@ export function TaskChecklist({
         <h2 id="checklist-heading" className={styles.heading}>
           Lesson activities
         </h2>
-        <span className={styles.progressCounter}>
+        <span className={styles.progressCounter} data-tone-state={isDayCompleted || completedCount === totalCount ? 'complete' : 'progress'}>
           {completedCount} of {totalCount} Completed
         </span>
       </div>
@@ -228,18 +228,24 @@ export function TaskChecklist({
           {isDayCompleted ? 'Required tasks marked complete.' : 'Required tasks must be checked to finish.'}
         </span>
 
-        <button
-          type="button"
-          className="buttonPrimary"
-          id="finish-day-button"
-          onClick={handleFinishDay}
-          disabled={isSubmitting || isDayCompleted || pending.length > 0}
-        >
-          <span>{isDayCompleted ? 'Lesson completed' : 'Complete lesson'}</span>
-          <span className="iconCapsule">
-            <ArrowRight size={15} />
+        {isDayCompleted ? (
+          <span className={styles.finished} data-tone-state="complete">
+            <CheckCircle size={16} aria-hidden /> Lesson completed
           </span>
-        </button>
+        ) : (
+          <button
+            type="button"
+            className="buttonPrimary"
+            id="finish-day-button"
+            onClick={handleFinishDay}
+            disabled={isSubmitting || pending.length > 0}
+          >
+            <span>Complete lesson</span>
+            <span className="iconCapsule">
+              <ArrowRight size={15} />
+            </span>
+          </button>
+        )}
       </div>
       {undo && <UndoToast key={`${undo.taskId}-${undo.status}`} message={undo.message} onClose={() => setUndo(null)} onUndo={async () => {
         const record = await ProgressRepository.getDayProgress('local_user', day.id);

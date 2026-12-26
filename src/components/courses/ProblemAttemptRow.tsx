@@ -22,6 +22,12 @@ export const SOLVED_STATES = new Set<UnifiedProblemState>([
   'mastered',
 ]);
 
+export function problemTone(state?: UnifiedProblemState) {
+  if (state === 'needs_revision') return 'revision';
+  if (state === 'attempted') return 'progress';
+  if (state && SOLVED_STATES.has(state)) return 'complete';
+}
+
 function formatProblemState(state?: UnifiedProblemState): string {
   switch (state) {
     case 'mastered':
@@ -70,7 +76,6 @@ export function ProblemAttemptRow({
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const currentState = status?.state ?? 'not_started';
-  const isSolved = SOLVED_STATES.has(currentState);
   const fallbackResources = problem.fallbackResourceIds
     .map(id => getEnrichedResourceById(id))
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
@@ -122,7 +127,7 @@ export function ProblemAttemptRow({
             >
               {formatModulePriority(problem.priority)}
             </span>
-            <span className={`${styles.pill} ${isSolved ? styles.pillSage : ''}`}>
+            <span className={styles.pill} data-tone-state={problemTone(currentState)}>
               {formatProblemState(currentState)}
             </span>
           </div>

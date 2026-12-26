@@ -179,8 +179,8 @@
 }
 
 .badgeAccent {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--progress-soft);
+  color: var(--progress);
 }
 
 .badgeSage {
@@ -325,7 +325,8 @@
   }
 
   &[data-status='active'] {
-    border-color: var(--accent);
+    border-color: var(--progress);
+    color: var(--progress);
   }
 }
 
@@ -377,16 +378,16 @@
 }
 
 .feedbackPassed {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--complete);
+  background: var(--complete-soft);
+  color: var(--complete);
 }
 
 .gatePassedRow {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent);
+  color: var(--complete);
   font-weight: 600;
   font-size: 14px;
 }

@@ -262,8 +262,8 @@
 }
 
 .badgeAccent {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--progress-soft);
+  color: var(--progress);
 }
 
 .badgeSuccess {
@@ -920,7 +920,10 @@
 .rubricGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .rubricPill {flex-direction:column;align-items:flex-start;padding:14px;font-size:14px}
 .rubricPill .badge,.select[data-rating] {font-size:13px; font-weight:650}
-.rubricPill[data-rating='0'] .badge,.select[data-rating='0'] {background:#ffe3e4;color:#982b36}
-.rubricPill[data-rating='1'] .badge,.select[data-rating='1'] {background:#ffebc2;color:#814306}
-.rubricPill[data-rating='2'] .badge,.select[data-rating='2'] {background:#d8f6e8;color:#086344}
+.rubricPill[data-rating='0'] .badge,.select[data-rating='0'] {background:var(--danger-soft);color:var(--danger)}
+.rubricPill[data-rating='1'] .badge,.select[data-rating='1'] {background:var(--pending-soft);color:var(--pending)}
+.rubricPill[data-rating='2'] .badge,.select[data-rating='2'] {background:var(--complete-soft);color:var(--complete)}
 .assessment {font-size:18px; background:#e7eeff; color:#264ea2; padding:5px 10px; border-radius:8px; overflow-wrap:anywhere}
+
+.checkIcon[data-checked='false'] { color: var(--pending); }
+.checkLabel[data-checked='true'] { color: var(--complete); }

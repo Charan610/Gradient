@@ -39,7 +39,7 @@
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  border: 1.5px solid var(--hairline);
+  border: 1.5px solid var(--pending);
   background-color: var(--surface);
   display: flex;
   align-items: center;
@@ -53,8 +53,9 @@
   }
 
   &.checked {
-    background-color: var(--accent);
-    border-color: var(--accent);
+    background-color: var(--complete);
+    border-color: var(--complete);
+    color: var(--surface);
   }
 }
 
@@ -134,13 +135,13 @@
 
 .evidenceSaved {
   font-size: 14px;
-  color: var(--accent);
+  color: var(--complete);
   font-family: $font-mono;
 }
 
-.taskRow { border-radius: 12px; padding: 18px; transition: border-color 180ms ease, background-color 220ms ease, box-shadow 220ms ease; &:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--hairline)); box-shadow: 0 3px 12px #30272206; } &.completed { background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 18%, var(--hairline)); } }
+.taskRow { border-radius: 12px; padding: 18px; transition: border-color 180ms ease, background-color 220ms ease, box-shadow 220ms ease; &:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--hairline)); box-shadow: 0 3px 12px #30272206; } &.completed { background: color-mix(in srgb, var(--complete-soft) 48%, var(--surface)); border-color: color-mix(in srgb, var(--complete) 28%, var(--hairline)); } }
 .checkbox { width: 26px; height: 26px; border-radius: 8px; position: relative; &::before { content: ''; position: absolute; inset: -9px; } &.checked svg { animation: check-pop 220ms var(--ease-out); } &:active { transform: scale(.92); } }
-.kindBadge { font-family: inherit; font-weight: 600; font-size: 12px; border-radius: 5px; color: var(--accent); background: var(--accent-soft); }
+.kindBadge { font-family: inherit; font-weight: 600; font-size: 12px; border-radius: 5px; color: var(--pending); background: var(--pending-soft); }
 .textBlock { min-width: 0; }
 .evidenceSection { animation: workspace-enter 250ms var(--ease-out); }
 .evidenceInput { min-height: 44px; border-radius: 9px; &:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent); } }
@@ -154,3 +155,8 @@ textarea.evidenceInput { resize:vertical; line-height:24px; min-height:96px; }
   .taskRow, .checkbox, .checkbox.checked svg, .evidenceSection { animation: none; transition: none; }
   .checkbox:active { transform: none; }
 }
+
+.taskRow[data-kind='review'] .kindBadge { color: var(--revision); background: var(--revision-soft); }
+.taskRow.completed .kindBadge { color: var(--complete); background: var(--complete-soft); }
+.taskRow.completed .taskTitle { color: var(--ink-secondary); text-decoration: none; }
+.optionalBadge { color: var(--muted); }

@@ -42,8 +42,8 @@
   }
 
   &.active {
-    background-color: var(--surface-soft);
-    color: var(--ink);
+    background-color: var(--revision-soft);
+    color: var(--revision);
     font-weight: 600;
   }
 }
@@ -75,8 +75,8 @@
 .intervalBadge {
   font-family: $font-mono;
   font-size: 11px;
-  color: var(--accent);
-  background-color: var(--accent-soft);
+  color: var(--revision);
+  background-color: var(--revision-soft);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -96,7 +96,7 @@
   padding: 12px;
   background-color: var(--surface-soft);
   border-radius: 8px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--revision);
   margin-bottom: 14px;
 }
 
@@ -282,3 +282,7 @@
   justify-content: space-between;
   gap: 12px;
 }
+
+.summaryMetrics [data-due] strong { color: var(--revision); }
+.summaryMetrics [data-due='0'] strong { color: var(--complete); }
+.summaryBar { border-inline-start: 4px solid var(--revision); }

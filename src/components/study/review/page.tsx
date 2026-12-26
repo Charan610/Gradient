@@ -43,7 +43,7 @@ function Recall({ index }: { index: number }) {
           <h2>
             Flashcards · {mastered} of {cards.length} learned
           </h2>
-          <progress aria-label="Cards learned" value={mastered} max={cards.length} />
+          <progress aria-label="Cards learned" value={mastered} data-complete={mastered === cards.length} max={cards.length} />
           <p aria-live="polite">{card.front}</p>
           {shown && (
             <div role="status" className={s.answer}>
@@ -57,6 +57,7 @@ function Recall({ index }: { index: number }) {
             {shown && (
               <button
                 className="buttonSecondary"
+                data-tone-state={entries[key]?.score ? 'revision' : 'complete'}
                 onClick={() => save(key, { score: entries[key]?.score ? 0 : 1 })}
               >
                 {entries[key]?.score ? 'Review again' : 'Mark learned'}
@@ -123,7 +124,7 @@ function Recall({ index }: { index: number }) {
                 </label>
               ))}
               {i in answers && (
-                <p role="status">
+                <p role="status" data-tone-state={answers[i] === q.correctIndex ? 'complete' : 'revision'}>
                   {answers[i] === q.correctIndex
                     ? 'Correct. '
                     : 'Answer — ' + q.options[q.correctIndex] + '. '}

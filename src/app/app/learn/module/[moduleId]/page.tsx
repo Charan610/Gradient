@@ -351,7 +351,12 @@ export default function ModuleLearnPage({ params }: PageProps) {
         <header className={styles.headerCard}>
           <div className={styles.headerMeta}>
             <span>{weekLabel} · {durationLabel}</span>
-            <span>{completedSteps.size} of {flowSteps.length} steps done · {formatModuleStatus(currentStatus)}</span>
+            <span data-tone-state={
+              currentStatus === 'mastered' || currentStatus === 'evidence_logged'
+                ? 'complete' : currentStatus === 'in_progress' ? 'progress' : 'pending'
+            }>
+              {flowSteps.filter(({ step }) => completedSteps.has(step)).length} of {flowSteps.length} steps done · {formatModuleStatus(currentStatus)}
+            </span>
           </div>
           <h1 className={styles.title}>{mod.title}</h1>
           <p>{mod.learningGoals.join(' · ')}</p>
@@ -390,7 +395,10 @@ export default function ModuleLearnPage({ params }: PageProps) {
 
         <nav className={styles.lessonSteps} aria-label="Lesson steps">
           {flowSteps.map(step=>
-            <button key={step.step} type="button" aria-current={step.step===activeStep?'step':undefined}
+            <button key={step.step} type="button"
+              data-finished={completedSteps.has(step.step)}
+              data-step={step.step}
+              aria-current={step.step===activeStep?'step':undefined}
               onClick={()=>setActiveStep(step.step)}>
               {completedSteps.has(step.step) && <Check size={14} aria-label="Done"/>}
               {step.title}
@@ -693,6 +701,7 @@ export default function ModuleLearnPage({ params }: PageProps) {
               type="button"
               className={completedSteps.has(currentFlow.step) ? 'buttonSecondary' : 'buttonPrimary'}
               disabled={busy}
+              data-tone-state={completedSteps.has(currentFlow.step) ? 'complete' : undefined}
               onClick={() => void handleToggleStep(currentFlow.step)}
             >
               {completedSteps.has(currentFlow.step) ? (

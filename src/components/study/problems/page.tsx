@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getDsaProblemsEnriched } from '@/lib/curriculum/problem-reader';
-import { ProblemAttemptRow, SOLVED_STATES } from '@/components/courses/ProblemAttemptRow';
+import { ProblemAttemptRow, problemTone, SOLVED_STATES } from '@/components/courses/ProblemAttemptRow';
 import { useV2Workspace } from '@/components/courses/useStudyLibrary';
 import extras from '@/lib/practice/extras.json';
 import { guideFor } from '@/lib/practice/pattern-links';
@@ -135,7 +135,7 @@ function Bank() {
               <small>{p.patternId?.replace('pattern-', '').replaceAll('-', ' ')}</small>
             </span>
             <span data-difficulty={p.difficulty}>{p.difficulty}</span>
-            <span>
+            <span data-tone-state={problemTone(problemStates[p.providerKey]?.state)}>
               {(problemStates[p.providerKey]?.state ?? 'not_started').replaceAll('_', ' ')}
             </span>
           </summary>

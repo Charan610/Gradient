@@ -305,7 +305,7 @@ export default function ReviewPage() {
 
       <div className={styles.summaryBar}>
         <div className={styles.summaryMetrics}>
-          <div>
+          <div data-due={dueQueue.length}>
             <span>Due Now</span>
             <strong>{loading ? '—' : dueQueue.length}</strong>
           </div>
@@ -659,6 +659,7 @@ export default function ReviewPage() {
                     <button
                       type="button"
                       className="buttonSecondary"
+                      data-tone-state="revision"
                       disabled={saving}
                       onClick={() => void handleRecordOutcome(item, 'needs_revision')}
                     >

@@ -25,7 +25,7 @@
       background: color-mix(in srgb, currentColor 11%, var(--surface));
     }
     &:nth-child(3) .symbol {
-      color: light-dark(#5b53a4, #c0bafa);
+      color: var(--revision);
       background: color-mix(in srgb, currentColor 11%, var(--surface));
     }
   }
@@ -102,4 +102,11 @@
       display: block;
     }
   }
+}
+
+.heading a[href='/app/insights'] { color: var(--progress); }
+.actions a[href='/app/review'] {
+  border-color: color-mix(in srgb, var(--revision) 36%, var(--surface));
+  small, > svg { color: var(--revision); font-weight: 650; }
+  &:hover { background: var(--revision-soft); }
 }

@@ -74,15 +74,17 @@
 .successAlert {
   padding: 10px 14px;
   border-radius: 8px;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  background-color: var(--complete-soft);
+  border: 1px solid var(--complete);
+  color: var(--complete);
   font-size: 13px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.progressCounter { padding: 5px 10px; background: var(--accent-soft); color: var(--accent); border-radius: 20px; font-size: 11px; }
+.progressCounter { padding: 5px 10px; font-size: 12px; }
 .groupTitle { font-family: inherit; font-size: 10px; font-weight: 650; letter-spacing: .08em; }
 .successAlert { animation: workspace-enter 250ms var(--ease-out); }
+
+.finished { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }

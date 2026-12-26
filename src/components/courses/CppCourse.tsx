@@ -20,7 +20,7 @@ export function CppCourse({completedIds, activeSequence, saved, dailyMinutes = 9
       <Link href="/app/subjects">← Courses</Link>
       <h1>C++ foundations</h1>
       <p>{countDone} of 30 lessons complete</p>
-      <progress aria-label="C++ lessons completed" max={30} value={countDone} />
+      <progress aria-label="C++ lessons completed" max={30} value={countDone} data-complete={countDone === 30} />
       <Link href={target} className="buttonPrimary">{countDone ? 'Continue' : 'Start'} · {active?.title ?? standalone?.title ?? 'Data structures'}</Link>
     </header>
     {cppChapters.map(({id,title,lessons}) => {
@@ -49,7 +49,7 @@ export function CppCourse({completedIds, activeSequence, saved, dailyMinutes = 9
               : enriched
                 ? formatModuleDuration(enriched.estimatedMinutes, dailyMinutes)
                 : 'Open module';
-          return <Link href={'/app/learn/module/'+id}><strong>{title}</strong><small>{label}</small></Link>;
+          return <Link href={'/app/learn/module/'+id} data-state={done ? 'done' : saved[id]?.status}><strong>{title}</strong><small>{label}</small></Link>;
         })()}
       </section>;
     })}

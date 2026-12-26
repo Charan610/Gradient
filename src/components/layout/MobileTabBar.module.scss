@@ -50,3 +50,5 @@
 
 .tabItem { font-size: 12px; line-height: 16px; padding: 6px 8px; }
 @media (prefers-reduced-motion: reduce) { .tabItem { transition: none; } }
+
+.tabItem.active[href='/app/review'] { color: var(--revision); background: var(--revision-soft); }

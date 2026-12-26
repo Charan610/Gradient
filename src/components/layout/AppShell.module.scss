@@ -350,3 +350,9 @@
     min-height: 36px;
   }
 }
+
+.rail nav a[aria-current] {
+  &[href='/app/insights'] { color: var(--progress); background: var(--progress-soft); }
+  &[href='/app/review'], &[href='/app/flashcards'] { color: var(--revision); background: var(--revision-soft); }
+}
+.views a[aria-current]:is([href='/app/review'], [href='/app/flashcards']) { color: var(--revision); }

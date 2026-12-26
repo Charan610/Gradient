@@ -1,6 +1,6 @@
 .home {
   --landing-muted: #b5b2ad;
-  --landing-accent: #e2a184;
+  --landing-accent: #ff996f;
   background: #181818;
   color: #f4f1ec;
   min-height: 100vh;
@@ -85,7 +85,7 @@
 @media (prefers-reduced-motion: reduce) { .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .primary:hover, .course:hover, .primary:active, .course:active { transform: none; } }
 
 // The public hero uses a dark surface in either workspace theme.
-.heroPreview { --surface:#1f1f1f; --surface-soft:#272727; --ink:#f4f1ec; --ink-secondary:#d4cebf; --muted:#b5b2ad; --hairline:#48433d; --hairline-subtle:#313131; --accent:#e2a184; --accent-soft:#3a2f28; --accent-hover:#f4c5b1; --sage:#b4c4a0; color:var(--ink); }
+.heroPreview { --surface:#1f1f1f; --surface-soft:#272727; --ink:#f4f1ec; --ink-secondary:#d4cebf; --muted:#b5b2ad; --hairline:#48433d; --hairline-subtle:#313131; --accent:#ff996f; --accent-soft:#43271e; --accent-hover:#f4c5b1; --sage:#6bdfae; color:var(--ink); }
 .heroPreview { --surface-hover:#313131; --canvas:#181818; }
 
 .hero { position:relative; isolation:isolate; }

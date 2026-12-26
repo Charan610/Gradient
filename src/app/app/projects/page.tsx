@@ -98,7 +98,10 @@ export default function ProjectsPage() {
                           : 'Project C'}
                     </span>
                   </div>
-                  <span className={styles.monoMeta}>
+                  <span className={styles.monoMeta} data-tone-state={
+                    completedMilestones === proj.milestones.length && completedAcceptance === proj.acceptance.length
+                      ? 'complete' : completedMilestones + completedAcceptance ? 'progress' : 'pending'
+                  }>
                     {proj.milestones.length > 0 && `${completedMilestones}/${proj.milestones.length} milestones · `}
                     {completedAcceptance}/{proj.acceptance.length} acceptance {proj.acceptance.length === 1 ? 'check' : 'checks'}
                   </span>

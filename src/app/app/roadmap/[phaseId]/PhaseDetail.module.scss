@@ -146,3 +146,9 @@
 }
 
 .title { font-family:var(--font-display); font-weight:400; letter-spacing:-.03em; }
+
+.rubricItem {
+  input { accent-color: var(--complete); }
+  input:checked + span { color: var(--complete); }
+  input:not(:checked):not(:focus-visible) { outline: 1px solid var(--pending); outline-offset: -1px; }
+}

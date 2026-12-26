@@ -119,8 +119,11 @@ export default function LearnDayPage({ params }: PageProps) {
 
 
 
-          {isDayCompleted && <section className={styles.completion} id="lesson-complete" tabIndex={-1} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {checkpoint ? 'Return to the course for the remaining modules.' : nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p><Link className="buttonPrimary" href={checkpoint ? '/app/subjects/cpp' : nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{checkpoint ? 'Continue C++ foundations' : nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link>
-            {(nextDay || checkpoint) && <Link className="buttonSecondary" href="/app/review">Review now</Link>}
+          {isDayCompleted && <section className={styles.completion} id="lesson-complete" tabIndex={-1} aria-label="Lesson completed"><CheckCircle size={22} /><div><h2>Lesson complete. Nicely done.</h2><p>Your work is saved. {checkpoint ? 'Return to the course for the remaining modules.' : nextDay ? 'Ready for the next small step?' : 'You’ve completed both guided paths. Return to recall whenever it helps.'}</p>
+            <div className={styles.completionActions}>
+              <Link className="buttonPrimary" href={checkpoint ? '/app/subjects/cpp' : nextDay ? `/app/learn/${nextDay.phase_id}/${nextDay.id}` : '/app/review'}>{checkpoint ? 'Continue C++ foundations' : nextDay ? 'Continue to next lesson' : 'Practice recall'} <ChevronRight size={16} /></Link>
+              {(nextDay || checkpoint) && <Link className="buttonSecondary" href="/app/review">Review now</Link>}
+            </div>
           </div></section>}
 
           <div style={{ marginTop: '24px' }}>

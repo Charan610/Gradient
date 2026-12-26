@@ -52,19 +52,19 @@
   z-index: 2;
 
   &.passed {
-    background-color: var(--accent);
-    border-color: var(--accent);
+    background-color: var(--complete);
+    border-color: var(--complete);
     color: var(--canvas);
   }
 
   &.inProgress {
-    border-color: var(--accent);
+    border-color: var(--progress);
     &::after {
       content: '';
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: var(--accent);
+      background-color: var(--progress);
     }
   }
 }

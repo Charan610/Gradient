@@ -294,7 +294,7 @@ export default function InsightsPage() {
                       const completed = mastered + evidence;
 
                       return (
-                        <Link key={group.id} href={group.id==='programming' && data.prefs.language==='cpp' ? '/app/subjects/cpp' : group.href} className={styles.domainCard} data-course={group.id}>
+                        <Link key={group.id} href={group.id==='programming' && data.prefs.language==='cpp' ? '/app/subjects/cpp' : group.href} className={styles.domainCard} data-course={group.id} data-complete={completed === mods.length}>
                           <div className={styles.domainTop}>
                             <CourseIcon subject={group.id} />
                             <h3>{group.label}</h3>

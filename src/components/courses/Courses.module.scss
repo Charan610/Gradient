@@ -5,7 +5,7 @@
 .featured { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 20px; background: var(--sage-soft); color: var(--ink); border:1px solid var(--hairline); margin-bottom: 32px; overflow: hidden; @media(min-width: 1100px) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .featuredContent { padding: clamp(24px, 3.5vw, 40px); .eyebrow { color: inherit; opacity: .75; } h2 { font-size: clamp(24px, 2.5vw, 32px); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 12px; } p { font-size: 14px; max-width: 56ch; line-height: 1.7; opacity: .85; } }
 .featuredActions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 24px; a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 13px; } a:first-child { background: var(--canvas); color: var(--ink); border-radius: 8px; padding: 10px 16px; } a:last-child { text-decoration: underline; text-underline-offset: 4px; } }
-.featuredProgress { padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; background: color-mix(in srgb, var(--canvas) 7%, transparent); border-left: 1px solid color-mix(in srgb, var(--canvas) 15%, transparent); span { font-size: 12px; opacity: .8; } strong { font: 400 clamp(40px, 5vw, 60px)/1.1 var(--font-display); margin: 12px 0 18px; letter-spacing: -.06em; small { font-size: 20px; opacity: .65; } } p { font-size: 12px; margin-top: 12px; opacity: .8; } progress { width: 100%; height: 5px; accent-color: var(--sage); } }
+.featuredProgress { padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; background: color-mix(in srgb, var(--canvas) 7%, transparent); border-left: 1px solid color-mix(in srgb, var(--canvas) 15%, transparent); span { font-size: 12px; opacity: .8; } strong { font: 400 clamp(40px, 5vw, 60px)/1.1 var(--font-display); margin: 12px 0 18px; letter-spacing: -.06em; small { font-size: 20px; opacity: .65; } } p { font-size: 12px; margin-top: 12px; opacity: .8; } progress { width: 100%; height: 5px; accent-color: var(--bar); } }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface-soft); border-radius: 10px; padding: 4px; button { min-height: 44px; padding: 8px 16px; border-radius: 7px; font-size: 13px; color: var(--muted); &[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-subtle); } &:hover { color: var(--ink); } } }
 .search { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); padding: 0 14px; flex: 0 1 300px; color: var(--muted); input { background: transparent; border: 0; width: 100%; min-width: 0; padding: 12px 0; font-size: 13px; } }
@@ -234,7 +234,7 @@
     width: 100%;
     height: 6px;
     border-radius: 999px;
-    accent-color: var(--sage);
+    accent-color: var(--bar);
   }
 }
 
@@ -631,10 +631,11 @@
     b {color:var(--course); font-size:13px; font-variant-numeric:tabular-nums}
     small {margin-left:auto; white-space:nowrap; color:var(--ink-secondary)}
     &[data-state='done'] {
-      svg:first-child,small {color:#087247; background:#dcf8eb; border-radius:20px}
+      svg:first-child,small {color:var(--complete); background:var(--complete-soft); border-radius:20px}
       small {padding:4px 10px; font-weight:700}
     }
-    &[data-state='in_progress'] small {background:#ffefcd; color:#874500; padding:4px 9px; border-radius:20px}
+    &[aria-current='step']:not([data-state='done']) small {background:var(--pending-soft); color:var(--pending); padding:4px 9px; border-radius:20px}
+    &[data-state='in_progress'] small {background:var(--progress-soft); color:var(--progress); padding:4px 9px; border-radius:20px}
   }
 }
 .practiceList {
@@ -689,9 +690,9 @@
 }
 .syllabus header progress {
   display:block; width:min(350px,100%); margin-top:14px; height:8px;
-  background:var(--hairline); border:0; border-radius:10px; overflow:hidden; accent-color:var(--accent);
+  background:var(--hairline); border:0; border-radius:10px; overflow:hidden; accent-color:var(--bar);
   &::-webkit-progress-bar {background:var(--hairline)}
-  &::-webkit-progress-value {background:var(--accent);border-radius:10px}
+  &::-webkit-progress-value {background:var(--bar);border-radius:10px}
 }
 .chapter > a:focus-visible {outline-offset:-4px}
 .chapter > a small {font-size:13px}
@@ -714,3 +715,7 @@
     button[aria-pressed='true'] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
   }
 }
+
+.lesson[data-state='completed'] .lessonNumber { color: var(--complete); background: var(--complete-soft); }
+.lesson[data-state='current'] { background: var(--progress-soft); box-shadow: inset 3px 0 var(--progress); }
+.lesson[data-state='current'] .lessonNumber { color: var(--progress); }

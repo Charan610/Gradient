@@ -10,14 +10,24 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --brand-fill: #A54C35;
+  // Keep feedback independent of course and difficulty colors.
+  --progress: light-dark(#235ab8, #91baff);
+  --progress-soft: light-dark(#e7efff, #1e304c);
+  --complete: light-dark(#08734e, #6bdfae);
+  --complete-soft: light-dark(#def6ea, #15392e);
+  --pending: light-dark(#915000, #ffbf59);
+  --pending-soft: light-dark(#fff0cd, #423015);
+  --revision: light-dark(#6940b4, #c7aaff);
+  --revision-soft: light-dark(#f0e9ff, #35264e);
+  --brand-fill: #c04419;
+  --brand-hover: #a33610;
   --hero-bg: #302722;
   --hero-text: #FFFCF5;
   --hero-muted: #D5D0C2;
   --font-display: 'Manrope', system-ui, sans-serif;
   --font-sans: 'Manrope', system-ui, sans-serif;
-  --sage: #5E6B4F;
-  --sage-soft: #EDF0E6;
+  --sage: var(--complete);
+  --sage-soft: var(--complete-soft);
   --terracotta: #C66C50;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --canvas: #FAF7F0;
@@ -29,12 +39,12 @@
   --muted: #655D53;
   --hairline: #E3DACE;
   --hairline-subtle: #EEEBE4;
-  --accent: #A54C35;
-  --accent-soft: #F4E4DA;
+  --accent: #b03912;
+  --accent-soft: #ffe7da;
   --accent-hover: #873B28;
-  --warning: #80674D;
-  --warning-soft: #F5EFE8;
-  --danger: #78352C;
+  --warning: var(--pending);
+  --warning-soft: var(--pending-soft);
+  --danger: #ae2344;
   --danger-soft: #FCEEEC;
   --shadow-subtle: 0 1px 3px rgba(20, 25, 20, 0.04), 0 3px 12px rgba(20, 25, 20, 0.03);
   --shadow-float: 0 8px 24px rgba(20, 25, 20, 0.07);
@@ -42,8 +52,8 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --sage: #B4C4A0;
-  --sage-soft: #30382A;
+  --brand-fill: #c34920;
+  --brand-hover: #ac3a13;
   --canvas: #181818;
   --surface: #1F1F1F;
   --surface-soft: #272727;
@@ -53,13 +63,13 @@
   --muted: #B1A897;
   --hairline: #4A3E34;
   --hairline-subtle: #382F29;
-  --accent: #E8AC96;
-  --accent-soft: #3A2F28;
+  --accent: #ff996f;
+  --accent-soft: #43271e;
   --accent-hover: #F4C5B1;
-  --warning: #BCA384;
-  --warning-soft: #2E261E;
-  --danger: #D47E72;
-  --danger-soft: #2D1A18;
+  --warning: var(--pending);
+  --warning-soft: var(--pending-soft);
+  --danger: #ff91a5;
+  --danger-soft: #421d28;
   --shadow-subtle: 0 1px 4px rgba(0, 0, 0, 0.25), 0 4px 16px rgba(0, 0, 0, 0.2);
   --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
@@ -147,7 +157,7 @@ select {
 
   &:hover {
     transform: translateY(-1px);
-    background-color: #873B28;
+    background-color: var(--brand-hover);
     box-shadow: 0 6px 18px #4b362830;
   }
 
@@ -339,4 +349,30 @@ span[data-difficulty]:is([data-difficulty='easy'], [data-difficulty='medium'], [
   background-color: var(--level-bg);
   border-color: transparent;
   font-weight: 700;
+}
+
+// The label remains visible alongside its color in either theme.
+@each $tone in progress, complete, pending, revision {
+  [data-tone-state='#{$tone}'] {
+    --state-ink: var(--#{$tone});
+    --state-bg: var(--#{$tone}-soft);
+  }
+}
+main [data-tone-state] {
+  color: var(--state-ink);
+  background-color: var(--state-bg);
+  font-weight: 650;
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+main button[data-tone-state] {
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  padding: 8px 13px;
+  &:hover { border-color: currentColor; }
+}
+progress { --bar: var(--progress); }
+progress[data-complete='true'] { --bar: var(--complete); }
+main progress {
+  accent-color: var(--bar);
+  &::-moz-progress-bar { background: var(--bar); }
 }
