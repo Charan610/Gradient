@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Play,
   Search,
+  Star,
 } from 'lucide-react';
 import { StudyGuide } from '@/components/learn/StudyGuide';
 import { CourseInterest } from '@/components/courses/CourseInterest';
@@ -272,6 +273,7 @@ export default function SubjectDetailPage({
                 <>
                   <Link href="/app/subjects/dsa/learn" className="buttonPrimary">
                     Learn · DSA Course
+                    <Star size={14} fill="currentColor" style={{ color: '#fbbf24', flexShrink: 0 }} aria-hidden="true" />
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                   <Link href="/app/subjects/dsa/learn?view=roadmap" className="buttonSecondary">

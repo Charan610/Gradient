@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, Moon, Sun, NotebookPen } from 'lucide-react';
+import { MoreVertical, X, Search, Moon, Sun, NotebookPen } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { useTheme } from '@/components/context/ThemeContext';
 import { SidebarNavigation } from './SidebarNavigation';
@@ -12,24 +12,67 @@ import s from './AppShell.module.scss';
 const CommandPalette = React.lazy(async () => ({
   default: (await import('@/components/ui/CommandPalette')).CommandPalette,
 }));
-export function TopHeader({ userAlias = 'Student Engineer' }: { userAlias?: string }) {
+
+export function TopHeader({
+  userAlias = 'Student Engineer',
+  sidebarOpen = true,
+  onToggleSidebar,
+}: {
+  userAlias?: string;
+  sidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
+}) {
   const [shortcut, setShortcut] = useState('Ctrl K');
   useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut('⌘ K');
   }, []);
   const [search, open] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   const { theme, toggleTheme } = useTheme();
   const path = usePathname();
+
+  const closeDrawer = () => {
+    if (drawer.current?.open) drawer.current.close();
+    setDrawerOpen(false);
+  };
+
+  const handleTogglePanel = () => {
+    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+      onToggleSidebar?.();
+      return;
+    }
+    if (drawer.current?.open) {
+      closeDrawer();
+    } else {
+      drawer.current?.showModal();
+      setDrawerOpen(true);
+    }
+  };
+
   useEffect(() => {
-    drawer.current?.close();
+    if (drawer.current?.open) drawer.current.close();
+    setDrawerOpen(false);
     open(false);
   }, [path]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onResize = () => {
+      if (mq.matches && drawer.current?.open) {
+        drawer.current.close();
+        setDrawerOpen(false);
+      }
+    };
+    mq.addEventListener('change', onResize);
+    return () => mq.removeEventListener('change', onResize);
+  }, []);
+
   useEffect(() => {
     function key(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        drawer.current?.close();
+        closeDrawer();
         open((v) => !v);
       }
     }
@@ -41,12 +84,15 @@ export function TopHeader({ userAlias = 'Student Engineer' }: { userAlias?: stri
       <header className={s.top}>
         <button
           type="button"
-          aria-label="Open navigation"
-          aria-haspopup="dialog"
-          className={s.mobile}
-          onClick={() => drawer.current?.showModal()}
+          aria-label={sidebarOpen || drawerOpen ? 'Close navigation panel' : 'Open navigation panel'}
+          aria-expanded={drawerOpen || sidebarOpen}
+          aria-controls="workspace-sidebar"
+          title={sidebarOpen || drawerOpen ? 'Close left panel' : 'Open left panel'}
+          className={s.panelToggle}
+          data-open={drawerOpen || sidebarOpen ? 'true' : 'false'}
+          onClick={handleTogglePanel}
         >
-          <Menu size={21} />
+          <MoreVertical size={20} aria-hidden="true" />
         </button>
         <Link href="/app/today" aria-label="Gradient home" className={s.mobile}>
           <BrandMark />
@@ -76,14 +122,15 @@ export function TopHeader({ userAlias = 'Student Engineer' }: { userAlias?: stri
         className={s.drawer}
         aria-label="Navigation"
         ref={drawer}
+        onClose={() => setDrawerOpen(false)}
         onClick={(e) => {
-          if (e.target === e.currentTarget) drawer.current?.close();
+          if (e.target === e.currentTarget) closeDrawer();
         }}
       >
-        <button aria-label="Close navigation" onClick={() => drawer.current?.close()}>
-          <X size={21} />
+        <button aria-label="Close navigation panel" onClick={closeDrawer}>
+          <X size={21} aria-hidden="true" />
         </button>
-        <SidebarNavigation close={() => drawer.current?.close()} />
+        <SidebarNavigation close={closeDrawer} />
       </dialog>
       {search && (
         <React.Suspense fallback={<span role="status">Opening search…</span>}>

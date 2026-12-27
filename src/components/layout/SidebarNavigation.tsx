@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Star } from 'lucide-react';
 import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { activePage, sections, settings } from './workspace-navigation';
@@ -31,7 +32,15 @@ export function SidebarNavigation({ close }: { close?: () => void }) {
                 aria-current={current === href ? 'page' : undefined}
               >
                 <Icon size={18} aria-hidden />
-                {label}
+                <span>{label}</span>
+                {href === '/app/subjects/dsa/learn' && (
+                  <Star
+                    size={13}
+                    fill="currentColor"
+                    className={s.dsaStar}
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             ))}
           </section>

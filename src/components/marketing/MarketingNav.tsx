@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
+import {Star} from 'lucide-react';
 import {useDsaLearnPreviewFlag} from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import {BrandMark} from '@/components/ui/BrandMark';
 import styles from '@/app/Home.module.scss';
@@ -39,9 +40,9 @@ export function MarketingNav() {
   const close = () => { setOpen(false); toggle.current?.focus(); };
   return <header className={styles.nav}>
     <Link href="/" aria-label="Gradient home" aria-current="page" className={styles.brand}><BrandMark/>Gradient</Link>
-    <nav className={styles.desktopNav} aria-label="Main navigation">{anchorLinks.map(([href, label]) => <a key={href} href={href}>{label}</a>)}{dsaLearnEnabled && <Link href="/app/subjects/dsa/learn">DSA Course</Link>}</nav>
+    <nav className={styles.desktopNav} aria-label="Main navigation">{anchorLinks.map(([href, label]) => <a key={href} href={href}>{label}</a>)}{dsaLearnEnabled && <Link href="/app/subjects/dsa/learn" className={styles.dsaNavLink}><span>DSA Course</span><Star size={13} fill="currentColor" className={styles.dsaStar} aria-hidden="true" /></Link>}</nav>
     <Link href="/sign-in" className={styles.signin}>Sign in <span aria-hidden="true">↗</span></Link>
     <button ref={toggle} className={styles.menuToggle} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)} data-open={open}><span/><span/><span/></button>
-    {open && <nav ref={panel} id="mobile-navigation" aria-label="Mobile navigation" className={styles.mobileNav}>{anchorLinks.map(([href, label]) => <a key={href} href={href} onClick={close}>{label}<span aria-hidden="true">↗</span></a>)}{dsaLearnEnabled && <Link href="/app/subjects/dsa/learn" onClick={close}>DSA Course<span aria-hidden="true">↗</span></Link>}<Link href="/sign-in" onClick={close}>Sign in<span aria-hidden="true">↗</span></Link></nav>}
+    {open && <nav ref={panel} id="mobile-navigation" aria-label="Mobile navigation" className={styles.mobileNav}>{anchorLinks.map(([href, label]) => <a key={href} href={href} onClick={close}>{label}<span aria-hidden="true">↗</span></a>)}{dsaLearnEnabled && <Link href="/app/subjects/dsa/learn" onClick={close}><span className={styles.dsaMobileLabel}>DSA Course<Star size={16} fill="currentColor" className={styles.dsaStar} aria-hidden="true" /></span><span aria-hidden="true">↗</span></Link>}<Link href="/sign-in" onClick={close}>Sign in<span aria-hidden="true">↗</span></Link></nav>}
   </header>;
 }

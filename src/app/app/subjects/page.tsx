@@ -3,7 +3,7 @@ import {CourseActions} from '@/components/study/Connections';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Search, Star } from 'lucide-react';
 import { CourseIcon } from '@/components/courses/CourseIcon';
 import { CourseInterest } from '@/components/courses/CourseInterest';
 import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
@@ -343,7 +343,10 @@ export default function SubjectsPage() {
             {dsaLearnPreview && (
               <Link prefetch={false} data-course="dsa" href="/app/subjects/dsa/learn">
                 <CourseIcon subject="dsa" />
-                <span>Learn · DSA Course</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  Learn · DSA Course
+                  <Star size={14} fill="currentColor" style={{ color: '#f59e0b', flexShrink: 0 }} aria-hidden="true" />
+                </span>
                 <small>44 chapters · 11 phases</small>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>

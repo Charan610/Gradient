@@ -26,6 +26,9 @@
 .nav { position: relative; z-index: 30; display: flex; align-items: center; gap: 32px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 8px 12px 8px 16px; border: 1px solid #ffffff1f; border-radius: 16px; background: #1f1f1feF; backdrop-filter: blur(24px); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.04em; color: #f4f1ec; svg { color: var(--landing-accent); flex-shrink: 0; } }
 .desktopNav { display: flex; gap: 24px; a { display: flex; align-items: center; min-height: 48px; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--landing-muted); &:hover { color: #fff; } } }
+.dsaNavLink { gap: 6px; }
+.dsaMobileLabel { display: inline-flex; align-items: center; gap: 8px; }
+.dsaStar { color: #fbbf24; flex-shrink: 0; }
 .signin { display: inline-flex; gap: 12px; align-items: center; flex-shrink: 0; white-space: nowrap; min-height: 48px; padding: 8px 12px; border-radius: 8px; background: #313131; font-size: 14px; line-height: 20px; font-weight: 600; color: #fff; &:hover { background: #272727; } }
 .menuToggle { display: none; }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 64px; padding: 96px 0 80px; }
