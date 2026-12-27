@@ -1,4 +1,5 @@
 'use client';
+import { courseResume } from '@/lib/dsa-learn/course-resume';
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -40,8 +41,7 @@ export function LearnWorkspace({ slug, roadmap }: { slug?: string; roadmap: bool
       const [data, body] = await Promise.all([readProgress(), slug && loadLesson(slug, controller.signal)]);
       if (controller.signal.aborted) return;
       if (!slug && !roadmap) {
-        const last = data.state.lastLessonSlug;
-        const dest = last && Object.hasOwn(navigation, last) ? last : 'course-introduction';
+        const dest = courseResume(data.state).slug;
         router.replace('/app/subjects/dsa/learn/' + dest + window.location.search + window.location.hash);
         return;
       }

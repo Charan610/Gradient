@@ -1,4 +1,5 @@
 'use client';
+import { courseResume } from '@/lib/dsa-learn/course-resume';
 
 import Link from 'next/link';
 import curated from '@/lib/generated/dsa-curated.json';
@@ -77,12 +78,24 @@ function chapterCompletionStats(
   };
 }
 
+function PhaseProgress({ id, state }: { id: DsaPhaseId; state: DsaLearnStateV2 }) {
+  const lessons = DSA_LEARN_CHAPTERS.filter(ch => ch.phaseId === id).flatMap(ch => ch.lessonSlugs);
+  const done = lessons.filter(slug => state.lessonStatusBySlug[slug]?.state === 'completed').length;
+  return (
+    <div className={styles.phaseProgress}>
+      <span>{done} / {lessons.length} lessons</span>
+      <progress aria-label="Phase completion" value={done} max={lessons.length} />
+    </div>
+  );
+}
+
 export function RoadmapView({
   lessonMetaBySlug,
   dsaLearnState,
   solvedCurated300Count,
   onSelectLesson,
 }: RoadmapViewProps) {
+  const resume = courseResume(dsaLearnState);
   const [search, setSearch] = useState('');
   const [phaseFilter, setPhaseFilter] = useState<'all' | DsaPhaseId>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -174,13 +187,9 @@ export function RoadmapView({
           <p>
             {DSA_LEARN_PHASES.length} phases · {DSA_LEARN_CHAPTERS.length} chapters · {Object.keys(lessonMetaBySlug).length} lessons
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6 }}>
-            <Link
-              href={`/app/subjects/dsa/learn/${dsaLearnState.lastLessonSlug || 'course-introduction'}`}
-              className="buttonPrimary"
-              onClick={() => onSelectLesson?.(dsaLearnState.lastLessonSlug || 'course-introduction')}
-            >
-              {dsaLearnState.lastLessonSlug ? 'Resume lesson' : 'Start course'}
+          <div className={styles.actions}>
+            <Link href={resume.href} className="buttonPrimary" onClick={() => onSelectLesson?.(resume.slug)}>
+              {resume.action}
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <Link href="/app/subjects/dsa" className="buttonSecondary">
@@ -189,6 +198,12 @@ export function RoadmapView({
           </div>
         </div>
 
+        <Link className={styles.resume} href={resume.href} data-phase={resume.phase.id}
+          onClick={() => onSelectLesson?.(resume.slug)}>
+          <span>{resume.phase.label} · Chapter {resume.chapter.code} · {resume.readingMinutes} min</span>
+          <strong>{resume.title} <ArrowRight size={17} aria-hidden /></strong>
+          <small>{resume.phase.title}</small>
+        </Link>
         <div className={styles.statsRow}>
           <div className={styles.statCard}>
             <strong>
@@ -303,6 +318,7 @@ export function RoadmapView({
         filteredPhases.map(({ phase, chapters }) => (
           <section key={phase.id} data-phase={phase.id} className={styles.phaseSection} aria-labelledby={`phase-hd-${phase.id}`}>
             <div className={styles.phaseHeader}>
+              <PhaseProgress id={phase.id} state={dsaLearnState} />
               <div>
                 <h2 id={`phase-hd-${phase.id}`}>
                   <span className={styles.phaseLabel}>{phase.label}</span>
@@ -378,7 +394,7 @@ export function RoadmapView({
                             <Link
                               href={`/app/subjects/dsa/learn/${slug}`}
                               className={styles.lessonLink}
-                              data-resume={dsaLearnState.lastLessonSlug === slug}
+                              data-resume={resume.slug === slug}
                               onClick={() => onSelectLesson?.(slug)}
                             >
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>

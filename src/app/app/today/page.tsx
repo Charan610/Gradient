@@ -1,4 +1,5 @@
 'use client';
+import { courseResume } from '@/lib/dsa-learn/course-resume';
 import { reviewsForLanguage } from '@/lib/curriculum/review-language';
 import {TodayActions} from '@/components/study/Connections';
 import { chapterProgress, chapterHref, type ProgressView } from '@/lib/curriculum/cpp-chapters';
@@ -364,6 +365,7 @@ export default function TodayPage() {
     (data?.v2Prefs.activePath === 'foundations' || chapterHref(plan.primaryAction.moduleId,'cpp').startsWith('/app/subjects/'))
     ? legacyDay : undefined;
   const courseDone = data?.legacyCompleted.filter(id => id.startsWith('P0-D')).length ?? 0;
+  const dsa = dsaLearnPreview && data ? courseResume(data.dsaLearn) : null;
   const nextLesson = guidedDay && LEARNING_DAYS.find(day =>
     day.phase_id === 'P0' && day.sequence_index === guidedDay.sequence_index + 1);
   const legacyHref = legacyDay ? `/app/learn/${legacyDay.phase_id}/${legacyDay.id}` : '/app/subjects';
@@ -670,23 +672,14 @@ export default function TodayPage() {
               </Link>
             </section>}
 
-            {dsaLearnPreview && (
+            {dsa && (
               <section className={styles.nextLesson} aria-label="Continue DSA Learn">
-                <span>
-                  DSA Learn · Resume{' '}
-                  {Object.values(data.dsaLearn.lessonStatusBySlug).filter(s => s.state === 'completed').length} completed ·{' '}
-                  {data.dsaLearn.starredSlugs.length} starred
-                </span>
-                <Link
-                  prefetch={false}
-                  href={`/app/subjects/dsa/learn/${data.dsaLearn.lastLessonSlug || 'course-introduction'}`}
-                >
-                  <strong>
-                    Continue DSA Learn ({data.dsaLearn.lastLessonSlug || 'course-introduction'})
+                <span>DSA Course · {dsa.phase.label} · Chapter {dsa.chapter.code} · {dsa.readingMinutes} min</span>
+                <Link prefetch={false} href={dsa.href}>
+                  <strong>{dsa.title}
+                    <small>{Object.values(data.dsaLearn.lessonStatusBySlug).filter(s => s.state === 'completed').length} completed · {data.dsaLearn.starredSlugs.length} starred</small>
                   </strong>
-                  <span>
-                    Open reader <ChevronRight size={16} aria-hidden />
-                  </span>
+                  <span>{dsa.action} <ChevronRight size={16} aria-hidden /></span>
                 </Link>
               </section>
             )}

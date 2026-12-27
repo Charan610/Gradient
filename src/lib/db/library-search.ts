@@ -249,16 +249,33 @@ function scoreEntry(entry: SearchEntry, term: string): number {
   if (entry.exactKeys.some(key => key.startsWith(term)) || titleLower.startsWith(term)) return 80;
   if (titleLower.includes(term)) return 60;
   if (entry.searchHaystack.includes(term)) return 30;
+  const words = term.split(' ');
+  if (words.length > 1 && words.every(word => titleLower.includes(word))) return 45;
+  if (words.length > 1 && words.every(word => entry.searchHaystack.includes(word))) return 15;
   return 0;
+}
+
+export const searchScopes = ['All', 'Lessons', 'Problems', 'Labs', 'Projects'] as const;
+export type SearchScope = (typeof searchScopes)[number];
+
+function inScope(entry: SearchEntry, scope: SearchScope) {
+  switch (scope) {
+    case 'Lessons': return entry.requiresDsaLearnPreview || ['Course', 'Lesson', 'Module'].includes(entry.kind);
+    case 'Problems': return ['DSA Problem', 'SQL Problem', 'Extra problems', 'DSA drills'].includes(entry.kind);
+    case 'Labs': return ['Lab', 'Visual lab', 'Simulation'].includes(entry.kind) || entry.id === 'practice-labs';
+    case 'Projects': return ['Project', 'Projects'].includes(entry.kind);
+    default: return true;
+  }
 }
 
 export function searchLibrary(
   query: string,
-  options?: { includeDsaLearnPreview?: boolean }
+  options?: { includeDsaLearnPreview?: boolean; scope?: SearchScope }
 ): LibraryResult[] {
-  const term = query.trim().toLowerCase();
+  const term = query.trim().toLowerCase().replace(/\s+/g, ' ');
+  const scope = options?.scope ?? 'All';
   const dsaLearnEnabled = options?.includeDsaLearnPreview ?? isDsaLearnPreviewEnabled();
-  if (!term) {
+  if (!term && scope === 'All') {
     return dsaLearnEnabled
       ? [
           {
@@ -274,14 +291,15 @@ export function searchLibrary(
 
   if (/^p\d+-d\d+$/.test(term)) {
     const exactDay = LEGACY_DAY_BY_CODE.get(term);
-    if (exactDay) return [exactDay];
+    if (exactDay && (scope === 'All' || scope === 'Lessons')) return [exactDay];
   }
 
   const scored: { entry: SearchEntry; score: number; index: number }[] = [];
   for (let i = 0; i < SEARCH_INDEX.length; i++) {
     const entry = SEARCH_INDEX[i];
     if (entry.requiresDsaLearnPreview && !dsaLearnEnabled) continue;
-    const score = scoreEntry(entry, term);
+    if (!inScope(entry, scope)) continue;
+    const score = term ? scoreEntry(entry, term) : 1;
     if (score > 0) {
       scored.push({ entry, score, index: i });
     }
@@ -292,7 +310,12 @@ export function searchLibrary(
     return a.index - b.index;
   });
 
-  return scored.slice(0, 15).map(({ entry: { id, title, href, kind, external } }) => ({
+  const seen = new Set<string>();
+  return scored.filter(({ entry }) => {
+    if (seen.has(entry.href)) return false;
+    seen.add(entry.href);
+    return true;
+  }).slice(0, 15).map(({ entry: { id, title, href, kind, external } }) => ({
     id,
     title,
     href,

@@ -688,3 +688,15 @@
   h2, a { color: var(--revision); }
   a { font-weight: 700; }
 }
+
+.nextLesson strong small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .nextLesson a { align-items: flex-start; flex-direction: column; }
+}

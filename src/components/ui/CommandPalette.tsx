@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Search, X } from 'lucide-react';
-import { LibraryResult, searchLibrary } from '@/lib/db/library-search';
+import { LibraryResult, searchLibrary, searchScopes, type SearchScope } from '@/lib/db/library-search';
 import styles from './CommandPalette.module.scss';
 
 export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -15,10 +15,11 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
   const [drag, setDrag] = useState(0);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
-  const results = searchLibrary(query);
+  const [scope, setScope] = useState<SearchScope>('All');
+  const results = isOpen ? searchLibrary(query, { scope }) : [];
   useEffect(() => {
     if (!isOpen) return;
-    setQuery(''); setSelected(0); setDrag(0);
+    setScope('All'); setQuery(''); setSelected(0); setDrag(0);
     const focused = document.activeElement as HTMLElement | null;
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
@@ -27,7 +28,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
   }, [isOpen]);
   useEffect(() => {
     dialogRef.current?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'nearest' });
-  }, [selected]);
+  }, [selected, scope, query]);
   const choose = (result: LibraryResult) => {
     onClose();
     if (result.external) window.open(result.href, '_blank', 'noopener,noreferrer');
@@ -44,7 +45,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
       onPointerCancel={() => { dragStart.current = null; setDrag(0); dialogRef.current?.style.setProperty('--sheet-drag', '0px'); }}><span /></div>
     <div className={styles.inputWrapper}>
       <Search size={18} aria-hidden="true" />
-      <input ref={inputRef} autoFocus type="search" aria-describedby={hintId} aria-controls={resultsId} className={styles.input} aria-label="Search lessons, modules, DSA/SQL problems, patterns, resources, and projects" placeholder="Search lessons, modules, DSA/SQL problems, patterns, or projects…" value={query}
+      <input ref={inputRef} autoFocus type="search" aria-describedby={hintId} aria-controls={resultsId} className={styles.input} aria-label="Search lessons, modules, DSA/SQL problems, patterns, resources, and projects" placeholder={scope === 'All' ? 'Search your workspace…' : `Search ${scope.toLowerCase()}…`} value={query}
         onChange={event=>{setQuery(event.target.value);setSelected(0);}}
         onKeyDown={event=>{
           if (event.nativeEvent.isComposing) return;
@@ -58,8 +59,17 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         }} />
       <button className={styles.close} onClick={onClose} aria-label="Close search"><X size={18} aria-hidden="true" /></button>
     </div>
-    <div id={hintId} className={styles.hint}>Find lessons, problems, labs, decks, projects and resources.</div>
-    <div className={styles.resultCount} role="status" aria-atomic="true">{results.length} {results.length === 1 ? 'result' : 'results'}</div>
+    <div className={styles.filters} role="group" aria-label="Filter search results">
+      {searchScopes.map(label => (
+        <button key={label} type="button" aria-pressed={scope === label} onClick={() => {
+          setScope(label);
+          setSelected(0);
+          inputRef.current?.focus();
+        }}>{label}</button>
+      ))}
+    </div>
+    <span className={styles.srOnly} id={hintId}>Use arrow keys to navigate results.</span>
+    <div className={styles.resultCount} role="status" aria-atomic="true">{!query.trim() && scope === 'All' ? 'Quick links' : `Showing ${results.length} ${results.length === 1 ? 'result' : 'results'}`}</div>
     <ul id={resultsId} className={styles.resultsList} aria-label="Search results"
       onKeyDown={event => {
         if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
@@ -77,7 +87,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();choose(item);}}}>
         <span className={styles.itemTitle}>{item.title}</span><span className={styles.itemTag}>{item.kind}{item.external&&<><ArrowUpRight size={12} aria-hidden="true" /><span className={styles.srOnly}>Opens in a new tab</span></>}</span>
       </a></li>)}
-      {results.length===0&&<li className={styles.hint}>No matching results. Try a shorter topic or a day code.</li>}
+      {results.length===0&&<li className={styles.hint}>No matches. {scope === 'All' ? 'Try fewer keywords.' : <button className={styles.reset} onClick={() => { setScope('All'); inputRef.current?.focus(); }}>Search all categories</button>}</li>}
     </ul>
     <footer className={styles.shortcuts}><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></footer>
   </dialog>;
