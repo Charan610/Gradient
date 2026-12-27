@@ -110,14 +110,14 @@ export const CH31_38_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '31.4',
         heading: 'Why It Works (Markov Property & Space Compression)',
         paragraphs: [
-          'Notice why House Robber and Decode Ways need no extra backtracking state: `dp[i]` encapsulates the optimal decision over the ENTIRE prefix `[0..i]` whether or not index `i` itself was taken! Because `dp[i - 1]` already allows skipping `i - 1`, choosing `nums[i] + dp[i - 2]` guarantees index `i - 1` is skipped while capturing the best achievable sum up to `i - 2`.',
-          'Because the state transition graph is a strict DAG pointing only from smaller indices (`i - 1`, `i - 2`) to `i`, top-down memoization and bottom-up tabulation visit the exact same unique subproblems in `O(n)` time. Whenever the maximum backward dependency offset is a fixed constant `k`, keeping a `k`-variable sliding window compresses space from `O(n)` to `O(1)`.',
+          'In House Robber, the best total through house `i` is the larger of skipping it and taking its value plus the best total through `i - 2`. In Decode Ways, the state is a count. Add the counts from valid one-digit and two-digit endings because those cases are disjoint.',
+          'Memoization evaluates states reached from the requested answer. Tabulation fills states in dependency order and may include states that recursion skips. Both examples take linear time in the worst case. For the final value alone, keep only the two preceding results.',
         ],
         callouts: [
           {
             kind: 'invariant',
             title: 'Base-Case Padding Convention (`dp[0]` = Empty Prefix)',
-            body: 'In string or sequence DP like Decode Ways, allocating size `n + 1` where `dp[0] = 1` (1 way to decode an empty string) removes all special-case `i == 1` branches inside the main loop.',
+            body: 'Set `dp[0] = 1` for the empty prefix. Initialize the first digit separately or require `i >= 2` before reading a two-digit ending. The empty prefix supplies one valid starting point for the recurrence.',
           },
         ],
         table: {
@@ -176,16 +176,16 @@ export const CH31_38_LESSONS: readonly DsaLearnLesson[] = [
 
     // 2. Decode Ways: O(n) time, O(1) space
     public static int numDecodings(String s) {
-        if (s == null || s.isEmpty() || s.charAt(0) == "0") return 0;
+        if (s == null || s.isEmpty() || s.charAt(0) == '0') return 0;
         int prev2 = 1; // dp[i - 2]: empty prefix
         int prev1 = 1; // dp[i - 1]: first nonzero char
         for (int i = 1; i < s.length(); i++) {
             int cur = 0;
             char one = s.charAt(i);
-            if (one != "0") {
+            if (one != '0') {
                 cur += prev1;
             }
-            int two = (s.charAt(i - 1) - "0") * 10 + (one - "0");
+            int two = (s.charAt(i - 1) - '0') * 10 + (one - '0');
             if (two >= 10 && two <= 26) {
                 cur += prev2;
             }
@@ -220,12 +220,12 @@ int rob(const std::vector<int>& nums) {
 }
 
 int numDecodings(const std::string& s) {
-    if (s.empty() || s[0] == "0") return 0;
+    if (s.empty() || s[0] == '0') return 0;
     int prev2 = 1, prev1 = 1;
     for (size_t i = 1; i < s.size(); ++i) {
         int cur = 0;
-        if (s[i] != "0") cur += prev1;
-        int two = (s[i - 1] - "0") * 10 + (s[i] - "0");
+        if (s[i] != '0') cur += prev1;
+        int two = (s[i - 1] - '0') * 10 + (s[i] - '0');
         if (two >= 10 && two <= 26) cur += prev2;
         prev2 = prev1;
         prev1 = cur;
@@ -667,7 +667,7 @@ def coin_change_min(coins: list[int], amount: int) -> int:
         numberLabel: '33.2',
         heading: 'When to Recognize State Machine DP',
         paragraphs: [
-          'Reach for State Machine DP whenever actions toggle between a small constant set of statuses (`k <= 4`) across a linear timeline.',
+          'Use state machine DP when the legal moves at the next step depend on the current state. The number of states depends on the problem. For example, tracking a transaction budget may require states for every remaining budget.',
         ],
         bullets: [
           'Stock Buy/Sell with Cooldown: 3 states (`hold`, `sold`, `rest`).',

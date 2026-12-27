@@ -25,7 +25,6 @@ import {
   type DsaPhaseId,
 } from '@/lib/dsa-learn/manifest-schema';
 import { getVideosForChapter, getVideosForLesson } from '@/lib/dsa-learn/media-manifest';
-import { getLabsForChapter } from '@/lib/labs';
 import styles from './RoadmapView.module.scss';
 
 export interface LessonNavSummary {
@@ -74,7 +73,6 @@ function chapterCompletionStats(
     starred,
     noted,
     hasLab:
-      getLabsForChapter(chapter.number).length > 0 ||
       chapter.lessonSlugs.some(s => lessonMetaBySlug[s]?.hasLab),
   };
 }
@@ -128,7 +126,7 @@ export function RoadmapView({
 
           if (featureFilter === 'mandatory' && ch.optional) return false;
           if (featureFilter === 'optional' && !ch.optional && !ch.lessonSlugs.some(s => lessonMetaBySlug[s]?.optional)) return false;
-          if (featureFilter === 'has_video' && videos.length === 0) return false;
+          if (featureFilter === 'has_video' && !videos.some(v => v.availability === 'playable_embed')) return false;
           if (featureFilter === 'has_lab' && !stats.hasLab) return false;
           if (featureFilter === 'has_exercises' && exCount === 0) return false;
 
@@ -143,7 +141,7 @@ export function RoadmapView({
               .map(s => lessonMetaBySlug[s]?.title ?? s)
               .join(' ')
               .toLowerCase();
-            const haystack = `${ch.code} ${ch.title} ${ch.summary} ${phase.label} ${phase.title} ${ch.lessonSlugs.join(' ')} ${lessonTitles}`.toLowerCase();
+            const haystack = `ch ${ch.code} ${ch.title} ${ch.summary} ${phase.label} ${phase.title} ${ch.lessonSlugs.join(' ')} ${lessonTitles}`.toLowerCase();
             if (!haystack.includes(term)) return false;
           }
           return true;
@@ -174,7 +172,7 @@ export function RoadmapView({
         <div className={styles.heroTitle}>
           <h1>DSA Learn Roadmap</h1>
           <p>
-            Complete 44-chapter structured progression across 11 phases (Welcome, Phase 0, Optional Phase 0.5, and Phases 1–8). Pick up where you stopped or jump directly into any pattern, trace lab, or exercise group.
+            {DSA_LEARN_PHASES.length} phases · {DSA_LEARN_CHAPTERS.length} chapters · {Object.keys(lessonMetaBySlug).length} lessons
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6 }}>
             <Link
@@ -182,11 +180,11 @@ export function RoadmapView({
               className="buttonPrimary"
               onClick={() => onSelectLesson?.(dsaLearnState.lastLessonSlug || 'course-introduction')}
             >
-              Resume active lesson
+              {dsaLearnState.lastLessonSlug ? 'Resume lesson' : 'Start course'}
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <Link href="/app/subjects/dsa" className="buttonSecondary">
-              Back to DSA Practice Explorer
+              DSA practice
             </Link>
           </div>
         </div>
@@ -236,7 +234,7 @@ export function RoadmapView({
               <option value="all">All phases</option>
               {DSA_LEARN_PHASES.map(p => (
                 <option key={p.id} value={p.id}>
-                  {p.label}
+                  {p.label} · {p.title}
                 </option>
               ))}
             </select>
@@ -266,7 +264,7 @@ export function RoadmapView({
               <option value="all">All types</option>
               <option value="mandatory">Mandatory chapters</option>
               <option value="optional">Optional chapters/tracks</option>
-              <option value="has_video">Includes video marker</option>
+              <option value="has_video">Has embedded video</option>
               <option value="has_lab">Includes interactive lab</option>
               <option value="has_exercises">Includes exercises</option>
             </select>
@@ -303,12 +301,12 @@ export function RoadmapView({
         </div>
       ) : (
         filteredPhases.map(({ phase, chapters }) => (
-          <section key={phase.id} className={styles.phaseSection} aria-labelledby={`phase-hd-${phase.id}`}>
+          <section key={phase.id} data-phase={phase.id} className={styles.phaseSection} aria-labelledby={`phase-hd-${phase.id}`}>
             <div className={styles.phaseHeader}>
               <div>
                 <h2 id={`phase-hd-${phase.id}`}>
-                  {phase.label} — {phase.title}
-                  {phase.optional && <span className={`${styles.pill} ${styles.pillOpt}`}>Optional</span>}
+                  <span className={styles.phaseLabel}>{phase.label}</span>
+                  {phase.title}
                 </h2>
                 <p>{phase.description}</p>
               </div>
@@ -325,9 +323,9 @@ export function RoadmapView({
                 return (
                   <article key={ch.code} className={styles.chapterCard}>
                     <div className={styles.chapterTop}>
-                      <span className={styles.chapterCode}>Ch {ch.code}</span>
+                      <span className={styles.chapterCode}>Chapter {ch.code}</span>
                       <div className={styles.badgeRow}>
-                        <span className={styles.pill}>{ch.priority}</span>
+                        {!ch.optional && <span className={styles.pill}>{ch.priority}</span>}
                         {ch.optional && <span className={`${styles.pill} ${styles.pillOpt}`}>Optional</span>}
                         {stats.done === stats.total && stats.total > 0 && (
                           <span className={`${styles.pill} ${styles.pillDone}`}>
@@ -338,7 +336,7 @@ export function RoadmapView({
                     </div>
 
                     <div>
-                      <h3 style={{ fontSize: 16.5, fontWeight: 700, color: 'var(--ink)' }}>{ch.title}</h3>
+                      <h3>{ch.title}</h3>
                       <p className={styles.chapterSummary} style={{ marginTop: 4 }}>
                         {ch.summary}
                       </p>
@@ -346,14 +344,14 @@ export function RoadmapView({
 
                     <div className={styles.badgeRow}>
                       <span className={styles.pill}>
-                        {stats.done}/{stats.total} lessons
+                        {stats.done}/{stats.total} {stats.total === 1 ? 'lesson' : 'lessons'}
                       </span>
                       {exCount > 0 && (
                         <span className={styles.pill}>{exCount} exercises</span>
                       )}
                       {videos.length > 0 && (
                         <span className={styles.pill} title="Distinct videos and external resources">
-                          <PlayCircle size={12} aria-hidden="true" />
+                          {playableVideos ? <PlayCircle size={12} aria-hidden="true" /> : <ExternalLink size={12} aria-hidden="true" />}
                           {[
                             playableVideos && (playableVideos + (playableVideos === 1 ? ' video' : ' videos')),
                             external && (external + ' external')
@@ -380,6 +378,7 @@ export function RoadmapView({
                             <Link
                               href={`/app/subjects/dsa/learn/${slug}`}
                               className={styles.lessonLink}
+                              data-resume={dsaLearnState.lastLessonSlug === slug}
                               onClick={() => onSelectLesson?.(slug)}
                             >
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
@@ -388,7 +387,7 @@ export function RoadmapView({
                                 ) : (
                                   <Circle size={15} color="var(--muted)" aria-hidden="true" />
                                 )}
-                                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <span className={styles.lessonName}>
                                   {meta?.title ?? slug}
                                 </span>
                                 {meta?.optional && !ch.optional && (

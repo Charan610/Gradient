@@ -18,7 +18,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
     orderInChapter: 1,
     title: 'Welcome to the DSA Course',
     subtitle:
-      'Master data structures and algorithms systematically across 44 pattern-focused chapters with video walkthroughs, visual diagrams, interactive trace labs, and 668 curated problems.',
+      'Learn to recognize and solve common interview problems across 44 chapters, with 300 curated problems and 368 original exercises.',
     type: 'concept',
     priority: 'core',
     optional: false,
@@ -31,8 +31,8 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '00.1',
         heading: 'How to Master Coding Interviews with Pattern Thinking',
         paragraphs: [
-          'Most programmers struggle with LeetCode-style interviews not because they lack syntax knowledge, but because solving random problems from memory breaks down the moment an interviewer tweaks a constraint. This course follows a structured 11-phase progression—from complexity intuition and linear patterns through trees, graphs, greedy algorithms, dynamic programming, and interview execution.',
-          'Use the course sidebar on the left to move through Chapters 00–43 in sequence, track your progress and starred chapters, watch AlgoMaster video walkthroughs, inspect interactive visualizations and diagrams, compare multi-language solutions (Java, C++, Python), and solve exercises directly inline with personal notes and spaced recall.',
+          'Start with the constraints. A small change, such as allowing negative numbers in a sum problem, can invalidate a familiar approach. In each lesson, identify what stays true as the algorithm runs and test that claim on an example.',
+          'Choose a phase in the sidebar or open Contents on a phone. Expand a chapter to see its lessons. Each lesson has an outline for jumping to a specific section. Use the roadmap to compare chapters and find practice sets.',
         ],
         callouts: [
           {
@@ -49,7 +49,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         heading: 'Notes, Spaced Recall, and Interactive Visual Labs',
         paragraphs: [
           'Reading passively creates an illusion of mastery. Every technical lesson closes with sharp active-recall prompts and concise revision points designed to test whether you can reconstruct the core invariant without scrolling back up.',
-          'When you star a lesson or capture notes describing where a dry run broke—such as forgetting `left <= right` in binary search or using `if` instead of `while` in a shrinking window—those reflections stay attached to your Review queue so spaced reattempts target your actual blind spots instead of random easy problems.',
+          'Star a lesson to find it again in your notebook. To add a note to your review queue, select the scheduling checkbox below the note. Record a concrete error, such as forgetting to check the last candidate in binary search.',
           'Core mechanics such as asymptotic scaling, recursion call stacks, sliding windows, pointers, trees, graphs, and dynamic programming tables also connect to step-by-step Visual Labs where you can step forward, step backward, switch presets, and inspect live auxiliary stacks, maps, or matrices.',
         ],
         table: {
@@ -67,8 +67,8 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '00.3',
         heading: 'Static Reference Code vs. Honest Offline Downloads',
         paragraphs: [
-          'Code snippets inside lessons are carefully verified static reference templates—prioritizing Java first alongside C++ and Python—so you can read idiomatic boundary handling and copy them into your local editor or terminal compiler (`javac`, `g++`, `python3`). Gradient deliberately labels these as static reference implementations rather than pretending an in-page text box is a live sandboxed online judge.',
-          'Offline study follows the same honesty rule. Downloading a lesson or phase caches full lesson text, worked traces, recall cards, exercises, and bundled local SVG diagrams inside browser IndexedDB so you can study on flights or commutes. External reference links and embedded YouTube walkthroughs are explicitly marked as online-only (`offlineEligible: false`) rather than silently breaking without internet access.',
+          'Use the language tabs to compare implementations. Copy the example into a local editor to compile or run it. Some examples define functions only, so call them with your own test data.',
+          'Save a lesson or a phase before going offline. The browser stores lesson data in IndexedDB and diagrams in Cache Storage. The offline reader is read-only. Reconnect for interactive labs, YouTube videos and external links.',
         ],
         callouts: [
           {
@@ -235,7 +235,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         diagramId: 'diagram-ch00-roadmap',
         heading: 'Syncing Lesson Notes & Stars into Your Review Loop',
         paragraphs: [
-          'Every bug you hit during practice is valuable diagnostic data—if you record why it happened while it is still fresh. Inside Gradient, lesson notes save automatically on your device and surface alongside your Review workflow so you do not have to re-read an entire 2,000-word chapter before an interview.',
+          'Notes save automatically in your local workspace. Check the review option on a note to schedule it. A star makes a lesson easy to find without scheduling a review.',
           'Star lessons where your mental model still feels brittle (for instance, monotonic deques or 0/1 knapsack loop direction), and keep notes concise and actionable: write the exact invariant, the edge case that tripped you, and a one-line fix rule.',
         ],
         bullets: [
@@ -249,7 +249,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '00.2',
         heading: 'Local-First Storage, Draft Recovery & Backup Safety',
         paragraphs: [
-          'Your notes, starred items, completion state, video bookmarks, and offline caches live locally inside your browser workspace storage. That local-first design keeps your reflections private and responsive—no third-party community site sees your scratch notes or weak-topic ratings.',
+          'Notes, stars, completion and bookmarks belong to your current workspace. Downloaded course content is shared within the same browser profile and does not include those personal records.',
           'Because browser site data can be cleared if you switch machines, change browsers, or reset browser storage, export a study backup regularly from Settings/Backup. Note also that active tab drafts recover automatically if you refresh mid-edit, while only saved notes are bundled into exported study backups.',
         ],
         callouts: [
@@ -265,7 +265,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '00.3',
         heading: 'External Community Links vs. Focused Local Execution',
         paragraphs: [
-          'Each lesson links to official reference materials (`officialRefUrl`) and, where authorized, playable public walkthrough videos or external AlgoMaster lessons. Clicking external links opens them outside your local study database without transmitting your notes, stars, or progress history.',
+          'External references open on another website. Gradient keeps notes, stars and study progress in your workspace. The destination may still collect normal request information, such as your IP address.',
           'Use external discussions carefully: read peer solutions only after running UPCEC and writing your own attempt, and focus on comparing invariants rather than chasing micro-golfed one-liners that are unreadable in an interview.',
         ],
         table: {
@@ -273,7 +273,7 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
           rows: [
             ['Lesson notes & stars', 'Local workspace DB', 'Yes', 'Yes (once saved)'],
             ['Spaced review schedule & bookmarks', 'Local workspace DB', 'Yes', 'Yes'],
-            ['Offline lesson & SVG cache', 'Browser IndexedDB cache', 'Yes', 'Re-downloadable per phase'],
+            ['Offline lessons & diagrams', 'IndexedDB and Cache Storage', 'Shared in this browser profile', 'No. Download again on a new device.'],
             ['External reference / YouTube embeds', 'Remote origin on demand', 'No local notes sent', 'No (online-only links)'],
           ],
         },
@@ -478,7 +478,7 @@ int main() {
         id: 'rc-ch01-over-1',
         question: 'Why does changing the underlying data structure often matter more than tuning loop instructions?',
         answer: 'Because a data structure sets the asymptotic cost of repeated lookups, inserts, and deletions (for example, O(n) linear scan vs O(1) expected hash lookup).',
-        explanation: 'At n = 10^5, improving O(n^2) to O(n) cuts work by ~100,000x, whereas micro-optimizing constants yields ~2x.',
+        explanation: 'At n = 100,000, n² is 100,000 times n. This compares two functions. Actual speedups depend on the operations and the implementation.',
       },
       {
         id: 'rc-ch01-over-2',
@@ -913,25 +913,25 @@ int main() {
         numberLabel: '02.2',
         heading: 'Predicting Target Complexity from Input Constraints',
         paragraphs: [
-          'In coding interviews and algorithmic challenges, a typical 1-second execution budget handles roughly `10^7` to `10^8` simple operations. Reading `n` in the problem statement immediately narrows which Big O classes can pass.',
+          'Use the maximum input size to estimate the work for a specific algorithm. The examples below compare growth functions. An asymptotic bound alone cannot predict elapsed time or guarantee that a submission will pass.',
         ],
         table: {
-          headers: ['Input Constraint n', 'Max Safe Complexity', 'Typical Pattern Family', 'Rough Ops at Upper Bound'],
+          headers: ['Example size', 'Growth model', 'Typical pattern', 'Function value'],
           rows: [
-            ['n <= 10 – 12', 'O(n!)', 'Permutations, TSP brute force', '11! ≈ 4.0 * 10^7'],
-            ['n <= 20 – 24', 'O(2^n) or O(n * 2^n)', 'Subsets, backtracking, bitmask DP', '2^20 ≈ 1.0 * 10^6'],
-            ['n <= 400 – 500', 'O(n^3)', 'Floyd-Warshall, interval/partition DP', '400^3 ≈ 6.4 * 10^7'],
-            ['n <= 2,000 – 10^4', 'O(n^2)', 'Pairwise comparison, 2D string/grid DP', '10^4^2 = 10^8 (tight in C++/Java)'],
-            ['n <= 10^5 – 2*10^5', 'O(n log n) or O(n)', 'Sorting, heaps, binary search, two pointers, sliding window, prefix sum', '10^5 log2(10^5) ≈ 1.7 * 10^6'],
-            ['n <= 10^7', 'O(n) tight pass', 'Linear sieve, counting sort, primitive array scan', '10^7 simple ops'],
-            ['n >= 10^9', 'O(log n) or O(1)', 'Binary search on answer, modular power, math formula', 'log2(10^9) ≈ 30 ops'],
+            ['n = 11', 'n!', 'Permutation search', '11! = 39,916,800'],
+            ['n = 20', '2ⁿ', 'Number of subsets', '2²⁰ = 1,048,576'],
+            ['n = 400', 'n³', 'Floyd–Warshall', '400³ = 64,000,000'],
+            ['n = 10,000', 'n²', 'All ordered pairs', '(10⁴)² = 10⁸'],
+            ['n = 100,000', 'n log₂ n', 'Comparison sorting', '≈ 1.66 million'],
+            ['n = 10⁷', 'n', 'Single array scan', '10⁷ elements'],
+            ['n = 10⁹', 'log₂ n', 'Halving a search range', '≈ 29.9'],
           ],
         },
         callouts: [
           {
             kind: 'tip',
             title: 'Read Constraints Before Brainstorming',
-            body: 'If `n <= 10^5`, an `O(n^2)` nested loop performs `10^10` checks and fails instantly. Knowing that at second 10 saves you from pursuing quadratic ideas.',
+            body: 'A full scan of all ordered pairs at `n = 100,000` takes ten billion iterations. Look for a way to avoid enumerating each pair, such as storing previously seen values in a map.',
           },
         ],
       },
@@ -940,16 +940,17 @@ int main() {
         numberLabel: '02.3',
         heading: 'Worked Scaling Trace & Interactive Big O Lab',
         paragraphs: [
-          'Compare exact operation counts as `n` doubles from `1` through `16`—and step through the Big O Growth Lab below to watch `O(n^2)` diverge sharply from `O(n log n)` and `O(log n)` even on tiny inputs.',
+          'Compare five representative functions as `n` doubles. For example, `n²` and `3n² + 2` are both in `O(n²)`, but they give different values at the same input size. The lab plots function values, not measured execution times.',
         ],
         workedTrace: {
           title: 'Scaling Divergence as n Doubles: 1 -> 2 -> 4 -> 8 -> 16',
           input: 'nValues = [1, 2, 4, 8, 16]',
           steps: [
-            { step: 1, state: 'n = 1: O(1)=1, O(log n)=0, O(n)=1, O(n log n)=0, O(n^2)=1', note: 'At tiny n, quadratic looks harmless.' },
-            { step: 2, state: 'n = 4: O(1)=1, O(log n)=2, O(n)=4, O(n log n)=8, O(n^2)=16', note: 'Quadratic already performs 4x linear work.' },
-            { step: 3, state: 'n = 8: O(1)=1, O(log n)=3, O(n)=8, O(n log n)=24, O(n^2)=64', note: 'O(log n) barely grew by 1 step while O(n^2) jumped 4x.' },
-            { step: 4, state: 'n = 16: O(1)=1, O(log n)=4, O(n)=16, O(n log n)=64, O(n^2)=256', note: 'At n = 100,000, O(n^2) hits 10 billion while O(n log n) stays ~1.66 million.' },
+            { step: 1, state: 'n = 1: 1, log₂ n = 0, n = 1, n log₂ n = 0, n² = 1', note: 'The logarithm of one is zero.' },
+            { step: 2, state: 'n = 2: 1, log₂ n = 1, n = 2, n log₂ n = 2, n² = 4', note: 'The logarithm increases by one each time the input doubles.' },
+            { step: 3, state: 'n = 4: 1, log₂ n = 2, n = 4, n log₂ n = 8, n² = 16', note: 'The quadratic value is four times the linear value.' },
+            { step: 4, state: 'n = 8: 1, log₂ n = 3, n = 8, n log₂ n = 24, n² = 64', note: 'Doubling the input multiplies the quadratic value by four.' },
+            { step: 5, state: 'n = 16: 1, log₂ n = 4, n = 16, n log₂ n = 64, n² = 256', note: 'The quadratic value is now four times n log₂ n.' },
           ],
         },
         labPresetId: 'big-o-powers-of-2',
@@ -1727,7 +1728,7 @@ int main() {
           input: 'frameBytes = 64 B, queueEntryBytes = 16 B',
           steps: [
             { step: 1, state: 'Balanced tree (h = 20, w = 524,288): DFS = 1,280 B vs BFS = 8,388,608 B (~8 MB)', note: 'DFS uses ~6,500x less auxiliary memory on wide complete trees!' },
-            { step: 2, state: 'Skewed chain (h = 100,000, w = 1): DFS = 6,400,000 B (stack overflow!) vs BFS = 16 B', note: 'BFS finishes in O(1) memory while recursive DFS overflows thread stack limits.' },
+            { step: 2, state: 'Skewed chain (h = 100,000, w = 1): DFS frames ≈ 6,400,000 B, BFS queue entries ≈ 16 B', note: 'The queue contains at most one node. Whether recursive DFS overflows depends on frame size and the stack limit.' },
           ],
         },
         codeBlocks: {
@@ -1863,7 +1864,7 @@ def trace_recurrence(n: int, a: int, b: int) -> tuple[int, int]:
         heading: 'Core Idea: Stack Frames, Base Cases & the Leap of Faith',
         paragraphs: [
           'Recursion solves a problem by reducing it to one or more strictly smaller instances of the exact same problem until reaching a trivial base case. Every time a function invokes itself, the runtime pauses the current call and pushes a new **stack frame** onto the call stack holding its parameters, local variables, and return address.',
-          'Nothing computes until a frame reaches the base case and returns a concrete value. Only then do paused parent frames pop off the stack in Last-In-First-Out (LIFO) order, combining returned child answers upward. Instead of mentally unrolling 10 levels deep while writing code, adopt the **recursive leap of faith**: verify (1) the base case returns the exact right answer, (2) every recursive call moves strictly closer to the base case, and (3) assuming smaller subproblems return the right values, your combination step produces the right parent answer.',
+          'A call can perform work before a recursive call, after it returns, or both. For example, preorder traversal visits the current node first, while postorder visits it after its children. Check that each call makes progress toward a base case and that the parent combines the returned results correctly.',
         ],
         diagramId: 'diagram-ch03-recursion-stack',
       },

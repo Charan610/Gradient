@@ -94,13 +94,26 @@ for (const chapter of DSA_LEARN_CHAPTERS) {
     if (!draft || draft.chapterNumber !== chapter.number || draft.phaseId !== chapter.phaseId ||
         nav.has(slug) || ids.has(draft.id)) throw new Error('Invalid lesson: ' + slug);
     ids.add(draft.id);
+    const orderInChapter = chapter.lessonSlugs.indexOf(slug) + 1;
+    const sectionPrefix = chapter.lessonSlugs.length > 1
+      ? chapter.code + '.' + orderInChapter : chapter.code;
     const lesson = DsaLearnLessonSchema.parse({
       ...draft,
+      orderInChapter,
+      sections: draft.sections.map((section, i) => ({
+        ...section, numberLabel: sectionPrefix + '.' + (i + 1),
+      })),
       videoIds: getVideosForLesson(slug).map(v => v.id),
       exerciseGroups: getExerciseGroupsForLesson(slug, chapter.number),
     });
     const { title, type, priority, optional, readingMinutes, labId, sections } = lesson;
-    if (labId && !getLabEngine(labId)) throw new Error('Unknown lab: ' + labId);
+    const lab = labId ? getLabEngine(labId) : undefined;
+    if (labId && !lab) throw new Error('Unknown lab: ' + labId);
+    for (const section of sections) {
+      if (section.labPresetId && !lab?.presets.some(preset => preset.id === section.labPresetId)) {
+        throw new Error('Unknown lab preset in ' + slug + ' / ' + section.id);
+      }
+    }
     if (new Set(sections.map(s => s.id)).size !== sections.length) throw new Error('Duplicate anchor: ' + slug);
     for (const id of [...lesson.diagramIds, ...sections.map(s => s.diagramId)]) {
       if (id && !getDiagramById(id)) throw new Error('Unknown diagram: ' + id);
@@ -113,7 +126,7 @@ for (const chapter of DSA_LEARN_CHAPTERS) {
     const parentId = 'lesson-' + slug;
     const common = { parentId, optional, priority };
     inventory.push({ id: parentId, parentId: 'chapter-' + chapter.code, optional, priority,
-      type, title, position: chapter.lessonSlugs.indexOf(slug) + 1, lastUpdated: lesson.lastUpdated });
+      type, title, position: orderInChapter, lastUpdated: lesson.lastUpdated });
     inventory.push({ ...common, id: 'download-' + slug, type: 'lesson_download', position: 1,
       path: '/dsa-learn/lessons/' + slug + '.json' });
     if (labId) inventory.push({ ...common, id: 'lab-' + slug, type: 'lab', labId, position: 1 });

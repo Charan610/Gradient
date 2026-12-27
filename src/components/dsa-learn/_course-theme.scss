@@ -1,0 +1,42 @@
+@use 'sass:list';
+// Each phase has a readable foreground on both the regular and tinted surfaces.
+// Phase numbers and titles stay visible without relying on hue.
+$phases: (
+  'welcome': (#994114, #ffb386),
+  '0': (#254eac, #96bdff),
+  '0.5': (#79429c, #e0afff),
+  '1': (#00675d, #68e1cc),
+  '2': (#924100, #ffb86b),
+  '3': (#713bb2, #cba7ff),
+  '4': (#9f3059, #ff9abb),
+  '5': (#005f87, #7dd7ff),
+  '6': (#456312, #b5e47a),
+  '7': (#88400e, #ffab91),
+  '8': (#4349b5, #b1b7ff)
+);
+
+@mixin course {
+  --on-accent: light-dark(#fff, #20150e);
+  color: var(--ink);
+
+  :global([data-theme='dark']) & {
+    --canvas: #12151a;
+    --surface: #1c2027;
+    --surface-soft: #282e38;
+    --surface-hover: #333b47;
+    --ink: #f8faff;
+    --ink-secondary: #d1d8e2;
+    --muted: #abb7c8;
+    --hairline: #404956;
+    --hairline-subtle: #343c47;
+    --accent-soft: #432b21;
+  }
+
+  @each $id, $colors in $phases {
+    &[data-phase='#{$id}'], [data-phase='#{$id}'] {
+      --phase: light-dark(#{list.nth($colors, 1)}, #{list.nth($colors, 2)});
+      --phase-soft: color-mix(in srgb, var(--phase) 10%, var(--surface));
+      --phase-line: color-mix(in srgb, var(--phase) 42%, var(--surface));
+    }
+  }
+}

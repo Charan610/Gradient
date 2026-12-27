@@ -387,8 +387,8 @@ def majority_element(nums: list[int]) -> int:
         numberLabel: '7.1',
         heading: 'Core Idea: Bucket Hashing, Load Factor & Frequency Counting',
         paragraphs: [
-          'A hash table stores key-value pairs inside a contiguous array of B buckets. A deterministic hash function maps any key k to a bucket index idx = hash(k) % B. Because two different keys can map to the same bucket (a collision), implementations resolve collisions either via Separate Chaining (storing a short linked list or balanced tree inside each bucket) or Open Addressing (probing adjacent empty slots).',
-          'Performance depends directly on the load factor alpha = n / B (entries divided by bucket capacity). When alpha grows above roughly 0.75, the table doubles B and rehashes existing entries so average chain length stays O(1). In interviews, hash tables unlock two dominant patterns: Complement Lookup (trading O(n) extra space to find target - x in O(1) time) and Frequency Counting / Canonical Signature Grouping (comparing anagrams or grouping equivalent structures without sorting every pair).',
+          'A hash table uses a hash of the key to select a bucket or an initial slot. Different keys can map to the same location. Separate chaining stores entries together in a bucket. Open addressing follows a probe sequence until it finds the key or an available slot.',
+          'The load factor is `n / B`, where `n` is the entry count and `B` the number of buckets or slots. With well-distributed hashes and a bounded load factor, a lookup takes expected `O(1)` time. Growth policies differ between implementations. A resize can take `O(n)` even when insertion is amortized constant time.',
         ],
         bullets: [
           'Fixed Frequency Array vs HashMap: when keys come from a tiny bounded universe (such as 26 lowercase letters `c - \'a\'` or 128 ASCII chars), a fixed `int[26]` array beats HashMap in constant-factor speed and zero boxing overhead.',
@@ -455,14 +455,14 @@ def majority_element(nums: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'two-sum-skip-self',
+        labPresetId: 'two-sum-classic',
       },
       {
         id: 'why-it-works-and-complexity',
         numberLabel: '7.4',
         heading: 'Why It Works (Invariants & Complexity Analysis)',
         paragraphs: [
-          'In single-pass Two Sum, the invariant at the start of iteration i is that `seen` contains every element from indices `[0..i - 1]`. Therefore checking `target - nums[i]` in `seen` checks ALL earlier partner indices `j < i` simultaneously in O(1), while strictly guaranteeing `j != i`.',
+          'At the start of iteration `i`, the map contains a previous index for each distinct value in `nums[0..i-1]`. Look up `target - nums[i]` before inserting the current value. Any match must use a different index, and the lookup takes expected `O(1)` time.',
           'For Longest Consecutive Sequence, inserting all n elements into a HashSet and running the inner `while (set.contains(cur + 1))` loop ONLY when `!set.contains(x - 1)` ensures only the smallest element of each maximal contiguous sequence initiates a walk. Each element in the set is visited at most twice (once in the outer iteration over unique keys, and at most once by an upward streak walk), proving strictly O(n) expected time.',
         ],
         callouts: [
@@ -477,7 +477,7 @@ def majority_element(nums: list[int]) -> int:
           rows: [
             ['Nested Pair Scan (Brute Force)', 'O(n^2)', 'O(n^2)', 'O(1)'],
             ['HashMap Single-Pass Lookup', 'O(n)', 'O(n^2) adversarial hash collisions*', 'O(n)'],
-            ['Group Anagrams (26-Count Signature)', 'O(N * K)', 'O(N * K) expected', 'O(N * K)'],
+            ['Group Anagrams (26-count signature)', 'O(N × K)', 'O(N × K + N²) with linear collision chains and fixed-size keys', 'O(N × K) including output'],
             ['Fixed `int[26]` Frequency Array', 'O(n)', 'O(n) deterministic', 'O(1)'],
           ],
         },
@@ -680,11 +680,11 @@ def longest_consecutive(nums: list[int]) -> int:
       {
         id: 'rc-ch07-1',
         question:
-          'What is load factor alpha = n / B in a hash table, and why does resizing when alpha exceeds ~0.75 preserve O(1) expected lookups?',
+          'How do load factor and hash distribution affect lookup time?',
         answer:
-          'Load factor is the average number of entries per bucket. Doubling bucket count B when alpha exceeds ~0.75 bounds expected chain length/probe distance to a small constant.',
+          'The load factor is the number of entries divided by the number of buckets. With uniform hashing, keeping this ratio bounded gives constant expected chain length.',
         explanation:
-          'Without rehashing, n items squeezed into fixed B buckets degrade chain search to O(n / B) = O(n) as n grows.',
+          'Resizing reduces average load. It cannot prevent all keys from landing in one bucket if they have the same hash. A linear chain can then require scanning every key.',
       },
       {
         id: 'rc-ch07-2',
@@ -716,7 +716,7 @@ def longest_consecutive(nums: list[int]) -> int:
       },
     ],
     revisionPoints: [
-      'Hash tables map keys to buckets in O(1) expected time by keeping load factor `n / B <= 0.75` through periodic doubling and rehashing.',
+      'A hash lookup is expected `O(1)` with well-distributed hashes and bounded load. The resize threshold depends on the implementation.',
       'Prefer fixed `int[26]` / `int[128]` arrays over HashMaps whenever the key domain is small, bounded ASCII.',
       'Always check `target - nums[i]` BEFORE inserting `nums[i]` in single-pass complement searches to eliminate self-pairing bugs.',
       'Use `#`-delimited frequency signatures (or immutable tuples) for O(N * K) Group Anagrams, and verify two-way mappings for bijection problems.',
@@ -1488,7 +1488,7 @@ def radix_sort_non_negative(nums: list[int]) -> list[int]:
         numberLabel: '9.3',
         heading: 'Worked Trace & Interactive Lab: Converging Pair Elimination',
         paragraphs: [
-          'Open the attached Two Pointers lab and switch to the "Multi-step narrowing [1,2,4,6,8,9], target = 12" preset (or inspect the default target = 10 and Container With Most Water presets) to watch how each comparison eliminates an entire row or column of pairs in O(1).',
+          'Start with the target of `12` in the Two Pointers lab. Compare each step with the trace below. Then change the target to `10` and explain why the first pair already works.',
         ],
         workedTrace: {
           title: 'Converging Sorted Two Sum on [1, 2, 4, 6, 8, 9], target = 12',
@@ -1516,7 +1516,7 @@ def radix_sort_non_negative(nums: list[int]) -> list[int]:
             },
           ],
         },
-        labPresetId: 'sorted-two-sum-10',
+        labPresetId: 'sorted-two-sum-12',
       },
       {
         id: 'why-it-works-and-complexity',

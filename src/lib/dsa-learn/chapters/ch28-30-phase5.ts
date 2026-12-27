@@ -51,7 +51,7 @@ export const CH28_30_LESSONS: readonly DsaLearnLesson[] = [
         ],
         bullets: [
           'Edge List `[[u, v, w], ...]`: keep as-is for Kruskal MST (sort edges by weight) or Bellman-Ford (relax all edges V - 1 times); otherwise convert to an adjacency list.',
-          'Adjacency List `adj[u]`: default choice for DFS, BFS, Kahn topological sort, Dijkstra, and Tarjan algorithms when V >= 500 or graph is sparse.',
+          'Adjacency List `adj[u]`: a good choice on sparse graphs, where traversal can visit only the neighbors of each vertex.',
           'Adjacency Matrix `mat[u][v]`: choose when V <= 500 and you need O(1) edge existence queries, Floyd-Warshall all-pairs DP, or bitmask DP.',
           'Implicit Grid Graph `grid[r][c]`: never build an explicit `adj` list for a 2D grid! Treat each valid cell `(r, c)` as a vertex and derive its 4 cardinal (or 8 diagonal) neighbors arithmetically.',
           'Directed vs. Undirected rule: directed edge `u -> v` appends only to `adj[u]` (and increments `indegree[v]`). Undirected edge `u -- v` appends `v` to `adj[u]` AND `u` to `adj[v]`.',
@@ -352,7 +352,7 @@ def grid_neighbors_4(grid: list[list[int]], r: int, c: int) -> list[tuple[int, i
         numberLabel: '28.2.1',
         heading: 'Core Idea: Depth-First Plunging vs. Breadth-First Ripples',
         paragraphs: [
-          'Unlike trees, graphs can revisit the same vertex along multiple paths or loops. Every graph traversal therefore requires a `visited` (or `dist` / `color`) state per vertex so no node is expanded infinitely.',
+          'Unlike trees, graphs can revisit the same vertex along multiple paths or loops. On a graph that may contain cycles, track a `visited` (or `dist` / `color`) state per vertex so no node is expanded infinitely.',
           'Depth-First Search (DFS) commits down one branch via the recursion call stack (or an explicit LIFO stack) before backtracking—ideal for flood fill, enumerating components, cloning graphs, and cycle checking. Breadth-First Search (BFS) expands outward in concentric hop layers via a FIFO queue—guaranteeing that the first time any vertex is reached, it is reached in the minimum number of edges.',
         ],
         callouts: [
@@ -1462,7 +1462,7 @@ int main() {
         heading: 'Core Idea: Weighted Edge Relaxation & Optimal Selection Order',
         paragraphs: [
           'Standard BFS assumes every edge costs 1, so hop count equals path cost. Once edges carry arbitrary weights `w(u, v)`, a 3-hop path of total weight `4` can beat a 1-hop direct edge of weight `10`. Every weighted shortest-path algorithm maintains tentative distances `dist[v]` initialized to `INF` (`dist[source] = 0`) and applies edge relaxation: if `dist[u] + w < dist[v]`, update `dist[v] = dist[u] + w`.',
-          'Algorithms differ purely in the ORDER and FREQUENCY of relaxations. When weights are `0` or `1`, a deque (`0-1 BFS`) pushes `0`-cost transitions to the front and `1`-cost transitions to the back in `O(V + E)`. When all weights are non-negative (`w >= 0`), Dijkstra pops the globally smallest tentative vertex from a min-heap in `O(E log V)`. When negative weights exist, Bellman-Ford relaxes ALL `E` edges up to `V - 1` rounds and checks a `V`-th round for negative cycles.',
+          'Shortest-path algorithms use different rules for choosing edges to relax and deciding when a distance is final. When weights are `0` or `1`, a deque (`0-1 BFS`) pushes `0`-cost transitions to the front and `1`-cost transitions to the back in `O(V + E)`. When all weights are non-negative (`w >= 0`), Dijkstra pops the globally smallest tentative vertex from a min-heap in `O(E log V)`. When negative weights exist, Bellman-Ford relaxes ALL `E` edges up to `V - 1` rounds and checks a `V`-th round for negative cycles.',
         ],
         callouts: [
           {

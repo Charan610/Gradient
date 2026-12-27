@@ -30,11 +30,11 @@ export interface BigOGrowthInput {
 
 export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
   id: 'big-o-growth',
-  title: 'Big O Growth: Operation Scaling Table',
+  title: 'Big O growth models',
   chapterNumber: 2,
   kind: 'growth-chart',
   description:
-    'Compare exact operation counts as input size doubles across O(1), O(log n), O(n), O(n log n), and O(n^2).',
+    'Compare five representative growth functions. Their values illustrate scaling, not measured run times.',
   defaultInput: { nValues: [1, 2, 4, 8, 16] },
   presets: [
     {
@@ -49,7 +49,7 @@ export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
     },
   ],
   validateAndRun(input): LabTrace {
-    const complexity = { time: 'O(1) comparison table', space: 'O(1)' };
+    const complexity = { time: 'O(m) for m sizes', space: 'O(m) table' };
     const check = validateNumberArray(input?.nValues, {
       minLength: 2,
       maxLength: 8,
@@ -58,7 +58,7 @@ export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
     });
     if (!check.ok) return errorTrace(check.error, complexity);
     const nValues = check.nums;
-    const rowLabels = ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'O(n^2)'];
+    const rowLabels = ['1', 'log₂ n', 'n', 'n log₂ n', 'n²'];
     const colLabels = nValues.map((n) => `n=${n}`);
     const grid: Array<Array<number | string>> = rowLabels.map(() =>
       new Array<number | string>(nValues.length).fill('·')
@@ -73,7 +73,7 @@ export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
 
     recorder.push({
       title: 'Initialize complexity comparison matrix',
-      explanation: `Evaluate operation counts for input sizes [${nValues.join(', ')}] across 5 asymptotic classes.`,
+      explanation: `Evaluate example functions for input sizes [${nValues.join(', ')}] across 5 asymptotic classes.`,
       array: nValues,
       highlights: {},
       metrics: [{ label: 'sizesCount', value: nValues.length }],
@@ -97,19 +97,19 @@ export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
       }
 
       recorder.push({
-        title: `Evaluate n = ${n}: O(n) = ${ops[2]} vs O(n^2) = ${ops[4]}`,
-        explanation: `At n = ${n}: O(1)=${ops[0]}, O(log n)=${ops[1]}, O(n)=${ops[2]}, O(n log n)=${ops[3]}, O(n^2)=${ops[4]} (${ops[4] / ops[2]}x slower than linear).`,
+        title: `Evaluate n = ${n}: n = ${ops[2]} vs n² = ${ops[4]}`,
+        explanation: `At n = ${n}: constant=${ops[0]}, log₂ n=${ops[1]}, n=${ops[2]}, n log₂ n=${ops[3]}, n²=${ops[4]} (${ops[4] / ops[2]}× the linear value).`,
         array: ops,
         highlights: { 0: 'best', 1: 'best', 2: 'window', 4: 'compare' },
         metrics: [
           { label: 'n', value: n },
-          { label: 'O(log n)', value: ops[1] },
-          { label: 'O(n log n)', value: ops[3] },
-          { label: 'O(n^2)', value: ops[4] },
+          { label: 'log₂ n', value: ops[1] },
+          { label: 'n log₂ n', value: ops[3] },
+          { label: 'n²', value: ops[4] },
         ],
         auxStructures: [
           {
-            label: `ops at n=${n}`,
+            label: `Values at n=${n}`,
             kind: 'list',
             items: rowLabels.map((lbl, idx) => `${lbl}: ${ops[idx]}`),
           },
@@ -126,7 +126,7 @@ export const bigOGrowthLab: LabEngine<BigOGrowthInput> = {
 
     const lastOps = computeCol(nValues[nValues.length - 1]);
     return recorder.finish(
-      `At n=${nValues[nValues.length - 1]}: O(log n)=${lastOps[1]} vs O(n^2)=${lastOps[4]}`,
+      `At n=${nValues[nValues.length - 1]}: log₂ n=${lastOps[1]} vs n²=${lastOps[4]}`,
       complexity
     );
   },

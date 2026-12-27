@@ -72,6 +72,7 @@
 }
 
 .groupHeader {
+  h3[id] { color: var(--phase); }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -212,7 +213,7 @@
 .actionBtnPrimary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--hero-text);
+  color: var(--on-accent);
 
   &:hover {
     background: var(--accent-hover);

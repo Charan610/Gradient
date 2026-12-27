@@ -85,6 +85,7 @@ export interface ReaderShellProps {
 type SidebarFilter = 'all' | 'incomplete' | 'video' | 'starred' | 'optional';
 
 interface OutlineItem {
+  number?: string;
   id: string;
   label: string;
 }
@@ -135,16 +136,21 @@ export function ReaderShell({
   const currentPhase = DSA_LEARN_PHASES.find(p => p.id === lesson.phaseId);
   const videos = useMemo(() => getLessonMediaCards(lesson.slug), [lesson.slug]);
 
+  const labHeading = lesson.labId && (
+    getLabEngine(lesson.labId)?.chapterNumber !== lesson.chapterNumber ||
+    lesson.slug === 'minimum-spanning-trees'
+  ) ? 'Related practice lab' : 'Interactive trace';
+
   const outlineItems = useMemo<OutlineItem[]>(() => {
     const items: OutlineItem[] = [];
     if (lesson.languageOptions?.length) {
       items.push({ id: 'language-hub', label: 'Language Refresher' });
     }
     for (const s of lesson.sections) {
-      items.push({ id: s.id, label: `${s.numberLabel} ${s.heading}` });
+      items.push({ id: s.id, number: s.numberLabel, label: s.heading });
     }
     if (lesson.labId) {
-      items.push({ id: 'interactive-lab', label: 'Interactive Trace Lab' });
+      items.push({ id: 'interactive-lab', label: labHeading });
     }
     if (lesson.interviewPrompts?.length) {
       items.push({ id: 'interview-rehearsal', label: 'Timed Rehearsal' });
@@ -160,7 +166,7 @@ export function ReaderShell({
     }
     items.push({ id: 'lesson-notes', label: 'Personal Notes' });
     return items;
-  }, [lesson]);
+  }, [lesson, labHeading]);
 
   const remainingMinutes = useMemo(() => {
     const idx = Math.max(
@@ -232,7 +238,12 @@ export function ReaderShell({
       const tree = panel?.querySelector<HTMLElement>('[data-course-tree]');
       const active = tree?.querySelector<HTMLElement>('[aria-current="page"]');
       if (tree && active) {
-        tree.scrollTop += active.getBoundingClientRect().top - tree.getBoundingClientRect().top - tree.clientHeight / 2;
+        const phase = active.closest('[data-phase]');
+        const phaseTop = phase?.getBoundingClientRect().top ?? 0;
+        const activeTop = active.getBoundingClientRect().top;
+        // Start at the phase heading when possible, keeping long phases centered on the lesson.
+        const desiredTop = Math.max(phaseTop, activeTop - tree.clientHeight / 2);
+        tree.scrollTop += desiredTop - tree.getBoundingClientRect().top;
       }
     });
     return () => cancelAnimationFrame(frame);
@@ -261,36 +272,32 @@ export function ReaderShell({
     }
   }, [lesson.slug, dsaLearnState.scrollRatioByLesson]);
 
-  // IntersectionObserver Scrollspy for sticky right outline + hash/Back sync
+  // Match the outline to the section at the reading edge, including after
+  // smooth jumps where several sections can cross the viewport in one frame.
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const ids = outlineItems.map(i => i.id);
-    const elements = ids
-      .map(id => document.getElementById(id))
+    const elements = outlineItems
+      .map(item => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
+    if (!elements.length) return;
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target?.id) {
-          setActiveSectionId(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-12% 0px -68% 0px', threshold: [0, 0.25] }
-    );
-
-    elements.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, [outlineItems]);
-
-  // Throttled save of scroll ratio & active section
-  useEffect(() => {
+    let activeId = elements[0].id;
     let timeoutId: number | null = null;
+    let frame = 0;
+    const updateOutline = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const edge = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+      let index = elements.length - 1;
+      while (!atEnd && index > 0 && elements[index].getBoundingClientRect().top > edge) index--;
+      activeId = elements[index].id;
+      setActiveSectionId(activeId);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateOutline);
+    };
     const onScroll = () => {
+      scheduleUpdate();
       if (timeoutId !== null) window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -298,7 +305,7 @@ export function ReaderShell({
         void persistPatch({
           lastSectionByLesson: {
             ...dsaLearnState.lastSectionByLesson,
-            [lesson.slug]: activeSectionId,
+            [lesson.slug]: activeId,
           },
           scrollRatioByLesson: {
             ...dsaLearnState.scrollRatioByLesson,
@@ -307,12 +314,16 @@ export function ReaderShell({
         });
       }, 700);
     };
+    scheduleUpdate();
+    window.addEventListener('resize', scheduleUpdate);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('scroll', onScroll);
       if (timeoutId !== null) window.clearTimeout(timeoutId);
     };
-  }, [activeSectionId, dsaLearnState.lastSectionByLesson, dsaLearnState.scrollRatioByLesson, lesson.slug, persistPatch]);
+  }, [outlineItems, dsaLearnState.lastSectionByLesson, dsaLearnState.scrollRatioByLesson, lesson.slug, persistPatch]);
 
   // Browser Back hash listener
   useEffect(() => {
@@ -359,7 +370,7 @@ export function ReaderShell({
     if (!el) return;
     setActiveSectionId(id);
     window.history.pushState(window.history.state, '', `#${id}`);
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     el.focus({ preventScroll: true });
   };
 
@@ -497,7 +508,7 @@ export function ReaderShell({
       <>
         <div className={styles.sidebarProgress}>
           <div className={styles.progressHeader}>
-            <span>Course Progress</span>
+            <span>Required lessons</span>
             <span>
               {requiredSummary.done} / {requiredSummary.total}
             </span>
@@ -509,7 +520,7 @@ export function ReaderShell({
             aria-label="Required DSA Learn lessons completed"
           />
           <div className={styles.progressHeader} style={{ fontWeight: 500, color: 'var(--muted)' }}>
-            <span>Curated 300 solved</span>
+            <span>Curated problems solved</span>
             <span>{solvedCurated300Count} / {curated.length}</span>
           </div>
         </div>
@@ -519,7 +530,7 @@ export function ReaderShell({
           className={styles.sidebarSearch}
           value={sidebarSearch}
           onChange={e => setSidebarSearch(e.target.value)}
-          placeholder="Filter chapters or lessons…"
+          placeholder="Find a phase, chapter or lesson…"
           aria-label="Filter curriculum tree"
         />
 
@@ -527,7 +538,7 @@ export function ReaderShell({
           {(
             [
               ['all', 'All'],
-              ['incomplete', 'Todo'],
+              ['incomplete', 'To do'],
               ['video', 'Video'],
               ['starred', 'Starred'],
               ['optional', 'Opt'],
@@ -554,13 +565,13 @@ export function ReaderShell({
                 const matchingSlugs = ch.lessonSlugs.filter(slug => {
                   const meta = lessonMetaBySlug[slug];
                   const st = dsaLearnState.lessonStatusBySlug[slug]?.state ?? 'not_started';
-                  const hasVid = getVideosForLesson(slug).length > 0;
+                  const hasVid = getVideosForLesson(slug).some(v => v.availability === 'playable_embed');
                   if (sidebarFilter === 'incomplete' && st === 'completed') return false;
                   if (sidebarFilter === 'video' && !hasVid) return false;
                   if (sidebarFilter === 'starred' && !starredSet.has(slug)) return false;
                   if (sidebarFilter === 'optional' && !ch.optional && !meta?.optional) return false;
                   if (term) {
-                    const text = `${ch.code} ${ch.title} ${slug} ${meta?.title ?? ''}`.toLowerCase();
+                    const text = `${phase.label} ${phase.title} ch ${ch.code} ${ch.title} ${slug} ${meta?.title ?? ''}`.toLowerCase();
                     if (!text.includes(term)) return false;
                   }
                   return true;
@@ -571,10 +582,11 @@ export function ReaderShell({
             if (phaseChapters.length === 0) return null;
 
             return (
-              <div key={phase.id}>
-                <div className={styles.phaseDivider}>
-                  {phase.label}
-                </div>
+              <div key={phase.id} className={styles.phaseGroup} data-phase={phase.id}>
+                <h2 className={styles.phaseDivider}>
+                  <span>{phase.label}</span>
+                  {phase.title}
+                </h2>
                 {phaseChapters.map(ch => {
                   const isExpanded =
                     Boolean(expandedChapters[ch.number]) || term.length > 0 || sidebarFilter !== 'all';
@@ -584,7 +596,7 @@ export function ReaderShell({
                   const exCount = CHAPTER_TARGET_EXERCISE_COUNTS[ch.number] ?? 0;
 
                   return (
-                    <div key={ch.code} className={styles.chapterAccordion}>
+                    <div key={ch.code} className={styles.chapterAccordion} data-current={ch.number === lesson.chapterNumber}>
                       <button
                         type="button"
                         className={styles.chapterToggle}
@@ -596,17 +608,16 @@ export function ReaderShell({
                           catch { /* Keep the in-memory selection. */ }
                         }}
                       >
-                        <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          {ch.code}. {ch.title}
-                        </span>
-                        <span className={styles.navBadge}>
-                          {ch.optional && <span>Opt</span>}
-                          <span>
-                            {completedInCh}/{ch.lessonSlugs.length}
+                        <span className={styles.chapterIndex}>{ch.code}</span>
+                        <span className={styles.chapterInfo}>
+                          {ch.title}
+                          <span className={styles.chapterStats}>
+                            {completedInCh}/{ch.lessonSlugs.length} done
+                            {exCount > 0 && <span>{exCount} exercises</span>}
+                            {ch.optional && <span>Optional</span>}
                           </span>
-                          {exCount > 0 && <span>· {exCount}ex</span>}
-                          {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                         </span>
+                        {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                       </button>
 
                       {isExpanded && (
@@ -618,12 +629,12 @@ export function ReaderShell({
                             const isCurrent = slug === lesson.slug;
 
                             if (sidebarFilter === 'incomplete' && st === 'completed') return null;
-                            if (sidebarFilter === 'video' && vids.length === 0) return null;
+                            if (sidebarFilter === 'video' && !vids.some(v => v.availability === 'playable_embed')) return null;
                             if (sidebarFilter === 'starred' && !starredSet.has(slug)) return null;
                             if (sidebarFilter === 'optional' && !ch.optional && !meta?.optional) return null;
                             if (
                               term &&
-                              !`${ch.code} ${ch.title} ${slug} ${meta?.title ?? ''}`
+                              !`${phase.label} ${phase.title} ch ${ch.code} ${ch.title} ${slug} ${meta?.title ?? ''}`
                                 .toLowerCase()
                                 .includes(term)
                             ) {
@@ -651,7 +662,7 @@ export function ReaderShell({
                                     </span>
                                   </span>
                                   <span className={styles.navBadge}>
-                                    {vids.length > 0 && (
+                                    {vids.some(v => v.availability === 'playable_embed') && (
                                       <PlayCircle size={12} aria-hidden="true" />
                                     )}
                                     {starredSet.has(slug) && <Star size={12} aria-hidden="true" />}
@@ -712,7 +723,7 @@ export function ReaderShell({
     .join(' ');
 
   return (
-    <div className={`${styles.shell} ${readerSettings.bookView ? styles.bookMode : ''}`}>
+    <div data-phase={lesson.phaseId} className={`${styles.shell} ${readerSettings.bookView ? styles.bookMode : ''}`}>
       {saveFailed && <p role="alert">Progress could not be saved. Check device storage and try again.</p>}
       <header className={styles.topStrip} aria-label="DSA Learn reader navigation">
         <div className={styles.topLeft}>
@@ -750,14 +761,12 @@ export function ReaderShell({
             Roadmap
           </Link>
 
-          <span className={styles.crumb}>
-            {currentPhase?.label} · Ch {currentChapter?.code ?? '00'}
-          </span>
+
         </div>
 
         <div className={styles.topRight}>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: 'var(--muted)' }}>
-            Code Lang
+            Language
             <select
               value={effectiveLanguage}
               onChange={e =>
@@ -800,23 +809,25 @@ export function ReaderShell({
           className={`${styles.centerColumn} ${centerWidthClass} ${fontSizeClass} ${lineHeightClass}`}
         >
           <header className={styles.articleHeader}>
+            <div className={styles.crumb}>
+              <strong>{currentPhase?.label}</strong>
+              <span>{currentPhase?.title}</span>
+            </div>
+            <h1>{lesson.title}</h1>
             <div className={styles.metaPills}>
-              <span className={`${styles.pill} ${styles.pillAccent}`}>
-                Chapter {currentChapter?.code ?? '00'}
-              </span>
-              <span className={styles.pill}>{lesson.priority}</span>
-              {lesson.optional && <span className={styles.pill}>Optional</span>}
+              <span className={styles.pillAccent}>Chapter {currentChapter?.code}</span>
+              <span>Lesson {lesson.orderInChapter} of {currentChapter?.lessonSlugs.length}</span>
+              <span className={styles.priority}>{lesson.optional ? 'Optional' : lesson.priority}</span>
               {isCompleted && (
                 <span className={`${styles.pill} ${styles.pillDone}`}>
                   <CheckCircle2 size={13} aria-hidden="true" /> Completed
                 </span>
               )}
               {isSkippedOptional && <span className={styles.pill}>Skipped (Optional)</span>}
-              <span className={styles.pill}>~{lesson.readingMinutes} min read</span>
-              <span className={styles.pill}>Updated {lesson.lastUpdated}</span>
+              <span>{lesson.readingMinutes} min read</span>
+              <span>Updated {lesson.lastUpdated}</span>
             </div>
 
-            <h1>{lesson.title}</h1>
             <p style={{ color: 'var(--ink-secondary)' }}>{inlineCode(lesson.subtitle)}</p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
@@ -874,7 +885,8 @@ export function ReaderShell({
                       jumpToSection(item.id);
                     }}
                   >
-                    {item.label}
+                    {item.number && <span className={styles.outlineNumber}>{item.number}</span>}
+                    <span>{inlineCode(item.label)}</span>
                   </a>
                 </li>
               ))}
@@ -937,7 +949,7 @@ export function ReaderShell({
                 <div className={styles.sectionHead}>
                   <h2 id={`heading-${section.id}`}>
                     <span className={styles.sectionNumber}>{section.numberLabel}</span>
-                    {section.heading}
+                    <span>{inlineCode(section.heading)}</span>
                   </h2>
                   <button
                     type="button"
@@ -1089,7 +1101,10 @@ export function ReaderShell({
           {/* Primary Interactive Trace Lab */}
           {lesson.labId && (
             <section id="interactive-lab" tabIndex={-1} className={styles.sectionCard}>
-              <h2 style={{ fontSize: 20, fontWeight: 800 }}>Interactive Algorithm Visualization</h2>
+              <h2>{labHeading}</h2>
+              {lesson.slug === 'minimum-spanning-trees' && (
+                <p>Compare the keys in this Dijkstra example with Prim’s algorithm. Dijkstra ranks the whole path from the source. Prim ranks the single edge that joins a new vertex to the tree.</p>
+              )}
               <VisualLab labId={lesson.labId} initialPresetIndex={getLabEngine(lesson.labId)?.presets.findIndex(
                 preset => lesson.sections.some(s => s.labPresetId === preset.id)
               )} />
@@ -1222,7 +1237,8 @@ export function ReaderShell({
                         jumpToSection(item.id);
                       }}
                     >
-                      {item.label}
+                      {item.number && <span className={styles.outlineNumber}>{item.number}</span>}
+                      <span>{inlineCode(item.label)}</span>
                     </a>
                   </li>
                 ))}

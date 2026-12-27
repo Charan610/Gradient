@@ -764,7 +764,7 @@ def max_product(nums: list[int]) -> int:
         numberLabel: '13.2',
         heading: 'When to Recognize Binary Search & Parametric Search',
         paragraphs: [
-          'Notice that `O(log n)` or `O(n log(maxVal))` constraints (`n <= 10^5`, values up to `10^9`) almost always point directly to Binary Search—even when the input array itself is unsorted!',
+          'Large input sizes can rule out a quadratic scan. Before using binary search on an unsorted input, identify an ordered answer range and prove that feasibility changes at most once along it.',
         ],
         table: {
           headers: ['Prompt Signal', 'Search Space', 'Monotonic Predicate / Rule', 'Template'],

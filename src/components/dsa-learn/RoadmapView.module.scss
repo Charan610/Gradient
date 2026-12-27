@@ -1,10 +1,12 @@
+@use 'course-theme' as course;
 @use '@/styles/tokens' as *;
 @use '@/styles/mixins' as *;
 
 .roadmap {
+  @include course.course;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .hero {
@@ -79,6 +81,7 @@
 }
 
 .filterControls {
+  label, select, input { min-width: 0; max-width: 100%; }
   display: grid;
   grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(140px, 1fr)) auto;
   gap: 10px;
@@ -133,36 +136,39 @@
 }
 
 .phaseHeader {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--hairline);
+  background: var(--phase-soft);
+  border-inline-start: 5px solid var(--phase);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
 
   h2 {
-    font-size: 19px;
-    font-weight: 800;
+    font-size: clamp(19px, 2vw, 23px);
+    font-weight: 700;
     color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    line-height: 1.3;
+    display: grid;
+    gap: 5px;
   }
 
-  p {
-    font-size: 13.5px;
-    color: var(--muted);
-  }
+  p { font-size: 14px; color: var(--ink-secondary); margin-top: 6px; }
+}
+
+.phaseLabel {
+  color: var(--phase);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: 12px;
 }
 
 .chapterGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
   gap: 14px;
 }
 
 .chapterCard {
+  min-width: 0;
+  h3 { font-size: 18px; line-height: 1.35; }
   border: 1px solid var(--hairline);
   border-radius: 14px;
   background: var(--surface);
@@ -173,7 +179,7 @@
   transition: border-color $transition-fast;
 
   &:hover {
-    border-color: var(--accent);
+    border-color: var(--phase-line);
   }
 }
 
@@ -187,8 +193,8 @@
 .chapterCode {
   font-size: 12px;
   font-weight: 800;
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--phase);
+  background: var(--phase-soft);
   padding: 3px 9px;
   border-radius: 999px;
   flex-shrink: 0;
@@ -201,6 +207,7 @@
 }
 
 .pill {
+  text-transform: capitalize;
   font-size: 11.5px;
   font-weight: 700;
   padding: 2px 8px;
@@ -231,13 +238,25 @@
 }
 
 .lessonList {
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   list-style: none;
-  display: flex;
-  flex-direction: column;
   gap: 6px;
 }
 
+.lessonName { overflow-wrap: anywhere; }
+
 .lessonLink {
+  height: 100%;
+  line-height: 1.45;
+  svg { flex-shrink: 0; }
+  &[data-resume='true'] {
+    border-color: var(--phase-line);
+    background: var(--phase-soft);
+    color: var(--phase);
+  }
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -249,7 +268,7 @@
   border: 1px solid var(--hairline-subtle);
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-secondary);
 
   &:hover {
     background: var(--surface-soft);
@@ -279,7 +298,17 @@
 }
 
 @media (max-width: 767px) {
-  .lessonLink {
+  .lessonName { overflow-wrap: anywhere; }
+
+.lessonLink {
+  height: 100%;
+  line-height: 1.45;
+  svg { flex-shrink: 0; }
+  &[data-resume='true'] {
+    border-color: var(--phase-line);
+    background: var(--phase-soft);
+    color: var(--phase);
+  }
     min-height: 44px;
   }
 }

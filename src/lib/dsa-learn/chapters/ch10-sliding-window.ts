@@ -50,7 +50,7 @@ export const CH10_SLIDING_WINDOW_LESSONS: readonly DsaLearnLesson[] = [
         bullets: [
           'Fixed-width constraint: explicit window length k (maximum average subarray, max sum of k cards, fixed anagram check of pattern length m).',
           'Variable longest window: longest valid substring/subarray with at most K distinct characters, K flips, or zero duplicates.',
-          'Variable shortest window: smallest contiguous subarray whose sum is >= target, or minimum window substring covering all required frequencies.',
+          'Variable shortest window: smallest contiguous subarray of nonnegative numbers whose sum is >= a positive target, or minimum window substring covering all required frequencies.',
           'Warning trigger: if the array contains NEGATIVE numbers and the condition is an exact target sum (subarray sum == k), monotonicity breaks—use Prefix Sum + HashMap (Chapter 11) instead of naive shrink-on-overshoot.',
         ],
         table: {
@@ -102,8 +102,8 @@ export const CH10_SLIDING_WINDOW_LESSONS: readonly DsaLearnLesson[] = [
         numberLabel: '10.4',
         heading: 'Why It Works (Invariant & Complexity)',
         paragraphs: [
-          'For variable sliding window problems with monotonic constraints (such as non-negative numbers for sums, or character counts for unique/distinct limits), once [left..right] becomes invalid, every longer suffix sharing the same left is either invalid (for "at most" constraints) or redundant (for shortest threshold constraints). Therefore left never needs to move backward.',
-          'Because right starts at 0 and moves to n - 1 exactly n times, and left starts at 0 and never exceeds right (at most n increments total), the inner while loop performs at most n total iterations across the ENTIRE run—giving strictly O(n) amortized time and O(1) to O(K) auxiliary space.',
+          'For a longest window with at most `k` distinct values, adding another element cannot fix a window with too many distinct values. Move the left edge forward until the window is valid. For a shortest window whose sum reaches a positive target, record the length before shrinking. With nonnegative elements, extending an already valid window from the same start cannot improve that length.',
+          'Each pointer moves forward at most `n` times. The window can become empty, with `left = right + 1`. If each insertion and removal takes constant time, total time is `O(n)`. A running sum needs constant extra space. A frequency map needs space proportional to the number of keys it retains.',
         ],
         callouts: [
           {
@@ -115,7 +115,7 @@ export const CH10_SLIDING_WINDOW_LESSONS: readonly DsaLearnLesson[] = [
         table: {
           headers: ['Strategy', 'Time Complexity', 'Extra Space', 'When Safe'],
           rows: [
-            ['Brute Force Nested Loops', 'O(n * k) or O(n^2)', 'O(1)', 'Any array, only viable when n <= 2000'],
+            ['Recompute every length-k sum', 'O((n − k + 1) × k)', 'O(1)', 'Useful as a baseline for small inputs'],
             ['Fixed Sliding Window', 'O(n)', 'O(1) / O(alphabet)', 'Exact window length k'],
             ['Variable Sliding Window', 'O(n)', 'O(1) / O(distinct)', 'Monotonic add/remove predicate'],
           ],
@@ -168,7 +168,7 @@ public class SlidingWindowPatterns {
         }
         long bestSum = windowSum;
         for (int right = k; right < nums.length; right++) {
-            windowSum += nums[right] - nums[right - k];
+            windowSum += (long) nums[right] - nums[right - k];
             bestSum = Math.max(bestSum, windowSum);
         }
         return bestSum;
@@ -202,17 +202,18 @@ public class SlidingWindowPatterns {
             note: 'Reference C++20 implementation preserving 64-bit sums.',
             code: `#include <algorithm>
 #include <iostream>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
 long long maxSumFixedWindow(const std::vector<int>& nums, int k) {
-    if (k <= 0 || k > static_cast<int>(nums.size())) return 0;
+    if (k <= 0 || k > static_cast<int>(nums.size())) throw std::invalid_argument("invalid window length");
     long long windowSum = 0;
     for (int i = 0; i < k; ++i) windowSum += nums[i];
     long long bestSum = windowSum;
     for (int right = k; right < static_cast<int>(nums.size()); ++right) {
-        windowSum += nums[right] - nums[right - k];
+        windowSum += static_cast<long long>(nums[right]) - nums[right - k];
         bestSum = std::max(bestSum, windowSum);
     }
     return bestSum;
@@ -244,7 +245,9 @@ int main() {
             filename: 'sliding_window.py',
             note: 'Concise Python reference.',
             code: `def max_sum_fixed_window(nums: list[int], k: int) -> int:
-    window_sum = sum(nums[:k])
+    if not 1 <= k <= len(nums):
+        raise ValueError("invalid window length")
+    window_sum = sum(nums[i] for i in range(k))
     best = window_sum
     for right in range(k, len(nums)):
         window_sum += nums[right] - nums[right - k]
@@ -265,6 +268,7 @@ def length_of_longest_substring(s: str) -> int:
             filename: 'sliding-window.js',
             note: 'Modern JavaScript reference.',
             code: `export function maxSumFixedWindow(nums, k) {
+  if (!Number.isInteger(k) || k < 1 || k > nums.length) throw new RangeError("invalid window length");
   let windowSum = 0;
   for (let i = 0; i < k; i++) windowSum += nums[i];
   let best = windowSum;
@@ -279,6 +283,7 @@ def length_of_longest_substring(s: str) -> int:
             filename: 'sliding-window.ts',
             note: 'Strict TypeScript reference.',
             code: `export function maxSumFixedWindow(nums: readonly number[], k: number): number {
+  if (!Number.isInteger(k) || k < 1 || k > nums.length) throw new RangeError("invalid window length");
   let windowSum = 0;
   for (let i = 0; i < k; i += 1) windowSum += nums[i];
   let best = windowSum;
