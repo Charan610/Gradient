@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Longest Increasing Subsequence: Patience Tails + Binary Search</title>
+  <desc id="svg-desc">Array of smallest possible tail values for each subsequence length updated via lower_bound binary search.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 34 · LONGEST INCREASING SUBSEQUENCE (LIS)</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Maintain Minimum Possible Tail Value for Every Subsequence Length</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="36" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#292723">INPUT: [10, 9, 2, 5, 3, 7, 101, 18]   ->   TAILS[] REMAINS STRICTLY SORTED:</text>
+  <rect x="36" y="122" width="372" height="122" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="50" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">O(n log n) TAILS EVOLUTION</text>
+  <text x="50" y="174" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">x=10,9,2 -&gt; tails = [2]</text>
+  <text x="50" y="194" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">x=5 -&gt; tails = [2, 5] (len 2)</text>
+  <text x="50" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">x=3 -&gt; tails = [2, 3] (replace 5)</text>
+  <text x="50" y="234" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">x=7,101 -&gt; [2,3,7,101]; x=18 -&gt; [2,3,7,18]</text>
+  <rect x="432" y="122" width="376" height="122" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="446" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">O(n^2) DP BASELINE (NEEDED FOR RECONSTRUCTION)</text>
+  <text x="446" y="174" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">dp[i] = max over j &lt; i where nums[j] &lt; nums[i]: 1 + dp[j]</text>
+  <text x="446" y="194" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Also use O(n^2) for Russian Doll variations,</text>
+  <text x="446" y="214" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Number of LIS, or Largest Divisible Subset paths</text>
+  <rect x="36" y="256" width="772" height="126" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="50" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">BINARY SEARCH BOUND DETAIL: STRICT VS. NON-DECREASING</text>
+  <text x="50" y="308" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Strictly increasing (&lt;): search first index with tails[mid] &gt;= x (overwrite equals so duplicates do not extend length).</text>
+  <text x="50" y="328" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Non-decreasing (&lt;=): search upper_bound (tails[mid] &gt; x) so equal elements lengthen the chain.</text>
+</svg>

@@ -22,7 +22,7 @@ Prior baseline: `npm test` (30/30 files, 274/274 tests), `npx tsc --noEmit` (0 e
 
 | Ch | Phase | Title | Target Exercises | Videos | Status |
 | --- | --- | --- | --- | --- | --- |
-| 00 | welcome | Orientation, Roadmap & Community | 0 | 0 | [x] |
+| 00 | welcome | Orientation, Roadmap & Community | 0 | 1 (`DjYZk8nrXVY` rel) | [x] |
 | 01 | 0 | DSA Overview, Interview Workflow & UPCEC | 0 | 3 | [x] |
 | 02 | 0 | Complexity Analysis & Drills | 3 | 4 | [x] |
 | 03 | 0 | Recursion & Data Structures Overview | 0 | 2 | [x] |
@@ -67,11 +67,11 @@ Prior baseline: `npm test` (30/30 files, 274/274 tests), `npx tsc --noEmit` (0 e
 | 42 | 7 (opt) | Sweep Line & Advanced Algorithms | 4 | 0 | [x] |
 | 43 | 8 | Coding Interview Playbook & Timed Rehearsal | 0 | 3 | [x] |
 
-## Local verification report
+## Local & Live Status
 
 [Open the reader](http://127.0.0.1:3177/app/subjects/dsa/learn) · [Roadmap](http://127.0.0.1:3177/app/subjects/dsa/learn?view=roadmap) · [Sliding Window](http://127.0.0.1:3177/app/subjects/dsa/learn/sliding-window)
 
-The local preview uses the existing `feat/dsa-learn` checkout. A first visit requires a local study profile. The local environment already enables the preview. Settings → DSA Learn Preview controls visibility. Disabling the preview preserves study data.
+DSA Learn is enabled by default in Gradient (`main`) alongside Gradient's existing `Data structures & algorithms` practice workspace (`/app/subjects/dsa`), with top-level **DSA Course** links in the public homepage (`/`), marketing nav, workspace `TopHeader`, `SidebarNavigation`, and `MobileTabBar`. Settings → Preview features still lets you toggle `Enable/Disable DSA Learn Preview` without losing study data.
 
 To restart the production preview after stopping the existing process, run
 
@@ -86,20 +86,20 @@ The target is the local course structure. A lesson counts when its route and val
 
 | Phase | Chapters | Lessons delivered / planned | Exercises | Practice groups | Diagram records | Lab placements | Embed records | External only |
 |---|---|---|---|---|---|---|---|---|
-| Welcome | 0 | 3 / 3 | 0 | 0 | 1 | 0 | 0 | 0 |
-| Phase 0 | 1–3 | 11 / 11 | 3 | 3 | 3 | 2 | 4 | 5 |
-| Phase 0.5 (Optional) | 4–5 | 4 / 4 | 65 | 6 | 0 | 0 | 0 | 0 |
-| Phase 1 | 6–16 | 12 / 12 | 164 | 27 | 11 | 12 | 5 | 4 |
-| Phase 2 | 17–19 | 5 / 5 | 82 | 10 | 3 | 5 | 6 | 0 |
-| Phase 3 | 20–23 | 5 / 5 | 106 | 10 | 4 | 5 | 3 | 1 |
-| Phase 4 | 24–27 | 4 / 4 | 70 | 8 | 3 | 4 | 1 | 0 |
-| Phase 5 | 28–30 | 7 / 7 | 63 | 9 | 2 | 7 | 4 | 0 |
-| Phase 6 | 31–38 | 8 / 8 | 82 | 11 | 2 | 8 | 0 | 0 |
-| Phase 7 | 39–42 | 4 / 4 | 33 | 5 | 2 | 2 | 0 | 0 |
+| Welcome | 0 | 3 / 3 | 0 | 0 | 1 | 0 | 1 | 0 |
+| Phase 0 | 1–3 | 11 / 11 | 3 | 3 | 5 | 2 | 6 | 5 |
+| Phase 0.5 (Optional) | 4–5 | 4 / 4 | 65 | 6 | 2 | 0 | 1 | 0 |
+| Phase 1 | 6–16 | 12 / 12 | 164 | 27 | 12 | 12 | 5 | 4 |
+| Phase 2 | 17–19 | 5 / 5 | 82 | 10 | 5 | 5 | 6 | 0 |
+| Phase 3 | 20–23 | 5 / 5 | 106 | 10 | 5 | 5 | 3 | 1 |
+| Phase 4 | 24–27 | 4 / 4 | 70 | 8 | 4 | 4 | 1 | 0 |
+| Phase 5 | 28–30 | 7 / 7 | 63 | 9 | 5 | 7 | 4 | 0 |
+| Phase 6 | 31–38 | 8 / 8 | 82 | 11 | 8 | 8 | 0 | 0 |
+| Phase 7 | 39–42 | 4 / 4 | 33 | 5 | 4 | 2 | 0 | 0 |
 | Phase 8 | 43 | 4 / 4 | 0 | 0 | 1 | 0 | 0 | 3 |
-| **Total** | **44** | **67 / 67** | **668** | **89** | **32** | **45** | **23** | **13** |
+| **Total** | **44** | **67 / 67** | **668** | **89** | **53** | **45** | **27** | **13** |
 
-There are 59 required lessons, 8 optional lessons, 300 mapped problems, 368 original exercises and 29 distinct lab engines. All 67 lesson files and 32 local diagrams are eligible for explicit downloads. Offline reload opens a read-only library with saved lesson text, code, traces and diagrams. Return online for interactive labs, progress updates and video. Browser read-aloud uses speech synthesis. There are no recorded audio tracks, original video files, licensed video copies or downloaded streams.
+There are 59 required lessons, 8 optional lessons, 300 mapped problems, 368 original exercises and 29 distinct lab engines. All 67 lesson files and 53 local diagrams (illustrating 67 / 67 lessons) are eligible for explicit downloads. Offline reload opens a read-only library with saved lesson text, code, traces and diagrams. Return online for interactive labs, progress updates and video. Browser read-aloud uses speech synthesis. There are no recorded audio tracks, original video files, licensed video copies or downloaded streams.
 
 ## What changed
 

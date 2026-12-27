@@ -3,16 +3,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, BookOpen, BarChart2, Briefcase, User } from 'lucide-react';
+import { Compass, BookOpen, Layers, BarChart2, Briefcase, User } from 'lucide-react';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import styles from './MobileTabBar.module.scss';
 import clsx from 'clsx';
 import { WORKSPACE_NAV, workspaceGroup } from './workspace-navigation';
 
 export function MobileTabBar() {
   const pathname = usePathname();
+  const { enabled: dsaLearnEnabled } = useDsaLearnPreviewFlag();
 
   const tabs = [
-    ...WORKSPACE_NAV.map((item, index) => ({ ...item, icon: [Compass, BookOpen, BarChart2, Briefcase][index] })),
+    ...WORKSPACE_NAV.map((item, index) => ({
+      ...item,
+      label: item.group === 'dsa' ? 'DSA' : item.label,
+      icon: [Compass, BookOpen, Layers, BarChart2, Briefcase][index],
+    })).filter(item => item.group !== 'dsa' || dsaLearnEnabled),
     { label: 'You', href: '/app/settings', group: 'profile', icon: User }
   ];
 

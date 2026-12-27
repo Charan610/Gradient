@@ -14,7 +14,7 @@ import { dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
 import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
 import { COURSE_GUIDES } from '@/lib/db/course-guides';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
-import { courseLessons, GUIDED_COURSES } from '@/lib/db/guided-courses';
+import { GUIDED_COURSES } from '@/lib/db/guided-courses';
 import styles from '@/components/courses/Courses.module.scss';
 
 interface DomainGroup {

@@ -76,6 +76,9 @@ const EXPECTED_YOUTUBE_IDS = new Set([
   'b139yf7Ik-E',
   'DtJVwbbicjQ',
   'rpPWkRijTh0',
+  // 2 verified Ashish Pratap Singh (@ashishps_1) DSA course walkthroughs
+  'DjYZk8nrXVY',
+  'Nx4bvwU0DqE',
 ]);
 
 const EXPECTED_DIAGRAM_IDS = [
@@ -111,6 +114,27 @@ const EXPECTED_DIAGRAM_IDS = [
   'diagram-ch40-kmp-lps',
   'diagram-ch41-segment-tree',
   'diagram-ch43-interview-timeline',
+  'diagram-ch01-dsa-pillars',
+  'diagram-ch02-complexity-cheat',
+  'diagram-ch03-pattern-map',
+  'diagram-ch04-language-map',
+  'diagram-ch05-beginner-warmup',
+  'diagram-ch08-classical-sorts',
+  'diagram-ch17-linked-list-ops',
+  'diagram-ch18-stack-lifo',
+  'diagram-ch22-tree-traversals',
+  'diagram-ch26-greedy-choice',
+  'diagram-ch28-topological-sort',
+  'diagram-ch29-shortest-paths',
+  'diagram-ch30-advanced-graphs',
+  'diagram-ch32-knapsack-dp',
+  'diagram-ch33-state-machine-dp',
+  'diagram-ch34-lis-dp',
+  'diagram-ch36-grid-dp',
+  'diagram-ch37-interval-dp',
+  'diagram-ch38-tree-bitmask-dp',
+  'diagram-ch39-math-sieve',
+  'diagram-ch42-sweep-line',
 ] as const;
 
 // ------------------------------------------------------------------------------
@@ -369,7 +393,7 @@ describe('DSA Learn Media Manifest', () => {
     const playableVideos = DSA_LEARN_MEDIA_MANIFEST.filter(
       r => r.type === 'video' && r.availability === 'playable_embed'
     );
-    expect(playableVideos).toHaveLength(23);
+    expect(playableVideos).toHaveLength(27);
 
     const actualIds = new Set(playableVideos.map(v => v.youtubeId));
     expect(actualIds).toEqual(EXPECTED_YOUTUBE_IDS);
@@ -410,15 +434,15 @@ describe('DSA Learn Media Manifest', () => {
   it('exposes accurate chapter, lesson, and summary lookup helpers', () => {
     const summary = getMediaSummaryCounts();
     expect(summary).toEqual({
-      totalRecords: 68,
-      totalVideos: 36,
+      totalRecords: 93,
+      totalVideos: 40,
       requiredMarkers: 32,
-      playableEmbedVideos: 23,
+      playableEmbedVideos: 27,
       playableMarkerVideos: 19,
-      supplementalVideos: 4,
+      supplementalVideos: 8,
       externalOnlyVideos: 13,
-      localDiagrams: 32,
-      offlineEligibleAssets: 32,
+      localDiagrams: 53,
+      offlineEligibleAssets: 53,
       missingGaps: 0,
     });
 
@@ -444,7 +468,7 @@ describe('Local SVG Diagrams & Disk Integrity', () => {
 
     const diagramsDir = path.join(process.cwd(), 'public', 'dsa-learn', 'diagrams');
     const diskFiles = readdirSync(diagramsDir).filter(f => f.endsWith('.svg'));
-    expect(diskFiles).toHaveLength(32);
+    expect(diskFiles).toHaveLength(53);
 
     for (const diagram of DSA_LEARN_DIAGRAMS) {
       const fullPath = path.join(process.cwd(), 'public', diagram.svgPath.replace(/^\//, ''));

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import type { DsaLearnInterviewPrompt } from '@/lib/dsa-learn/manifest-schema';
+import { renderInlineRichText } from './inlineRichText';
 import styles from './InterviewRehearsalPanel.module.scss';
 
 export interface InterviewRehearsalPanelProps {
@@ -112,7 +113,7 @@ export function InterviewRehearsalPanel({ prompts }: InterviewRehearsalPanelProp
         <h4>
           {activePrompt.title} · Budget: {activePrompt.timeMinutes} minutes
         </h4>
-        <p>{activePrompt.prompt}</p>
+        <p>{renderInlineRichText(activePrompt.prompt)}</p>
       </div>
 
       <div>
@@ -150,7 +151,7 @@ export function InterviewRehearsalPanel({ prompts }: InterviewRehearsalPanelProp
                     }))
                   }
                 />
-                <span>{criterion}</span>
+                <span>{renderInlineRichText(criterion)}</span>
               </label>
             );
           })}
@@ -162,13 +163,13 @@ export function InterviewRehearsalPanel({ prompts }: InterviewRehearsalPanelProp
         <div className={styles.disclosureBody}>
           <div>
             <strong>Strong Think-Aloud Model Response:</strong>
-            <p style={{ marginTop: 4 }}>{activePrompt.sampleStrongResponse}</p>
+            <p style={{ marginTop: 4 }}>{renderInlineRichText(activePrompt.sampleStrongResponse)}</p>
           </div>
           <div>
             <strong>Common Interview Pitfalls to Avoid:</strong>
             <ul>
               {activePrompt.commonPitfalls.map((pitfall, idx) => (
-                <li key={idx}>{pitfall}</li>
+                <li key={idx}>{renderInlineRichText(pitfall)}</li>
               ))}
             </ul>
           </div>

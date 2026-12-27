@@ -43,20 +43,22 @@ export function formatVideoTimestamp(totalSeconds: number): string {
 export function parseTimestampInput(raw: string): number | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
+  const clampSec = (val: number) =>
+    Number.isSafeInteger(val) && val >= 0 && val <= 86400 ? val : null;
   if (/^\d+$/.test(trimmed)) {
-    return Math.max(0, Number(trimmed));
+    return clampSec(Number(trimmed));
   }
   const parts = trimmed.split(':').map(p => p.trim());
   if (parts.length === 2 && parts.every(p => /^\d+$/.test(p))) {
     const mins = Number(parts[0]);
     const secs = Number(parts[1]);
-    if (secs < 60) return mins * 60 + secs;
+    if (secs < 60) return clampSec(mins * 60 + secs);
   }
   if (parts.length === 3 && parts.every(p => /^\d+$/.test(p))) {
     const hrs = Number(parts[0]);
     const mins = Number(parts[1]);
     const secs = Number(parts[2]);
-    if (mins < 60 && secs < 60) return hrs * 3600 + mins * 60 + secs;
+    if (mins < 60 && secs < 60) return clampSec(hrs * 3600 + mins * 60 + secs);
   }
   return null;
 }
@@ -81,7 +83,7 @@ export function MediaPlayer({
   const [fallbackActive, setFallbackActive] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
   const [currentSeconds, setCurrentSeconds] = useState<number>(Math.max(0, Math.floor(initialSeconds)));
-  const [mountStartSeconds] = useState<number>(Math.max(0, Math.floor(initialSeconds)));
+  const [mountStartSeconds, setMountStartSeconds] = useState<number>(Math.max(0, Math.floor(initialSeconds)));
   const [timestampDraft, setTimestampDraft] = useState<string>(() =>
     formatVideoTimestamp(Math.max(0, Math.floor(initialSeconds)))
   );
@@ -99,8 +101,10 @@ export function MediaPlayer({
   }, [controlledBookmarks, localBookmarks, media.id]);
 
   useEffect(() => {
-    setCurrentSeconds(Math.max(0, Math.floor(initialSeconds)));
-    setTimestampDraft(formatVideoTimestamp(Math.max(0, Math.floor(initialSeconds))));
+    const nextSec = Math.max(0, Math.floor(initialSeconds));
+    setCurrentSeconds(nextSec);
+    setMountStartSeconds(nextSec);
+    setTimestampDraft(formatVideoTimestamp(nextSec));
   }, [initialSeconds, media.id]);
 
   useEffect(() => {
@@ -158,14 +162,14 @@ export function MediaPlayer({
   const sendYouTubeCommand = useCallback((func: string, args: unknown[] = []) => {
     const win = iframeRef.current?.contentWindow;
     if (!win) return;
-    win.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+    win.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
   }, []);
 
   const handleIframeLoad = useCallback(() => {
     const win = iframeRef.current?.contentWindow;
     if (!win) return;
     // YouTube can play without sending API events. Silence must never unmount the player.
-    win.postMessage(JSON.stringify({ event: 'listening', id: media.id }), '*');
+    win.postMessage(JSON.stringify({ event: 'listening', id: media.id }), 'https://www.youtube-nocookie.com');
   }, [media.id]);
 
   const handleRateChange = useCallback(
@@ -244,8 +248,11 @@ export function MediaPlayer({
     return mountStartSeconds > 0 ? `${base}&start=${mountStartSeconds}` : base;
   }, [media.availability, media.youtubeId, mountStartSeconds]);
 
+  const safeSourceUrl =
+    media.sourceUrl && /^https:\/\//i.test(media.sourceUrl) ? media.sourceUrl : null;
+
   // --------------------------------------------------------------------------
-  // EXTERNAL-ONLY RESOURCE CARD (Honest attribution; never pretends offline/embed)
+  // EXTERNAL-ONLY RESOURCE CARD (Honest attribution; clean theater companion)
   // --------------------------------------------------------------------------
   if (media.availability === 'external_link_only') {
     return (
@@ -255,7 +262,7 @@ export function MediaPlayer({
             {media.markerSlot && <span className={styles.markerBadge}>{markerSlots && markerSlots.length > 1
               ? 'Markers ' + markerSlots.join(' & ')
               : 'Marker ' + media.markerSlot}</span>}
-            <span className={styles.externalBadge}>External resource · Not embedded</span>
+            <span className={styles.externalBadge}>AlgoMaster Official Lesson</span>
             {media.optional && <span className={styles.optionalBadge}>Optional</span>}
           </div>
           <span className={styles.creator}>{media.creator}</span>
@@ -265,27 +272,34 @@ export function MediaPlayer({
           {media.title}
         </h3>
 
-        <p className={styles.externalCopy}>
-          {media.notes ??
-            'No public YouTube embed is available for this chapter video. Read the complete inline lesson notes, worked traces, and local SVG diagrams below, or open the official source externally.'}
-        </p>
-
-        <div className={styles.actionRow}>
-          {media.sourceUrl && (
-            <a
-              className="buttonSecondary"
-              href={media.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open on AlgoMasterIO
-              <ExternalLink size={15} aria-hidden="true" />
-              <span className="sr-only"> (opens in a new tab)</span>
+        <div className={styles.companionStage}>
+          <div className={styles.companionIcon} aria-hidden="true">
+            <Play size={22} />
+          </div>
+          <p className={styles.companionHeadline}>
+            Official module on AlgoMaster.io
+          </p>
+          <p className={styles.companionSub}>
+            {media.notes ??
+              'Open the official AlgoMaster.io module in a new tab, or continue right below with our illustrated diagrams, worked trace, interactive lab, and exercises.'}
+          </p>
+          <div className={styles.actionRow}>
+            {safeSourceUrl && (
+              <a
+                className="buttonPrimary"
+                href={safeSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open lesson on AlgoMaster.io
+                <ExternalLink size={15} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            <a className="buttonSecondary" href={`#${fallbackAnchorId}`}>
+              Read lesson &amp; diagrams ↓
             </a>
-          )}
-          <a className="buttonTertiary" href={`#${fallbackAnchorId}`}>
-            Continue reading inline notes ↓
-          </a>
+          </div>
         </div>
       </section>
     );
@@ -340,10 +354,10 @@ export function MediaPlayer({
             code examples, and local SVG diagrams below work normally offline.
           </p>
           <div className={styles.actionRow}>
-            {media.sourceUrl && (
+            {safeSourceUrl && (
               <a
                 className="buttonSecondary"
-                href={media.sourceUrl}
+                href={safeSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

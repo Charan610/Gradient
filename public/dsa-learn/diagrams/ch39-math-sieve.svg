@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Modular Arithmetic, Binary Exponentiation &amp; Sieve of Eratosthenes</title>
+  <desc id="svg-desc">Number theory primitives showing mod distribution, O(log e) binary exponentiation, and p*p prime sieving.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 39 · MATH &amp; GEOMETRY ESSENTIALS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Modular Overflow Guards, Binary Pow O(log e) &amp; O(n log log n) Sieve</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="32" y="92" width="248" height="148" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="46" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">EUCLID GCD &amp; LCM</text>
+  <text x="46" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">gcd(a, b) = gcd(b, a % b)</text>
+  <text x="46" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Base: b == 0 -&gt; return a</text>
+  <text x="46" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">lcm = (a / gcd(a, b)) * b</text>
+  <text x="46" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">(Divide BEFORE multiply!)</text>
+  <rect x="296" y="92" width="248" height="148" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="310" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">BINARY EXPONENTIATION</text>
+  <text x="310" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">res = 1, base %= MOD</text>
+  <text x="310" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">while exp &gt; 0:</text>
+  <text x="310" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">  if odd: res = res*base%M</text>
+  <text x="310" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">  base=base*base%M; exp/=2</text>
+  <rect x="560" y="92" width="248" height="148" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="574" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">ERATOSTHENES SIEVE</text>
+  <text x="574" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Loop p from 2 to sqrt(N)</text>
+  <text x="574" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">If prime[p]: mark multiples</text>
+  <text x="574" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">starting from p * p += p</text>
+  <text x="574" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Time: O(N log log N)</text>
+  <rect x="32" y="254" width="776" height="128" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="46" y="280" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">GEOMETRY PRECISION CHECK (NO FLOATS NEEDED!)</text>
+  <text x="46" y="306" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Slopes / collinearity: use cross-product dx1 * dy2 == dy1 * dx2 in 64-bit long instead of float division.</text>
+  <text x="46" y="326" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Modular inverse under prime MOD = 10^9+7: powMod(x, MOD - 2, MOD) via Fermat Little Theorem.</text>
+</svg>

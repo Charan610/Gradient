@@ -24,11 +24,12 @@ export const CH43_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('communicating-your-approach'),
     videoIds: ['vid-43-communicate'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch43-interview-timeline'],
     sections: [
       {
         id: 'communication-as-collaboration-signal',
         numberLabel: '43.1',
+        diagramId: 'diagram-ch43-interview-timeline',
         heading: 'Core Idea: Narrate Decisions and Invariants, Not Keystrokes',
         paragraphs: [
           'Interviewers do not want a play-by-play reading of every semicolon (`"now I type int i equals zero"`). High-signal communication explains **why** a constraint shapes your choice, **what invariant** a loop or structure maintains, and **when** you want interviewer confirmation before committing 15 minutes to coding.',
@@ -327,11 +328,12 @@ export const CH43_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('edge-case-testing-and-dry-runs'),
     videoIds: ['vid-43-edge-cases'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch43-interview-timeline'],
     sections: [
       {
         id: 'structured-dry-run-table-method',
         numberLabel: '43.1',
+        diagramId: 'diagram-ch43-interview-timeline',
         heading: 'Core Idea: Trace What You Wrote, Not What You Meant',
         paragraphs: [
           'The fastest way to miss a bug during a dry run is to skim your code nodding `"yeah, that adds nums[right] and moves left."` Your brain automatically fills in what you *intended* to write instead of executing the exact characters on screen.',
@@ -548,11 +550,12 @@ assert lower_bound([1, 3, 5], 10) == 3`,
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('timed-interview-rehearsal'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch43-interview-timeline'],
     sections: [
       {
         id: 'how-to-run-solo-mock-rehearsal',
         numberLabel: '43.1',
+        diagramId: 'diagram-ch43-interview-timeline',
         heading: 'Running a Realistic Timed Rehearsal Without Boilerplate',
         paragraphs: [
           'Reading explanations builds recognition; timed rehearsal builds **retrieval under stress**. Pick one scenario prompt below, start a strict countdown timer matching its `timeMinutes`, and solve it from a completely blank scratchpad or plain text editor—with autocomplete, web search, and chapter notes closed.',

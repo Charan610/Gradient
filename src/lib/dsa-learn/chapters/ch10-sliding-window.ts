@@ -95,7 +95,7 @@ export const CH10_SLIDING_WINDOW_LESSONS: readonly DsaLearnLesson[] = [
             },
           ],
         },
-        labPresetId: 'sliding-window',
+        labPresetId: 'fixed-max-sum',
       },
       {
         id: 'why-it-works-and-complexity',

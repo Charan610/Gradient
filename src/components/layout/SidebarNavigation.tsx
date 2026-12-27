@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   Compass,
   BookOpen,
+  Layers,
   Briefcase,
   BarChart2,
   Settings,
@@ -13,6 +14,7 @@ import {
   Moon
 } from 'lucide-react';
 import { useTheme } from '@/components/context/ThemeContext';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import styles from './SidebarNavigation.module.scss';
 import clsx from 'clsx';
 import {BrandMark} from '@/components/ui/BrandMark';
@@ -30,7 +32,11 @@ export function SidebarNavigation({
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
-  const primaryNav = WORKSPACE_NAV.map((item, index) => ({ ...item, icon: [Compass, BookOpen, BarChart2, Briefcase][index] }));
+  const { enabled: dsaLearnEnabled } = useDsaLearnPreviewFlag();
+  const primaryNav = WORKSPACE_NAV.map((item, index) => ({
+    ...item,
+    icon: [Compass, BookOpen, Layers, BarChart2, Briefcase][index],
+  })).filter(item => item.group !== 'dsa' || dsaLearnEnabled);
 
   return (
     <aside className={styles.sidebar} aria-label="Desktop Navigation">
@@ -85,7 +91,7 @@ export function SidebarNavigation({
         <Link
           href="/app/settings"
           aria-current={workspaceGroup(pathname) === 'profile' ? 'page' : undefined}
-          className={clsx(styles.navItem, pathname === '/app/settings' && styles.active)}
+          className={clsx(styles.navItem, workspaceGroup(pathname) === 'profile' && styles.active)}
         >
           <Settings className={styles.navIcon} aria-hidden="true" strokeWidth={1.7} />
           <span>Profile & settings</span>

@@ -67,6 +67,7 @@ import { OfflineControls } from './OfflineControls';
 import type { LessonNavSummary } from './RoadmapView';
 import { getLabEngine } from '@/lib/labs';
 import { VisualLab } from './VisualLab';
+import { renderInlineRichText } from './inlineRichText';
 import styles from './ReaderShell.module.scss';
 
 export interface ReaderShellProps {
@@ -89,9 +90,7 @@ interface OutlineItem {
 }
 
 function inlineCode(text: string) {
-  return text.split(/(`[^`]+`)/g).map((part, i) =>
-    i % 2 ? <code key={i} className={styles.inlineCode}>{part.slice(1, -1)}</code> : part
-  );
+  return renderInlineRichText(text, styles.inlineCode);
 }
 
 export function ReaderShell({
@@ -137,12 +136,12 @@ export function ReaderShell({
   const videos = useMemo(() => getLessonMediaCards(lesson.slug), [lesson.slug]);
 
   const outlineItems = useMemo<OutlineItem[]>(() => {
-    const items: OutlineItem[] = lesson.sections.map(s => ({
-      id: s.id,
-      label: `${s.numberLabel} ${s.heading}`,
-    }));
+    const items: OutlineItem[] = [];
     if (lesson.languageOptions?.length) {
       items.push({ id: 'language-hub', label: 'Language Refresher' });
+    }
+    for (const s of lesson.sections) {
+      items.push({ id: s.id, label: `${s.numberLabel} ${s.heading}` });
     }
     if (lesson.labId) {
       items.push({ id: 'interactive-lab', label: 'Interactive Trace Lab' });
@@ -981,7 +980,7 @@ export function ReaderShell({
                           : ''
                     }`}
                   >
-                    <strong>{c.title}</strong>
+                    <strong>{inlineCode(c.title)}</strong>
                     <p>{inlineCode(c.body)}</p>
                   </div>
                 ))}
@@ -1075,7 +1074,7 @@ export function ReaderShell({
                     {activeCode.note && (
                       <div style={{ padding: '6px 12px', fontSize: 12.5, color: 'var(--muted)', borderBottom: '1px solid var(--hairline-subtle)' }}>
                         {activeCode.filename ? <code>{activeCode.filename} · </code> : null}
-                        {activeCode.note}
+                        {inlineCode(activeCode.note)}
                       </div>
                     )}
                     <pre className={styles.codePre}>
@@ -1114,19 +1113,19 @@ export function ReaderShell({
               {lesson.recallQuestions.map((rq, idx) => (
                 <details key={rq.id} className={styles.recallCard}>
                   <summary>
-                    Q{idx + 1}. {rq.question}
+                    Q{idx + 1}. {inlineCode(rq.question)}
                   </summary>
                   <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14 }}>
                     {rq.hint && (
                       <p>
-                        <strong>Hint:</strong> {rq.hint}
+                        <strong>Hint:</strong> {inlineCode(rq.hint)}
                       </p>
                     )}
                     <p>
-                      <strong>Answer:</strong> {rq.answer}
+                      <strong>Answer:</strong> {inlineCode(rq.answer)}
                     </p>
                     <p style={{ color: 'var(--ink-secondary)' }}>
-                      <strong>Why:</strong> {rq.explanation}
+                      <strong>Why:</strong> {inlineCode(rq.explanation)}
                     </p>
                   </div>
                 </details>
@@ -1157,7 +1156,7 @@ export function ReaderShell({
               <h2 style={{ fontSize: 20, fontWeight: 800 }}>Concise Revision Checklist</h2>
               <ul className={styles.bulletList}>
                 {lesson.revisionPoints.map((pt, idx) => (
-                  <li key={idx}>{pt}</li>
+                  <li key={idx}>{inlineCode(pt)}</li>
                 ))}
               </ul>
             </section>

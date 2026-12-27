@@ -25,12 +25,13 @@ export const CH17_19_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('linked-list-fundamentals'),
     videoIds: ['video-marker-17-1'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch17-linked-list-ops'],
     labId: 'linked-list',
     sections: [
       {
         id: 'll-fund-intuition',
         numberLabel: '17.1',
+        diagramId: 'diagram-ch17-linked-list-ops',
         heading: 'Core Idea: Nodes, References, and Dummy Sentinel Heads',
         paragraphs: [
           'Unlike arrays, which pack elements into contiguous memory slots for O(1) index arithmetic, a linked list stores each value inside a heap-allocated node alongside explicit memory references (next in a singly linked list; prev and next in a doubly linked list). Inserting or deleting a node at a known cursor takes O(1) pointer rewiring with zero element shifting, at the cost of O(n) sequential traversal to reach index k.',
@@ -783,12 +784,13 @@ def reverse_k_group(head: Optional[ListNode], k: int) -> Optional[ListNode]:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('stack-fundamentals'),
     videoIds: ['video-marker-18-1'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch18-stack-lifo'],
     labId: 'monotonic-stack',
     sections: [
       {
         id: 'stack-fund-intuition',
         numberLabel: '18.1',
+        diagramId: 'diagram-ch18-stack-lifo',
         heading: 'Core Idea: Why LIFO Matches Nesting & Undo Semantics',
         paragraphs: [
           'A stack enforces Last-In, First-Out (LIFO) discipline: both push and pop operate solely on the top element in O(1) time. Whenever a task requires resolving the most recently opened context before returning to an enclosing context—matching parentheses, navigating `cd ..` directories, unwinding function calls, or evaluating inner sub-expressions—a stack models the nesting directly without recursion overhead.',

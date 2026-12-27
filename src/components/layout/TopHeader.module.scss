@@ -266,6 +266,9 @@
   top: calc(100% + 8px);
   right: 0;
   min-width: 220px;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border-radius: 14px;
   background: var(--surface);
@@ -410,6 +413,7 @@
 .wordmark {
   display:flex;
   align-items:center;
+  min-height:44px;
   gap:9px;
   font-size:20px;
   font-weight:800;

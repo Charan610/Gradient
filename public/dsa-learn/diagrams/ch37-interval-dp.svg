@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Interval DP Loop Order: Expand by Subarray Length</title>
+  <desc id="svg-desc">Diagonal matrix traversal building length 2, 3, ..., n intervals by testing last split k inside [l..r].</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 37 · INTERVAL &amp; PARTITION DP</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Solve Smaller Intervals [l..k] &amp; [k..r] Before Larger [l..r]</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="36" y="94" width="380" height="146" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="50" y="120" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">OUTER LOOP BY LENGTH (MOST RELIABLE)</text>
+  <text x="50" y="146" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">for (int len = 2; len &lt;= n; len++) {</text>
+  <text x="50" y="166" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">  for (int l = 0; l + len - 1 &lt; n; l++) {</text>
+  <text x="50" y="186" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">    int r = l + len - 1;</text>
+  <text x="50" y="206" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">    for (int k = l; k &lt;= r; k++) dp[l][r] = best(...)</text>
+  <text x="50" y="226" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">  } }</text>
+  <rect x="440" y="94" width="368" height="146" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="454" y="120" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">THINK OF THE &quot;LAST&quot; EVENT IN [l..r]</text>
+  <text x="454" y="146" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Burst Balloons: pick LAST balloon k in (l..r)!</text>
+  <text x="454" y="166" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Why LAST instead of FIRST?</text>
+  <text x="454" y="186" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Neighbors L and R stay independent boundaries!</text>
+  <rect x="36" y="256" width="772" height="126" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="50" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">PARTITION DP TEMPLATE (PALINDROME PARTITIONING / WORD BREAK)</text>
+  <text x="50" y="308" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Prefix split dp[i]: iterate last valid cut j &lt; i where suffix [j..i-1] meets rule -&gt; O(n^2).</text>
+  <text x="50" y="328" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Interval DP (Burst Balloons, Matrix Chain, Palindromic Subseq): range [l..r] takes O(n^3) time, O(n^2) space.</text>
+</svg>

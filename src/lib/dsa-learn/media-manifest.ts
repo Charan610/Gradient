@@ -4,9 +4,10 @@ import type { DsaLearnMediaRecord, MediaRightsStatus } from './manifest-schema';
 
 // ==============================================================================
 // VERIFIED DSA LEARN MEDIA MANIFEST
-// Accounts for all 32 required video markers ('01.1'..'43.3'), 4 verified
-// supplemental @algomaster-io public YouTube embeds, and 32 original local SVG
-// diagrams. Never fabricates YouTube IDs or offline eligibility for embeds.
+// Accounts for all 32 required video markers ('01.1'..'43.3'), 8 supplemental
+// verified @algomaster-io / @ashishps_1 YouTube embeds (6 supplemental unique
+// + 19 marker unique), and 53 original local SVG diagrams. Never fabricates
+// YouTube IDs or offline eligibility for embeds.
 // ==============================================================================
 
 const VERIFICATION_DATE = '2026-12-26' as const;
@@ -32,6 +33,7 @@ function youtubeVideoRecord(input: {
   position: number;
   title: string;
   youtubeId: string;
+  creator?: string;
   rightsStatus?: Extract<MediaRightsStatus, 'verified_public_youtube_embed' | 'verified_related_youtube_embed'>;
   durationSeconds?: number;
   notes?: string;
@@ -48,7 +50,7 @@ function youtubeVideoRecord(input: {
     title: input.title,
     optional,
     priority,
-    creator: CREATOR_ALGOMASTER,
+    creator: input.creator ?? CREATOR_ALGOMASTER,
     ...(input.durationSeconds ? { durationSeconds: input.durationSeconds } : {}),
     sourceUrl: `https://www.youtube.com/watch?v=${input.youtubeId}`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${input.youtubeId}?enablejsapi=1&rel=0`,
@@ -160,6 +162,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '02.4',
     chapterNumber: 2,
     lessonSlug: 'logarithmic-growth',
+    sourceSlug: 'logarithms',
     position: 0,
     title: 'Logarithmic Growth & Halving Intuition',
   }),
@@ -200,6 +203,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '07.1',
     chapterNumber: 7,
     lessonSlug: 'hashing-and-frequencies',
+    sourceSlug: 'hash-tables-introduction',
     position: 0,
     title: 'Hashing & Frequency Counting Walkthrough',
   }),
@@ -253,6 +257,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '13.1',
     chapterNumber: 13,
     lessonSlug: 'binary-search',
+    sourceSlug: 'binary-search-introduction',
     position: 0,
     title: 'Binary Search & Search on Answer',
   }),
@@ -262,6 +267,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '15.1',
     chapterNumber: 15,
     lessonSlug: 'bit-manipulation',
+    sourceSlug: 'bit-manipulation-introduction',
     position: 0,
     title: 'Bit Manipulation Essentials',
   }),
@@ -271,6 +277,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '16.1',
     chapterNumber: 16,
     lessonSlug: 'matrix-operations',
+    sourceSlug: 'matrix-introduction',
     position: 0,
     title: 'Matrix Traversal & Transformations',
   }),
@@ -333,6 +340,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     markerSlot: '23.1',
     chapterNumber: 23,
     lessonSlug: 'tries-prefix-trees',
+    sourceSlug: 'tries-introduction',
     position: 0,
     title: 'Tries (Prefix Trees) Walkthrough',
   }),
@@ -461,6 +469,54 @@ const SUPPLEMENTAL_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     title: 'Level Order Traversal of Binary Tree (in 2 minutes)',
     youtubeId: 'rpPWkRijTh0',
     notes: 'Supplemental verified @algomaster-io public YouTube walkthrough.',
+  }),
+  youtubeVideoRecord({
+    id: 'video-supp-15-patterns-welcome',
+    chapterNumber: 0,
+    lessonSlug: 'course-introduction',
+    markerSlot: null,
+    position: 0,
+    title: 'LeetCode was HARD until I Learned these 15 Patterns',
+    youtubeId: 'DjYZk8nrXVY',
+    creator: 'Ashish Pratap Singh · AlgoMaster (@ashishps_1)',
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'Course creator walkthrough explaining pattern-based DSA mastery.',
+  }),
+  youtubeVideoRecord({
+    id: 'video-supp-how-to-start-workflow',
+    chapterNumber: 1,
+    lessonSlug: 'coding-interview-workflow',
+    markerSlot: null,
+    position: 1,
+    title: 'How to Start Leetcode (as a beginner)',
+    youtubeId: 'Nx4bvwU0DqE',
+    creator: 'Ashish Pratap Singh · AlgoMaster (@ashishps_1)',
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'Course creator guide on structuring interview preparation step by step.',
+  }),
+  youtubeVideoRecord({
+    id: 'video-supp-15-patterns-recognition',
+    chapterNumber: 3,
+    lessonSlug: 'pattern-recognition',
+    markerSlot: null,
+    position: 0,
+    title: 'LeetCode was HARD until I Learned these 15 Patterns',
+    youtubeId: 'DjYZk8nrXVY',
+    creator: 'Ashish Pratap Singh · AlgoMaster (@ashishps_1)',
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'Overview of the 15 recurring coding interview patterns covered in Phases 1–7.',
+  }),
+  youtubeVideoRecord({
+    id: 'video-supp-how-to-start-beginner',
+    chapterNumber: 5,
+    lessonSlug: 'beginner-warmups-io-and-loops',
+    markerSlot: null,
+    position: 0,
+    title: 'How to Start Leetcode (as a beginner)',
+    youtubeId: 'Nx4bvwU0DqE',
+    creator: 'Ashish Pratap Singh · AlgoMaster (@ashishps_1)',
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'Starter roadmap on sequencing loops, strings, hashing, and recursion.',
   }),
 ];
 

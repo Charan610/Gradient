@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   getDsaLearnPreviewMode,
   isDsaLearnPreviewEnabled,
@@ -9,6 +10,7 @@ import {
 } from '@/lib/feature-flags';
 
 export function useDsaLearnPreviewFlag() {
+  const pathname = usePathname();
   const [enabled, setEnabled] = useState<boolean>(() => readDsaLearnEnvDefault());
   const [mode, setMode] = useState<ReturnType<typeof getDsaLearnPreviewMode>>(() =>
     readDsaLearnEnvDefault() ? 'env_on' : 'env_off'
@@ -23,12 +25,14 @@ export function useDsaLearnPreviewFlag() {
     window.addEventListener('gradient-feature-flags', sync);
     window.addEventListener('storage', sync);
     window.addEventListener('focus', sync);
+    window.addEventListener('popstate', sync);
     return () => {
       window.removeEventListener('gradient-feature-flags', sync);
       window.removeEventListener('storage', sync);
       window.removeEventListener('focus', sync);
+      window.removeEventListener('popstate', sync);
     };
-  }, []);
+  }, [pathname]);
 
   return {
     enabled,

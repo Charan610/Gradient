@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Greedy Exchange Argument &amp; Farthest Reachable Envelope</title>
+  <desc id="svg-desc">Array showing reachable jump frontier expanding monotonically without backtracking.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 26 · GREEDY ALGORITHMS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Greedy Choice Property: Never Worse Than Any Alternative</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="44" y="134" width="88" height="46" rx="7" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.8" />
+  <text x="88" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#A54C35">2</text>
+  <text x="88" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="140" y="134" width="88" height="46" rx="7" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.8" />
+  <text x="184" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#A54C35">3</text>
+  <text x="184" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="236" y="134" width="88" height="46" rx="7" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.8" />
+  <text x="280" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="280" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="332" y="134" width="88" height="46" rx="7" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.8" />
+  <text x="376" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="376" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="428" y="134" width="88" height="46" rx="7" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.8" />
+  <text x="472" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#A54C35">4</text>
+  <text x="472" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="524" y="134" width="88" height="46" rx="7" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.8" />
+  <text x="568" y="162" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">0</text>
+  <text x="568" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#655D53">[5]</text>
+  <text x="44" y="108" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#A54C35">JUMP GAME FRONTIER: maxReach = max(maxReach, i + nums[i])</text>
+       <text x="88" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#A54C35">i=0 -> reach 2</text>
+       <text x="200" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#5E6B4F">i=1 -> reach 4!</text>
+       <text x="472" y="218" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#A54C35">dest [4] reached</text>
+  <rect x="44" y="248" width="764" height="134" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="58" y="274" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">TWO WAYS TO VERIFY GREEDY CORRECTNESS (VS. DYNAMIC PROGRAMMING)</text>
+  <text x="58" y="300" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">1. Exchange Argument: swapping greedy choice preserves or improves optimum.</text>
+  <text x="58" y="320" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">2. Counterexample Test: test equal items, gaps, and late rewards! If greedy fails -&gt; DP.</text>
+</svg>

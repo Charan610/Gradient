@@ -103,7 +103,7 @@ export const CH31_38_LESSONS: readonly DsaLearnLesson[] = [
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch31-dp1d-invariant',
@@ -311,12 +311,13 @@ def num_decodings(s: str) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('knapsack-dp'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch32-knapsack-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch32-knap-intuition',
         numberLabel: '32.1',
+        diagramId: 'diagram-ch32-knapsack-dp',
         heading: 'Core Idea: Capacity Loops Determine Reuse vs. Uniqueness',
         paragraphs: [
           'In capacity/budget DP, you have a set of items (weights, costs, or coin denominations) and a target total `W`. For each item `i`, you decide whether to skip it (`dp[i - 1][c]`) or take it (`val[i] + dp[?][c - w[i]]`). That single question mark—whether taking item `i` looks back to row `i - 1` (each item usable at most ONCE: 0/1 Knapsack) or stays on row `i` (unlimited copies allowed: Unbounded Knapsack)—controls everything.',
@@ -641,12 +642,13 @@ def coin_change_min(coins: list[int], amount: int) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('state-machine-dp'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch33-state-machine-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch33-sm-intuition',
         numberLabel: '33.1',
+        diagramId: 'diagram-ch33-state-machine-dp',
         heading: 'Core Idea: Turn Implicit Rules Into Explicit State Nodes',
         paragraphs: [
           'Suppose you want to maximize profit trading a stock over days `0..n-1` with a 1-day cooldown after selling (Best Time to Buy and Sell Stock with Cooldown). Writing a single `dp[i]` fails because whether you are allowed to BUY on day `i` depends on whether you are currently holding a share OR just sold on day `i - 1`!',
@@ -720,7 +722,7 @@ def coin_change_min(coins: list[int], amount: int) -> int:
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch33-sm-invariant',
@@ -945,12 +947,13 @@ def max_profit_with_fee(prices: list[int], fee: int) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('lis-dp'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch34-lis-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch34-lis-intuition',
         numberLabel: '34.1',
+        diagramId: 'diagram-ch34-lis-dp',
         heading: 'Core Idea: Ending-Value DP vs. Optimal Minimum Tails',
         paragraphs: [
           'The Longest Increasing Subsequence (LIS) asks for the longest (not necessarily contiguous) subsequence of `nums` whose elements strictly increase. The natural `O(n^2)` DP defines `dp[i]` as the length of the LIS ENDING AT index `i`, checking every `j < i` with `nums[j] < nums[i]` so `dp[i] = max(dp[i], dp[j] + 1)`.',
@@ -1025,7 +1028,7 @@ def max_profit_with_fee(prices: list[int], fee: int) -> int:
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch34-lis-invariant',
@@ -1578,12 +1581,13 @@ def num_distinct(s: str, t: str) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('grid-dp'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch36-grid-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch36-grid-intuition',
         numberLabel: '36.1',
+        diagramId: 'diagram-ch36-grid-dp',
         heading: 'Core Idea: Grids Restricted to Right/Down Moves Form Acyclic DAGs',
         paragraphs: [
           'When movement in an `m x n` grid is restricted to right `(r, c + 1)` and down `(r + 1, c)` (or diagonal-right/down), every cell depends strictly on previously computed top and left neighbors—no cycles can ever form. That means row-major forward iteration cleanly computes path counts (`Unique Paths`), minimum path costs (`Min Path Sum`), and geometric shapes (`Maximal Square`).',
@@ -1649,7 +1653,7 @@ def num_distinct(s: str, t: str) -> int:
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch36-grid-invariant',
@@ -1921,12 +1925,13 @@ def calculate_minimum_hp(dungeon: list[list[int]]) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('interval-and-partition-dp'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch37-interval-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch37-int-intuition',
         numberLabel: '37.1',
+        diagramId: 'diagram-ch37-interval-dp',
         heading: 'Core Idea: Solve Shorter Subranges Before Merging Wider Ones',
         paragraphs: [
           'In linear 1D DP, `dp[i]` builds left-to-right from `i - 1`. In Interval DP, `dp[l][r]` represents the optimal value over subarray `[l..r]`, and computing `dp[l][r]` splits `[l..r]` at every intermediate pivot `k` into `[l..k]` and `[k..r]` (or `[l..k-1]` and `[k+1..r]`). Because `[l..k]` is strictly shorter than `[l..r]`, you MUST compute intervals in **increasing length `len = 1, 2, ..., n`** (or `l` descending from `n - 1` down to `0`, `r` ascending from `l` to `n - 1`).',
@@ -1996,7 +2001,7 @@ def calculate_minimum_hp(dungeon: list[list[int]]) -> int:
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch37-int-invariant',
@@ -2255,12 +2260,13 @@ def max_score_difference(piles: list[int]) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('advanced-dp-tree-bitmask-digit-probability'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch38-tree-bitmask-dp'],
     labId: 'dp-table',
     sections: [
       {
         id: 'ch38-advdp-intuition',
         numberLabel: '38.1',
+        diagramId: 'diagram-ch38-tree-bitmask-dp',
         heading: 'Core Idea: Encoding Structured States Beyond Flat Indices',
         paragraphs: [
           'When subproblems do not live neatly along a 1D array or 2D string, DP generalizes effortlessly by changing what the state indexes represent: (1) **Tree & Rerooting DP** aggregates child subtree states bottom-up in postorder DFS and optionally pushes parent contributions top-down in a second pass; (2) **Bitmask DP** compresses visited subsets (`n <= 20`) into a single integer mask `0..(1 << n) - 1`; (3) **Digit DP** walks digits left-to-right carrying a `tight` upper-bound flag; and (4) **Probability / Expected Value DP** multiplies transition probabilities `p * dp[next]` or solves `E[u] = 1 + sum(p * E[v])`.',
@@ -2331,7 +2337,7 @@ def max_score_difference(piles: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'dp-table',
+        labPresetId: 'knapsack-01',
       },
       {
         id: 'ch38-advdp-invariant',

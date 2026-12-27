@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {readDsaLearnEnvDefault} from '@/lib/feature-flags';
 import {BrandMark} from '@/components/ui/BrandMark';
 import {FirstProgramDemo} from '@/components/learn/FirstProgramDemo';
 import {MarketingNav} from '@/components/marketing/MarketingNav';
@@ -14,6 +15,7 @@ const questions = [
 ];
 
 export default function HomePage() {
+  const showDsaLearn = readDsaLearnEnvDefault();
   return <div className={styles.home}>
     <a className={styles.skip} href="#main">Skip to content</a>
     <MarketingNav/>
@@ -36,9 +38,10 @@ export default function HomePage() {
 
       <section id="curriculum" className={styles.section} aria-labelledby="curriculum-heading">
         <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>The learning path</span><h2 id="curriculum-heading" className={styles['heading-2']}>Build from the basics.</h2></div><p>Start with programming fundamentals, then practise algorithms and build a project.</p></div>
-        <div className={styles.courses}>
+        <div className={showDsaLearn ? styles.courses : `${styles.courses} ${styles.coursesTwo}`}>
           <Link href="/app/subjects/cpp" className={styles.course}><div className={styles.courseTop}><span className={styles.eyebrow}>01 / Start here</span><span aria-hidden="true">↗</span></div><span className={styles.courseSymbol} aria-hidden="true">C++</span><h3 className={styles['heading-4']}>C++ Foundations</h3><p>Start with hello, world. Learn the language through programs you can test and explain.</p><span className={styles.courseMeta}>30 guided lessons <span>View course <span aria-hidden="true">↗</span></span></span></Link>
-          <Link href="/app/subjects/dsa" className={styles.course}><div className={styles.courseTop}><span className={styles.eyebrow}>02 / Keep building</span><span aria-hidden="true">↗</span></div><span className={`${styles.courseSymbol} ${styles.dsaSymbol}`} aria-hidden="true">[ → ]</span><h3 className={styles['heading-4']}>Data structures &amp; algorithms</h3><p>Learn a pattern, solve a problem and revisit it later to check your understanding.</p><span className={styles.courseMeta}>37 patterns <span>View course <span aria-hidden="true">↗</span></span></span></Link>
+          <Link href="/app/subjects/dsa" className={styles.course}><div className={styles.courseTop}><span className={styles.eyebrow}>02 / Practice tracker</span><span aria-hidden="true">↗</span></div><span className={`${styles.courseSymbol} ${styles.dsaSymbol}`} aria-hidden="true">[ → ]</span><h3 className={styles['heading-4']}>Data structures &amp; algorithms</h3><p>Learn a pattern, solve a problem and revisit it later to check your understanding.</p><span className={styles.courseMeta}>37 patterns · 300 problems <span>View practice <span aria-hidden="true">↗</span></span></span></Link>
+          {showDsaLearn && <Link href="/app/subjects/dsa/learn" className={styles.course}><div className={styles.courseTop}><span className={styles.eyebrow}>03 / Interactive DSA course</span><span aria-hidden="true">↗</span></div><span className={`${styles.courseSymbol} ${styles.dsaLearnSymbol}`} aria-hidden="true">{'{ ↗ }'}</span><h3 className={styles['heading-4']}>DSA Learn Course</h3><p>Structured 44-chapter curriculum with AlgoMaster video walkthroughs, visual diagrams, interactive trace labs and guided drills.</p><span className={styles.courseMeta}>44 chapters · 11 phases <span>Open DSA Learn <span aria-hidden="true">↗</span></span></span></Link>}
         </div>
         <div className={styles.roadmap}><p><span>Beyond the guided courses</span> Practise SQL, explore computer science and build APIs with FastAPI or Spring Boot.</p><Link href="/explore">Explore the roadmap <span aria-hidden="true">↗</span></Link></div>
       </section>

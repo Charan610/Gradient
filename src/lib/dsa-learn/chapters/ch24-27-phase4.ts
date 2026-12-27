@@ -699,12 +699,13 @@ def min_meeting_rooms(intervals: list[list[int]]) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('greedy-algorithms'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch26-greedy-choice'],
     labId: 'greedy',
     sections: [
       {
         id: 'greedy-intuition',
         numberLabel: '26.1',
+        diagramId: 'diagram-ch26-greedy-choice',
         heading: 'Core Idea: Committing Locally Without Backtracking',
         paragraphs: [
           'A **Greedy Algorithm** constructs a global solution step by step, always committing to the choice that looks best *right now* without ever revising past decisions or exploring alternative branches. When valid, greedy solutions beat Dynamic Programming dramatically—often running in O(n) or O(n log n) time and O(1) space.',

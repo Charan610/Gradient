@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">LIFO Stack Operations &amp; Bracket Matching Trace</title>
+  <desc id="svg-desc">Stack pushing open delimiters and popping on matching close delimiters to maintain nested balance in O(n).</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 18 · STACK FUNDAMENTALS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Last-In First-Out (LIFO): Most Recent Open Context Closes First</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="36" y="94" width="340" height="286" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="50" y="120" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">LIFO STACK GROWTH ON &quot;({[]})&quot;</text>
+  <text x="50" y="146" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Push &quot;(&quot; -&gt; stack: [ ( ]</text>
+  <text x="50" y="166" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Push &quot;{&quot; -&gt; stack: [ (, { ]</text>
+  <text x="50" y="186" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Push &quot;[&quot; -&gt; stack: [ (, {, [ ]</text>
+  <text x="50" y="206" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">See  &quot;]&quot; -&gt; matches top &quot;[&quot; -&gt; pop!</text>
+  <text x="50" y="226" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">See  &quot;}&quot; -&gt; matches top &quot;{&quot; -&gt; pop!</text>
+  <text x="50" y="246" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">See  &quot;)&quot; -&gt; matches top &quot;(&quot; -&gt; pop!</text>
+  <text x="50" y="266" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">End: stack.isEmpty() == true -&gt; VALID</text>
+  <rect x="400" y="94" width="408" height="134" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="414" y="120" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">ALL O(1) PRIMITIVES</text>
+  <text x="414" y="146" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">push(x): add to top -&gt; O(1)</text>
+  <text x="414" y="166" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">pop(): remove top -&gt; O(1)   (check !isEmpty)</text>
+  <text x="414" y="186" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">peek(): read top -&gt; O(1)   (use ArrayDeque in Java)</text>
+  <rect x="400" y="246" width="408" height="134" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="414" y="272" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">THREE STACK PITFALLS TO AVOID</text>
+  <text x="414" y="298" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Calling pop()/peek() on an empty stack (check first!)</text>
+  <text x="414" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Returning true at end without stack.isEmpty() check</text>
+  <text x="414" y="338" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Using legacy java.util.Stack instead of ArrayDeque</text>
+</svg>

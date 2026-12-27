@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import type { DsaCodeLanguage, DsaLanguageRefresherTrack } from '@/lib/dsa-learn/manifest-schema';
+import { renderInlineRichText } from './inlineRichText';
 import styles from './LanguageRefresherPanel.module.scss';
 
 export interface LanguageRefresherPanelProps {
@@ -19,6 +20,12 @@ export function LanguageRefresherPanel({
   const initial = tracks.find(t => t.id === activeLanguage)?.id ?? tracks[0]?.id ?? 'java';
   const [viewedLang, setViewedLang] = useState<DsaCodeLanguage>(initial);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (tracks.some(t => t.id === activeLanguage)) {
+      setViewedLang(activeLanguage);
+    }
+  }, [activeLanguage, tracks]);
 
   const activeTrack = tracks.find(t => t.id === viewedLang) ?? tracks[0];
   if (!activeTrack) return null;
@@ -63,7 +70,7 @@ export function LanguageRefresherPanel({
       </div>
 
       <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink-secondary)' }}>
-        {activeTrack.summary}
+        {renderInlineRichText(activeTrack.summary)}
       </p>
 
       <div className={styles.grid}>
@@ -71,7 +78,7 @@ export function LanguageRefresherPanel({
           <h4>Key Collections &amp; Standard Library Idioms</h4>
           <ul>
             {activeTrack.collectionsCheatSheet.map((item, idx) => (
-              <li key={idx}>{item}</li>
+              <li key={idx}>{renderInlineRichText(item)}</li>
             ))}
           </ul>
         </div>
@@ -79,7 +86,7 @@ export function LanguageRefresherPanel({
           <h4>Common Interview Pitfalls in {activeTrack.label}</h4>
           <ul>
             {activeTrack.syntaxNotes.map((item, idx) => (
-              <li key={idx}>{item}</li>
+              <li key={idx}>{renderInlineRichText(item)}</li>
             ))}
           </ul>
         </div>
@@ -87,7 +94,7 @@ export function LanguageRefresherPanel({
 
       <div className={styles.codeWrap}>
         <div className={styles.codeHead}>
-          <span>{activeTrack.label} Interview Starter &amp; Collections Example · {activeTrack.complexityNote}</span>
+          <span>{activeTrack.label} Interview Starter &amp; Collections Example · {renderInlineRichText(activeTrack.complexityNote)}</span>
           <button type="button" className="buttonSecondary" onClick={() => void copyCode()}>
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
             {copied ? 'Copied' : 'Copy snippet'}

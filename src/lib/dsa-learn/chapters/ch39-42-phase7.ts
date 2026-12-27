@@ -13,6 +13,7 @@ interface Topic {
   trap: string;
   java: string;
   cpp: string;
+  python?: string;
   question: string;
   answer: string;
   why: string;
@@ -39,7 +40,8 @@ function topic(t: Topic) {
         paragraphs: [t.cost], callouts: [{kind:'warning',title:'Boundary check',body:t.trap}],
         codeBlocks: {
           java: {filename:'Main.java',code:'import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n'+t.java+'\n  }\n}'},
-          cpp: {filename:'main.cpp',code:'#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <utility>\nusing namespace std;\nint main() {\n'+t.cpp+'\n}'}
+          cpp: {filename:'main.cpp',code:'#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <utility>\nusing namespace std;\nint main() {\n'+t.cpp+'\n}'},
+          ...(t.python ? { python: { filename: 'main.py', code: t.python } } : {})
         } }
     ],
     recallQuestions: [
@@ -52,7 +54,7 @@ function topic(t: Topic) {
 
 export const CH39_42_LESSONS = [
   topic({
-    chapter:39, goal:'Count lattice points on a closed line segment.',
+    chapter:39, diagramId:'diagram-ch39-math-sieve', goal:'Count lattice points on a closed line segment.',
     idea:'A lattice point has integer coordinates. From (1,2) to (13,10) the displacement is (12,8). To take equal integer steps, the number of steps must divide both changes. Euclid’s algorithm finds the largest such divisor by replacing a pair with the divisor and remainder.',
     alternatives:[
       'For repeated cycles use lcm(a,b) = |a / gcd(a,b) × b| for positive periods. Divide first to reduce overflow risk.',
@@ -70,6 +72,10 @@ export const CH39_42_LESSONS = [
     cpp:`  long long a = 12, b = 8;
   while (b) { auto r = a % b; a = b; b = r; }
   cout << a + 1;`,
+    python:`a, b = abs(13 - 1), abs(10 - 2)
+while b:
+    a, b = b, a % b
+print(a + 1)`,
     question:'How many points lie between (2,7) and (2,3), inclusive?',answer:'Five.',why:'gcd(0,4) is 4. Four unit steps visit five points.'
   }),
   topic({
@@ -102,6 +108,16 @@ export const CH39_42_LESSONS = [
     p[i]=j;
   }
   for (int x:p) cout << x << " ";`,
+    python:`s = "aabaaab"
+p = [0] * len(s)
+j = 0
+for i in range(1, len(s)):
+    while j > 0 and s[i] != s[j]:
+        j = p[j - 1]
+    if s[i] == s[j]:
+        j += 1
+    p[i] = j
+print(p)`,
     question:'Where does aaa occur in aaaa?',answer:'At indices 0 and 1.',why:'The border aa survives the first match, so one more a completes the next match.'
   }),
   topic({
@@ -131,10 +147,27 @@ export const CH39_42_LESSONS = [
   int sum=0;
   for (int j=5; j>0; j-=j&-j) sum+=bit[j];
   cout << sum;`,
+    python:`a = [3, 1, 4, 1, 5]
+bit = [0] * 6
+for i in range(1, 6):
+    j = i
+    while j <= 5:
+        bit[j] += a[i - 1]
+        j += j & -j
+j = 3
+while j <= 5:
+    bit[j] += 2
+    j += j & -j
+total = 0
+j = 5
+while j > 0:
+    total += bit[j]
+    j -= j & -j
+print(total)`,
     question:'Which blocks form prefix 7?',answer:'[7,7], [5,6] and [1,4].',why:'Clearing one low bit at a time gives 7 → 6 → 4 → 0.'
   }),
   topic({
-    chapter:42, goal:'Measure the union of overlapping time intervals.',
+    chapter:42, diagramId:'diagram-ch42-sweep-line', goal:'Measure the union of overlapping time intervals.',
     idea:'A sweep visits only coordinates where coverage changes. Convert a start to +1 and an end to −1. Between consecutive event coordinates, the count of active intervals stays constant.',
     alternatives:[
       'For a skyline, maintain a multiset of heights and report a change of maximum after processing all events at a coordinate. Duplicate heights need separate counts.',
@@ -168,6 +201,18 @@ export const CH39_42_LESSONS = [
     prev=x;
   }
   cout << total;`,
+    python:`events = []
+for s, e in [(1, 4), (2, 5), (5, 7)]:
+    events.append((s, 1))
+    events.append((e, -1))
+events.sort()
+total = prev = active = 0
+for x, d in events:
+    if active > 0:
+        total += x - prev
+    active += d
+    prev = x
+print(total)`,
     question:'How much time has at least two active intervals?',answer:'Two units.',why:'Only [2,4) has active ≥ 2. Change the width test to active ≥ 2.'
   })
 ];

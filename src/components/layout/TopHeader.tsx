@@ -8,6 +8,7 @@ import {
   Search,
   Compass,
   BookOpen,
+  Layers,
   BarChart2,
   Briefcase,
   Map,
@@ -20,8 +21,9 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { useTheme } from '@/components/context/ThemeContext';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 
-import { workspaceGroup } from './workspace-navigation';
+import { WORKSPACE_NAV, workspaceGroup } from './workspace-navigation';
 import styles from './TopHeader.module.scss';
 
 const CommandPalette = React.lazy(async () => {
@@ -34,12 +36,12 @@ interface TopHeaderProps {
   semester?: string;
 }
 
-const PRIMARY_TABS = [
-  { label: 'Today', href: '/app/today', group: 'home', icon: Compass },
-  { label: 'Learn', href: '/app/subjects', group: 'learn', icon: BookOpen },
-  { label: 'Progress', href: '/app/insights', group: 'progress', icon: BarChart2 },
-  { label: 'Career', href: '/app/career', group: 'career', icon: Briefcase },
-] as const;
+const TAB_ICONS = [Compass, BookOpen, Layers, BarChart2, Briefcase] as const;
+
+const PRIMARY_TABS = WORKSPACE_NAV.map((item, idx) => ({
+  ...item,
+  icon: TAB_ICONS[idx],
+}));
 
 export function TopHeader({
   userAlias = 'Student Engineer',
@@ -48,7 +50,9 @@ export function TopHeader({
   const pathname = usePathname();
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const { enabled: dsaLearnEnabled } = useDsaLearnPreviewFlag();
   const { theme, toggleTheme } = useTheme();
+  const visibleTabs = PRIMARY_TABS.filter(tab => tab.group !== 'dsa' || dsaLearnEnabled);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -106,7 +110,7 @@ export function TopHeader({
           {/* Top-Right Unified Capsule with Brand, Tabs (Home, Learn, Progress, Career) and 3-Line Menu */}
           <div className={styles.brandCapsule}>
             <nav className={styles.capsuleTabs} aria-label="Main navigation">
-              {PRIMARY_TABS.map(tab => {
+              {visibleTabs.map(tab => {
                 const Icon = tab.icon;
                 const isActive = currentGroup === tab.group;
                 return (
@@ -153,7 +157,7 @@ export function TopHeader({
 
               {/* Core Tabs: Home, Learn, Progress, Career */}
               <div className={styles.dropdownSectionLabel}>Workspace</div>
-              {PRIMARY_TABS.map(tab => {
+              {visibleTabs.map(tab => {
                 const Icon = tab.icon;
                 const isActive = currentGroup === tab.group;
                 return (
@@ -162,9 +166,10 @@ export function TopHeader({
                     href={tab.href}
                     onClick={() => setMenuOpen(false)}
                     role="menuitem"
+                    aria-current={isActive ? 'page' : undefined}
                     className={clsx(styles.dropdownItem, isActive && styles.activeDropdownItem)}
                   >
-                    <Icon size={15} />
+                    <Icon size={15} aria-hidden="true" />
                     <span>{tab.label}</span>
                   </Link>
                 );
@@ -173,27 +178,33 @@ export function TopHeader({
               <div className={styles.menuDivider} aria-hidden="true" />
 
               <div className={styles.dropdownSectionLabel}>Curriculum & Projects</div>
+              {dsaLearnEnabled && (
+                <Link prefetch={false} href="/app/subjects/dsa/learn?view=roadmap" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
+                  <Layers size={15} aria-hidden="true" />
+                  <span>DSA Roadmap (44 Chapters)</span>
+                </Link>
+              )}
               <Link prefetch={false} href="/app/roadmap" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
-                <Map size={15} />
+                <Map size={15} aria-hidden="true" />
                 <span>Roadmap</span>
               </Link>
               <Link prefetch={false} href="/app/review" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
-                <RotateCcw size={15} />
+                <RotateCcw size={15} aria-hidden="true" />
                 <span>Practice Recall</span>
               </Link>
               <Link prefetch={false} href="/app/projects" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
-                <FolderGit2 size={15} />
+                <FolderGit2 size={15} aria-hidden="true" />
                 <span>Projects</span>
               </Link>
               <Link prefetch={false} href="/app/resources" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
-                <Library size={15} />
+                <Library size={15} aria-hidden="true" />
                 <span>Resources</span>
               </Link>
 
               <div className={styles.menuDivider} aria-hidden="true" />
 
               <Link prefetch={false} href="/app/settings" onClick={() => setMenuOpen(false)} role="menuitem" className={styles.dropdownItem}>
-                <Settings size={15} />
+                <Settings size={15} aria-hidden="true" />
                 <span>Profile & settings</span>
               </Link>
 
@@ -206,7 +217,7 @@ export function TopHeader({
                 }}
                 role="menuitem"
               >
-                {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+                {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
                 <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
               </button>
 
@@ -219,7 +230,7 @@ export function TopHeader({
                 }}
                 role="menuitem"
               >
-                <Search size={15} />
+                <Search size={15} aria-hidden="true" />
                 <span>Quick search (⌘K)</span>
               </button>
             </div>

@@ -723,12 +723,13 @@ def find_kth_largest(nums: list[int], k: int) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('binary-tree-traversals'),
     videoIds: ['video-marker-22-1', 'video-supp-level-order-traversal'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch22-tree-traversals'],
     labId: 'binary-tree',
     sections: [
       {
         id: 'bt-trav-intuition',
         numberLabel: '22.1',
+        diagramId: 'diagram-ch22-tree-traversals',
         heading: 'Core Idea: Top-Down Context Passing vs Bottom-Up Subtree Aggregation',
         paragraphs: [
           'Every binary tree algorithm walks nodes using one of two philosophies. **Depth-First Search (DFS)** plunges down branches before backtracking, appearing in three visit orders relative to `left` and `right`: Preorder (`root, left, right` — serializing/copying or passing constraints top-down), Inorder (`left, root, right` — sorted order in BSTs), and Postorder (`left, right, root` — aggregating child heights, sizes, or validity bottom-up before deciding at `root`).',

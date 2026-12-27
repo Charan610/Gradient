@@ -106,7 +106,7 @@ export const CH11_16_LESSONS: readonly DsaLearnLesson[] = [
             },
           ],
         },
-        labPresetId: 'prefix-sum',
+        labPresetId: 'range-query-default',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -475,7 +475,7 @@ def apply_range_adds(n: int, updates: list[list[int]]) -> list[int]:
             },
           ],
         },
-        labPresetId: 'kadane',
+        labPresetId: 'kadane-classic',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -805,7 +805,7 @@ def max_product(nums: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'binary-search',
+        labPresetId: 'bs-found',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -1193,7 +1193,7 @@ def min_eating_speed(piles: list[int], h: int) -> int:
             },
           ],
         },
-        labPresetId: 'cyclic-sort',
+        labPresetId: 'cyclic-1-to-n',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -1553,7 +1553,7 @@ def first_missing_positive(nums: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'bit-manipulation',
+        labPresetId: 'xor-single-number',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -1903,7 +1903,7 @@ def subsets_bitmask(nums: list[int]) -> list[list[int]]:
             },
           ],
         },
-        labPresetId: 'matrix-traversal',
+        labPresetId: 'spiral-3x3',
       },
       {
         id: 'why-it-works-and-complexity',

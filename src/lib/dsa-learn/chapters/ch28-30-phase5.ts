@@ -22,12 +22,13 @@ export const CH28_30_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('graph-representations'),
     videoIds: ['video-marker-28-1'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch28-graph-bfs-dfs'],
     labId: 'graph-traversal',
     sections: [
       {
         id: 'ch28-rep-intuition',
         numberLabel: '28.1.1',
+        diagramId: 'diagram-ch28-graph-bfs-dfs',
         heading: 'Core Idea: Modeling Vertices, Edges, and Directionality',
         paragraphs: [
           'A graph G = (V, E) models pairwise relationships between V vertices (nodes) connected by E edges. Unlike trees, graphs can contain cycles, disconnected components, self-loops, weighted transitions, and one-way (directed) or two-way (undirected) connections.',
@@ -763,12 +764,13 @@ def is_bipartite(graph: list[list[int]]) -> bool:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('topological-sort'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch28-topological-sort'],
     labId: 'graph-traversal',
     sections: [
       {
         id: 'ch28-topo-intuition',
         numberLabel: '28.3.1',
+        diagramId: 'diagram-ch28-topological-sort',
         heading: 'Core Idea: Dependency-Free Ordering on a DAG',
         paragraphs: [
           'Whenever tasks, courses, or build targets have directed prerequisites `u -> v` ("finish `u` before starting `v`"), we want a linear ordering `[x_0, x_1, ..., x_{n-1}]` where every directed edge points strictly left-to-right. Such an ordering exists if and only if the directed graph is a Directed Acyclic Graph (DAG).',
@@ -1450,12 +1452,13 @@ int main() {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('shortest-paths-dijkstra-bellman-ford'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch29-shortest-paths'],
     labId: 'shortest-path',
     sections: [
       {
         id: 'ch29-sp-intuition',
         numberLabel: '29.2.1',
+        diagramId: 'diagram-ch29-shortest-paths',
         heading: 'Core Idea: Weighted Edge Relaxation & Optimal Selection Order',
         paragraphs: [
           'Standard BFS assumes every edge costs 1, so hop count equals path cost. Once edges carry arbitrary weights `w(u, v)`, a 3-hop path of total weight `4` can beat a 1-hop direct edge of weight `10`. Every weighted shortest-path algorithm maintains tentative distances `dist[v]` initialized to `INF` (`dist[source] = 0`) and applies edge relaxation: if `dist[u] + w < dist[v]`, update `dist[v] = dist[u] + w`.',
@@ -1872,12 +1875,13 @@ def zero_one_bfs(n: int, adj: list[list[tuple[int, int]]], src: int) -> list[int
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('minimum-spanning-trees'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch29-shortest-paths'],
     labId: 'shortest-path',
     sections: [
       {
         id: 'ch29-mst-intuition',
         numberLabel: '29.3.1',
+        diagramId: 'diagram-ch29-shortest-paths',
         heading: 'Core Idea: Connecting All Vertices With Zero Cycles and Minimum Weight',
         paragraphs: [
           'A Spanning Tree of an undirected, connected graph with V vertices is an acyclic subgraph connecting all V vertices using exactly V - 1 edges. A Minimum Spanning Tree (MST) minimizes the SUM of those V - 1 edge weights—different from Shortest Path Trees, which minimize distance from one source!',
@@ -2252,12 +2256,13 @@ def prim_mst(n: int, adj: list[list[tuple[int, int]]]) -> int:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('advanced-graphs'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch30-advanced-graphs'],
     labId: 'shortest-path',
     sections: [
       {
         id: 'ch30-adv-intuition',
         numberLabel: '30.1',
+        diagramId: 'diagram-ch30-advanced-graphs',
         heading: 'Core Idea: Structural Decomposition & All-Pairs Paths',
         paragraphs: [
           'Phase 5 concludes with specialized graph theorems that appear in hard interviews and systems problems. Eulerian trails (Hierholzer) walk EVERY EDGE once in O(V + E), contrasting starkly with Hamiltonian paths that visit EVERY VERTEX once and require exponential O(n^2 * 2^n) bitmask DP or backtracking.',

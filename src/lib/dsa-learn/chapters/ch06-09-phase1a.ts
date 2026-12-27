@@ -103,7 +103,7 @@ export const CH06_09_LESSONS: readonly DsaLearnLesson[] = [
             },
           ],
         },
-        labPresetId: 'arrays-hashing',
+        labPresetId: 'two-sum-classic',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -455,7 +455,7 @@ def majority_element(nums: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'arrays-hashing',
+        labPresetId: 'two-sum-skip-self',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -824,7 +824,7 @@ def longest_consecutive(nums: list[int]) -> int:
             },
           ],
         },
-        labPresetId: 'sorting',
+        labPresetId: 'counting-sort',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -1092,12 +1092,13 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
     optional: true,
     officialRefUrl: officialAlgoMasterUrl('classical-and-hybrid-sorting'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch08-classical-sorts'],
     labId: 'sorting',
     sections: [
       {
         id: 'intuition-and-basics',
         numberLabel: '8.7',
+        diagramId: 'diagram-ch08-classical-sorts',
         heading: 'Core Idea: From Elementary O(n^2) Sorts to Radix, Timsort & External Runs',
         paragraphs: [
           'Why learn Insertion, Bubble, Selection, and Shell Sort when standard libraries sort in O(n log n)? Because elementary algorithms illuminate fundamental trade-offs—adaptivity to pre-sorted data, swap budget minimization, stability, and cache friendliness—that modern hybrid sorters directly exploit under the hood.',
@@ -1183,7 +1184,7 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
             },
           ],
         },
-        labPresetId: 'sorting',
+        labPresetId: 'insertion-sort',
       },
       {
         id: 'why-it-works-and-complexity',
@@ -1515,7 +1516,7 @@ def radix_sort_non_negative(nums: list[int]) -> list[int]:
             },
           ],
         },
-        labPresetId: 'two-pointers',
+        labPresetId: 'sorted-two-sum-10',
       },
       {
         id: 'why-it-works-and-complexity',

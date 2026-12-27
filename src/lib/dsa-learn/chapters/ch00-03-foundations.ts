@@ -16,9 +16,9 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
     chapterNumber: 0,
     phaseId: 'welcome',
     orderInChapter: 1,
-    title: 'Welcome to Gradient DSA Learn',
+    title: 'Welcome to the DSA Course',
     subtitle:
-      'How the three-column reader, personal notes, spaced recall, interactive state labs, and honest offline downloads work together as one study system.',
+      'Master data structures and algorithms systematically across 44 pattern-focused chapters with video walkthroughs, visual diagrams, interactive trace labs, and 668 curated problems.',
     type: 'concept',
     priority: 'core',
     optional: false,
@@ -29,10 +29,10 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
       {
         id: 'three-column-reader-workflow',
         numberLabel: '00.1',
-        heading: 'How Gradient’s Three-Column Workspace Is Organized',
+        heading: 'How to Master Coding Interviews with Pattern Thinking',
         paragraphs: [
-          'Most algorithm courses fail learners not because the explanations are short, but because reading, tracing, practicing, and reviewing live in separate tabs with zero memory of what confused you last Tuesday. Gradient DSA Learn unifies all four stages inside a single structured workspace across Chapters 00 through 43.',
-          'The left rail maps your position across 11 phases so you always know what is mandatory core material versus optional preparation. The center reader walks through intuition, recognition signals, worked execution traces, invariants, complexity tradeoffs, edge cases, and multi-language reference templates. The right study rail keeps your lesson notes, active-recall checks, revision points, and chapter exercises tethered directly to the concept you are studying.',
+          'Most programmers struggle with LeetCode-style interviews not because they lack syntax knowledge, but because solving random problems from memory breaks down the moment an interviewer tweaks a constraint. This course follows a structured 11-phase progression—from complexity intuition and linear patterns through trees, graphs, greedy algorithms, dynamic programming, and interview execution.',
+          'Use the course sidebar on the left to move through Chapters 00–43 in sequence, track your progress and starred chapters, watch AlgoMaster video walkthroughs, inspect interactive visualizations and diagrams, compare multi-language solutions (Java, C++, Python), and solve exercises directly inline with personal notes and spaced recall.',
         ],
         callouts: [
           {
@@ -227,11 +227,12 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('community-and-workflow'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch00-roadmap'],
     sections: [
       {
         id: 'notes-stars-and-review-sync',
         numberLabel: '00.1',
+        diagramId: 'diagram-ch00-roadmap',
         heading: 'Syncing Lesson Notes & Stars into Your Review Loop',
         paragraphs: [
           'Every bug you hit during practice is valuable diagnostic data—if you record why it happened while it is still fresh. Inside Gradient, lesson notes save automatically on your device and surface alongside your Review workflow so you do not have to re-read an entire 2,000-word chapter before an interview.',
@@ -324,11 +325,12 @@ export const CH00_03_LESSONS: readonly DsaLearnLesson[] = [
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('dsa-overview'),
     videoIds: ['vid-01-overview'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch01-dsa-pillars'],
     sections: [
       {
         id: 'data-structures-and-algorithms-defined',
         numberLabel: '01.1',
+        diagramId: 'diagram-ch01-dsa-pillars',
         heading: 'Core Idea: Organization Plus Transformation',
         paragraphs: [
           'A data structure is a physical memory arrangement paired with an operation contract—for example, placing integers side-by-side in an array for O(1) index arithmetic, or hashing keys into buckets for O(1) expected membership checks. An algorithm is a finite, deterministic sequence of transformations over that structure that preserves correctness invariants on every valid input.',
@@ -514,11 +516,12 @@ int main() {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('coding-interview-workflow'),
     videoIds: ['vid-01-workflow'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch01-upcec'],
     sections: [
       {
         id: 'anatomy-of-45-minute-round',
         numberLabel: '01.1',
+        diagramId: 'diagram-ch01-upcec',
         heading: 'The Five Stages of a 45-Minute Coding Loop',
         paragraphs: [
           'Strong candidates rarely rush to the keyboard in the first two minutes. Interviewers evaluate the entire problem-solving lifecycle: how you narrow an underspecified prompt, compare competing designs before committing, translate a chosen invariant into readable code, and catch your own bugs before hitting run.',
@@ -1105,11 +1108,12 @@ int main() {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('runtime-complexity-patterns'),
     videoIds: ['vid-02-runtime'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch02-complexity-cheat'],
     sections: [
       {
         id: 'addition-vs-multiplication-rules',
         numberLabel: '02.1',
+        diagramId: 'diagram-ch02-complexity-cheat',
         heading: 'Sequential Passes vs. Nested Loops',
         paragraphs: [
           'Two sequential blocks—such as building a frequency map in `O(n)` and then scanning an array of size `m` in `O(m)`—add their costs: `O(n + m)`. Only when one block executes *inside every iteration* of another block do their bounds multiply.',
@@ -1279,11 +1283,12 @@ int main() {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('memory-and-space-patterns'),
     videoIds: ['vid-02-memory'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch02-bigo'],
     sections: [
       {
         id: 'auxiliary-heap-vs-call-stack',
         numberLabel: '02.1',
+        diagramId: 'diagram-ch02-bigo',
         heading: 'Core Idea: Heap Structures vs. Call-Stack Depth',
         paragraphs: [
           'Space complexity measures the peak extra memory required at any instant during execution—not the cumulative bytes allocated and freed over time, and usually excluding the read-only input itself (called auxiliary space). Two distinct sources consume auxiliary memory: explicit heap structures (arrays, hash maps, DP matrices, BFS queues) and implicit call-stack frames pushed by recursive functions.',
@@ -1450,11 +1455,12 @@ int binarySearchRec(const std::vector<int>& nums, int lo, int hi, int target) {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('logarithmic-growth'),
     videoIds: ['vid-02-log'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch02-bigo'],
     sections: [
       {
         id: 'halving-and-doubling-intuition',
         numberLabel: '02.1',
+        diagramId: 'diagram-ch02-bigo',
         heading: 'Core Idea: Counting How Many Halvings Reach One',
         paragraphs: [
           'If `2^k = n`, then `log_2(n) = k`. Intuitively, `log_2(n)` answers: "Starting from `n`, how many times can I cut the remaining problem in half before reaching size `1`?" Conversely, starting from `1`, how many doublings reach `n`?',
@@ -1653,11 +1659,12 @@ int main() {
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('complexity-drills'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch02-complexity-cheat'],
     sections: [
       {
         id: 'drill-1-geometric-loop',
         numberLabel: '02.1',
+        diagramId: 'diagram-ch02-complexity-cheat',
         heading: 'Drill 1: Geometric Inner-Loop Operation Counter (Theta(n))',
         paragraphs: [
           'Suppose an outer loop doubles `i = 1, 2, 4, ... <= n`, and for each `i` an inner loop executes `i` constant-time operations. On first glance, candidates spot `log_2(n)` outer iterations and a maximum inner length of `n`, and falsely shout `O(n log n)`.',
@@ -2023,11 +2030,12 @@ def hanoi(n: int, src: str, dst: str, aux: str, moves: list[str]) -> None:
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('overview-of-data-structures'),
     videoIds: ['vid-03-ds-overview'],
-    diagramIds: [],
+    diagramIds: ['diagram-ch03-pattern-map'],
     sections: [
       {
         id: 'choosing-the-right-container',
         numberLabel: '03.1',
+        diagramId: 'diagram-ch03-pattern-map',
         heading: 'Core Idea: Every Container Optimizes a Specific Access Pattern',
         paragraphs: [
           'No single data structure wins across every operation. Contiguous arrays support instantaneous `O(1)` random index access (`base + i * stride`) and superior CPU cache locality, yet inserting in the middle forces `O(n)` element shifting. Linked lists splice pointers in `O(1)` once you hold a node reference, yet locating index `i` requires `O(n)` pointer chasing.',
@@ -2206,11 +2214,12 @@ print("Heap min:", min_heap[0])  # 2`,
     optional: false,
     officialRefUrl: officialAlgoMasterUrl('pattern-recognition'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch03-pattern-map'],
     sections: [
       {
         id: 'three-signal-classifier',
         numberLabel: '03.1',
+        diagramId: 'diagram-ch03-pattern-map',
         heading: 'Core Idea: Three Signals That Unmask Any Problem',
         paragraphs: [
           'Interviews deliberately wrap algorithmic patterns inside domain stories—server logs, mountain hikers, shipping containers, meeting rooms, or dependency packages. Experienced engineers do not scan for memorized problem titles; they classify prompts using three concrete signals: **(1) Input Shape**, **(2) Goal / Monotonicity**, and **(3) Constraint Scale `n`**.',

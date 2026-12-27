@@ -23,7 +23,7 @@ export const CH04_05_LESSONS: readonly DsaLearnLesson[] = [
     optional: true,
     officialRefUrl: officialAlgoMasterUrl('language-refresher'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch04-language-map'],
     languageOptions: [
       {
         id: 'java',
@@ -320,6 +320,7 @@ console.log(topWords(['tree', 'heap', 'tree', 'graph', 'heap', 'array']));`,
       {
         id: 'pick-one-language-guidance',
         numberLabel: '04.1',
+        diagramId: 'diagram-ch04-language-map',
         heading: 'Pick One Primary Interview Language and Stick With It',
         paragraphs: [
           'The biggest rookie mistake in coding interview preparation is switching languages every week—solving arrays in Python, linked lists in C++, and graphs in Java. In a 45-minute interview, muscle memory for your chosen language’s hash map, sorting comparator, deque, and heap frees your working memory to focus entirely on algorithmic invariants.',
@@ -408,11 +409,12 @@ console.log(topWords(['tree', 'heap', 'tree', 'graph', 'heap', 'array']));`,
     optional: true,
     officialRefUrl: officialAlgoMasterUrl('beginner-warmups-io-and-loops'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch05-beginner-warmup'],
     sections: [
       {
         id: 'guard-clauses-and-overflow-safe-math',
         numberLabel: '05.1',
+        diagramId: 'diagram-ch05-beginner-warmup',
         heading: 'Core Idea: Early Guards, Conditionals & Overflow-Safe Arithmetic',
         paragraphs: [
           'Before tackling sliding windows or graph traversals, every coder needs effortless command of control flow and integer edge cases. Clean conditionals use **early guard returns** at the top of a function—checking invalid bounds, negative inputs, or threshold disqualifiers first—so the main logic reads flatly instead of nesting four `if` statements deep.',
@@ -606,11 +608,12 @@ int main() {
     optional: true,
     officialRefUrl: officialAlgoMasterUrl('beginner-arrays-and-strings'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch06-arrays'],
     sections: [
       {
         id: 'linear-scans-and-in-place-compaction',
         numberLabel: '05.1',
+        diagramId: 'diagram-ch06-arrays',
         heading: 'Core Idea: Single-Pass State & In-Place Array Pointers',
         paragraphs: [
           'Most introductory array problems ask you to avoid sorting (`O(n log n)`) or extra copies (`O(n)`) by keeping lightweight state across one pass. Tracking `firstIndex` vs `lastIndex`, promoting `top1 -> top2` strictly when `x != top1`, scanning right-to-left with a running `suffixMax` for leaders, or maintaining `leftSum` alongside `totalSum` all execute in `O(n)` time and `O(1)` auxiliary space.',
@@ -805,11 +808,12 @@ def is_anagram_lower(s: str, t: str) -> bool:
     optional: true,
     officialRefUrl: officialAlgoMasterUrl('beginner-hashing-and-recursion'),
     videoIds: [],
-    diagramIds: [],
+    diagramIds: ['diagram-ch07-hashmap'],
     sections: [
       {
         id: 'hashmap-counting-and-hashset-membership',
         numberLabel: '05.1',
+        diagramId: 'diagram-ch07-hashmap',
         heading: 'Core Idea: Replacing Nested Scans with O(1) Sets & Maps',
         paragraphs: [
           'HashSets and HashMaps solve the single largest performance bottleneck in beginner loops: repeatedly checking "have I seen this value?" or "how many times did it appear?". Putting values into a `HashSet` drops membership tests (`distinct count`, `missing 0..n`, `array intersection/union`) from `O(n^2)` nested scans to `O(n)` expected time.',
