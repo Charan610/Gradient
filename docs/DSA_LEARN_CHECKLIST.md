@@ -105,10 +105,10 @@ There are 59 required lessons, 8 optional lessons, 300 mapped problems, 368 orig
 
 - Added the missing chapter 39–42 material and fixed the syntax error in the chapter 31–38 source.
 - Connected the course reader to the Next.js route, search, progress, exercises, media and generated indexes. The app fetches lesson bodies on demand.
-- Added offline reload, phase downloads from the lesson index, mobile toolbar improvements, chapter navigation and practice anchors.
+- Added offline reload (`offline.js` cache-bypass navigation + `DsaOfflineFallbackReader` read-only offline fallback when sign-in cannot be verified offline), phase downloads from the lesson index, mobile toolbar improvements, chapter navigation and practice anchors.
 - Added index validation and a DSA backup round-trip test. Updated the repository checklist.
 
-Key files include `scripts/build-study-index.ts`, `scripts/dsa-lessons.ts`, `src/app/app/subjects/dsa/learn/[[...path]]/page.tsx`, `src/components/dsa-learn/`, `src/lib/dsa-learn/`, `src/lib/db/library-search.ts`, `public/app/subjects/dsa/offline.js`, `tests/dsa-learn-index.test.ts` and `tests/v2-repository-backup.test.ts`.
+Key files include `scripts/build-study-index.ts`, `scripts/dsa-lessons.ts`, `src/app/app/subjects/dsa/learn/[[...path]]/page.tsx`, `src/components/dsa-learn/`, `src/components/dsa-learn/DsaOfflineFallbackReader.tsx`, `src/components/account/AccountProvider.tsx`, `src/lib/dsa-learn/`, `src/lib/db/library-search.ts`, `public/app/subjects/dsa/offline.js`, `tests/dsa-learn-index.test.ts` and `tests/v2-repository-backup.test.ts`.
 
 ## Verification and limits
 

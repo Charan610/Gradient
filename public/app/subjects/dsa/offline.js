@@ -55,8 +55,16 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET') return;
   if (event.request.mode === 'navigate' && (url.pathname === root.slice(0,-1) || url.pathname.startsWith(root))) {
-    event.respondWith(fetch(event.request).catch(() => offlinePage(url.pathname.slice(root.length))));
+    const slug = url.pathname.startsWith(root) ? url.pathname.slice(root.length).replace(/\/+$/, '') : '';
+    event.respondWith(
+      fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin' }).catch(() => offlinePage(slug))
+    );
   } else if (url.pathname.startsWith('/dsa-learn/diagrams/')) {
-    event.respondWith(fetch(event.request).catch(async () => (await caches.match(event.request)) || Response.error()));
+    event.respondWith(
+      fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin' }).catch(async () => {
+        const cache = await caches.open('gradient-dsa-offline-lessons-v1');
+        return (await cache.match(url.pathname)) || (await caches.match(event.request)) || Response.error();
+      })
+    );
   }
 });
