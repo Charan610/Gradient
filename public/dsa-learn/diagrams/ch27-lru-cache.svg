@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">LRU Cache Architecture (HashMap + Doubly Linked List)</title>
+  <desc id="svg-desc">O(1) get and put mechanics with sentinel doubly linked list.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 27 · DATA STRUCTURE DESIGN</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">LRU Cache: HashMap + Sentinel Doubly Linked List</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="36" y="108" width="224" height="240" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="54" y="136" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">HASH MAP  (O(1) Lookup)</text>
+  <rect x="54" y="154" width="188" height="40" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="148" y="179" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">key: &quot;B&quot; → Node(B)</text>
+  <rect x="54" y="208" width="188" height="40" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="148" y="233" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">key: &quot;A&quot; → Node(A)</text>
+  <rect x="54" y="262" width="188" height="40" rx="6" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="148" y="287" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">key: &quot;C&quot; → Node(C)</text>
+  <text x="302" y="106" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">DOUBLY LINKED LIST  (MRU near HEAD  →  LRU near TAIL)</text>
+  <rect x="302" y="154" width="72" height="46" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="338" y="182" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#655D53">HEAD</text>
+  <rect x="402" y="154" width="86" height="46" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="445" y="176" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">B : 20</text>
+  <text x="445" y="192" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#A54C35">(MRU)</text>
+  <rect x="516" y="154" width="86" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="559" y="176" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">A : 10</text>
+  <rect x="630" y="154" width="86" height="46" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="673" y="176" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">C : 30</text>
+  <text x="673" y="192" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#5E6B4F">(LRU)</text>
+  <rect x="744" y="154" width="70" height="46" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="779" y="182" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#655D53">TAIL</text>
+  <line x1="374" y1="177" x2="398" y2="177" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <line x1="488" y1="177" x2="512" y2="177" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <line x1="602" y1="177" x2="626" y2="177" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <line x1="716" y1="177" x2="740" y2="177" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <rect x="302" y="234" width="512" height="114" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="322" y="262" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">get(key):   map.get(k) → detach(node) → insertAfter(HEAD)     [O(1)]</text>
+  <text x="322" y="290" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">put(k, v):  if exists update &amp; moveToHead; else insertAfter(HEAD)</text>
+  <text x="322" y="318" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#A54C35">            if size &gt; cap: evictNode = TAIL.prev; map.delete(evictNode.k)</text>
+</svg>

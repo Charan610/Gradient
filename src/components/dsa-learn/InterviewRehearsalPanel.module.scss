@@ -1,0 +1,158 @@
+@use '@/styles/tokens' as *;
+
+.panel {
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.timerBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.clock {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 76px;
+}
+
+.clockWarning {
+  color: var(--danger);
+}
+
+.promptTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promptTab {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+}
+
+.scenarioCard {
+  background: var(--canvas);
+  border: 1px solid var(--hairline-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+}
+
+.rubricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.rubricItem {
+  border: 1px solid var(--hairline-subtle);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+
+  input {
+    margin-top: 3px;
+  }
+}
+
+.scratchpad {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.55;
+}
+
+.disclosure {
+  border: 1px solid var(--hairline-subtle);
+  border-radius: 12px;
+  background: var(--canvas);
+  padding: 10px 14px;
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+  }
+}
+
+.disclosureBody {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+
+  ul {
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .promptTab {
+    min-height: 44px;
+  }
+}

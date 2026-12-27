@@ -1,0 +1,832 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.lab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 24px);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-subtle);
+  color: var(--ink);
+  min-width: 0;
+  container-type: inline-size;
+
+  @include focus-ring;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline-subtle);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapterBadge {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.kindBadge {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  background: var(--surface-soft);
+  color: var(--ink-secondary);
+}
+
+.title {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.complexityGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.complexityPill {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.presetsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.barLabel {
+  @include mono-label;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.presetButton,
+.speedButton,
+.controlButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 6px 12px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @include focus-ring;
+}
+
+.playButton {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--canvas);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--canvas);
+  }
+}
+
+.customForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline-subtle);
+  background: var(--canvas);
+}
+
+.customField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 160px;
+  min-width: 0;
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  input {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: $radius-sm;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: $font-mono;
+    font-size: 13px;
+
+    &[aria-invalid='true'] {
+      border-color: var(--danger);
+    }
+
+    @include focus-ring;
+  }
+}
+
+.customActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.applyButton {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: $radius-md;
+  border: 1px solid var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: var(--sage);
+    color: var(--surface);
+  }
+
+  @include focus-ring;
+}
+
+.inputError {
+  flex: 1 0 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 8px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid var(--danger);
+}
+
+.transportRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+}
+
+.transportGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepCounter {
+  @include mono-label;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.speedGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.narrativeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: $radius-md;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+}
+
+.narrativeTitle {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.narrativeStepTag {
+  @include mono-label;
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.narrativeBody {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.finalBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: $radius-full;
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: $font-mono;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: $radius-md;
+  background: var(--canvas);
+  border: 1px solid var(--hairline-subtle);
+}
+
+.metricsStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metricChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: $radius-md;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.metricLabel {
+  @include mono-label;
+  color: var(--muted);
+}
+
+.metricValue {
+  @include mono-label;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.scrollRegion {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  padding-bottom: 4px;
+
+  @include focus-ring;
+}
+
+.arrayTrack {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: max-content;
+  padding: 6px 2px;
+}
+
+.arrayCellWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 50px;
+}
+
+.cellIndex {
+  @include mono-label;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.arrayCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: $radius-md;
+  border: 1.5px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: $font-mono;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast;
+
+  &[data-highlight='active'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--canvas);
+    transform: translateY(-2px);
+  }
+
+  &[data-highlight='window'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &[data-highlight='best'],
+  &[data-highlight='found'],
+  &[data-highlight='sorted'] {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+    color: var(--sage);
+  }
+
+  &[data-highlight='pivot'],
+  &[data-highlight='compare'] {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  &[data-highlight='visited'] {
+    background: var(--surface-soft);
+    border-color: var(--hairline);
+    color: var(--muted);
+  }
+}
+
+.pointerList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 22px;
+}
+
+.pointerTag {
+  @include mono-label;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+  background: var(--surface-soft);
+  color: var(--ink);
+
+  &[data-color='accent'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  &[data-color='sage'] {
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+
+  &[data-color='ink'] {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+  }
+}
+
+.matrixTable {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: $font-mono;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    padding: 6px 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    text-align: left;
+    color: var(--ink-secondary);
+    background: var(--surface);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: $radius-sm;
+  }
+
+  td {
+    min-width: 46px;
+    padding: 7px 10px;
+    text-align: center;
+    border-radius: $radius-sm;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    transition: background-color $transition-fast, border-color $transition-fast;
+
+    &[data-cell-state='best'] {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    &[data-cell-state='active'] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+  }
+}
+
+.graphPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: $radius-md;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.graphSvg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.graphEdge {
+  stroke: var(--hairline);
+  stroke-width: 2;
+  fill: none;
+  transition: stroke $transition-fast;
+
+  &[data-state='active'] {
+    stroke: var(--accent);
+    stroke-width: 2.75;
+  }
+
+  &[data-state='tree'] {
+    stroke: var(--sage);
+    stroke-width: 2.5;
+  }
+}
+
+.graphEdgeLabelBg {
+  fill: var(--canvas);
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.graphEdgeWeight {
+  fill: var(--ink-secondary);
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.graphNodeCircle {
+  fill: var(--canvas);
+  stroke: var(--hairline);
+  stroke-width: 2;
+  transition: fill $transition-fast, stroke $transition-fast;
+
+  &[data-state='active'] {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+
+  &[data-state='queued'] {
+    fill: var(--warning-soft);
+    stroke: var(--warning);
+  }
+
+  &[data-state='visited'] {
+    fill: var(--surface-soft);
+    stroke: var(--muted);
+  }
+
+  &[data-state='done'] {
+    fill: var(--sage-soft);
+    stroke: var(--sage);
+    stroke-width: 2.5;
+  }
+}
+
+.graphNodeLabel {
+  fill: var(--ink);
+  font-family: $font-mono;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.graphNote {
+  @include mono-label;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.auxGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+
+.auxCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.auxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.auxLabel {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.auxKind {
+  @include mono-label;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 1px 7px;
+  border-radius: $radius-full;
+  background: var(--surface-soft);
+}
+
+.auxItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.auxItem {
+  @include mono-label;
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.auxEmpty {
+  @include mono-label;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.footerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keyboardHint {
+  @include mono-label;
+  color: var(--muted);
+}
+
+.tableDisclosure {
+  border: 1px solid var(--hairline);
+  border-radius: $radius-md;
+  background: var(--canvas);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    @include focus-ring;
+  }
+}
+
+.tableWrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  border-top: 1px solid var(--hairline-subtle);
+  padding: 12px;
+
+  @include focus-ring;
+}
+
+.a11yTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+
+  caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--hairline-subtle);
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--ink-secondary);
+    background: var(--surface-soft);
+  }
+
+  tbody th {
+    font-family: $font-mono;
+    font-size: 12px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    font-family: $font-mono;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+}
+
+.missingLab {
+  padding: 20px;
+  border-radius: $radius-lg;
+  border: 1px dashed var(--hairline);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .presetButton,
+  .speedButton,
+  .controlButton,
+  .applyButton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .customField input {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab,
+  .presetButton,
+  .speedButton,
+  .controlButton,
+  .applyButton,
+  .arrayCell,
+  .matrixTable td,
+  .graphEdge,
+  .graphNodeCircle {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .complexityGroup {
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .complexityPill {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

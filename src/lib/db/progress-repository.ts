@@ -48,6 +48,12 @@ import type {
   CanonicalProjectId,
   CareerPrepV2,
   CareerPrepWithEligibilityV2,
+  DsaLearnLanguage,
+  DsaLearnLessonStatusRecordV2,
+  DsaLearnNoteRecordV2,
+  DsaLearnReaderSettingsV2,
+  DsaLearnStateV2,
+  DsaLearnVideoBookmarkV2,
   ResumeChecklistItemV2,
   UnifiedRevisionItem,
 } from './types';
@@ -60,6 +66,7 @@ import { REVIEW_OFFSETS, recallStep } from './review-schedule';
 import { ProblemIdSchema } from '@/lib/curriculum/schema';
 import {
   CareerPrepV2Schema,
+  DsaLearnStateV2Schema,
   LEGACY_PROJECT_PREFIX,
   LessonProgressMapV2Schema,
   LessonProgressV2Schema,
@@ -1853,6 +1860,100 @@ export class ProgressRepository {
   }
 
   // ----------------------------------------------------------------------------
+  // 9B. V2 DSA Learn State (Reader Resume, Notes, Stars, Language & Drills)
+  // ----------------------------------------------------------------------------
+  private static defaultDsaLearnState(): DsaLearnStateV2 {
+    return {
+      lastLessonSlug: 'course-introduction',
+      lastSectionByLesson: {},
+      scrollRatioByLesson: {},
+      playbackSecondsByVideo: {},
+      videoBookmarks: [],
+      lessonStatusBySlug: {},
+      starredSlugs: [],
+      notesBySlug: {},
+      preferredLanguage: null,
+      completedExerciseIds: {},
+      readerSettings: {
+        fontSize: 'md',
+        lineHeight: 'comfortable',
+        width: 'standard',
+        bookView: false,
+        sidebarOpen: true,
+        outlineOpen: true,
+      },
+      updatedAt: new Date(0).toISOString(),
+    };
+  }
+
+  private static async getV2DsaLearnStateUnlocked(
+    userId: string = 'local_user'
+  ): Promise<DsaLearnStateV2> {
+    this.recoverCompletion(userId);
+    return this.readValidatedV2Record<DsaLearnStateV2>(
+      userId,
+      V2_STORAGE_KEYS.dsaLearn,
+      DsaLearnStateV2Schema,
+      this.defaultDsaLearnState()
+    );
+  }
+
+  private static async saveV2DsaLearnStateUnlocked(
+    userId: string = 'local_user',
+    patch: Partial<DsaLearnStateV2>
+  ): Promise<DsaLearnStateV2> {
+    const current = await this.getV2DsaLearnStateUnlocked(userId);
+    const next: DsaLearnStateV2 = {
+      ...current,
+      ...patch,
+      lastSectionByLesson: patch.lastSectionByLesson ?? current.lastSectionByLesson,
+      scrollRatioByLesson: patch.scrollRatioByLesson ?? current.scrollRatioByLesson,
+      playbackSecondsByVideo: patch.playbackSecondsByVideo ?? current.playbackSecondsByVideo,
+      videoBookmarks: patch.videoBookmarks ?? current.videoBookmarks,
+      lessonStatusBySlug: patch.lessonStatusBySlug ?? current.lessonStatusBySlug,
+      starredSlugs: patch.starredSlugs ?? current.starredSlugs,
+      notesBySlug: patch.notesBySlug ?? current.notesBySlug,
+      completedExerciseIds: patch.completedExerciseIds ?? current.completedExerciseIds,
+      readerSettings: patch.readerSettings ?? current.readerSettings,
+      updatedAt: patch.updatedAt ?? new Date().toISOString(),
+    };
+    return this.writeValidatedV2Record(
+      userId,
+      V2_STORAGE_KEYS.dsaLearn,
+      DsaLearnStateV2Schema,
+      next
+    );
+  }
+
+  private static async resolveEffectiveDsaLanguageUnlocked(
+    userId: string = 'local_user'
+  ): Promise<DsaLearnLanguage> {
+    const state = await this.getV2DsaLearnStateUnlocked(userId);
+    if (state.preferredLanguage) return state.preferredLanguage;
+
+    if (typeof localStorage !== 'undefined') {
+      const prefsRaw = localStorage.getItem(this.getV2StorageKey(userId, V2_STORAGE_KEYS.preferences));
+      if (prefsRaw !== null) {
+        const prefs = await this.getV2PreferencesUnlocked(userId);
+        return prefs.language;
+      }
+      const profileRaw = localStorage.getItem(this.getStorageKey(userId, 'profile'));
+      if (profileRaw) {
+        try {
+          const parsedProfile = JSON.parse(profileRaw) as Partial<UserProfile>;
+          if (parsedProfile.saved_course_ids?.includes('cpp')) {
+            return 'cpp';
+          }
+        } catch {
+          // ignore malformed legacy profile
+        }
+      }
+    }
+    // New learners without a saved preference default to Java in DSA Learn.
+    return 'java';
+  }
+
+  // ----------------------------------------------------------------------------
   // 10. Unified Revision Queue (V2 Problems + V2 Modules + Legacy ConceptReviews)
   // ----------------------------------------------------------------------------
   private static async getUnifiedRevisionQueueUnlocked(
@@ -1956,6 +2057,31 @@ export class ProgressRepository {
         intervalSchedule: REVIEW_OFFSETS,
         statusLabel: review.latest_confidence,
         legacyReview: review,
+      });
+    }
+
+    // 4. Due DSA Learn active recall notes ([1, 3, 7, 14, 30] day schedule)
+    const dsaLearn = await this.getV2DsaLearnStateUnlocked(userId);
+    for (const [slug, noteRec] of Object.entries(dsaLearn.notesBySlug)) {
+      if (!noteRec.reviewQueued) continue;
+      const dueAt = noteRec.nextReviewAt ?? addDaysToIso(noteRec.updatedAt, V2_REVISION_INTERVAL_DAYS[0]);
+      const dueMs = Date.parse(dueAt);
+      if (dueMs > nowMs) continue;
+      const overdueDays = Math.max(0, (nowMs - dueMs) / MS_PER_DAY);
+      const priority: UnifiedRevisionItem['priority'] =
+        overdueDays >= 3 ? 'high' : overdueDays >= 1 ? 'medium' : 'normal';
+      const baseScore = priority === 'high' ? 200 : priority === 'medium' ? 100 : 50;
+      queue.push({
+        id: `dsa-learn:${slug}`,
+        source: 'v2_dsa_learn',
+        title: slug,
+        targetId: slug,
+        dueAt,
+        overdueScore: baseScore + overdueDays * 10,
+        priority,
+        intervalSchedule: V2_REVISION_INTERVAL_DAYS,
+        statusLabel: 'review_queued',
+        dsaLearnNote: noteRec,
       });
     }
 
@@ -2526,6 +2652,27 @@ export class ProgressRepository {
       false
     );
   }
+
+  static getV2DsaLearnState(userId: string = 'local_user') {
+    return this.runOperation(userId, () => this.getV2DsaLearnStateUnlocked(userId), false);
+  }
+
+  static saveV2DsaLearnState(
+    userIdOrPatch: string | Partial<DsaLearnStateV2>,
+    maybePatch?: Partial<DsaLearnStateV2>
+  ) {
+    const userId = typeof userIdOrPatch === 'string' ? userIdOrPatch : 'local_user';
+    const patch = typeof userIdOrPatch === 'string' ? (maybePatch ?? {}) : userIdOrPatch;
+    return this.runOperation(userId, () => this.saveV2DsaLearnStateUnlocked(userId, patch), true);
+  }
+
+  static resolveEffectiveDsaLanguage(userId: string = 'local_user') {
+    return this.runOperation(
+      userId,
+      () => this.resolveEffectiveDsaLanguageUnlocked(userId),
+      false
+    );
+  }
 }
 
 // ==============================================================================
@@ -2718,3 +2865,15 @@ export const saveV2CareerPrep = (...args: Parameters<typeof ProgressRepository.s
 export const getUnifiedRevisionQueue = (
   ...args: Parameters<typeof ProgressRepository.getUnifiedRevisionQueue>
 ) => ProgressRepository.getUnifiedRevisionQueue(...args);
+
+export const getV2DsaLearnState = (
+  ...args: Parameters<typeof ProgressRepository.getV2DsaLearnState>
+) => ProgressRepository.getV2DsaLearnState(...args);
+
+export const saveV2DsaLearnState = (
+  ...args: Parameters<typeof ProgressRepository.saveV2DsaLearnState>
+) => ProgressRepository.saveV2DsaLearnState(...args);
+
+export const resolveEffectiveDsaLanguage = (
+  ...args: Parameters<typeof ProgressRepository.resolveEffectiveDsaLanguage>
+) => ProgressRepository.resolveEffectiveDsaLanguage(...args);

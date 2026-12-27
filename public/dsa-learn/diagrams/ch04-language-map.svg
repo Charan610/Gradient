@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">7-Language Standard Collections Mapping for Coding Interviews</title>
+  <desc id="svg-desc">Side-by-side reference of Dynamic Array, HashMap, HashSet, Deque, and Min-Heap primitives across Java, Python, C++, C#, Go, JS, and TS.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 04 · LANGUAGE REFRESHER</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Choose One Primary Interview Language &amp; Master 5 Containers</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="32" y="92" width="376" height="144" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="46" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">JAVA / C++ / PYTHON / C#</text>
+  <text x="46" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Java: ArrayList, HashMap, HashSet, ArrayDeque, PriorityQueue</text>
+  <text x="46" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">C++: vector, unordered_map/set, deque, priority_queue</text>
+  <text x="46" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Python: list, dict, set, collections.deque, heapq</text>
+  <text x="46" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">C#: List&lt;T&gt;, Dictionary, HashSet, Queue/Stack, PriorityQueue</text>
+  <rect x="432" y="92" width="376" height="144" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="446" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">GO / JAVASCRIPT / TYPESCRIPT</text>
+  <text x="446" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Go: slice []T, map[K]V, container/heap interface</text>
+  <text x="446" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">JS / TS: Array, Map, Set, typed array / custom BinaryHeap</text>
+  <text x="446" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Numeric Safety: Java long, C++ long long, Go int64</text>
+  <text x="446" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Strings: Java StringBuilder, C++ std::string, Python &quot;&quot;.join</text>
+  <rect x="32" y="252" width="776" height="130" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="46" y="278" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">PICK ONE TRACK ABOVE AND STICK WITH IT THROUGH PHASE 8</text>
+  <text x="46" y="304" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Gradient defaults to Java when no preference is set; C++ and Python side-by-side templates appear in core lessons.</text>
+  <text x="46" y="324" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Switching languages in Ch 04 or top Code Lang selector updates your workspace preference immediately.</text>
+</svg>

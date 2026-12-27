@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">0/1 Knapsack vs. Unbounded Knapsack Loop Direction</title>
+  <desc id="svg-desc">Side-by-side comparison showing reverse capacity loop (0/1) vs forward capacity loop (Unbounded) in 1D DP compression.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 32 · 0/1 &amp; UNBOUNDED KNAPSACK DP</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Reverse Capacity Loop for 0/1; Forward Loop for Unbounded</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <rect x="32" y="92" width="376" height="148" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="46" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#A54C35">0/1 KNAPSACK (AT MOST ONCE PER ITEM)</text>
+  <text x="46" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Transition: dp[w] = max(dp[w], val[i] + dp[w - wt[i]])</text>
+  <text x="46" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">LOOP BACKWARD: for (w = W; w &gt;= wt[i]; w--)</text>
+  <text x="46" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Why? Reads dp[w - wt[i]] from PREVIOUS item row!</text>
+  <text x="46" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Used by: Partition Equal Subset, Target Sum</text>
+  <rect x="432" y="92" width="376" height="148" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="446" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#5E6B4F">UNBOUNDED KNAPSACK (UNLIMITED REUSE)</text>
+  <text x="446" y="144" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Transition: dp[w] = min/max(dp[w], val[i] + dp[w - wt[i]])</text>
+  <text x="446" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">LOOP FORWARD: for (w = wt[i]; w &lt;= W; w++)</text>
+  <text x="446" y="184" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Why? Allows chaining multiple copies of item i!</text>
+  <text x="446" y="204" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Used by: Coin Change (min coins), Coin Change II (ways)</text>
+  <rect x="32" y="256" width="776" height="126" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="46" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#292723">COMBINATIONS VS. PERMUTATIONS FOR COIN COUNTING</text>
+  <text x="46" y="308" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Item loop OUTER, amount loop INNER =&gt; Unique Combinations (Coin Change II: {1,2} counted once).</text>
+  <text x="46" y="328" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#514D45">Amount loop OUTER, item loop INNER =&gt; Ordered Permutations (Combination Sum IV: [1,2] and [2,1] both counted).</text>
+</svg>

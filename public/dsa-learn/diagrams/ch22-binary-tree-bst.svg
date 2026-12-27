@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Binary Tree Traversals &amp; BST Ordering Invariant</title>
+  <desc id="svg-desc">BST bounds check and Pre/In/Post/Level-order traversal orders.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 22 · BINARY TREES &amp; BST</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Binary Trees: 4 Traversals &amp; BST Bound Invariant</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">BST INVARIANT: left subtree &lt; node &lt; right subtree</text>
+  <line x1="240" y1="124" x2="140" y2="204" stroke="#514D45" stroke-width="1.8" />
+  <line x1="240" y1="124" x2="340" y2="204" stroke="#514D45" stroke-width="1.8" />
+  <line x1="140" y1="204" x2="86" y2="294" stroke="#514D45" stroke-width="1.8" />
+  <line x1="140" y1="204" x2="194" y2="294" stroke="#514D45" stroke-width="1.8" />
+  <line x1="340" y1="204" x2="394" y2="294" stroke="#514D45" stroke-width="1.8" />
+  <circle cx="240" cy="124" r="22" fill="#F4E4DA" stroke="#A54C35" stroke-width="2" />
+  <text x="240" y="129" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">8</text>
+  <circle cx="140" cy="204" r="22" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  <text x="140" y="209" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <circle cx="340" cy="204" r="22" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  <text x="340" y="209" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">10</text>
+  <circle cx="86" cy="294" r="22" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <text x="86" y="299" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <circle cx="194" cy="294" r="22" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <text x="194" y="299" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">6</text>
+  <circle cx="394" cy="294" r="22" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <text x="394" y="299" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">14</text>
+  <text x="140" y="348" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" text-anchor="middle" fill="#5E6B4F">Bounds for node 6: (3, 8)</text>
+  <rect x="460" y="108" width="352" height="264" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="480" y="136" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">FOUR CANONICAL TRAVERSALS</text>
+  <text x="480" y="168" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#292723">Preorder (N-L-R):</text>
+  <text x="480" y="186" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">[8, 3, 1, 6, 10, 14]  (serialize/copy)</text>
+  <text x="480" y="218" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#A54C35">Inorder (L-N-R):</text>
+  <text x="480" y="236" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#A54C35">[1, 3, 6, 8, 10, 14]  (sorted BST!)</text>
+  <text x="480" y="268" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#292723">Postorder (L-R-N):</text>
+  <text x="480" y="286" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#514D45">[1, 6, 3, 14, 10, 8]  (height / delete)</text>
+  <text x="480" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#5E6B4F">Level-Order BFS (Queue):</text>
+  <text x="480" y="336" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#5E6B4F">[[8], [3, 10], [1, 6, 14]]</text>
+</svg>

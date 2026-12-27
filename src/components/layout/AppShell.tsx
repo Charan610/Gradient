@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { MobileTabBar } from './MobileTabBar';
 import { WorkspaceLinks } from './WorkspaceLinks';
 import { SidebarNavigation } from './SidebarNavigation';
@@ -10,6 +11,8 @@ import { UserProfile } from '@/lib/db/types';
 import styles from './AppShell.module.scss';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isWideDsaReader = pathname.startsWith('/app/subjects/dsa/learn');
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
   useEffect(() => {
@@ -33,7 +36,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className={styles.mainWrapper}>
         <TopHeader userAlias={profile?.alias} />
-        <main tabIndex={-1} id="workspace-content" className={styles.contentContainer}>
+        <main
+          tabIndex={-1}
+          id="workspace-content"
+          className={styles.contentContainer}
+          data-wide-reader={isWideDsaReader ? 'true' : undefined}
+        >
           <WorkspaceLinks />
           {children}
         </main>

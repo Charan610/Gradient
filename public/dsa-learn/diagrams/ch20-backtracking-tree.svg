@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Backtracking State-Space Decision Tree</title>
+  <desc id="svg-desc">Choose, explore, unchoose decision tree and pruning template.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 20 · BACKTRACKING</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Decision Tree Search: Choose, Explore, Unchoose &amp; Prune</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <line x1="340" y1="122" x2="200" y2="188" stroke="#A54C35" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="256" y="151" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#A54C35">+1 (choose)</text>
+  <line x1="340" y1="122" x2="480" y2="188" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="396" y="151" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#514D45">skip 1</text>
+  <line x1="200" y1="224" x2="120" y2="290" stroke="#5E6B4F" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="146" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#5E6B4F">+2</text>
+  <line x1="200" y1="224" x2="280" y2="290" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="226" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#514D45">skip 2</text>
+  <line x1="480" y1="224" x2="400" y2="290" stroke="#5E6B4F" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="426" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#5E6B4F">+2</text>
+  <line x1="480" y1="224" x2="560" y2="290" stroke="#514D45" stroke-width="1.6" marker-end="url(#arrow-ink)" />
+  <text x="506" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#514D45">skip 2</text>
+  <rect x="298" y="92" width="84" height="34" rx="17" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="340" y="114" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[]</text>
+  <rect x="158" y="188" width="84" height="34" rx="17" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="200" y="210" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[1]</text>
+  <rect x="438" y="188" width="84" height="34" rx="17" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="480" y="210" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[]</text>
+  <rect x="78" y="290" width="84" height="34" rx="17" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="120" y="312" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[1,2]</text>
+  <rect x="238" y="290" width="84" height="34" rx="17" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="280" y="312" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[1]</text>
+  <rect x="358" y="290" width="84" height="34" rx="17" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="400" y="312" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[2]</text>
+  <rect x="518" y="290" width="84" height="34" rx="17" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="560" y="312" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[]</text>
+  <rect x="615" y="110" width="198" height="224" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="632" y="138" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="start" fill="#A54C35">BACKTRACK TEMPLATE</text>
+  <text x="632" y="166" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">if (atGoal):</text>
+  <text x="632" y="186" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#5E6B4F">  ans.push([...path])</text>
+  <text x="632" y="210" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#292723">for choice of choices:</text>
+  <text x="632" y="230" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#A54C35">  if (!valid) continue</text>
+  <text x="632" y="250" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#292723">  path.push(choice)</text>
+  <text x="632" y="270" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#292723">  dfs(next)</text>
+  <text x="632" y="290" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">  path.pop() // undo</text>
+  <text x="420" y="380" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="#655D53">Pruning invalid partial paths skips entire exponential subtrees before reaching leaves.</text>
+</svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Asymptotic Time Complexity Growth Curves</title>
+  <desc id="svg-desc">Big O complexity curve comparison and interview constraint budgets.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="428" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 02 · COMPLEXITY ANALYSIS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Big-O Growth Curves &amp; Constraint-to-Complexity Guide</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <line x1="76" y1="110" x2="76" y2="340" stroke="#514D45" stroke-width="1.5" />
+  <line x1="76" y1="340" x2="516" y2="340" stroke="#514D45" stroke-width="1.5" />
+  <line x1="76" y1="225" x2="516" y2="225" stroke="#E3DACE" stroke-dasharray="4 4" />
+  <line x1="76" y1="110" x2="516" y2="110" stroke="#E3DACE" stroke-dasharray="4 4" />
+  <text x="296" y="366" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#514D45">Input Size (n) →</text>
+  <text x="62" y="225" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#514D45">Ops</text>
+  <path d="M 76 328 L 516 328" fill="none" stroke="#5E6B4F" stroke-width="2.4" stroke-linecap="round" />
+  <text x="524" y="324" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">O(1)</text>
+  <path d="M 76 326 Q 216 306 516 296" fill="none" stroke="#5E6B4F" stroke-width="2.4" stroke-linecap="round" />
+  <text x="524" y="294" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">O(log n)</text>
+  <path d="M 76 340 L 516 232" fill="none" stroke="#292723" stroke-width="2.4" stroke-linecap="round" />
+  <text x="524" y="236" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#292723">O(n)</text>
+  <path d="M 76 340 Q 316 265 516 172" fill="none" stroke="#514D45" stroke-width="2.4" stroke-linecap="round" />
+  <text x="524" y="176" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#514D45">O(n log n)</text>
+  <path d="M 76 340 Q 256 312 391 110" fill="none" stroke="#A54C35" stroke-width="2.4" stroke-linecap="round" />
+  <text x="398" y="124" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">O(n²)</text>
+  <path d="M 76 340 Q 191 325 241 110" fill="none" stroke="#78352C" stroke-width="2.4" stroke-linecap="round" />
+  <text x="249" y="124" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#78352C">O(2ⁿ)</text>
+  <rect x="588" y="92" width="224" height="276" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="604" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="start" fill="#A54C35">CONSTRAINT BUDGETS (~10⁸ ops/s)</text>
+  <text x="604" y="148" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n ≤ 20</text>
+  <text x="604" y="164" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(2ⁿ) / O(n!) backtracking</text>
+  <text x="604" y="184" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n ≤ 500</text>
+  <text x="604" y="200" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(n³) Floyd-Warshall / interval DP</text>
+  <text x="604" y="220" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n ≤ 5,000</text>
+  <text x="604" y="236" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(n²) pairs / 2D DP</text>
+  <text x="604" y="256" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n ≤ 10⁵</text>
+  <text x="604" y="272" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(n log n) sort / heap / segtree</text>
+  <text x="604" y="292" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n ≤ 10⁶</text>
+  <text x="604" y="308" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(n) two pointers / hash / stack</text>
+  <text x="604" y="328" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#292723">n &gt; 10⁷</text>
+  <text x="604" y="344" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#514D45">O(log n) or O(1) binary search / math</text>
+</svg>

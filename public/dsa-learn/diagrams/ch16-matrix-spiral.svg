@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Matrix Boundary Spiral &amp; In-Place 90° Rotation</title>
+  <desc id="svg-desc">Boundary spiral walk and transpose+reverse matrix rotation.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 16 · MATRIX OPERATIONS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Matrix Spiral Boundaries &amp; Transpose-Reverse Rotation</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="68" y="102" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">SPIRAL BOUNDARIES (top, right, bottom, left)</text>
+  <rect x="68" y="122" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="93" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <rect x="122" y="122" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="147" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <rect x="176" y="122" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="201" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <rect x="230" y="122" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="255" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <rect x="68" y="176" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="93" y="206" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">5</text>
+  <rect x="122" y="176" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="147" y="206" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">6</text>
+  <rect x="176" y="176" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="201" y="206" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">7</text>
+  <rect x="230" y="176" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="255" y="206" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">8</text>
+  <rect x="68" y="230" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="93" y="260" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">9</text>
+  <rect x="122" y="230" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="147" y="260" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">10</text>
+  <rect x="176" y="230" width="50" height="50" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="201" y="260" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">11</text>
+  <rect x="230" y="230" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="255" y="260" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">12</text>
+  <rect x="68" y="284" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="93" y="314" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">13</text>
+  <rect x="122" y="284" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="147" y="314" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">14</text>
+  <rect x="176" y="284" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="201" y="314" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">15</text>
+  <rect x="230" y="284" width="50" height="50" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="255" y="314" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">16</text>
+  <path d="M 86 112 L 266 112" fill="none" stroke="#A54C35" stroke-width="2" marker-end="url(#arrow-accent)" />
+  <path d="M 294 140 L 294 318" fill="none" stroke="#A54C35" stroke-width="2" marker-end="url(#arrow-accent)" />
+  <path d="M 266 346 L 86 346" fill="none" stroke="#A54C35" stroke-width="2" marker-end="url(#arrow-accent)" />
+  <path d="M 56 318 L 56 170" fill="none" stroke="#A54C35" stroke-width="2" marker-end="url(#arrow-accent)" />
+  <text x="176" y="376" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#655D53">Shrink each boundary immediately after its pass.</text>
+  <rect x="360" y="102" width="452" height="266" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="382" y="130" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">IN-PLACE 90° CLOCKWISE ROTATION  (O(1) Space)</text>
+  <rect x="382" y="152" width="186" height="128" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="475" y="180" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#292723">Step 1: Transpose</text>
+  <text x="475" y="204" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#5E6B4F">swap(M[r][c], M[c][r])</text>
+  <text x="475" y="228" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#514D45">only for c &gt; r</text>
+  <text x="475" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#655D53">(upper triangle)</text>
+  <line x1="574" y1="216" x2="600" y2="216" stroke="#514D45" stroke-width="1.8" marker-end="url(#arrow-ink)" />
+  <rect x="606" y="152" width="186" height="128" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="699" y="180" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#292723">Step 2: Reverse Rows</text>
+  <text x="699" y="204" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#A54C35">row.reverse()</text>
+  <text x="699" y="228" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#514D45">for every row</text>
+  <text x="699" y="250" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#655D53">90° CCW = reverse cols</text>
+  <text x="586" y="316" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#292723">Guard inner spiral checks: if (top &lt;= bottom) &amp; if (left &lt;= right)</text>
+  <text x="586" y="342" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="#655D53">Prevents double-scanning single-row or single-column remnants.</text>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Monotonic Decreasing Stack (Next Greater Element)</title>
+  <desc id="svg-desc">Amortized O(n) monotonic stack pop-and-resolve flow.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 18 · MONOTONIC STACK</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Monotonic Decreasing Stack for Next Greater &amp; Span</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="102" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#514D45">INPUT STREAM  [4, 2, 1, 5, 3]</text>
+  <rect x="40" y="118" width="68" height="42" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="74" y="144" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <text x="74" y="177" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[0]</text>
+  <rect x="112" y="118" width="68" height="42" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="146" y="144" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <text x="146" y="177" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[1]</text>
+  <rect x="184" y="118" width="68" height="42" rx="6" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="218" y="144" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <text x="218" y="177" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[2]</text>
+  <rect x="256" y="118" width="68" height="42" rx="6" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="290" y="144" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#A54C35">5</text>
+  <text x="290" y="177" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[3]</text>
+  <rect x="328" y="118" width="68" height="42" rx="6" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="362" y="144" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <text x="362" y="177" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">[4]</text>
+  <rect x="40" y="212" width="340" height="152" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="58" y="240" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">STACK BEFORE 5 ARRIVES</text>
+  <rect x="70" y="260" width="74" height="34" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="107" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <rect x="154" y="260" width="74" height="34" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="191" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <rect x="238" y="260" width="74" height="34" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="275" y="282" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">1 (top)</text>
+  <text x="58" y="326" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">Strictly decreasing from bottom → top.</text>
+  <text x="58" y="346" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#655D53">Waiting for first larger value to the right.</text>
+  <line x1="386" y1="286" x2="430" y2="286" stroke="#A54C35" stroke-width="2" marker-end="url(#arrow-accent)" />
+  <rect x="438" y="114" width="374" height="250" rx="10" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="458" y="142" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">WHEN x = 5 ARRIVES: POP &amp; RESOLVE</text>
+  <text x="458" y="174" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">while (stack.length &amp;&amp; nums[top] &lt; 5):</text>
+  <text x="458" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">  idx = stack.pop()</text>
+  <text x="458" y="222" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#A54C35">  nextGreater[idx] = 5</text>
+  <line x1="458" y1="242" x2="790" y2="242" stroke="#E3DACE" stroke-width="1" />
+  <text x="458" y="270" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Pop 1 → NGE[2] = 5</text>
+  <text x="458" y="294" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Pop 2 → NGE[1] = 5</text>
+  <text x="458" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">• Pop 4 → NGE[0] = 5</text>
+  <text x="458" y="344" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#5E6B4F">• Push 5 → stack = [5]  (Total work: O(n))</text>
+</svg>

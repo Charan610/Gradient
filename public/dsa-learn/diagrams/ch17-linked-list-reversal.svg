@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">In-Place Linked List Reversal &amp; Fast/Slow Pointers</title>
+  <desc id="svg-desc">Three-pointer in-place reversal and Floyd fast/slow pointer patterns.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 17 · LINKED LISTS</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">In-Place Reversal (prev/cur/next) &amp; Fast/Slow Pointers</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">MID-REVERSAL SNAPSHOT  (save next → flip cur.next → advance prev &amp; cur)</text>
+  <text x="52" y="168" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="start" fill="#655D53">null</text>
+  <text x="715" y="168" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="start" fill="#655D53">null</text>
+  <rect x="140" y="142" width="74" height="42" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="177" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#292723">1</text>
+  <rect x="270" y="142" width="74" height="42" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="307" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#292723">2</text>
+  <rect x="420" y="142" width="74" height="42" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="457" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#292723">3</text>
+  <rect x="560" y="142" width="74" height="42" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="597" y="169" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#292723">4</text>
+  <line x1="140" y1="163" x2="92" y2="163" stroke="#5E6B4F" stroke-width="2" marker-end="url(#arrow-sage)" />
+  <line x1="270" y1="163" x2="220" y2="163" stroke="#5E6B4F" stroke-width="2" marker-end="url(#arrow-sage)" />
+  <path d="M 420 174 Q 382 204 348 176" fill="none" stroke="#A54C35" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-accent)" />
+  <line x1="494" y1="163" x2="554" y2="163" stroke="#514D45" stroke-width="2" marker-end="url(#arrow-ink)" />
+  <line x1="634" y1="163" x2="704" y2="163" stroke="#514D45" stroke-width="2" marker-end="url(#arrow-ink)" />
+  <text x="307" y="130" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#5E6B4F">prev</text>
+  <text x="457" y="130" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#A54C35">cur</text>
+  <text x="597" y="130" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#514D45">next (saved)</text>
+  <rect x="40" y="240" width="372" height="132" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="58" y="266" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">4-LINE REVERSAL INVARIANT</text>
+  <text x="58" y="292" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">1. next = cur.next</text>
+  <text x="58" y="314" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#A54C35">2. cur.next = prev</text>
+  <text x="58" y="336" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#5E6B4F">3. prev = cur</text>
+  <text x="58" y="358" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">4. cur = next     // returns prev as new head</text>
+  <rect x="432" y="240" width="380" height="132" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="450" y="266" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">FAST (+2) &amp; SLOW (+1) POINTERS</text>
+  <text x="450" y="294" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Middle node: stop when !fast || !fast.next</text>
+  <text x="450" y="318" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Cycle detect: fast meets slow inside loop</text>
+  <text x="450" y="342" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">• Cycle entry: reset one to head, step both +1</text>
+</svg>

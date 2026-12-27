@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Prefix Trie Shared Prefix Structure</title>
+  <desc id="svg-desc">Trie node layout, terminal flags, and O(L) prefix lookup.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 23 · TRIES (PREFIX TREES)</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Prefix Trie: Shared Character Edges &amp; O(L) Lookup</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">WORDS STORED: { &quot;app&quot;, &quot;apple&quot;, &quot;apt&quot;, &quot;bat&quot; }</text>
+  <line x1="250" y1="118" x2="165" y2="180" stroke="#514D45" stroke-width="1.8" />
+  <text x="219.5" y="151" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">a</text>
+  <line x1="250" y1="118" x2="375" y2="180" stroke="#514D45" stroke-width="1.8" />
+  <text x="324.5" y="151" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">b</text>
+  <line x1="165" y1="180" x2="165" y2="248" stroke="#514D45" stroke-width="1.8" />
+  <text x="177" y="216" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">p</text>
+  <line x1="165" y1="248" x2="86" y2="318" stroke="#514D45" stroke-width="1.8" />
+  <text x="137.5" y="285" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">p*</text>
+  <line x1="165" y1="248" x2="224" y2="318" stroke="#514D45" stroke-width="1.8" />
+  <text x="206.5" y="285" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">t*</text>
+  <line x1="86" y1="318" x2="86" y2="376" stroke="#514D45" stroke-width="1.8" />
+  <text x="98" y="349" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">l → e*</text>
+  <line x1="375" y1="180" x2="375" y2="248" stroke="#514D45" stroke-width="1.8" />
+  <text x="387" y="216" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">a</text>
+  <line x1="375" y1="248" x2="375" y2="318" stroke="#514D45" stroke-width="1.8" />
+  <text x="387" y="285" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">t*</text>
+  <circle cx="250" cy="118" r="20" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  
+  <text x="250" y="122" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">root</text>
+  <circle cx="165" cy="180" r="20" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  
+  <text x="165" y="184" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">a</text>
+  <circle cx="375" cy="180" r="20" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  
+  <text x="375" y="184" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">b</text>
+  <circle cx="165" cy="248" r="20" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  
+  <text x="165" y="252" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">ap</text>
+  <circle cx="86" cy="318" r="20" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <circle cx="86" cy="318" r="16" fill="none" stroke="#5E6B4F" stroke-width="1" />
+  <text x="86" y="322" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">app</text>
+  <circle cx="224" cy="318" r="20" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <circle cx="224" cy="318" r="16" fill="none" stroke="#5E6B4F" stroke-width="1" />
+  <text x="224" y="322" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">apt</text>
+  <circle cx="86" cy="376" r="20" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <circle cx="86" cy="376" r="16" fill="none" stroke="#5E6B4F" stroke-width="1" />
+  <text x="86" y="380" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">apple</text>
+  <circle cx="375" cy="248" r="20" fill="#FFFFFF" stroke="#E3DACE" stroke-width="2" />
+  
+  <text x="375" y="252" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">ba</text>
+  <circle cx="375" cy="318" r="20" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="2" />
+  <circle cx="375" cy="318" r="16" fill="none" stroke="#5E6B4F" stroke-width="1" />
+  <text x="375" y="322" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#292723">bat</text>
+  <rect x="462" y="114" width="350" height="260" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="482" y="142" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">TRIE NODE CONTRACT</text>
+  <text x="482" y="170" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">children: Array(26) | Map&lt;char, Node&gt;</text>
+  <text x="482" y="194" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#5E6B4F">isWord: boolean   (double ring above)</text>
+  <text x="482" y="228" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• insert(w):       O(|w|) time</text>
+  <text x="482" y="252" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• search(w):       O(|w|) + isWord check</text>
+  <text x="482" y="276" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• startsWith(p):   O(|p|) without isWord</text>
+  <text x="482" y="310" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#A54C35">• Wildcard &quot;.&quot;:    DFS over existing edges</text>
+  <text x="482" y="334" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• Bitwise XOR:     2-branch Trie on MSB..LSB</text>
+</svg>

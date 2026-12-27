@@ -859,3 +859,22 @@ describe('V1/V2 backup export, summary counts, atomic restore rollback & safety 
     expect(storage.getItem(workspaceStorageKey(V2_STORAGE_KEYS.preferences))).toBe(mutatedPrefsRaw);
   });
 });
+
+it('round-trips DSA notes, resume state and stars without changing existing attempts', async () => {
+  const slug = 'sliding-window';
+  const now = new Date().toISOString();
+  const attempts = await getV2ProblemAttempts();
+  const saved = await ProgressRepository.saveV2DsaLearnState({
+    lastLessonSlug: slug,
+    starredSlugs: [slug],
+    notesBySlug: { [slug]: { text: 'Remove the outgoing value.', updatedAt: now, reviewQueued: true, nextReviewAt: now } },
+    lessonStatusBySlug: { [slug]: { state: 'completed', updatedAt: now } },
+    scrollRatioByLesson: { [slug]: 0.42 },
+  });
+  const backup = await ProgressRepository.exportUserData();
+  expect(backup).not.toContain('cachedDiagramPaths');
+  storage.clear();
+  restoreStudyBackup(backup, storage);
+  expect(await ProgressRepository.getV2DsaLearnState()).toEqual(saved);
+  expect(await getV2ProblemAttempts()).toEqual(attempts);
+});

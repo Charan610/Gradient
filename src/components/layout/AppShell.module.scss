@@ -356,3 +356,9 @@
   &[href='/app/review'], &[href='/app/flashcards'] { color: var(--revision); background: var(--revision-soft); }
 }
 .views a[aria-current]:is([href='/app/review'], [href='/app/flashcards']) { color: var(--revision); }
+.contentContainer[data-wide-reader='true'] {
+  max-width: 1460px;
+  @media (min-width: 1024px) {
+    padding-top: 20px;
+  }
+}

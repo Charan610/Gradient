@@ -3,6 +3,7 @@ import {
   ChartNoAxesColumn,
   NotebookPen,
   BookOpen,
+  GraduationCap,
   CalendarDays,
   Map,
   Library,
@@ -30,6 +31,7 @@ export const sections: { label: string; links: Destination[] }[] = [
     label: 'Learn',
     links: [
       { label: 'Courses', href: '/app/subjects', icon: BookOpen },
+      { label: 'DSA Course', href: '/app/subjects/dsa/learn', icon: GraduationCap },
       { label: 'Study plans', href: '/app/plans', icon: CalendarDays },
       { label: 'Roadmap', href: '/app/roadmap', icon: Map },
       { label: 'Resources', href: '/app/resources', icon: Library },
@@ -55,6 +57,7 @@ export const sections: { label: string; links: Destination[] }[] = [
 export const settings = { label: 'Settings', href: '/app/settings', icon: Settings };
 export function activePage(path: string) {
   if (path.startsWith('/app/learn/')) return '/app/subjects';
+  if (path.startsWith('/app/subjects/dsa/learn')) return '/app/subjects/dsa/learn';
   return [...sections.flatMap((s) => s.links), settings].find(
     (d) => d.href === path || path.startsWith(d.href + '/'),
   )?.href;

@@ -44,6 +44,7 @@ export const V2_STORAGE_KEYS = Object.freeze({
   notebook: 'foundation_v2_notebook',
   practice: 'foundation_v2_practice',
   careerPrep: 'foundation_v2_career_prep',
+  dsaLearn: 'foundation_v2_dsa_learn',
 } as const);
 
 export const V2_SINGLETON_KEYS: readonly string[] = Object.freeze([
@@ -57,6 +58,7 @@ export const V2_SINGLETON_KEYS: readonly string[] = Object.freeze([
   V2_STORAGE_KEYS.notebook,
   V2_STORAGE_KEYS.practice,
   V2_STORAGE_KEYS.careerPrep,
+  V2_STORAGE_KEYS.dsaLearn,
 ]);
 
 const PROJECT_ID_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
@@ -797,6 +799,90 @@ export const CareerPrepV2Schema = z
   });
 export type CareerPrepV2 = z.infer<typeof CareerPrepV2Schema>;
 
+export const DsaLearnLanguageSchema = z.enum([
+  'java',
+  'cpp',
+  'python',
+  'csharp',
+  'go',
+  'javascript',
+  'typescript',
+]);
+export type DsaLearnLanguage = z.infer<typeof DsaLearnLanguageSchema>;
+
+export const DsaLearnLessonStatusRecordSchema = z
+  .object({
+    state: z.enum(['not_started', 'in_progress', 'completed', 'skipped_optional']),
+    completedAt: IsoDateSchema.optional(),
+    timeSpentMinutes: z.number().nonnegative().max(10080).optional(),
+    updatedAt: IsoDateSchema,
+  })
+  .strict();
+export type DsaLearnLessonStatusRecordV2 = z.infer<typeof DsaLearnLessonStatusRecordSchema>;
+
+export const DsaLearnNoteRecordSchema = z
+  .object({
+    text: z.string(),
+    reviewQueued: z.boolean().optional(),
+    reviewIntervalStep: z.number().int().min(0).max(4).optional(),
+    lastReviewedAt: IsoDateSchema.optional(),
+    nextReviewAt: IsoDateSchema.optional(),
+    updatedAt: IsoDateSchema,
+  })
+  .strict();
+export type DsaLearnNoteRecordV2 = z.infer<typeof DsaLearnNoteRecordSchema>;
+
+export const DsaLearnVideoBookmarkSchema = z
+  .object({
+    id: NonEmptyTextSchema,
+    lessonSlug: NonEmptyTextSchema,
+    videoId: NonEmptyTextSchema,
+    seconds: z.number().nonnegative(),
+    label: NonEmptyTextSchema,
+    createdAt: IsoDateSchema,
+  })
+  .strict();
+export type DsaLearnVideoBookmarkV2 = z.infer<typeof DsaLearnVideoBookmarkSchema>;
+
+export const DsaLearnExerciseProgressSchema = z
+  .object({
+    status: z.enum(['attempted', 'completed']),
+    notes: z.string().optional(),
+    updatedAt: IsoDateSchema,
+  })
+  .strict();
+export type DsaLearnExerciseProgressV2 = z.infer<typeof DsaLearnExerciseProgressSchema>;
+
+export const DsaLearnReaderSettingsSchema = z
+  .object({
+    fontSize: z.enum(['sm', 'md', 'lg']),
+    lineHeight: z.enum(['compact', 'comfortable', 'relaxed']),
+    width: z.enum(['narrow', 'standard', 'wide']),
+    bookView: z.boolean(),
+    sidebarOpen: z.boolean(),
+    outlineOpen: z.boolean(),
+  })
+  .strict();
+export type DsaLearnReaderSettingsV2 = z.infer<typeof DsaLearnReaderSettingsSchema>;
+
+export const DsaLearnStateV2Schema = z
+  .object({
+    lastLessonSlug: NonEmptyTextSchema,
+    lastSectionByLesson: z.record(z.string(), z.string()),
+    scrollRatioByLesson: z.record(z.string(), z.number().min(0).max(1)),
+    playbackSecondsByVideo: z.record(z.string(), z.number().nonnegative()),
+    videoBookmarks: z.array(DsaLearnVideoBookmarkSchema),
+    lessonStatusBySlug: z.record(z.string(), DsaLearnLessonStatusRecordSchema),
+    starredSlugs: z.array(NonEmptyTextSchema),
+    notesBySlug: z.record(z.string(), DsaLearnNoteRecordSchema),
+    preferredLanguage: DsaLearnLanguageSchema.nullable(),
+    completedExerciseIds: z.record(z.string(), DsaLearnExerciseProgressSchema),
+    readerSettings: DsaLearnReaderSettingsSchema,
+    updatedAt: IsoDateSchema,
+  })
+  .strict();
+export type DsaLearnStateV2 = z.infer<typeof DsaLearnStateV2Schema>;
+
 // ------------------------------------------------------------------------------
 // 5. LEGACY V1 RECORD SCHEMAS (PARITY WITH src/lib/db/study-backup.ts)
 // ------------------------------------------------------------------------------
@@ -1039,6 +1125,8 @@ function schemaForV2Key(key: string): z.ZodTypeAny | null {
       return PracticeSchema;
     case V2_STORAGE_KEYS.careerPrep:
       return CareerPrepV2Schema;
+    case V2_STORAGE_KEYS.dsaLearn:
+      return DsaLearnStateV2Schema;
     default:
       if (V2_PROJECT_EXT_KEY_REGEX.test(key)) return ProjectExtensionV2Schema;
       return null;

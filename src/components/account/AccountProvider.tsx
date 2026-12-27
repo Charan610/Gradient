@@ -7,6 +7,7 @@ import {ProgressRepository} from '@/lib/db/progress-repository';
 import {WorkspaceSkeleton} from '@/components/ui/WorkspaceSkeleton';
 import {AccountForm} from './AccountForm';
 import {RecoveryExport} from './RecoveryExport';
+import {DsaOfflineFallbackReader} from '@/components/dsa-learn/DsaOfflineFallbackReader';
 import {readRecoveryIdentity,RECOVERY_SESSION_KEY,RecoveryIdentity} from '@/lib/db/backup-tools';
 
 
@@ -82,7 +83,7 @@ export function AccountProvider({children}:{children:React.ReactNode}){
  return <Context.Provider value={state}>
   {workspace&&!state.loading&&(state.error||needsSetup)?(
    <main className="workspaceEntry">
-    {state.error?<section className="workspaceEntryCard"><h1>Let’s reconnect.</h1><p role="alert">{state.error}</p><button className="buttonPrimary" onClick={()=>window.location.reload()}>Try again</button>{recovery&&<RecoveryExport identity={recovery}/>}</section>:<AccountForm/>}
+    {state.error?<section className="workspaceEntryCard"><h1>Let’s reconnect.</h1><p role="alert">{state.error}</p><button className="buttonPrimary" onClick={()=>window.location.reload()}>Try again</button>{recovery&&<RecoveryExport identity={recovery}/>}{pathname.startsWith('/app/subjects/dsa/learn')&&<DsaOfflineFallbackReader pathname={pathname}/>}</section>:<AccountForm/>}
    </main>
   ):(
    <>

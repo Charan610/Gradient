@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Divide &amp; Conquer Merge Sort Recursion Tree</title>
+  <desc id="svg-desc">Divide and merge tree demonstrating O(n log n) recurrence.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 21 · DIVIDE &amp; CONQUER</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Merge Sort Tree: Split by Halves, Merge in O(n) Per Level</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">DIVIDE (log₂ n levels)</text>
+  <rect x="220" y="96" width="180" height="34" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="310" y="118" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[8, 3, 5, 1]</text>
+  <line x1="270" y1="130" x2="180" y2="162" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <line x1="350" y1="130" x2="440" y2="162" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <rect x="100" y="166" width="140" height="34" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="170" y="188" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[8, 3]</text>
+  <rect x="380" y="166" width="140" height="34" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="450" y="188" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#292723">[5, 1]</text>
+  <rect x="60" y="232" width="60" height="32" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="90" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">[8]</text>
+  <rect x="190" y="232" width="60" height="32" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="220" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">[3]</text>
+  <rect x="360" y="232" width="60" height="32" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="390" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">[5]</text>
+  <rect x="480" y="232" width="60" height="32" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="510" y="253" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#292723">[1]</text>
+  <rect x="100" y="294" width="140" height="34" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="170" y="316" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#5E6B4F">merge → [3, 8]</text>
+  <rect x="380" y="294" width="140" height="34" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="450" y="316" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#5E6B4F">merge → [1, 5]</text>
+  <rect x="210" y="354" width="200" height="36" rx="8" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="310" y="377" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#5E6B4F">final → [1, 3, 5, 8]</text>
+  <rect x="584" y="108" width="228" height="266" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="602" y="138" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="start" fill="#A54C35">MASTER THEOREM INTUITION</text>
+  <text x="602" y="166" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" text-anchor="start" fill="#292723">T(n) = 2·T(n/2) + O(n)</text>
+  <text x="602" y="198" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• Each depth does O(n) total</text>
+  <text x="602" y="218" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">  two-finger merge work</text>
+  <text x="602" y="246" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• Tree height = log₂(n)</text>
+  <text x="602" y="274" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#5E6B4F">• Total = O(n log n) worst case</text>
+  <text x="602" y="304" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">• Bonus: counts inversions</text>
+  <text x="602" y="324" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#A54C35">  whenever R[j] &lt; L[i] (+mid-i+1)</text>
+</svg>

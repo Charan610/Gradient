@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Search } from 'lucide-react';
 import { CourseIcon } from '@/components/courses/CourseIcon';
 import { CourseInterest } from '@/components/courses/CourseInterest';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { useStudyLibrary, useV2Workspace } from '@/components/courses/useStudyLibrary';
 import { chapterHref, chapterProgress } from '@/lib/curriculum/cpp-chapters';
 import { courseSummaries, getModulesForPath, type CourseSummary } from '@/lib/curriculum/course-index';
@@ -13,7 +14,7 @@ import { dsaProblems, sqlProblems } from '@/lib/curriculum/practice-summary';
 import { formatModuleDuration, resolveDailyBudget } from '@/lib/curriculum/display';
 import { COURSE_GUIDES } from '@/lib/db/course-guides';
 import { LEARNING_DAYS } from '@/lib/db/curriculum-data';
-import { courseLessons, GUIDED_COURSES } from '@/lib/db/guided-courses';
+import { GUIDED_COURSES } from '@/lib/db/guided-courses';
 import styles from '@/components/courses/Courses.module.scss';
 
 interface DomainGroup {
@@ -75,6 +76,7 @@ const SOLVED_PROBLEM_STATES = new Set([
 ]);
 
 export default function SubjectsPage() {
+  const { enabled: dsaLearnPreview } = useDsaLearnPreviewFlag();
   const [showAllTracks, setShowAllTracks] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -338,6 +340,14 @@ export default function SubjectsPage() {
             <span>DSA, SQL, and language references</span>
           </div>
           <div className={styles.practiceList}>
+            {dsaLearnPreview && (
+              <Link prefetch={false} data-course="dsa" href="/app/subjects/dsa/learn">
+                <CourseIcon subject="dsa" />
+                <span>Learn · DSA Course</span>
+                <small>44 chapters · 11 phases</small>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
             {practiceCards.map(({ slug, title, count, subject }) => (
               <Link prefetch={false} key={slug} data-course={subject} href={`/app/subjects/${slug}`}>
                 <CourseIcon subject={subject} />

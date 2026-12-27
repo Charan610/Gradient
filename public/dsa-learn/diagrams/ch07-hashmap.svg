@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Hash Map Buckets &amp; O(1) Frequency Counting</title>
+  <desc id="svg-desc">Bucket hashing with chaining and O(1) complement lookup invariant.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 07 · HASHING &amp; FREQUENCIES</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Hash Table Buckets, Collisions &amp; Complement Lookup</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="36" y="102" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">HASH FUNCTION &amp; BUCKET SLOTS</text>
+  <rect x="36" y="122" width="110" height="36" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="91" y="145" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" text-anchor="middle" fill="#292723">&quot;eat&quot; → 1</text>
+  <rect x="36" y="174" width="110" height="36" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="91" y="197" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" text-anchor="middle" fill="#292723">&quot;tea&quot; → 1</text>
+  <rect x="36" y="226" width="110" height="36" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="91" y="249" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" text-anchor="middle" fill="#292723">&quot;tan&quot; → 3</text>
+  <rect x="36" y="278" width="110" height="36" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="91" y="301" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" text-anchor="middle" fill="#292723">&quot;bat&quot; → 0</text>
+  <rect x="210" y="122" width="66" height="38" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="243" y="146" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">b[0]</text>
+  <rect x="210" y="174" width="66" height="38" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="243" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#A54C35">b[1]</text>
+  <rect x="210" y="226" width="66" height="38" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="243" y="250" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">b[2]</text>
+  <rect x="210" y="278" width="66" height="38" rx="8" fill="#EAE4D9" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="243" y="302" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#292723">b[3]</text>
+  <path d="M 146 140 L 206 190" fill="none" stroke="#A54C35" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <path d="M 146 192 L 206 192" fill="none" stroke="#A54C35" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <path d="M 146 244 L 206 294" fill="none" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <path d="M 146 296 L 206 142" fill="none" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <rect x="300" y="122" width="108" height="38" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="354" y="146" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#292723">&quot;bat&quot;: 1</text>
+  <rect x="300" y="174" width="102" height="38" rx="8" fill="#FFFFFF" stroke="#A54C35" stroke-width="1.5" />
+  <text x="351" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#292723">&quot;eat&quot;: 1</text>
+  <rect x="418" y="174" width="102" height="38" rx="8" fill="#FFFFFF" stroke="#A54C35" stroke-width="1.5" />
+  <text x="469" y="198" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#292723">&quot;tea&quot;: 1</text>
+  <line x1="276" y1="141" x2="296" y2="141" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <line x1="276" y1="193" x2="296" y2="193" stroke="#A54C35" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <line x1="402" y1="193" x2="414" y2="193" stroke="#A54C35" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+  <rect x="300" y="278" width="108" height="38" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="354" y="302" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="middle" fill="#292723">&quot;tan&quot;: 1</text>
+  <line x1="276" y1="297" x2="296" y2="297" stroke="#514D45" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+  <rect x="548" y="114" width="264" height="214" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="564" y="142" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="start" fill="#5E6B4F">TWO-SUM COMPLEMENT INVARIANT</text>
+  <text x="564" y="170" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">seen = { 2: idx0, 7: idx1 }</text>
+  <text x="564" y="196" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#514D45">cur = 11, target = 9</text>
+  <text x="564" y="222" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#A54C35">need = target - cur</text>
+  <text x="564" y="248" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="start" fill="#292723">Check seen.has(need) in O(1)</text>
+  <text x="564" y="278" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#655D53">Load factor α = n / buckets ≤ 0.75</text>
+  <text x="564" y="300" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="start" fill="#655D53">Rehash at threshold keeps O(1) avg.</text>
+</svg>

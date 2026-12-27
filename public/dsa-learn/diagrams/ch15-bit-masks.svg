@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" width="840" height="410" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Bitmask Operations &amp; Low-Bit Tricks</title>
+  <desc id="svg-desc">Bit indexing and essential bitwise manipulation idioms.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#514D45" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A54C35" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5E6B4F" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="408" rx="12" fill="#FAF7F0" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="28" y="34" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#A54C35">CHAPTER 15 · BIT MANIPULATION</text>
+  <text x="28" y="58" font-family="'Manrope', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#292723">Bitmasks, Set-Bit Clearing &amp; XOR Cancellation</text>
+  <line x1="28" y1="72" x2="812" y2="72" stroke="#E3DACE" stroke-width="1" />
+  <text x="40" y="100" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#A54C35">8-BIT REGISTER  x = 44  (0b00101100 = 32 + 8 + 4)</text>
+  <rect x="40" y="114" width="88" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="84" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#655D53">0</text>
+  <text x="84" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 7</text>
+  <rect x="136" y="114" width="88" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="180" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#655D53">0</text>
+  <text x="180" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 6</text>
+  <rect x="232" y="114" width="88" height="46" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="276" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#A54C35">1</text>
+  <text x="276" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 5</text>
+  <rect x="328" y="114" width="88" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="372" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#655D53">0</text>
+  <text x="372" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 4</text>
+  <rect x="424" y="114" width="88" height="46" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="468" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#A54C35">1</text>
+  <text x="468" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 3</text>
+  <rect x="520" y="114" width="88" height="46" rx="8" fill="#F4E4DA" stroke="#A54C35" stroke-width="1.5" />
+  <text x="564" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#A54C35">1</text>
+  <text x="564" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 2</text>
+  <rect x="616" y="114" width="88" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="660" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#655D53">0</text>
+  <text x="660" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 1</text>
+  <rect x="712" y="114" width="88" height="46" rx="8" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="756" y="143" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#655D53">0</text>
+  <text x="756" y="178" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#655D53">bit 0</text>
+  <rect x="40" y="212" width="372" height="162" rx="10" fill="#FFFFFF" stroke="#E3DACE" stroke-width="1.5" />
+  <text x="58" y="240" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">CORE MASK PRIMITIVES</text>
+  <text x="58" y="268" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">Test bit k:    (x &gt;&gt; k) &amp; 1</text>
+  <text x="58" y="294" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">Set bit k:     x | (1 &lt;&lt; k)</text>
+  <text x="58" y="320" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">Clear bit k:   x &amp; ~(1 &lt;&lt; k)</text>
+  <text x="58" y="346" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#292723">Toggle bit k:  x ^ (1 &lt;&lt; k)</text>
+  <rect x="432" y="212" width="380" height="162" rx="10" fill="#EDF0E6" stroke="#5E6B4F" stroke-width="1.5" />
+  <text x="450" y="240" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="start" fill="#5E6B4F">INTERVIEW SUPER-IDIOMS</text>
+  <text x="450" y="268" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">x &amp; (x - 1)   → Clears lowest set bit (44 → 40)</text>
+  <text x="450" y="294" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">x &amp; -x        → Isolates lowest set bit (44 → 4)</text>
+  <text x="450" y="320" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" text-anchor="start" fill="#292723">a ^ a = 0     → Cancels paired duplicates</text>
+  <text x="450" y="346" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="500" text-anchor="start" fill="#A54C35">(x &amp; (x-1)) == 0 &amp;&amp; x &gt; 0 → Power of 2 check</text>
+</svg>

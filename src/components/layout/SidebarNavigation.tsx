@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useDsaLearnPreviewFlag } from '@/components/dsa-learn/useDsaLearnPreviewFlag';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { activePage, sections, settings } from './workspace-navigation';
 import s from './AppShell.module.scss';
@@ -8,6 +9,7 @@ import s from './AppShell.module.scss';
 export function SidebarNavigation({ close }: { close?: () => void }) {
   const path = usePathname();
   const current = activePage(path);
+  const { enabled: dsaLearnEnabled } = useDsaLearnPreviewFlag();
   return (
     <div className={s.rail}>
       <Link className={s.brand} href="/app/today" onClick={close}>
@@ -18,7 +20,9 @@ export function SidebarNavigation({ close }: { close?: () => void }) {
         {sections.map((group) => (
           <section key={group.label}>
             <div className={s.group}>{group.label}</div>
-            {group.links.map(({ href, label, icon: Icon }) => (
+            {group.links
+              .filter(({ href }) => href !== '/app/subjects/dsa/learn' || dsaLearnEnabled)
+              .map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
