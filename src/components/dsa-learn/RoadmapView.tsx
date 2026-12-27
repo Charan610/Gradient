@@ -318,7 +318,8 @@ export function RoadmapView({
               {chapters.map(ch => {
                 const stats = chapterCompletionStats(ch, lessonMetaBySlug, dsaLearnState);
                 const videos = getVideosForChapter(ch.number);
-                const playableVideos = videos.filter(v => v.availability === 'playable_embed').length;
+                const playableVideos = new Set(videos.map(v => v.youtubeId).filter(Boolean)).size;
+                const external = videos.filter(v => v.availability === 'external_link_only').length;
                 const exCount = CHAPTER_TARGET_EXERCISE_COUNTS[ch.number] ?? 0;
 
                 return (
@@ -351,10 +352,12 @@ export function RoadmapView({
                         <span className={styles.pill}>{exCount} exercises</span>
                       )}
                       {videos.length > 0 && (
-                        <span className={styles.pill} title={`${playableVideos} embedded YouTube, ${videos.length} total markers`}>
+                        <span className={styles.pill} title="Distinct videos and external resources">
                           <PlayCircle size={12} aria-hidden="true" />
-                          {videos.length} video{videos.length > 1 ? 's' : ''}
-                          {playableVideos === 0 ? ' (ext)' : ''}
+                          {[
+                            playableVideos && (playableVideos + (playableVideos === 1 ? ' video' : ' videos')),
+                            external && (external + ' external')
+                          ].filter(Boolean).join(' · ')}
                         </span>
                       )}
                       {stats.hasLab && (

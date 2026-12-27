@@ -18,6 +18,7 @@ import styles from './MediaPlayer.module.scss';
 
 export interface MediaPlayerProps {
   media: DsaLearnMediaRecord;
+  markerSlots?: string[];
   initialSeconds?: number;
   bookmarks?: readonly DsaLearnVideoBookmarkV2[];
   onSavePosition?: (videoId: string, seconds: number) => void;
@@ -62,6 +63,7 @@ export function parseTimestampInput(raw: string): number | null {
 
 export function MediaPlayer({
   media,
+  markerSlots,
   initialSeconds = 0,
   bookmarks: controlledBookmarks,
   onSavePosition,
@@ -74,10 +76,7 @@ export function MediaPlayer({
   const bookmarkLabelId = useId();
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const connected = useRef(false);
   const lastSaved = useRef(initialSeconds);
-  const timeout = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timeout.current), []);
   const [isOnline, setIsOnline] = useState(true);
   const [fallbackActive, setFallbackActive] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
@@ -134,10 +133,6 @@ export function MediaPlayer({
           info?: { currentTime?: number; playbackRate?: number };
         };
         if (parsed.event === 'onError') setFallbackActive(true);
-        if (parsed.event === 'onReady' || parsed.event === 'infoDelivery' || parsed.event === 'initialDelivery') {
-          connected.current = true;
-          window.clearTimeout(timeout.current);
-        }
         if (parsed.event === 'infoDelivery' && parsed.info) {
           if (typeof parsed.info.currentTime === 'number' && Number.isFinite(parsed.info.currentTime)) {
             const sec = Math.floor(parsed.info.currentTime);
@@ -169,11 +164,7 @@ export function MediaPlayer({
   const handleIframeLoad = useCallback(() => {
     const win = iframeRef.current?.contentWindow;
     if (!win) return;
-    window.clearTimeout(timeout.current);
-    connected.current = false;
-    timeout.current = window.setTimeout(() => {
-      if (!connected.current) setFallbackActive(true);
-    }, 9000);
+    // YouTube can play without sending API events. Silence must never unmount the player.
     win.postMessage(JSON.stringify({ event: 'listening', id: media.id }), '*');
   }, [media.id]);
 
@@ -261,7 +252,9 @@ export function MediaPlayer({
       <section className={styles.card} aria-labelledby={headingId}>
         <div className={styles.headerRow}>
           <div className={styles.badges}>
-            {media.markerSlot && <span className={styles.markerBadge}>Marker {media.markerSlot}</span>}
+            {media.markerSlot && <span className={styles.markerBadge}>{markerSlots && markerSlots.length > 1
+              ? 'Markers ' + markerSlots.join(' & ')
+              : 'Marker ' + media.markerSlot}</span>}
             <span className={styles.externalBadge}>External resource · Not embedded</span>
             {media.optional && <span className={styles.optionalBadge}>Optional</span>}
           </div>
@@ -306,9 +299,14 @@ export function MediaPlayer({
       <div className={styles.headerRow}>
         <div className={styles.badges}>
           {media.markerSlot ? (
-            <span className={styles.markerBadge}>Marker {media.markerSlot}</span>
+            <span className={styles.markerBadge}>{markerSlots && markerSlots.length > 1
+              ? 'Markers ' + markerSlots.join(' & ')
+              : 'Marker ' + media.markerSlot}</span>
           ) : (
             <span className={styles.supplementalBadge}>Supplemental Walkthrough</span>
+          )}
+          {media.rightsStatus === 'verified_related_youtube_embed' && (
+            <span className={styles.supplementalBadge}>Related video</span>
           )}
           <span className={styles.networkBadge}>Requires internet · Not cached offline</span>
           {media.durationSeconds && (
@@ -324,6 +322,9 @@ export function MediaPlayer({
         {media.title}
       </h3>
 
+      {media.rightsStatus === 'verified_related_youtube_embed' && media.notes && (
+        <p className={styles.externalCopy}>{media.notes}</p>
+      )}
       {!isOnline || fallbackActive || !embedUrl ? (
         <div className={styles.resilienceBox} role="region" aria-label="Video stream fallback">
           <div className={styles.resilienceTitle}>

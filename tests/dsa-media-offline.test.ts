@@ -20,6 +20,7 @@ import {
   getVideoForChapter,
   getVideosForChapter,
   getVideosForLesson,
+  getLessonMediaCards,
 } from '@/lib/dsa-learn/media-manifest';
 import {
   OFFLINE_CACHE_NAME,
@@ -368,7 +369,7 @@ describe('DSA Learn Media Manifest', () => {
     const playableVideos = DSA_LEARN_MEDIA_MANIFEST.filter(
       r => r.type === 'video' && r.availability === 'playable_embed'
     );
-    expect(playableVideos).toHaveLength(19);
+    expect(playableVideos).toHaveLength(23);
 
     const actualIds = new Set(playableVideos.map(v => v.youtubeId));
     expect(actualIds).toEqual(EXPECTED_YOUTUBE_IDS);
@@ -384,7 +385,7 @@ describe('DSA Learn Media Manifest', () => {
     const externalMarkers = DSA_LEARN_MEDIA_MANIFEST.filter(
       r => r.type === 'video' && r.availability === 'external_link_only'
     );
-    expect(externalMarkers).toHaveLength(17);
+    expect(externalMarkers).toHaveLength(13);
     for (const ext of externalMarkers) {
       expect(ext.offlineEligible).toBe(false);
       expect(ext.rightsStatus).toBe('external_only_no_permission');
@@ -393,16 +394,29 @@ describe('DSA Learn Media Manifest', () => {
     }
   });
 
+  it('labels related videos and shares the graph player between DFS and BFS', () => {
+    for (const slug of ['runtime-complexity-patterns', 'memory-and-space-patterns']) {
+      expect(getLessonMediaCards(slug)[0].media).toMatchObject({
+        youtubeId: 'g1nAxNKcP0M', rightsStatus: 'verified_related_youtube_embed',
+      });
+    }
+    const cards = getLessonMediaCards('graph-dfs-and-bfs');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].slots).toEqual(['28.2', '28.3']);
+    expect(cards[0].media.youtubeId).toBe('xN5VGzK9_FQ');
+    expect(getLessonMediaCards('fast-and-slow-pointers-and-reversal')).toHaveLength(2);
+  });
+
   it('exposes accurate chapter, lesson, and summary lookup helpers', () => {
     const summary = getMediaSummaryCounts();
     expect(summary).toEqual({
       totalRecords: 68,
       totalVideos: 36,
       requiredMarkers: 32,
-      playableEmbedVideos: 19,
-      playableMarkerVideos: 15,
+      playableEmbedVideos: 23,
+      playableMarkerVideos: 19,
       supplementalVideos: 4,
-      externalOnlyVideos: 17,
+      externalOnlyVideos: 13,
       localDiagrams: 32,
       offlineEligibleAssets: 32,
       missingGaps: 0,

@@ -15,7 +15,8 @@ Prior baseline: `npm test` (30/30 files, 274/274 tests), `npx tsc --noEmit` (0 e
 - [x] Phase E — 67 published lessons across chapters 00–43
 - [x] Phase F — Dynamic routes, roadmap, generated navigation, exercise and media integration
 - [x] Phase G — Local build, tests, routes, responsive inspection, downloads and backup round trip
-- [ ] External verification — Live playback, 17 external-only video slots, licensed offline media and approved reference comparison remain open
+- [x] Live Chrome playback — 22 player placements, 19 unique AlgoMasterIO uploads
+- [ ] 13 external-only slots remain. No dedicated public matches on the channel.
 
 ## Chapter Coverage Matrix (Chapters 00–43)
 
@@ -49,7 +50,7 @@ Prior baseline: `npm test` (30/30 files, 274/274 tests), `npx tsc --noEmit` (0 e
 | 25 | 4 | Intervals | 15 | 0 | [x] |
 | 26 | 4 | Greedy | 16 | 0 | [x] |
 | 27 | 4 | Data Structure Design | 18 | 0 | [x] |
-| 28 | 5 | Graphs: Traversal, BFS/DFS, Topological Sort | 24 | 3 (`xN5VGzK9_FQ` + 2 gaps) | [x] |
+| 28 | 5 | Graphs: Traversal, BFS/DFS, Topological Sort | 24 | 3 (one overview, shared DFS/BFS player) | [x] |
 | 29 | 5 | Union-Find, Shortest Paths & MST | 35 | 1 (`K1pAB9_l2bM`) | [x] |
 | 30 | 5 | Advanced Graph Algorithms | 4 | 0 | [x] |
 | 31 | 6 | DP Foundations & 1D DP | 13 | 0 | [x] |
@@ -83,20 +84,20 @@ npm run build && npm run start -- -H 127.0.0.1 -p 3177
 
 The target is the local course structure. A lesson counts when its route and validated body exist. Lab placements can reuse engines. Each exercise appears once.
 
-| Phase | Chapters | Lessons delivered / planned | Exercises | Practice groups | Diagram records | Lab placements | Embeds | External only |
+| Phase | Chapters | Lessons delivered / planned | Exercises | Practice groups | Diagram records | Lab placements | Embed records | External only |
 |---|---|---|---|---|---|---|---|---|
 | Welcome | 0 | 3 / 3 | 0 | 0 | 1 | 0 | 0 | 0 |
-| Phase 0 | 1–3 | 11 / 11 | 3 | 3 | 3 | 2 | 2 | 7 |
+| Phase 0 | 1–3 | 11 / 11 | 3 | 3 | 3 | 2 | 4 | 5 |
 | Phase 0.5 (Optional) | 4–5 | 4 / 4 | 65 | 6 | 0 | 0 | 0 | 0 |
 | Phase 1 | 6–16 | 12 / 12 | 164 | 27 | 11 | 12 | 5 | 4 |
 | Phase 2 | 17–19 | 5 / 5 | 82 | 10 | 3 | 5 | 6 | 0 |
 | Phase 3 | 20–23 | 5 / 5 | 106 | 10 | 4 | 5 | 3 | 1 |
 | Phase 4 | 24–27 | 4 / 4 | 70 | 8 | 3 | 4 | 1 | 0 |
-| Phase 5 | 28–30 | 7 / 7 | 63 | 9 | 2 | 7 | 2 | 2 |
+| Phase 5 | 28–30 | 7 / 7 | 63 | 9 | 2 | 7 | 4 | 0 |
 | Phase 6 | 31–38 | 8 / 8 | 82 | 11 | 2 | 8 | 0 | 0 |
 | Phase 7 | 39–42 | 4 / 4 | 33 | 5 | 2 | 2 | 0 | 0 |
 | Phase 8 | 43 | 4 / 4 | 0 | 0 | 1 | 0 | 0 | 3 |
-| **Total** | **44** | **67 / 67** | **668** | **89** | **32** | **45** | **19** | **17** |
+| **Total** | **44** | **67 / 67** | **668** | **89** | **32** | **45** | **23** | **13** |
 
 There are 59 required lessons, 8 optional lessons, 300 mapped problems, 368 original exercises and 29 distinct lab engines. All 67 lesson files and 32 local diagrams are eligible for explicit downloads. Offline reload opens a read-only library with saved lesson text, code, traces and diagrams. Return online for interactive labs, progress updates and video. Browser read-aloud uses speech synthesis. There are no recorded audio tracks, original video files, licensed video copies or downloaded streams.
 
@@ -111,17 +112,17 @@ Key files include `scripts/build-study-index.ts`, `scripts/dsa-lessons.ts`, `src
 
 ## Verification and limits
 
-Study index generation, 307 tests across 34 files, TypeScript, production build and the 32 SVG checksum checks passed. Chrome opened 67 routes. Browser checks included 390, 768, 1350 and 1920 px, dark and light themes, the drawer, preview toggle, lab stepping, note persistence, completion and resume, a Phase 1 download and an offline reload. Java and C++ examples in chapters 39–42 ran successfully. Earlier lesson examples were not individually compiled.
+Study index generation, 308 tests across 34 files, TypeScript, production build and the 32 SVG checksum checks passed. Chrome opened 67 routes. Browser checks included 390, 768, 1350 and 1920 px, dark and light themes, the drawer, preview toggle, lab stepping, note persistence, completion and resume, a Phase 1 download and an offline reload. Java and C++ examples in chapters 39–42 ran successfully. Earlier lesson examples were not individually compiled.
 
-Of 32 video markers, 15 have embed records including one related Top K video for chapter 24. Four additional embeds are supplemental. The remaining 17 markers are external references. The browser tests blocked external requests, so live playback and reference URL availability remain unverified. Exact parity would require an approved reference export and screenshots. In-app coverage for missing videos requires verified public embeds or authorized media files with playback rights. Offline video also requires explicit storage and distribution permission.
+The [AlgoMasterIO channel](https://www.youtube.com/@algomaster-io/videos), [Shorts](https://www.youtube.com/@algomaster-io/shorts) and its three public playlists contained 19 distinct uploads. All were already in Gradient. No additional dedicated uploads matched the 17 open topics. [Big-O](https://www.youtube.com/watch?v=g1nAxNKcP0M) now appears as a related video in the runtime and space lessons. [Graph basics](https://www.youtube.com/watch?v=xN5VGzK9_FQ) covers DFS and BFS in one shared player. That leaves 13 external-only markers.
+
+Of the 32 required markers, 19 have embedded coverage, including five related matches. Four supplemental placements bring the total to 23 embed records. The two traversal markers share one player, so there are 22 player placements across the course. Chrome played all 22 inside the local production build. Each test clicked Play, checked that the playback clock advanced beyond nine seconds and confirmed that the frame count increased. These were playback samples. Full runtimes, external lesson destinations, regional availability and offline video rights were outside the check.
 
 | External marker | Requested video |
 |---|---|
 | 01.1 | DSA Overview & Why Algorithmic Thinking Matters |
 | 01.2 | The Coding Interview Process End-to-End |
 | 01.3 | The UPCEC Problem-Solving Method |
-| 02.2 | Common Time Complexity Patterns |
-| 02.3 | Memory & Space Complexity Patterns |
 | 02.4 | Logarithmic Growth & Halving Intuition |
 | 03.2 | Overview of Core Data Structures |
 | 07.1 | Hashing & Frequency Counting Walkthrough |
@@ -129,8 +130,6 @@ Of 32 video markers, 15 have embed records including one related Top K video for
 | 15.1 | Bit Manipulation Essentials |
 | 16.1 | Matrix Traversal & Transformations |
 | 23.1 | Tries (Prefix Trees) Walkthrough |
-| 28.2 | Depth-First Search (DFS) on Graphs |
-| 28.3 | Breadth-First Search (BFS) on Graphs |
 | 43.1 | Communicating Your Approach in Coding Interviews |
 | 43.2 | Budgeting Your 45-Minute Interview Time |
 | 43.3 | Edge-Case Testing & Systematic Dry Runs |

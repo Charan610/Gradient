@@ -93,7 +93,7 @@ function externalOnlyVideoMarker(input: {
     offlineEligible: false,
     notes:
       input.notes ??
-      'No public YouTube embed exists on @algomaster-io for this marker; written authorization / media license from AlgoMasterIO LLC would unlock in-app video playback.',
+      'We could not find a dedicated public video for this topic on AlgoMasterIO. Continue with the written lesson below.',
   };
 }
 
@@ -121,7 +121,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     title: 'The UPCEC Problem-Solving Method',
   }),
 
-  // Chapter 02 (4 markers: 02.1 playable, 02.2–02.4 external_link_only)
+  // Chapter 02 (4 markers: 02.1–02.3 embedded, 02.4 external_link_only)
   youtubeVideoRecord({
     id: 'video-marker-02-1',
     chapterNumber: 2,
@@ -130,21 +130,31 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     position: 0,
     title: 'Big-O Notation in 8 Minutes',
     youtubeId: 'g1nAxNKcP0M',
-    durationSeconds: 480,
+    durationSeconds: 493,
   }),
-  externalOnlyVideoMarker({
+  youtubeVideoRecord({
+    id: 'video-marker-02-2',
     markerSlot: '02.2',
     chapterNumber: 2,
     lessonSlug: 'runtime-complexity-patterns',
     position: 0,
-    title: 'Common Time Complexity Patterns',
+    title: 'Big-O Notation in 8 Minutes',
+    youtubeId: 'g1nAxNKcP0M',
+    durationSeconds: 493,
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'This overview includes common runtime complexities. The lesson below covers the topic in detail.',
   }),
-  externalOnlyVideoMarker({
+  youtubeVideoRecord({
+    id: 'video-marker-02-3',
     markerSlot: '02.3',
     chapterNumber: 2,
     lessonSlug: 'memory-and-space-patterns',
     position: 0,
-    title: 'Memory & Space Complexity Patterns',
+    title: 'Big-O Notation in 8 Minutes',
+    youtubeId: 'g1nAxNKcP0M',
+    durationSeconds: 493,
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'This overview includes space complexity. The lesson below covers the topic in detail.',
   }),
   externalOnlyVideoMarker({
     markerSlot: '02.4',
@@ -163,7 +173,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     position: 0,
     title: 'Tower of Hanoi - Recursion Visualization',
     youtubeId: 'T2A1lBViMg0',
-    durationSeconds: 60,
+    durationSeconds: 20,
     notes: 'Official @algomaster-io recursion animation short.',
   }),
   externalOnlyVideoMarker({
@@ -340,7 +350,7 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     notes: "AlgoMasterIO's public YouTube heap/priority-queue pattern video.",
   }),
 
-  // Chapter 28 (3 markers: 28.1 playable, 28.2 & 28.3 external_link_only)
+  // Chapter 28 (3 markers: 28.2 and 28.3 share one related player)
   youtubeVideoRecord({
     id: 'video-marker-28-1',
     chapterNumber: 28,
@@ -349,22 +359,31 @@ const REQUIRED_MARKER_VIDEO_RECORDS: readonly DsaLearnMediaRecord[] = [
     position: 0,
     title: 'A Gentle Introduction to Graph Data Structure',
     youtubeId: 'xN5VGzK9_FQ',
+    durationSeconds: 258,
   }),
-  externalOnlyVideoMarker({
+  youtubeVideoRecord({
+    id: 'video-marker-28-2',
     markerSlot: '28.2',
     chapterNumber: 28,
     lessonSlug: 'graph-dfs-and-bfs',
     position: 0,
-    title: 'Depth-First Search (DFS) on Graphs',
-    sourceSlug: 'graph-dfs-and-bfs',
+    title: 'A Gentle Introduction to Graph Data Structure',
+    youtubeId: 'xN5VGzK9_FQ',
+    durationSeconds: 258,
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'This overview includes DFS and BFS. The lesson below covers the topic in detail.',
   }),
-  externalOnlyVideoMarker({
+  youtubeVideoRecord({
+    id: 'video-marker-28-3',
     markerSlot: '28.3',
     chapterNumber: 28,
     lessonSlug: 'graph-dfs-and-bfs',
     position: 1,
-    title: 'Breadth-First Search (BFS) on Graphs',
-    sourceSlug: 'graph-dfs-and-bfs',
+    title: 'A Gentle Introduction to Graph Data Structure',
+    youtubeId: 'xN5VGzK9_FQ',
+    durationSeconds: 258,
+    rightsStatus: 'verified_related_youtube_embed',
+    notes: 'This overview includes DFS and BFS. The lesson below covers the topic in detail.',
   }),
 
   // Chapter 29 (1 marker)
@@ -483,6 +502,18 @@ export function getVideosForLesson(lessonSlug: string): readonly DsaLearnMediaRe
   return DSA_LEARN_MEDIA_MANIFEST.filter(
     record => record.type === 'video' && record.lessonSlug === lessonSlug
   ).sort((a, b) => a.position - b.position);
+}
+
+// Keep both curriculum markers while mounting one player for a shared video.
+export function getLessonMediaCards(slug: string) {
+  const cards = new Map<string, { media: DsaLearnMediaRecord; slots: string[] }>();
+  for (const media of getVideosForLesson(slug)) {
+    const key = media.youtubeId ?? media.id;
+    const card = cards.get(key) ?? { media, slots: [] };
+    if (media.markerSlot) card.slots.push(media.markerSlot);
+    cards.set(key, card);
+  }
+  return [...cards.values()];
 }
 
 export function getVideosForChapter(chapterNumber: number): readonly DsaLearnMediaRecord[] {

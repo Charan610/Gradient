@@ -56,7 +56,7 @@ import {
   type DsaCodeLanguage,
   type DsaLearnLesson,
 } from '@/lib/dsa-learn/manifest-schema';
-import { getVideosForLesson } from '@/lib/dsa-learn/media-manifest';
+import { getLessonMediaCards, getVideosForLesson } from '@/lib/dsa-learn/media-manifest';
 import { DiagramModal } from './DiagramModal';
 import { DsaLearnNotesPanel } from './DsaLearnNotesPanel';
 import { ExerciseGroupPanel } from './ExerciseGroupPanel';
@@ -134,7 +134,7 @@ export function ReaderShell({
   const readerSettings: DsaLearnReaderSettingsV2 = dsaLearnState.readerSettings;
   const currentChapter = DSA_LEARN_CHAPTERS.find(c => c.number === lesson.chapterNumber);
   const currentPhase = DSA_LEARN_PHASES.find(p => p.id === lesson.phaseId);
-  const videos = useMemo(() => getVideosForLesson(lesson.slug), [lesson.slug]);
+  const videos = useMemo(() => getLessonMediaCards(lesson.slug), [lesson.slug]);
 
   const outlineItems = useMemo<OutlineItem[]>(() => {
     const items: OutlineItem[] = lesson.sections.map(s => ({
@@ -885,10 +885,11 @@ export function ReaderShell({
           {/* Media Players above written sections */}
           {videos.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {videos.map(media => (
+              {videos.map(({ media, slots }) => (
                 <MediaPlayer
                   key={media.id}
                   media={media}
+                  markerSlots={slots}
                   initialSeconds={dsaLearnState.playbackSecondsByVideo[media.id] ?? 0}
                   bookmarks={dsaLearnState.videoBookmarks.filter(b => b.videoId === media.id)}
                   onSavePosition={handleVideoPosition}
